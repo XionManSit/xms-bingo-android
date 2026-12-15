@@ -77,3 +77,26 @@ jobs:
             /tmp/XMS-Bingo-V153-candidate.zip
             /tmp/XMS-Bingo-V153-Web-Spark-candidate.zip
           retention-days: 30
+
+  browser:
+    if: github.ref == 'refs/heads/v153-admin-security-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Playwright in isolated directory
+        run: |
+          mkdir -p /tmp/xms-browser
+          npm install --prefix /tmp/xms-browser --no-audit --no-fund playwright@1.51.1
+          /tmp/xms-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Launch 21 offline games on phone and tablet
+        run: NODE_PATH=/tmp/xms-browser/node_modules node tools/v153-browser-smoke.cjs
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: V153-offline-game-screenshots
+          path: qa-screenshots/*.png
+          if-no-files-found: warn
+          retention-days: 30
