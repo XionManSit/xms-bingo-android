@@ -1,0 +1,42 @@
+package io.github.xionmansit.twa;
+
+import java.net.URI;
+import java.util.Locale;
+
+/** Pure validation policy, used by the Android updater and JVM regression tests. */
+final class XmsUpdatePolicy {
+    static final String PACKAGE = "io.github.xionmansit.twa";
+    static final String CERT = "2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87";
+    static final String BASE = "https://github.com/XionManSit/xms-bingo-android/releases/";
+    static final String MANIFEST = BASE + "latest/download/xms-update.json";
+    static final long MAX_APK = 100L * 1024 * 1024;
+    static final int MAX_MANIFEST = 16384;
+    static final String ASSET = "XMS-Bingo-update.apk";
+    static String hex(String s) { return s == null ? "" : s.toLowerCase(Locale.ROOT); }
+    static boolean sha(String s) { return s != null && s.matches("[0-9a-f]{64}"); }
+    static boolean validManifest(long version, String name, long size, String hash, String pkg, String cert) {
+        return version > 0 && version <= 2100000000L && name != null && name.matches("[0-9]+\\.[0-9]+\\.[0-9]+")
+                && name.length() <= 30 && size > 0 && size <= MAX_APK && sha(hash)
+                && PACKAGE.equals(pkg) && CERT.equals(cert);
+    }
+    static boolean newer(long candidate, long current) { return candidate > current && candidate <= 2100000000L; }
+    static String apkUrl(long version) {
+        if (!newer(version, 0)) throw new IllegalArgumentException("Version code tidak valid");
+        return BASE + "download/v" + version + "/" + ASSET;
+    }
+    static boolean allowedUrl(String value) {
+        try {
+            URI u = URI.create(value); String h = u.getHost();
+            if (!"https".equals(u.getScheme()) || h == null || u.getRawUserInfo() != null || (u.getPort() != -1 && u.getPort() != 443) || u.getRawFragment() != null) return false;
+            h = h.toLowerCase(Locale.ROOT);
+            if ("github.com".equals(h)) {
+                String p = u.getRawPath();
+                return p != null && p.matches("/(?i:XionManSit)/xms-bingo-android/releases/(latest/download/xms-update\\.json|download/v[0-9]+/(xms-update\\.json|XMS-Bingo-update\\.apk))");
+            }
+            return "release-assets.githubusercontent.com".equals(h) || "objects.githubusercontent.com".equals(h) || "github-releases.githubusercontent.com".equals(h);
+        } catch (RuntimeException e) { return false; }
+    }
+    static boolean matchesApk(long offered, long actual, long current, String pkg, String archiveCert, String installedCert) {
+        return newer(offered, current) && offered == actual && PACKAGE.equals(pkg) && CERT.equals(archiveCert) && CERT.equals(installedCert);
+    }
+}

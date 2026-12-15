@@ -1,0 +1,4 @@
+package io.github.xionmansit.twa;
+import androidx.core.content.FileProvider;
+/** Provider scoped to the internal update directory; never exported. */
+public class XmsUpdateProvider extends FileProvider {}

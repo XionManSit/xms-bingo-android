@@ -1,0 +1,165 @@
+package io.github.xionmansit.twa;
+
+import android.app.AlertDialog;
+import android.app.ProgressDialog;
+import android.content.ClipData;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
+import android.text.format.Formatter;
+import androidx.core.content.FileProvider;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import org.json.JSONObject;
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+@CapacitorPlugin(name="XmsUpdater")
+public class XmsUpdaterPlugin extends Plugin {
+    private static final long SIX_HOURS = 6L * 60 * 60 * 1000;
+    private static final long FIVE_MINUTES = 5L * 60 * 1000;
+    private final AtomicBoolean busy = new AtomicBoolean(false);
+    private volatile Offer offer;
+    private volatile long offerTime;
+    private static final class Offer {
+        final long code, size; final String name, hash;
+        Offer(long c, String n, long s, String h) {code=c;name=n;size=s;hash=h;}
+    }
+    private SharedPreferences prefs() { return getContext().getSharedPreferences("xms_update147",0); }
+    private void ui(Runnable r) { getActivity().runOnUiThread(r); }
+    private boolean alive() { return getActivity()!=null && !getActivity().isFinishing() && !getActivity().isDestroyed(); }
+    private static String digest(byte[] data) throws Exception { return hex(MessageDigest.getInstance("SHA-256").digest(data)); }
+    private static String hex(byte[] data) { StringBuilder b=new StringBuilder(); for(byte v:data) b.append(String.format(java.util.Locale.ROOT,"%02x",v&255)); return b.toString(); }
+    @SuppressWarnings("deprecation") private int flags() { return Build.VERSION.SDK_INT>=28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES; }
+    @SuppressWarnings("deprecation") private String cert(PackageInfo p) throws Exception {
+        Signature[] signatures = Build.VERSION.SDK_INT>=28 ? (p.signingInfo==null?null:p.signingInfo.getApkContentsSigners()) : p.signatures;
+        if(signatures==null || signatures.length!=1) throw new IOException("Sertifikat APK tidak valid");
+        return digest(signatures[0].toByteArray());
+    }
+    @SuppressWarnings("deprecation") private long version(PackageInfo p) { return Build.VERSION.SDK_INT>=28 ? p.getLongVersionCode() : p.versionCode; }
+    @SuppressWarnings("deprecation") private PackageInfo installed() throws Exception { return getContext().getPackageManager().getPackageInfo(getContext().getPackageName(),flags()); }
+    private boolean official(PackageInfo p) throws Exception {return XmsUpdatePolicy.PACKAGE.equals(p.packageName)&&XmsUpdatePolicy.CERT.equals(cert(p));}
+    private JSObject result(String status, PackageInfo p, Offer o) {
+        JSObject r=new JSObject();r.put("status",status);r.put("currentVersion",p.versionName);r.put("currentCode",version(p));
+        if(o!=null){r.put("versionName",o.name);r.put("versionCode",o.code);r.put("size",o.size);}
+        return r;
+    }
+    /** Every redirect is checked, and no URL supplied by JavaScript is used. */
+    private HttpURLConnection connect(String source, boolean manifest) throws IOException {
+        URL u=new URL(source);
+        for(int i=0;i<6;i++) {
+            if(!XmsUpdatePolicy.allowedUrl(u.toString()))throw new IOException("Alamat update tidak diizinkan");
+            HttpURLConnection c=(HttpURLConnection)u.openConnection();
+            c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(25000);
+            c.setRequestProperty("Accept-Encoding","identity");c.setRequestProperty("User-Agent","XMS-Bingo-Updater/147");c.setUseCaches(false);
+            int status;
+            try {status=c.getResponseCode();} catch(IOException e){c.disconnect();throw e;}
+            if(status>=300&&status<400){String next=c.getHeaderField("Location");c.disconnect();if(next==null)throw new IOException("Redirect tidak valid");u=new URL(u,next);continue;}
+            if(status!=200){c.disconnect();throw new IOException("Server update HTTP "+status);}
+            long length=c.getContentLengthLong();
+            if(length>(manifest?XmsUpdatePolicy.MAX_MANIFEST:XmsUpdatePolicy.MAX_APK)){c.disconnect();throw new IOException("Ukuran file melebihi batas");}
+            return c;
+        }
+        throw new IOException("Terlalu banyak redirect");
+    }
+    private Offer fetchOffer() throws Exception {
+        HttpURLConnection c=connect(XmsUpdatePolicy.MANIFEST,true);
+        try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
+            byte[] b=new byte[2048];int n;while((n=in.read(b))!=-1){if(out.size()+n>XmsUpdatePolicy.MAX_MANIFEST)throw new IOException("Manifest terlalu besar");out.write(b,0,n);}
+            JSONObject j=new JSONObject(new String(out.toByteArray(),StandardCharsets.UTF_8));
+            if(j.getInt("schema")!=1)throw new IOException("Format update tidak didukung");
+            long code=j.getLong("versionCode"),size=j.getLong("size");String name=j.getString("versionName"),hash=j.getString("sha256");
+            if(!XmsUpdatePolicy.validManifest(code,name,size,hash,j.getString("packageName"),j.getString("certificateSha256")))throw new IOException("Manifest tidak valid");
+            return new Offer(code,name,size,hash);
+        } finally {c.disconnect();}
+    }
+    @PluginMethod public void checkUpdate(PluginCall call) {
+        boolean manual=Boolean.TRUE.equals(call.getBoolean("manual",false));
+        if(!busy.compareAndSet(false,true)){call.reject("Pemeriksaan sedang berjalan");return;}
+        new Thread(()->{
+            try {
+                PackageInfo p=installed();
+                if(!official(p)){busy.set(false);call.resolve(result("disabled",p,null));return;}
+                long now=System.currentTimeMillis();
+                if(!manual){long last=prefs().getLong("lastAttempt",0),interval=prefs().getBoolean("lastSuccess",false)?SIX_HOURS:FIVE_MINUTES;
+                    if(now>=last&&now-last<interval){Offer cached=offer;busy.set(false);if(cached!=null&&XmsUpdatePolicy.newer(cached.code,version(p)))call.resolve(result("available",p,cached));else call.resolve(result("throttled",p,null));return;}}
+                prefs().edit().putLong("lastAttempt",now).putBoolean("lastSuccess",false).apply();
+                Offer o=fetchOffer();offer=o;offerTime=now;prefs().edit().putBoolean("lastSuccess",true).apply();
+                busy.set(false);call.resolve(result(XmsUpdatePolicy.newer(o.code,version(p))?"available":"current",p,XmsUpdatePolicy.newer(o.code,version(p))?o:null));
+            }catch(Exception e){offer=null;busy.set(false);call.reject("Gagal memeriksa update. Pastikan internet aktif dan rilis resmi tersedia.");}
+        },"xms-update-check").start();
+    }
+    @PluginMethod public void downloadUpdate(PluginCall call) {
+        Offer o=offer;
+        if(o==null||System.currentTimeMillis()-offerTime>SIX_HOURS){call.reject("Periksa pembaruan lagi dahulu");return;}
+        if(!busy.compareAndSet(false,true)){call.reject("Update sedang diproses");return;}
+        ui(()->{
+            if(!alive()){busy.set(false);call.reject("Aplikasi tidak aktif");return;}
+            new AlertDialog.Builder(getActivity()).setTitle("Pembaruan XMS Bingo "+o.name)
+                .setMessage("Ukuran "+Formatter.formatFileSize(getContext(),o.size)+". Gunakan Wi-Fi untuk menghemat kuota. Selesaikan pertandingan sebelum memasang. APK akan diperiksa sebelum instalasi.")
+                .setNegativeButton("Nanti",(d,w)->{busy.set(false);call.resolve();})
+                .setOnCancelListener(d->{busy.set(false);call.resolve();})
+                .setPositiveButton("Unduh & perbarui",(d,w)->download(call,o)).show();
+        });
+    }
+    private File dir() throws IOException {File d=new File(getContext().getCacheDir(),"xms-updates");if(!d.isDirectory()&&!d.mkdirs())throw new IOException("Penyimpanan tidak tersedia");return d;}
+    private String fileHash(File f) throws Exception { MessageDigest md=MessageDigest.getInstance("SHA-256");try(InputStream in=new FileInputStream(f)){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)md.update(b,0,n);}return hex(md.digest()); }
+    @SuppressWarnings("deprecation") private void verify(File f,Offer o) throws Exception {
+        if(f.length()!=o.size||!o.hash.equals(fileHash(f)))throw new IOException("SHA-256 APK tidak cocok");
+        PackageInfo current=installed();PackageInfo archive=getContext().getPackageManager().getPackageArchiveInfo(f.getAbsolutePath(),flags());
+        if(archive==null||!official(current)||!XmsUpdatePolicy.matchesApk(o.code,version(archive),version(current),archive.packageName,cert(archive),cert(current))||!o.name.equals(archive.versionName))throw new IOException("Identitas/sertifikat/versi APK tidak cocok");
+    }
+    @SuppressWarnings("deprecation") private void download(PluginCall call, Offer o) {
+        AtomicBoolean canceled=new AtomicBoolean(false);
+        ProgressDialog progress=new ProgressDialog(getActivity());progress.setTitle("Mengunduh pembaruan");progress.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);progress.setMax(100);progress.setProgress(0);progress.setMessage("Menyiapkan APK…");progress.setCancelable(true);progress.setCanceledOnTouchOutside(false);progress.setOnCancelListener(d->canceled.set(true));progress.setButton(ProgressDialog.BUTTON_NEGATIVE,"Batalkan",(d,w)->canceled.set(true));progress.show();
+        new Thread(()->{
+            File partial=null, ready=null;
+            try {
+                PackageInfo current=installed();if(!official(current)||!XmsUpdatePolicy.newer(o.code,version(current)))throw new IOException("APK bukan pembaruan resmi");
+                File d=dir();ready=new File(d,"update-"+o.code+".apk");partial=new File(d,"update-"+o.code+".part");
+                File[] old=d.listFiles();if(old!=null)for(File f:old)if(!f.equals(ready))f.delete();
+                boolean valid=false;if(ready.isFile())try{verify(ready,o);valid=true;}catch(Exception e){ready.delete();}
+                if(!valid){
+                    if(d.getUsableSpace()<o.size+10L*1024*1024)throw new IOException("Ruang penyimpanan tidak cukup");
+                    HttpURLConnection c=connect(XmsUpdatePolicy.apkUrl(o.code),false);
+                    try(InputStream in=c.getInputStream();FileOutputStream out=new FileOutputStream(partial)){
+                        long header=c.getContentLengthLong();if(header>=0&&header!=o.size)throw new IOException("Ukuran APK tidak cocok");
+                        long total=0;int n,last=-1;byte[] b=new byte[65536];
+                        while((n=in.read(b))!=-1){if(canceled.get()||!alive())throw new IOException("Unduhan dibatalkan");total+=n;if(total>o.size)throw new IOException("Ukuran APK tidak cocok");out.write(b,0,n);int percent=(int)(100*total/o.size);if(percent!=last){last=percent;final int v=percent;ui(()->{if(alive())progress.setProgress(v);});}}
+                        if(total!=o.size)throw new IOException("Unduhan belum lengkap");out.getFD().sync();
+                    }finally{c.disconnect();}
+                    if(canceled.get())throw new IOException("Unduhan dibatalkan");
+                    ui(()->{if(alive()){progress.setProgress(100);progress.setMessage("Memeriksa SHA-256 dan sertifikat…");}});
+                    if(!partial.renameTo(ready))throw new IOException("Gagal menyimpan APK");
+                    try{verify(ready,o);}catch(Exception e){ready.delete();throw e;}
+                }
+                if(canceled.get()||!alive())throw new IOException("Unduhan dibatalkan");
+                final File verified=ready;ui(()->{if(alive()&&!canceled.get()){progress.dismiss();install(call,verified);}else{if(alive())progress.dismiss();busy.set(false);call.reject("Unduhan dibatalkan atau aplikasi tidak aktif");}});
+            }catch(Exception e){if(partial!=null)partial.delete();final String message=canceled.get()?"Unduhan dibatalkan":(e instanceof IOException?e.getMessage():"Verifikasi APK gagal");ui(()->{if(alive())progress.dismiss();busy.set(false);call.reject(message);});}
+        },"xms-update-download").start();
+    }
+    private void install(PluginCall call,File f) {
+        try {
+            if(Build.VERSION.SDK_INT>=26&&!getContext().getPackageManager().canRequestPackageInstalls()){
+                new AlertDialog.Builder(getActivity()).setTitle("Izin pemasangan APK")
+                    .setMessage("Aktifkan izin instal aplikasi dari sumber ini untuk XMS Bingo. Kembali ke aplikasi, lalu pilih Cek pembaruan lagi. APK yang sudah terverifikasi tidak perlu diunduh ulang.")
+                    .setNegativeButton("Nanti",null).setPositiveButton("Buka pengaturan",(d,w)->{try{getActivity().startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getContext().getPackageName())));}catch(Exception e){new AlertDialog.Builder(getActivity()).setMessage("Buka pengaturan Android secara manual.").setPositiveButton("OK",null).show();}}).show();
+                call.resolve();return;
+            }
+            Uri uri=FileProvider.getUriForFile(getContext(),getContext().getPackageName()+".xmsupdates",f);
+            Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(uri,"application/vnd.android.package-archive");i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);i.setClipData(ClipData.newRawUri("XMS Bingo update",uri));getActivity().startActivity(i);call.resolve();
+        }catch(Exception e){call.reject("Android tidak dapat membuka pemasang APK");}finally{busy.set(false);}
+    }
+}
