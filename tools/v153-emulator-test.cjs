@@ -60,6 +60,18 @@ await assertSucceeds(set(ref(player,'xms134/daily/alice'),{day,count:1}));
 await assertFails(set(ref(player,'xms134/daily/alice'),{day,count:2}));
 await assertFails(remove(ref(player,'xms134/daily/alice')));
 await assertFails(set(ref(player,'xms138/wallet/alice'),{crown:true}));
-console.log('40 emulator authorization checks passed; full privacy and game anti-cheat remain out of scope.');
+// Moderator membership is visible only to the member and administrator.
+await assertFails(get(ref(anon,'config/moderator/mod')));
+await assertFails(get(ref(player,'config/moderator')));
+await assertFails(get(ref(player,'config/moderator/mod')));
+await assertSucceeds(get(ref(mod,'config/moderator/mod')));
+await assertSucceeds(get(ref(admin,'config/moderator')));
+// Email index payloads may not contain arbitrary private fields.
+await assertFails(set(ref(player,'config/emailIndex/alice_at_example,test'),{username:'alice',uid:'alice',extra:'private'}));
+await assertFails(set(ref(player,'config/emailIndex/alice_at_example,test'),{username:'bob',uid:'alice'}));
+await assertSucceeds(set(ref(player,'config/emailIndex/alice_at_example,test'),{username:'alice',uid:'alice'}));
+await assertFails(set(ref(mod,'config/emailIndex/alice_at_example,test'),{username:'mod',uid:'mod'}));
+await assertSucceeds(set(ref(admin,'config/emailIndex/legacy_at_example,test'),{username:'legacy'}));
+console.log('50 emulator authorization checks passed; full email privacy and game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
