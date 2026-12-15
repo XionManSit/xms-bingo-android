@@ -17,7 +17,7 @@
 <div id="isiAdminDitolak" style="display:none" class="card"><b>⛔ Akses ditolak.</b><p class="small">Halaman ini hanya untuk Admin. Login dulu sebagai Admin.</p><button onclick="try{ parent.switchView('landing'); }catch(e){}" style="background:#111;color:#fff">🔑 Ke Halaman Login</button></div>
 <div id="kontenAdmin">
 <div id="admin" ><nav class="arena-admin-nav" aria-label="Kategori admin"><button type="button" data-admin-tab="ringkas" onclick="arenaAdmin('ringkas')" aria-current="page">Ringkasan</button><button type="button" data-admin-tab="room" onclick="arenaAdmin('room')">Room</button><button type="button" data-admin-tab="akun" onclick="arenaAdmin('akun')">Akun</button><button type="button" data-admin-tab="pesan" onclick="arenaAdmin('pesan')">Pesan</button><button type="button" data-admin-tab="sistem" onclick="arenaAdmin('sistem')">Sistem</button><button type="button" data-admin-tab="semua" onclick="arenaAdmin('semua')">Semua</button></nav>
-<span class="status" id="statusAdmin">Terhubung ✓ Admin</span>
+<span class="status" id="statusAdmin" hidden style="display:none!important" aria-hidden="true"></span>
  <div class="card" data-admin-group="ringkas"><b>📊 Statistik Akun & Room</b><p class="small" id="statAdmin">Memuat...</p></div>
 <div class="card" data-admin-group="sistem"><b>🛠️ Alat Admin</b>
 <p class="small" id="infoDaftar">Memuat status pendaftaran...</p>
