@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Authenticate with Google Cloud
+        id: auth
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/787565614431/locations/global/workloadIdentityPools/xms-github-pool/providers/github-actions
@@ -24,3 +25,19 @@ jobs:
         run: echo 'Federated authentication succeeded. No database content accessed or changed.'
 
 # Retest after restricting provider to this workflow only.
+
+      - name: Verify IAM permissions without writing database
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          wanted=['firebasedatabase.instances.get','firebasedatabase.instances.update']
+          req=urllib.request.Request('https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0952182913:testIamPermissions',data=json.dumps({'permissions':wanted}).encode(),headers={'Authorization':'Bearer '+os.environ['ACCESS_TOKEN'],'Content-Type':'application/json'})
+          with urllib.request.urlopen(req,timeout=30) as response:
+              granted=json.load(response).get('permissions',[])
+          for p in wanted:
+              print(p+': '+('GRANTED' if p in granted else 'NOT GRANTED'))
+          if not set(wanted).issubset(granted):
+              raise SystemExit('Permission check incomplete')
+          PY
