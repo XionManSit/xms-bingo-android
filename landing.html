@@ -644,8 +644,8 @@ var btn = document.getElementById('btnDaftarEmail'); btn.disabled = true; btn.te
 try{
 var tutupDaftar = await apiReq('GET', '/config/pengaturan/daftarTutup.json');
 if(tutupDaftar === true){ xmsTampilPesanEmail('Pendaftaran akun baru sedang ditutup. Coba lagi nanti.', false); return; }
-var [cekUser,cekHost,cekEmail] = await Promise.all([xmsUsernameAda139('users',user),xmsUsernameAda139('hosts',user),apiReq('GET','/config/emailIndex/'+xmsEmailKey(email)+'.json')]);
-if(cekEmail){ xmsTampilPesanEmail('Email ini sudah terdaftar. Klik MASUK.', false); return; }
+var [cekUser,cekHost] = await Promise.all([xmsUsernameAda139('users',user),xmsUsernameAda139('hosts',user)]);
+// Firebase Authentication enforces unique email; do not expose account index before sign-in.
 if(cekUser || cekHost){
 xmsTampilPesanEmail('Username "' + user + '" sudah dipakai. Coba tambah angka, misalnya ' + user + '123.', false); return;
 }
