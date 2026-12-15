@@ -1,0 +1,13 @@
+name: XMS automatic trigger test
+on:
+  push:
+    branches: [xms-upload-test-20261216]
+    paths: ['.github/workflows/xms-automation-test.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - run: echo 'Automatic push trigger OK; no APK, secrets, or release.'
