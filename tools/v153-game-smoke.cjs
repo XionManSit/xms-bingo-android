@@ -9,3 +9,15 @@ assert.equal(P.tttWin(['X','X','X','','','','','','']),'X');assert.equal(P.tttBe
 for(const d of B.levels){for(let a=0;a<3;a++)for(let z=0;z<3;z++){const raw={you:0,bot:0};const s=P.suitRound(raw,a,d,()=> (z+.1)/3);assert.equal(s.you,Number((a+1)%3===z));assert.equal(s.bot,Number(a!==z&&(a+1)%3!==z));assert.deepEqual(raw,{you:0,bot:0});}assert.throws(()=>P.suitRound({you:2,bot:0},0,d));assert.throws(()=>P.suitRound({you:0,bot:0},3,d));}covered.add('suit');console.log('PASS Suit scoring and invalid moves');
 console.log('Coverage: '+covered.size+'/21 games with engine smoke tests.');
 assert.equal(covered.size,21);
+
+// Login identifier migration: preserve legacy username parsing and accept email without
+// treating an email address as a username when repairing a missing profile.
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const landing=fs.readFileSync(path.join(__dirname,'../landing.html'),'utf8');
+const start=landing.indexOf('function xmsLoginIdentifier(raw){');
+const end=landing.indexOf('async function xmsCariEmailDariUsername(user){',start);
+assert.ok(start>=0&&end>start,'Login identifier helper missing');
+const parse=vm.runInNewContext(landing.slice(start,end)+';xmsLoginIdentifier');
+for(const [input,expected] of [[' Alice_123 ','alice_123'],['ALICE@example.test','alice@example.test'],['invalid@',''],['',''],['admin','admin']])assert.equal(parse(input),expected);
+assert.ok(landing.includes("if(inputPerbaiki.includes('@'))"),'Missing email profile repair guard');
+console.log('PASS login identifier migration (5 parser cases and profile repair guard; not full authentication flow)');
