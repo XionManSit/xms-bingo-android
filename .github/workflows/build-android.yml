@@ -1,11 +1,11 @@
-name: Build XMS Bingo V145 Android
+name: Build XMS Bingo V146 Android
 on:
   workflow_dispatch:
     inputs:
       version_code:
         description: 'Version code lebih tinggi daripada APK lama'
         required: true
-        default: '14501'
+        default: '14601'
       signed_release:
         description: 'Gunakan signing key asli (Secrets wajib)'
         type: boolean
@@ -59,7 +59,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
           mkdir -p ../dist
-          cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V145-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V146-debug.apk
       - name: Configure and build signed APK and AAB
         if: ${{ inputs.signed_release }}
         env:
@@ -83,8 +83,8 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease bundleRelease
           mkdir -p ../dist
-          cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V145-release.apk
-          cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V145-release.aab
+          cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V146-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V146-release.aab
       - name: Verify package contents and APK signature
         shell: bash
         run: |
@@ -95,6 +95,7 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > dist/package.txt
           if [[ "${{ inputs.signed_release }}" == "true" ]]; then
             grep -F "name='io.github.xionmansit.twa'" dist/package.txt
+            grep -Fi "2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87" dist/signature.txt
           else
             grep -F "name='io.github.xionmansit.twa.test'" dist/package.txt
           fi
@@ -102,7 +103,7 @@ jobs:
           if compgen -G 'dist/*.aab' >/dev/null; then sha256sum dist/*.aab >> dist/SHA256SUMS.txt; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: XMS-Bingo-V145-Android
+          name: XMS-Bingo-V146-Android
           path: dist/
           if-no-files-found: error
           retention-days: 7
