@@ -114,6 +114,27 @@ await assertSucceeds(set(ref(bob,announcement),{teks:'Host',waktu:Date.now()}));
 await assertSucceeds(remove(ref(bob,announcement)));
 await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),'rooms/BG654321/pending/mod'),{nama:'mod'}));
 await assertSucceeds(set(ref(mod,announcement),{...msg,oleh:'mod'}));
-console.log('77 emulator authorization checks passed; direct username-to-email mapping and full game anti-cheat remain out of scope.');
+// Real RTDB Emulator requests by two independent authenticated clients.
+// Exercise lobby lifecycle and authorization, not full match simulation.
+await assertSucceeds(set(ref(bob,'xms134/identity/bob'),'bob'));
+const boardPrefixes={ttt:'TT',ular:'UT',c4:'CF',suit:'SU',memory:'MM',tebak:'TA',kuis:'KC',kata:'TK',gomo:'GM',kilat:'BK',emo:'TE',ludo:'LD',gaple:'DG',warna:'KW',kapal:'PK',kotak:'SK',reversi:'RV',catur:'CT',gambar:'TG'};
+for(const [game,prefix] of Object.entries(boardPrefixes)){
+ const room='rooms-papan/'+prefix+'246810';
+ const now=Date.now();
+ const waiting={game,host:'alice',hostUid:'alice',status:'tunggu',dibuat:now,v135:true,pemain:{alice:{t:now}}};
+ await assertSucceeds(set(ref(player,room),waiting));
+ const joined={...waiting,pemain:{...waiting.pemain,bob:{t:now+1}}};
+ await assertSucceeds(set(ref(bob,room),joined));
+ const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1};
+ await assertFails(set(ref(bob,room),started));
+ await assertSucceeds(set(ref(player,room),started));
+ const other=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
+ const snapshot=await assertSucceeds(get(ref(other,room)));
+ if(snapshot.val()?.status!=='main'||!snapshot.val()?.pemain?.bob)throw Error('Lobby state mismatch for '+game);
+ await assertFails(remove(ref(mod,room)));
+ console.log('PASS board room create, join, host start, fresh client read, outsider deletion denial: '+game);
+}
+await assertFails(set(ref(player,'rooms-papan/CT135790'),{game:'ttt',host:'alice',hostUid:'alice',status:'tunggu',dibuat:Date.now(),pemain:{alice:{t:Date.now()}}}));
+console.log('193 emulator authorization checks passed; board lobby coverage 19/19; full match, network reconnect and direct email privacy remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
