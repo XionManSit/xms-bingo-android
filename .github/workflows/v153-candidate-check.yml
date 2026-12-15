@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Check JavaScript and game room namespaces
@@ -36,7 +36,7 @@ jobs:
           for(const g of games)for(const h of games)assert.equal(room.valid(room.create(g,'123456'),h),g===h);
           console.log('Syntax scripts:',scripts,'; room namespace checks:',21*21);
           JS
-      - name: Game engine smoke checks (20 of 21)
+      - name: Game engine smoke checks (21 of 21)
         run: node tools/v153-game-smoke.cjs
       - name: Audit Rules structure (not an emulator test)
         run: python3 tools/firebase-rules-deploy.py audit database.rules.json
@@ -56,8 +56,24 @@ jobs:
           ./node_modules/.bin/firebase emulators:exec --only database --project demo-xms-v153 "node v153-emulator-test.cjs"
       - name: Create tracked source ZIP
         run: git archive --format=zip --output=/tmp/XMS-Bingo-V153-candidate.zip HEAD
-      - uses: actions/upload-artifact@v4
+      - name: Create Web Spark candidate ZIP
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, zipfile
+          files=json.loads(pathlib.Path('web-files.json').read_text())
+          with zipfile.ZipFile('/tmp/XMS-Bingo-V153-Web-Spark-candidate.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for name in files:
+                  p=pathlib.Path(name)
+                  assert p.is_file() and not p.is_absolute() and '..' not in p.parts
+                  z.write(p,name)
+              z.write('database.rules.json')
+          with zipfile.ZipFile('/tmp/XMS-Bingo-V153-Web-Spark-candidate.zip') as z:
+              assert z.testzip() is None
+          PY
+      - uses: actions/upload-artifact@v5
         with:
           name: XMS-Bingo-V153-candidate
-          path: /tmp/XMS-Bingo-V153-candidate.zip
+          path: |
+            /tmp/XMS-Bingo-V153-candidate.zip
+            /tmp/XMS-Bingo-V153-Web-Spark-candidate.zip
           retention-days: 30
