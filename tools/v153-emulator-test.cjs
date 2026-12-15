@@ -171,6 +171,24 @@ if(mpSnap.val()?.status!=='main'||mpSnap.val()?.giliran!=='alice')throw Error('M
 await assertFails(remove(ref(mod,mp)));
 await assertFails(set(ref(bob,mp+'/hostUid'),'bob'));
 console.log('PASS Multi lobby, readiness, start, fresh-client read and host identity protection');
-console.log('215 emulator authorization checks passed; lobby coverage 21/21; full matches, network reconnect and direct email privacy remain out of scope.');
+// Board match lifecycle: immutable round and completed winner, legitimate host restart.
+for(const [game,prefix] of Object.entries(boardPrefixes)){
+ const room='rooms-papan/'+prefix+'246810';
+ const active=(await get(ref(player,room))).val();
+ await assertFails(set(ref(bob,room+'/putaran'),2));
+ await assertFails(set(ref(player,room+'/putaran'),2));
+ await assertFails(set(ref(bob,room+'/status'),'tunggu'));
+ const finished={...active,status:'selesai',pemenang:'seri'};
+ await assertSucceeds(set(ref(player,room),finished));
+ await assertFails(set(ref(bob,room+'/pemenang'),'bob'));
+ await assertFails(set(ref(player,room+'/pemenang'),'alice'));
+ await assertFails(remove(ref(bob,room+'/pemenang')));
+ await assertFails(set(ref(bob,room),{...active,putaran:2}));
+ await assertFails(set(ref(player,room),active));
+ await assertSucceeds(set(ref(player,room),{...active,putaran:2}));
+ console.log('PASS board round and finalized winner integrity: '+game);
+}
+await assertFails(set(ref(player,'rooms-papan/TT987654'),{game:'ttt',host:'alice',hostUid:'alice',status:'selesai',pemenang:'alice',dibuat:Date.now(),pemain:{alice:{t:Date.now()}}}));
+console.log('406 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; full game anti-cheat, network reconnect and direct email privacy remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
