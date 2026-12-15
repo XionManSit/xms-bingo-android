@@ -1,10 +1,30 @@
 package io.github.xionmansit.twa;
 import android.os.Bundle;
+import android.graphics.Color;
+import android.view.View;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
   @Override public void onCreate(Bundle state) {
     registerPlugin(XmsNativePlugin.class);
     registerPlugin(XmsUpdaterPlugin.class);
     super.onCreate(state);
+    WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+    getWindow().setStatusBarColor(Color.TRANSPARENT);
+    getWindow().setNavigationBarColor(Color.TRANSPARENT);
+    View content = findViewById(android.R.id.content);
+    content.setBackgroundColor(Color.rgb(15,23,42));
+    WindowCompat.getInsetsController(getWindow(), content).setAppearanceLightStatusBars(false);
+    WindowCompat.getInsetsController(getWindow(), content).setAppearanceLightNavigationBars(false);
+    ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
+      int types = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+      Insets safe = insets.getInsets(types);
+      v.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+      return new WindowInsetsCompat.Builder(insets).setInsets(types, Insets.NONE).build();
+    });
+    ViewCompat.requestApplyInsets(content);
   }
 }

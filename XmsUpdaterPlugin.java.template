@@ -63,7 +63,7 @@ public class XmsUpdaterPlugin extends Plugin {
             if(!XmsUpdatePolicy.allowedUrl(u.toString()))throw new IOException("Alamat update tidak diizinkan");
             HttpURLConnection c=(HttpURLConnection)u.openConnection();
             c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(25000);
-            c.setRequestProperty("Accept-Encoding","identity");c.setRequestProperty("User-Agent","XMS-Bingo-Updater/147");c.setUseCaches(false);
+            c.setRequestProperty("Accept-Encoding","identity");c.setRequestProperty("User-Agent","XMS-Bingo-Updater/148");c.setUseCaches(false);
             int status;
             try {status=c.getResponseCode();} catch(IOException e){c.disconnect();throw e;}
             if(status>=300&&status<400){String next=c.getHeaderField("Location");c.disconnect();if(next==null)throw new IOException("Redirect tidak valid");u=new URL(u,next);continue;}
@@ -108,7 +108,7 @@ public class XmsUpdaterPlugin extends Plugin {
         ui(()->{
             if(!alive()){busy.set(false);call.reject("Aplikasi tidak aktif");return;}
             new AlertDialog.Builder(getActivity()).setTitle("Pembaruan XMS Bingo "+o.name)
-                .setMessage("Ukuran "+Formatter.formatFileSize(getContext(),o.size)+". Gunakan Wi-Fi untuk menghemat kuota. Selesaikan pertandingan sebelum memasang. APK akan diperiksa sebelum instalasi.")
+                .setMessage("Versi terbaru: "+o.name+"\nUkuran unduhan: "+Formatter.formatFileSize(getContext(),o.size)+"\n\nAPK resmi akan diperiksa (SHA-256, identitas dan sertifikat). Android akan meminta persetujuan sebelum memasang. Gunakan Wi-Fi jika tersedia.")
                 .setNegativeButton("Nanti",(d,w)->{busy.set(false);call.resolve();})
                 .setOnCancelListener(d->{busy.set(false);call.resolve();})
                 .setPositiveButton("Unduh & perbarui",(d,w)->download(call,o)).show();
@@ -123,7 +123,7 @@ public class XmsUpdaterPlugin extends Plugin {
     }
     @SuppressWarnings("deprecation") private void download(PluginCall call, Offer o) {
         AtomicBoolean canceled=new AtomicBoolean(false);
-        ProgressDialog progress=new ProgressDialog(getActivity());progress.setTitle("Mengunduh pembaruan");progress.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);progress.setMax(100);progress.setProgress(0);progress.setMessage("Menyiapkan APK…");progress.setCancelable(true);progress.setCanceledOnTouchOutside(false);progress.setOnCancelListener(d->canceled.set(true));progress.setButton(ProgressDialog.BUTTON_NEGATIVE,"Batalkan",(d,w)->canceled.set(true));progress.show();
+        ProgressDialog progress=new ProgressDialog(getActivity());progress.setTitle("XMS Bingo • "+o.name);progress.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);progress.setMax(100);progress.setProgress(0);progress.setMessage("Mengunduh APK resmi…");progress.setCancelable(true);progress.setCanceledOnTouchOutside(false);progress.setOnCancelListener(d->canceled.set(true));progress.setButton(ProgressDialog.BUTTON_NEGATIVE,"Batalkan",(d,w)->canceled.set(true));progress.show();
         new Thread(()->{
             File partial=null, ready=null;
             try {

@@ -1,6 +1,6 @@
 {
-  "name": "xms-bingo-v147",
-  "version": "1.47.0",
+  "name": "xms-bingo-v148",
+  "version": "1.48.0",
   "private": true,
   "scripts": {
     "prepare:embedded": "node prepare-android.cjs",
