@@ -30,7 +30,10 @@
           "username": {
             ".read": true
           }
-        }
+        },
+        ".indexOn": [
+          "createdAt"
+        ]
       },
       "hosts": {
         ".read": "auth != null",
@@ -188,7 +191,19 @@
     },
     "log": {
       ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
-      ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())"
+      "$entry": {
+        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['t','teks'])",
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "teks": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     },
     "statistikArsip": {
       ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
