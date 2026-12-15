@@ -72,6 +72,21 @@ await assertFails(set(ref(player,'config/emailIndex/alice_at_example,test'),{use
 await assertSucceeds(set(ref(player,'config/emailIndex/alice_at_example,test'),{username:'alice',uid:'alice'}));
 await assertFails(set(ref(mod,'config/emailIndex/alice_at_example,test'),{username:'mod',uid:'mod'}));
 await assertSucceeds(set(ref(admin,'config/emailIndex/legacy_at_example,test'),{username:'legacy'}));
-console.log('50 emulator authorization checks passed; full email privacy and game anti-cheat remain out of scope.');
+// Existing email index entries are private; verified legacy records remain accessible.
+await assertFails(get(ref(anon,'config/emailIndex/alice_at_example,test')));
+await assertFails(get(ref(mod,'config/emailIndex/alice_at_example,test')));
+await assertSucceeds(get(ref(player,'config/emailIndex/alice_at_example,test')));
+await assertSucceeds(get(ref(admin,'config/emailIndex/alice_at_example,test')));
+await assertSucceeds(get(ref(player,'config/emailIndex/new_at_example,test')));
+await env.withSecurityRulesDisabled(async c=>{
+ const db=c.database();
+ await set(ref(db,'config/users/legacy'),{username:'legacy',email:'legacy@example.test',role:'player'});
+});
+const legacy=env.authenticatedContext('legacy',{email:'legacy@example.test',email_verified:true}).database();
+const legacyUnverified=env.authenticatedContext('legacy',{email:'legacy@example.test',email_verified:false}).database();
+await assertSucceeds(get(ref(legacy,'config/emailIndex/legacy_at_example,test')));
+await assertFails(get(ref(legacyUnverified,'config/emailIndex/legacy_at_example,test')));
+await assertFails(get(ref(player,'config/emailIndex/legacy_at_example,test')));
+console.log('58 emulator authorization checks passed; public username-to-email mapping and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
