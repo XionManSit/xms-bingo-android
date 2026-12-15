@@ -122,11 +122,12 @@ function xmsGabungPatch(data,patch){return window.XMS139Core.patch(data||{},'/',
 async function xmsTransaksi(path,ubah,ulang){
  var uid=xmsUid();if(!uid)throw new Error('Login diperlukan.');
  for(var i=0;i<(ulang?5:1);i++){
+  if(xmsUid()!==uid)throw new Error('Sesi berubah.');
   var before=await xmsRequest('GET',path,undefined,{'X-Firebase-ETag':'true'});
   if(xmsUid()!==uid)throw new Error('Sesi berubah.');
   if(!before.etag)throw new Error('Database tidak mengirim ETag.');
-  var next=ubah(before.data);if(next===undefined)return false;
-  try{await xmsRequest('PUT',path,next,{'If-Match':before.etag});return true;}catch(e){if(e.status!==412||!ulang||i===4)throw e;}
+  var next=ubah(before.data);if(xmsUid()!==uid)throw new Error('Sesi berubah.');if(next===undefined)return false;
+  try{await xmsRequest('PUT',path,next,{'If-Match':before.etag});if(xmsUid()!==uid)throw new Error('Sesi berubah.');return true;}catch(e){if(e.status!==412||!ulang||i===4)throw e;}
  }
 }
 async function xmsBuatRoom(path,room){if(window.xmsPemel?.aktif&&!await xmsAdminTerverifikasi())throw Error('Pembuatan room baru sedang ditutup untuk pemeliharaan.');return xmsTransaksi(path,old=>{if(old)throw new Error('Kode room sudah dipakai.');return Object.assign({},room,{v135:true},path.startsWith('/rooms-papan/')&&['ttt','c4','gomo','kapal','reversi','catur'].includes(room.game)?{timerSeconds:90}:{});},false);}
