@@ -6,6 +6,10 @@
       "admin": {
         "email": {
           ".read": true
+        },
+        "pin": {
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+          ".validate": "newData.isString() && newData.val().matches(/^sha256:[a-f0-9]{64}$/)"
         }
       },
       "pengaturan": {

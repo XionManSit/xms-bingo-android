@@ -17,7 +17,7 @@
 <div id="isiAdminDitolak" style="display:none" class="card"><b>⛔ Akses ditolak.</b><p class="small">Halaman ini hanya untuk Admin. Login dulu sebagai Admin.</p><button onclick="try{ parent.switchView('landing'); }catch(e){}" style="background:#111;color:#fff">🔑 Ke Halaman Login</button></div>
 <div id="kontenAdmin">
 <div id="admin" ><nav class="arena-admin-nav" aria-label="Kategori admin"><button type="button" data-admin-tab="ringkas" onclick="arenaAdmin('ringkas')" aria-current="page">Ringkasan</button><button type="button" data-admin-tab="room" onclick="arenaAdmin('room')">Room</button><button type="button" data-admin-tab="akun" onclick="arenaAdmin('akun')">Akun</button><button type="button" data-admin-tab="pesan" onclick="arenaAdmin('pesan')">Pesan</button><button type="button" data-admin-tab="sistem" onclick="arenaAdmin('sistem')">Sistem</button><button type="button" data-admin-tab="semua" onclick="arenaAdmin('semua')">Semua</button></nav>
-<span class="status" id="statusAdmin" hidden style="display:none!important" aria-hidden="true"></span>
+<span class="status" id="statusAdmin" hidden style="display:none!important" aria-hidden="true"></span><section class="card" data-admin-group="ringkas" id="x153Hub"><h2>Pusat kontrol admin</h2><p class="small">Akses terpusat · Firebase Spark</p><div class="x153grid" id="x153Actions"></div><div id="x153Results" aria-live="polite"></div></section>
  <div class="card" data-admin-group="ringkas"><b>📊 Statistik Akun & Room</b><p class="small" id="statAdmin">Memuat...</p></div>
 <div class="card" data-admin-group="sistem"><b>🛠️ Alat Admin</b>
 <p class="small" id="infoDaftar">Memuat status pendaftaran...</p>
@@ -254,7 +254,7 @@ nyangkut: !!_ny,
 nonaktif: !!_acc.nonaktif
 };
 });
-if(cari) names=names.filter(function(n){ return n.toLowerCase().indexOf(cari)>=0; });
+names=names.filter(n=>/^[a-zA-Z0-9_-]{1,40}$/.test(n)); if(cari) names=names.filter(function(n){ return n.toLowerCase().indexOf(cari)>=0; });
 if(filt==='host') names=names.filter(function(n){ return _st[n].role==='host'; });
 if(filt==='player') names=names.filter(function(n){ return _st[n].role==='player'; });
 if(filt==='online') names=names.filter(function(n){ return _st[n].online; });
@@ -283,7 +283,7 @@ let adaKunci = st.kunciRoom;
 let online = st.online;
 let nyangkut = st.nyangkut;
 let jml=''; let roomTxt='-';
-if(adaKunci){ roomTxt=lock.roomId; try{ let r=await api('GET','/rooms/'+lock.roomId+'.json'); jml = r && r.pemain ? Object.keys(r.pemain).length : 0; }catch(e){} }
+if(adaKunci){ roomTxt=/^[A-Z0-9]{1,12}$/i.test(String(lock.roomId))?String(lock.roomId):'-'; if(roomTxt!=='-'){try{ let r=await api('GET','/rooms/'+encodeURIComponent(roomTxt)+'.json'); jml = r && r.pemain ? Object.keys(r.pemain).length : 0; }catch(e){}} }
 let umurKunci = adaKunci ? Math.max(0, Math.round((serverNow()-(lock.waktu||0))/1000)) : 0;
 let roleBadge = acc.role==='host'
 ? '<span style="background:#7c2d12;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;margin-left:6px">🎙️ HOST</span>'
@@ -304,10 +304,10 @@ html += '<div style="border:2px solid #111;border-radius:12px;padding:12px;margi
 + '<button onclick="simpanHostOlehAdmin(\''+u+'\','+idx+')" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto">💾 Simpan Perubahan</button>'
 + '</div>'
 + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'
-+ (adaKunci?'<button onclick="ambilAlihHost(\''+u+'\',\''+lock.roomId+'\')" style="background:#7c3aed;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">👑 Ambil Alih Room</button><button onclick="lepasPaksaHost(\''+u+'\',\''+lock.roomId+'\')" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⛔ Lepas Paksa Room</button>':'')
++ (adaKunci?'<button onclick="ambilAlihHost(\''+u+'\',\'' +roomTxt+'\')" style="background:#7c3aed;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">👑 Ambil Alih Room</button><button onclick="lepasPaksaHost(\''+u+'\',\'' +roomTxt+'\')" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⛔ Lepas Paksa Room</button>':'')
 + (st.kunciDevice || st.kunciRoom ? '<button onclick="lepasKunciUser(\''+u+'\')" style="background:#0369a1;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🔓 Lepas Kunci HP</button>' : '')
 + '<button onclick="toggleNonaktifHost(\''+u+'\')" style="background:#b45309;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">'+(acc.nonaktif?'✅ Aktifkan Lagi':'⛔ Nonaktifkan')+'</button>'
-+ '<button onclick="hapusHostOlehAdmin(\''+u+'\',\''+(adaKunci?lock.roomId:'')+'\')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🗑️ Hapus Akun</button>'
++ '<button onclick="hapusHostOlehAdmin(\''+u+'\',\''+(adaKunci?roomTxt:'')+'\')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🗑️ Hapus Akun</button>'
 + '</div></div></div>';
 }
 let aktif=document.activeElement;
@@ -359,10 +359,11 @@ let pLama=(document.getElementById('pinAdminLama').value||'').trim();
 let p=(document.getElementById('pinAdminBaru').value||'').trim();
 if(!/^\d{4,}$/.test(p)){ popupInfo('PIN Admin hanya angka, minimal 4 angka.'); return; }
 try{
+if(!await parent.xmsAdminTerverifikasi())throw Error('Admin tidak terverifikasi.');
 let sh = await api('GET','/config/admin.json');
 let cekAdm = await verifikasiPin(pLama, sh && sh.pin);
 if(!sh || !cekAdm.ok){ popupInfo('PIN Admin lama salah. Cek lagi.'); return; }
-await api('PATCH','/config/admin.json', {pin: await hashPin(p)});
+await api('PUT','/config/admin/pin.json', await hashPin(p));
 document.getElementById('pinAdminLama').value=''; document.getElementById('pinAdminBaru').value='';
 popupInfo('PIN Admin tersimpan dalam bentuk hash.');
 }catch(e){ popupInfo('Gagal simpan PIN Admin: '+e.message); }
@@ -799,4 +800,40 @@ setTimeout(muatInfoCadangan,2500);
 <script src="xms-frame137.js?v=145"></script>
 
 <script src="xms-premium149.js?v=153"></script>
+<style>
+#x153Hub{display:grid;gap:10px;min-width:0}#x153Hub h2{font-size:1.1rem;margin:0}
+#x153Hub .x153grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+#x153Hub button{min-height:44px;margin:0;white-space:normal}
+#x153Hub input,#x153Hub select{max-width:100%;min-width:0;box-sizing:border-box}
+#x153Hub article{border:1px solid currentColor;border-radius:12px;padding:10px;overflow-wrap:anywhere}
+#x153Hub meter{width:100%;height:15px}
+.arena-admin-nav{flex-wrap:wrap!important;max-width:100%;overflow:visible!important}
+.arena-admin-nav button{min-height:44px;flex:1 1 85px}
+#statusAdmin{display:none!important}
+</style>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(t,v)=>{const n=document.createElement(t);if(v!=null)n.textContent=String(v);return n};
+const safeKey=k=>/^[a-zA-Z0-9_-]{1,80}$/.test(k)&&!['__proto__','constructor','prototype'].includes(k);
+const verified=async()=>{if(!syncAuthAdmin()||!await parent.xmsAdminTerverifikasi())throw Error('Admin terverifikasi diperlukan.');};
+const get=async p=>{await verified();return await api('GET',p)||{}};
+const names={bingo75:'Bingo 75',multi:'Multi Player',...NAMA_PAPAN};
+const root=$('x153Hub'),out=$('x153Results');let epoch=0;
+function button(box,label,fn){const b=el('button',label);b.type='button';box.append(b);b.onclick=async()=>{b.disabled=true;try{await verified();await fn()}catch(e){popupInfo(e.message||'Gagal.')}finally{b.disabled=false}};return b}
+function open(title){out.replaceChildren(el('h3',title));return ++epoch}
+function valid(t){return t===epoch&&!!syncAuthAdmin()}
+function list(box,items,render){for(const x of items)box.append(render(x))}
+function exportFile(name,data,type='application/json'){const a=el('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+const q='?orderBy=%22$key%22&limitToFirst=100';
+async function dashboard(){const t=open('Ringkasan statistik · sampel maksimal 100 akun');const data=await get('/statistik.json'+q);if(!valid(t))return;const a=Object.values(data),counts=Object.keys(names).map(k=>[names[k],a.reduce((n,x)=>n+Math.max(0,Number(x?.game?.[k]?.m)||0),0)]);out.append(el('p','Sampel '+a.length+' akun, bukan total global. Tidak mengukur kuota Firebase.'));const max=Math.max(1,...counts.map(x=>x[1]));for(const [name,n] of counts){let c=el('article',name+' · '+n+' partisipasi');let m=el('meter');m.min=0;m.max=max;m.value=n;c.append(m);out.append(c)}}
+async function rooms(){const t=open('Room · maksimum 100 per kategori');const groups=['rooms','rooms-multi','rooms-papan'];let result=await Promise.all(groups.map(g=>get('/'+g+'.json'+q)));if(!valid(t))return;let rows=result.flatMap((r,i)=>Object.entries(r).map(([key,v])=>({key,group:groups[i],game:i===0?'Bingo 75':i===1?'Multi Player':names[v?.game]||'Game papan',status:v?.status||'—',n:Object.keys(v?.pemain||v?.players||{}).length})));let search=el('input');search.placeholder='Cari kode, game, status';search.setAttribute('aria-label',search.placeholder);let box=el('div'),page=0;out.append(search,box);function draw(){box.replaceChildren();let a=rows.filter(r=>[r.key,r.game,r.status].join(' ').toLowerCase().includes(search.value.toLowerCase()));page=Math.max(0,Math.min(page,Math.ceil(a.length/20)-1));box.append(el('p',a.length+' hasil · halaman '+(page+1)));list(box,a.slice(page*20,page*20+20),r=>el('article',r.game+' · '+r.key+' · '+r.status+' · '+r.n+' pemain'));let p=button(box,'Sebelumnya',()=>{page--;draw()});p.disabled=page===0;let n=button(box,'Berikutnya',()=>{page++;draw()});n.disabled=(page+1)*20>=a.length}search.oninput=()=>{page=0;draw()};draw()}
+async function backup(){const t=open('Cadangan pengaturan aplikasi');const data=await get('/config/pengaturan.json');if(!valid(t))return;const allowed=['daftarTutup','pemeliharaan','gameOff','batas'];const settings={};for(const k of allowed)if(Object.hasOwn(data,k))settings[k]=data[k];out.append(el('p','Cadangan konfigurasi terbatas; tidak memuat PIN, email, token, akun, atau data pertandingan.'));button(out,'Unduh JSON',()=>{exportFile('xms-pengaturan-admin.json',JSON.stringify({schema:153,settings},null,2));catatLogAdmin('Ekspor pengaturan admin terbatas')});}
+async function usage(){const t=open('Estimasi jumlah entri');for(const p of ['config/users','statistik','rooms','rooms-multi','rooms-papan','log']){const v=await get('/'+p+'.json?shallow=true');if(!valid(t))return;out.append(el('article',p+': '+Object.keys(v).length+' entri'))}out.append(el('p','Jumlah entri bukan ukuran penyimpanan maupun unduhan bulanan. Gunakan Firebase Console untuk kuota asli.'))}
+async function audit(){const t=open('50 aktivitas admin terbaru');const rows=await get('/log.json?orderBy=%22$key%22&limitToLast=50');if(!valid(t))return;list(out,Object.entries(rows).sort((a,b)=>b[0].localeCompare(a[0])),([k,v])=>el('article',new Date(Number(v.t)||0).toLocaleString('id-ID')+' · '+String(v.teks||'')))}
+async function player(){const t=open('Detail pemain');let input=el('input');input.placeholder='Username';input.setAttribute('aria-label','Username pemain');let box=el('div');out.append(input);button(out,'Cari',async()=>{const n=input.value.trim().toLowerCase();if(!safeKey(n)||n==='admin')throw Error('Username tidak valid.');const [a,b]=await Promise.all([get('/config/users/'+encodeURIComponent(n)+'.json'),get('/statistik/'+encodeURIComponent(n)+'.json')]);if(!valid(t))return;box.replaceChildren(el('article',n+' · '+(a.role||'Tidak ditemukan')+' · '+(a.nonaktif?'Nonaktif':'Aktif')+' · '+(Number(b.main)||0)+' main · '+(Number(b.menang)||0)+' menang'));});out.append(box)}
+const actions=$('x153Actions');for(const [label,fn] of [['Statistik 21 game',dashboard],['Cari room',rooms],['Detail pemain',player],['Log admin',audit],['Cadangan pengaturan',backup],['Estimasi database',usage],['Laporan pemain',()=>parent.XMS135.reports()],['Tiket bantuan',()=>parent.XMS140.tickets()],['Turnamen',()=>parent.XMS134.tournaments()],['Kompetisi & komunitas',()=>parent.XMS138.home()],['Penghapusan akun',()=>parent.XMS138.deletionAdmin()],['Diagnostik',()=>parent.XMS141.diagnostics()]])button(actions,label,fn);
+})();
+</script>
 </body></html>
