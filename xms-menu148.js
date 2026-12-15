@@ -17,7 +17,7 @@ const theme=doc.getElementById('daftarTemaShell');for(const item of children){if
 const quick=[...sections.quick.children];quick.sort((a,b)=>rank(a)-rank(b));function rank(el){const t=label(el);return /pembaruan/i.test(t)?0:/latihan/i.test(t)?1:2;}sections.quick.append(...quick);menu.append(header,...groups.map(([key])=>sections[key].parentElement));menu.querySelectorAll('button').forEach(mark);
 // Existing modules may append controls or refresh text; do not replace event handlers.
 const observer=new MutationObserver(records=>{for(const r of records){for(const n of r.addedNodes){if(n.nodeType!==1)continue;if(n.parentElement===menu&&n.matches('button'))sections[classify(n)].append(n);if(n.matches('button'))mark(n);n.querySelectorAll?.('button').forEach(mark);}const b=r.target.nodeType===1?r.target.closest('button'):r.target.parentElement?.closest('button');if(b)mark(b);}});observer.observe(menu,{childList:true,subtree:true,characterData:true});
-function sync(){const open=menu.style.display==='flex';trigger?.setAttribute('aria-expanded',String(open));if(open)menu.scrollTop=0;}
+let wasOpen=false;function sync(){const open=menu.style.display==='flex';trigger?.setAttribute('aria-expanded',String(open));if(open&&!wasOpen)menu.scrollTop=0;wasOpen=open;}
 new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['style']});sync();
 // Keep the green/red online indicator in the existing top-center position.
 const status=doc.getElementById('pilStatusSatu');if(status)status.classList.add('x148-status');
