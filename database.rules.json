@@ -87,7 +87,22 @@
       },
       "blokir": {
         ".read": "auth != null",
-        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && root.child('config/moderator/' + auth.uid).exists())"
+        "$u": {
+          ".write": "((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && ($u != 'admin' || !newData.exists())) || ((auth != null && root.child('config/moderator/' + auth.uid).isString() && root.child('config/users/' + root.child('config/moderator/' + auth.uid).val() + '/authUid').val() == auth.uid && root.child('config/users/' + root.child('config/moderator/' + auth.uid).val() + '/nonaktif').val() != true) && $u != 'admin' && root.child('config/users/' + $u).exists() && root.child('config/users/' + $u + '/role').val() != 'admin' && newData.exists() && newData.child('oleh').val() == 'moderator' && (data.child('oleh').val() != 'admin' || data.child('sampai').val() <= now))",
+          ".validate": "newData.hasChildren(['sampai','alasan','oleh']) && newData.child('sampai').isNumber() && newData.child('alasan').isString() && (newData.child('oleh').val() == 'admin' || newData.child('oleh').val() == 'moderator')",
+          "sampai": {
+            ".validate": true
+          },
+          "alasan": {
+            ".validate": true
+          },
+          "oleh": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
       },
       "moderator": {
         ".read": "auth != null",
