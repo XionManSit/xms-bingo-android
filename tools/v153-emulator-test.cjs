@@ -189,6 +189,27 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  console.log('PASS board round and finalized winner integrity: '+game);
 }
 await assertFails(set(ref(player,'rooms-papan/TT987654'),{game:'ttt',host:'alice',hostUid:'alice',status:'selesai',pemenang:'alice',dibuat:Date.now(),pemain:{alice:{t:Date.now()}}}));
-console.log('406 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; full game anti-cheat, network reconnect and direct email privacy remain out of scope.');
+// Full profile records are private; public display fields stay available.
+await env.withSecurityRulesDisabled(async c=>{
+ const db=c.database();
+ await set(ref(db,'config/users/alice/nama'),'Alice');
+ await set(ref(db,'config/users/alice/avatar'),'avatar-test');
+ await set(ref(db,'config/hosts/legacyhost'),{username:'legacyhost',email:'legacyhost@example.test',role:'host',nama:'Host'});
+});
+const legacyHost=env.authenticatedContext('legacyhost',{email:'legacyhost@example.test',email_verified:true}).database();
+await assertFails(get(ref(bob,'config/users/alice')));
+await assertFails(get(ref(bob,'config/users/alice/authUid')));
+await assertFails(get(ref(anon,'config/users/alice/avatar')));
+await assertSucceeds(get(ref(bob,'config/users/alice/nama')));
+await assertSucceeds(get(ref(bob,'config/users/alice/avatar')));
+await assertSucceeds(get(ref(player,'config/users/alice')));
+await assertSucceeds(get(ref(admin,'config/users/alice')));
+await assertSucceeds(get(ref(player,'config/hosts/alice')));
+await assertSucceeds(get(ref(legacyHost,'config/hosts/legacyhost')));
+await assertFails(get(ref(bob,'config/hosts/legacyhost')));
+await assertSucceeds(get(ref(bob,'config/hosts/legacyhost/nama')));
+await assertSucceeds(get(ref(legacy,'config/users/legacy')));
+await assertFails(get(ref(bob,'config/users/legacy')));
+console.log('419 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
