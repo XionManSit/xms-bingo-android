@@ -27,6 +27,39 @@ await assertFails(set(ref(admin,'log/test'),{t:2,teks:'rewrite'}));
 await assertFails(remove(ref(admin,'log/test')));
 await assertFails(set(ref(player,'xms138/wallet/other'),{crown:true}));
 await assertFails(set(ref(player,'xms138/wallet/alice'),{crown:true}));
-console.log('18 emulator authorization checks passed; email privacy migration is not covered.');
+// Exercise moderation boundaries using synthetic accounts only.
+await env.withSecurityRulesDisabled(async c=>{
+ const db=c.database();
+ await set(ref(db,'config/users/bob'),{username:'bob',authUid:'bob',email:'bob@example.test',role:'player'});
+ await set(ref(db,'config/users/mod'),{username:'mod',authUid:'mod',email:'mod@example.test',role:'player'});
+ await set(ref(db,'config/moderator/mod'),'mod');
+});
+const mod=env.authenticatedContext('mod',{email:'mod@example.test',email_verified:true}).database();
+const block={sampai:Date.now()+86400000,alasan:'test only',oleh:'moderator'};
+await assertFails(set(ref(player,'config/blokir/bob'),block));
+await assertFails(set(ref(player,'config/moderator/alice'),'alice'));
+await assertFails(set(ref(mod,'config/blokir/admin'),block));
+await assertFails(set(ref(mod,'config/blokir/missing'),block));
+await assertFails(set(ref(mod,'config/blokir/bob'),{...block,oleh:'admin'}));
+await assertFails(set(ref(mod,'config/blokir/bob'),{...block,sampai:'tomorrow'}));
+await assertSucceeds(set(ref(mod,'config/blokir/bob'),block));
+await assertFails(remove(ref(mod,'config/blokir/bob')));
+await assertSucceeds(set(ref(admin,'config/blokir/bob'),{...block,oleh:'admin'}));
+await assertFails(set(ref(mod,'config/blokir/bob'),block));
+await assertSucceeds(remove(ref(admin,'config/blokir/bob')));
+await assertSucceeds(set(ref(admin,'config/users/mod/nonaktif'),true));
+await assertFails(set(ref(mod,'config/blokir/bob'),block));
+// Verify identity, daily reward and wallet ownership independently.
+await assertFails(set(ref(player,'xms134/identity/alice'),'bob'));
+await assertSucceeds(set(ref(player,'xms134/identity/alice'),'alice'));
+await assertFails(set(ref(player,'xms134/identity/bob'),'alice'));
+const day=Math.floor((Date.now()+25200000)/86400000);
+await assertFails(set(ref(player,'xms134/daily/alice'),{day,count:100}));
+await assertFails(set(ref(player,'xms134/daily/alice'),{day:day+1,count:1}));
+await assertSucceeds(set(ref(player,'xms134/daily/alice'),{day,count:1}));
+await assertFails(set(ref(player,'xms134/daily/alice'),{day,count:2}));
+await assertFails(remove(ref(player,'xms134/daily/alice')));
+await assertFails(set(ref(player,'xms138/wallet/alice'),{crown:true}));
+console.log('40 emulator authorization checks passed; full privacy and game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
