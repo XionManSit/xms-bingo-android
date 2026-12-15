@@ -45,8 +45,8 @@
 <input id="inputApiKey" type="text" placeholder="Tempel API Key Firebase di sini" style="width:100%;margin-top:6px">
 <button onclick="simpanApiKeyEmail()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;border-radius:8px;border:0;margin-top:6px;cursor:pointer;font-weight:800">💾 Simpan API Key</button>
 </div>
-<label for="masukUser">Username di Game</label>
-<input id="masukUser" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Min 3 huruf/angka, tanpa spasi" maxlength="20" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')">
+<label for="masukUser">Username atau email</label>
+<input id="masukUser" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Username atau email akun" maxlength="254">
 <label for="masukPass">Password (min 6 karakter)</label>
 <input id="masukPass" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter">
 <div id="msgMasuk" style="display:none;border-radius:10px;padding:10px;margin:8px 0;font-weight:800;text-align:center;font-size:14px"></div>
@@ -124,8 +124,8 @@ button:disabled{opacity:.6}
 <div id="modalLupa" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupPopupLupa()"><div style="width:100%;max-width:400px;max-height:92vh;overflow:auto;position:relative"><button onclick="tutupPopupLupa()" style="position:absolute;top:10px;right:10px;z-index:2;background:#111;color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer;font-weight:800">✕</button><div class="card" style="border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
 <b style="font-size:20px">🔑 Lupa Password</b>
 <p class="small" style="margin:6px 0">Isi Username, link reset password dikirim ke email yang terdaftar di akunmu.</p>
-<label for="lupaUser">Username di Game</label>
-<input id="lupaUser" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Username akunmu" maxlength="20" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')">
+<label for="lupaUser">Username atau email</label>
+<input id="lupaUser" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Username atau email akun" maxlength="254">
 <div id="msgLupa" style="display:none;border-radius:10px;padding:10px;margin:8px 0;font-weight:800;text-align:center;font-size:14px"></div>
 <button id="btnLupaPassword" onclick="xmsLupaPasswordEmail()" style="background:#7c3aed;color:#fff;padding:12px;font-size:15px;border-radius:10px;border:0;width:100%;cursor:pointer;font-weight:800;margin-top:6px">📩 Kirim Link Reset</button>
 <p class="small" style="margin:8px 0 0">Sudah ingat passwordnya? Tutup popup ini (✕) lalu klik tombol MASUK.</p>
@@ -660,6 +660,7 @@ xmsTampilPesanEmail('✅ Pendaftaran berhasil! Sedang masuk...', true);
 }finally{ btn.disabled = false; btn.textContent = '📝 DAFTAR'; }
 }
 async function xmsUsernameAda139(kind,user){var p='/config/'+kind+'/'+encodeURIComponent(user)+'/';var vals=await Promise.all(['username','email','role'].map(k=>apiReq('GET',p+k+'.json')));return vals.some(v=>v!==null&&v!==undefined);}
+function xmsLoginIdentifier(raw){var v=String(raw||'').trim().toLowerCase();return v.includes('@')?(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?v:''):v.replace(/[^a-z0-9_]/g,'').slice(0,20);}
 async function xmsCariEmailDariUsername(user){
 user = String(user || '').trim().toLowerCase();
 if(!user) return '';
@@ -674,7 +675,7 @@ if(u||h)return String(u||h).trim().toLowerCase();
 }catch(e){}
 return '';
 }
-async function xmsMasukEmail(){ sembunyikanAlertAuth(); if(!xmsInitAuth()) return; var user = (document.getElementById('masukUser').value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g,''); var pass = document.getElementById('masukPass').value || ''; if(!user || !pass){ xmsTampilPesanEmail('Isi username & password dulu.', false); return; } var btn = document.getElementById('btnMasukEmail'); btn.disabled = true; btn.textContent = '⏳ Mengecek...'; try{ var email = await xmsCariEmailDariUsername(user); if(!email){ xmsTampilPesanEmail('Username "' + user + '" belum terdaftar. Klik DAFTAR dulu.', false); return; } var cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
+async function xmsMasukEmail(){ sembunyikanAlertAuth(); if(!xmsInitAuth()) return; var user = xmsLoginIdentifier(document.getElementById('masukUser').value); var pass = document.getElementById('masukPass').value || ''; if(!user || !pass){ xmsTampilPesanEmail('Isi username & password dulu.', false); return; } var btn = document.getElementById('btnMasukEmail'); btn.disabled = true; btn.textContent = '⏳ Mengecek...'; try{ var email = await xmsCariEmailDariUsername(user); if(!email){ xmsTampilPesanEmail('Username "' + user + '" belum terdaftar. Klik DAFTAR dulu.', false); return; } var cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
 var fu = cred.user;
 var admEmail = await xmsCekAdminEmail(email);
 if(admEmail && !fu.emailVerified){
@@ -704,7 +705,9 @@ uData = await apiReq('GET', '/config/users/' + encodeURIComponent(user) + '.json
 hData = await apiReq('GET', '/config/hosts/' + encodeURIComponent(user) + '.json');
 }
 if(!user || (!uData && !hData)){
-var userPerbaiki = (document.getElementById('masukUser').value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+var inputPerbaiki=xmsLoginIdentifier(document.getElementById('masukUser').value);
+if(inputPerbaiki.includes('@')){await firebase.auth().signOut();xmsTampilPesanEmail('Profil belum terhubung. Masuk memakai username lama untuk pemulihan akun.',false);return;}
+var userPerbaiki=inputPerbaiki;
 if(!userPerbaiki || userPerbaiki.length < 3){
 xmsTampilPesanEmail('Profil game tidak ketemu (pendaftaran dulu gagal kesimpen). Isi Username di Game, lalu klik MASUK lagi untuk perbaiki profil.', false);
 try{ await firebase.auth().signOut(); }catch(e){}
@@ -783,7 +786,7 @@ email = (document.getElementById('emailDaftar').value || '').trim().toLowerCase(
 pass = document.getElementById('daftarPass').value || '';
 if((!email || !pass) && _xmsDaftarTerakhir){ email = email || _xmsDaftarTerakhir.email; pass = pass || _xmsDaftarTerakhir.pass; }
 } else {
-var uu2 = (document.getElementById('masukUser').value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+var uu2=xmsLoginIdentifier(document.getElementById('masukUser').value);
 if(uu2) email = await xmsCariEmailDariUsername(uu2);
 pass = document.getElementById('masukPass').value || '';
 }
@@ -797,12 +800,12 @@ try{ await firebase.auth().signOut(); }catch(e){}
 }
 async function xmsLupaPasswordEmail(){
 if(!xmsInitAuth()) return;
-var uu = (document.getElementById('lupaUser').value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+var uu=xmsLoginIdentifier(document.getElementById('lupaUser').value);
 var email = uu ? await xmsCariEmailDariUsername(uu) : '';
 if(!email){ xmsTampilPesanEmail('Isi username dulu di kolom Username.', false); return; }
 try{
 await firebase.auth().sendPasswordResetEmail(email);
-xmsTampilPesanEmail('Link reset password dikirim ke ' + email + '. Cek inbox & Spam.', true);
+xmsTampilPesanEmail('Jika akun terdaftar, periksa inbox dan Spam untuk tautan reset password.',true);
 }catch(e){ xmsTampilPesanEmail(xmsPesanErrorAuth(e), false); }
 }
 async function xmsCekAdminEmail(email){
