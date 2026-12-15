@@ -1,3 +1,4 @@
+# XMS: test izin edit workflow pada branch terpisah.
 name: Build XMS Bingo V150 Android
 on:
   workflow_dispatch:
