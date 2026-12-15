@@ -32,3 +32,11 @@ html[data-x144] #popupBingo .confetti{display:none!important}
 @keyframes x146-cube{0%{transform:perspective(400px) translate3d(0,-12px,0) rotateX(-35deg) rotateY(-45deg) scale(.75);opacity:0}14%{opacity:1}44%{transform:perspective(400px) translate3d(0,-21px,0) rotateX(210deg) rotateY(160deg) scale(1.1);opacity:1}77%{transform:perspective(400px) translate3d(0,4px,0) rotateX(360deg) rotateY(360deg) scale(.9);opacity:1}90%{transform:perspective(400px) rotateX(360deg) rotateY(360deg) scale(1);opacity:1}100%{transform:perspective(400px) rotateX(360deg) rotateY(360deg) scale(1);opacity:0}}
 @keyframes x146-dice-shadow{0%{transform:scale(.5);opacity:0}35%{transform:scale(.6);opacity:.65}80%{transform:scale(1);opacity:.8}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.x146-fx{display:none!important}}
+
+/* V151: cinematic trophy reveal, no extra DOM or particles. */
+.x146-fx.x144-win .x146-trophy{animation:x151-trophy 1.5s cubic-bezier(.15,.65,.3,1) both!important}
+.x146-fx.x144-win .x146-aura{animation:x151-aura 1.5s ease-out both!important}
+.x146-fx.x144-win .x146-wreath{animation:x146-win-ring 1.5s ease-out both!important}
+.x146-fx.x144-win .x146-win-label{animation:x146-win-label 1.5s ease-out both!important}
+@keyframes x151-trophy{0%{transform:perspective(450px) rotateY(-100deg) translateY(26px) scale(.36);opacity:0}28%{transform:perspective(450px) rotateY(12deg) translateY(-13px) scale(1.13);opacity:1}53%,78%{transform:translateY(-7px) scale(1);opacity:1}100%{transform:translateY(-34px) scale(.94);opacity:0}}
+@keyframes x151-aura{0%{transform:scale(.25);opacity:0}35%{transform:scale(1.16);opacity:1}72%{transform:scale(1.07);opacity:.85}100%{transform:scale(1.4);opacity:0}}
