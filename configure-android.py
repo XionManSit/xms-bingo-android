@@ -3,10 +3,10 @@ import os,re,shutil,xml.etree.ElementTree as ET
 from PIL import Image
 base=Path(__file__).resolve().parent
 app=base/'android/app'; g=app/'build.gradle'; s=g.read_text()
-code=int(os.environ.get('XMS_VERSION_CODE','14801'))
+code=int(os.environ.get('XMS_VERSION_CODE','15001'))
 assert 1<=code<=2100000000
 s,n=re.subn(r'versionCode\s+\d+',f'versionCode {code}',s,count=1);assert n==1
-s,n=re.subn(r'versionName\s+"[^"]+"','versionName "1.48.0"',s,count=1);assert n==1
+s,n=re.subn(r'versionName\s+"[^"]+"','versionName "1.50.0"',s,count=1);assert n==1
 # Optional signing from environment only, no passwords in source files.
 if 'XMS_KEYSTORE' in os.environ:
     s=s.replace('android {','android {\n    signingConfigs {\n        release {\n            storeFile file(System.getenv("XMS_KEYSTORE"))\n            storePassword System.getenv("XMS_STORE_PASSWORD")\n            keyAlias System.getenv("XMS_KEY_ALIAS")\n            keyPassword System.getenv("XMS_KEY_PASSWORD")\n        }\n    }',1)
@@ -26,7 +26,11 @@ for f in res.glob('mipmap-*/*.png'):
     elif f.stem=='ic_launcher_background':Image.new('RGBA',size,'#0b1120').save(f)
     else:icon.resize(size,Image.Resampling.LANCZOS).save(f)
 for f in res.glob('drawable*/splash.png'):
-    size=Image.open(f).size; canvas=Image.new('RGBA',size,'#0b1120');w=min(int(min(size)*.28),512);pic=icon.resize((w,w),Image.Resampling.LANCZOS);canvas.alpha_composite(pic,((size[0]-w)//2,(size[1]-w)//2));canvas.save(f)
+    size=Image.open(f).size; canvas=Image.new('RGBA',(128,128)); pix=canvas.load()
+    for y in range(128):
+        for x in range(128):
+            q=max(0.,1.-((x-64)**2+(y-64)**2)**.5/75)**2;pix[x,y]=(int(9+61*q),int(14+32*q),int(30+82*q),255)
+    canvas=canvas.resize(size,Image.Resampling.BILINEAR);w=min(int(min(size)*.28),512);pic=icon.resize((w,w),Image.Resampling.LANCZOS);canvas.alpha_composite(pic,((size[0]-w)//2,(size[1]-w)//2));canvas.save(f)
 if 'XMS_KEYSTORE' not in os.environ:
     strings=res/'values/strings.xml'; st=ET.parse(strings);
     for item in st.getroot().findall('string'):

@@ -1,17 +1,24 @@
-name: Build XMS Bingo V146 Android
+name: Build XMS Bingo V150 Android
 on:
   workflow_dispatch:
     inputs:
       version_code:
         description: 'Version code lebih tinggi daripada APK lama'
         required: true
-        default: '14601'
+        default: '15001'
       signed_release:
         description: 'Gunakan signing key asli (Secrets wajib)'
         type: boolean
         default: false
+      publish_release:
+        description: 'Publikasikan APK resmi ke GitHub Releases (hanya signed release)'
+        type: boolean
+        default: true
 permissions:
   contents: read
+concurrency:
+  group: xms-bingo-android-build
+  cancel-in-progress: false
 jobs:
   android:
     runs-on: ubuntu-24.04
@@ -27,6 +34,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Validate version code
+        shell: bash
+        run: |
+          [[ "$XMS_VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && [[ "$XMS_VERSION_CODE" -ge 15001 && "$XMS_VERSION_CODE" -le 2100000000 ]]
       - name: Install SDK and build tools
         shell: bash
         run: |
@@ -59,7 +70,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
           mkdir -p ../dist
-          cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V146-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V150-debug.apk
       - name: Configure and build signed APK and AAB
         if: ${{ inputs.signed_release }}
         env:
@@ -83,8 +94,8 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease bundleRelease
           mkdir -p ../dist
-          cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V146-release.apk
-          cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V146-release.aab
+          cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V150-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V150-release.aab
       - name: Verify package contents and APK signature
         shell: bash
         run: |
@@ -101,9 +112,52 @@ jobs:
           fi
           sha256sum dist/*.apk > dist/SHA256SUMS.txt
           if compgen -G 'dist/*.aab' >/dev/null; then sha256sum dist/*.aab >> dist/SHA256SUMS.txt; fi
+      - name: Create verified update manifest
+        if: ${{ inputs.signed_release }}
+        run: python3 publish-update.py
       - uses: actions/upload-artifact@v4
         with:
-          name: XMS-Bingo-V146-Android
+          name: XMS-Bingo-V150-Android
           path: dist/
           if-no-files-found: error
           retention-days: 7
+  publish:
+    needs: android
+    if: ${{ inputs.signed_release && inputs.publish_release && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      XMS_VERSION_CODE: ${{ inputs.version_code }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: XMS-Bingo-V150-Android
+          path: dist
+      - name: Publish official immutable-version release
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GH_REPO" == "XionManSit/xms-bingo-android" || "${GH_REPO,,}" == "xionmansit/xms-bingo-android" ]]
+          [[ "$XMS_VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]]
+          [[ "$XMS_VERSION_CODE" -le 2100000000 ]]
+          # Refuse existing or higher release versions. API failure stops publishing.
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" > /tmp/xms-release-list.json
+          python3 - <<'PYTHON'
+          import json,os,re
+          code=int(os.environ['XMS_VERSION_CODE'])
+          tags=[t for page in json.load(open('/tmp/xms-release-list.json')) for t in page]
+          assert not any(re.fullmatch(r'v[0-9]+',t['tag_name']) and int(t['tag_name'][1:])>=code for t in tags), 'Release already exists or newer version published'
+          PYTHON
+          tag="v$XMS_VERSION_CODE"
+          cp dist/XMS-Bingo-V150-release.apk dist/XMS-Bingo-update.apk
+          python3 - <<'PYTHON'
+          import hashlib,json,os
+          p='dist/XMS-Bingo-update.apk'; m=json.load(open('dist/xms-update.json'))
+          with open(p,'rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert m['versionCode']==int(os.environ['XMS_VERSION_CODE']) and m['sha256']==digest and m['size']==os.path.getsize(p)
+          PYTHON
+          gh release create "$tag" dist/XMS-Bingo-update.apk dist/xms-update.json --target "$GITHUB_SHA" --title "XMS Bingo V150 ($XMS_VERSION_CODE)" --notes "APK resmi XMS Bingo, verifikasi SHA-256 dan sertifikat. Pemasangan membutuhkan persetujuan pengguna." --latest
