@@ -53,7 +53,7 @@
       },
       "emailIndex": {
         "$k": {
-          ".read": true,
+          ".read": "auth != null && (!data.exists() || data.child('uid').val() == auth.uid || (!data.child('uid').exists() && auth.token.email != null && auth.token.email_verified == true && data.child('username').isString() && (root.child('config/users/' + data.child('username').val() + '/email').val() == auth.token.email || root.child('config/hosts/' + data.child('username').val() + '/email').val() == auth.token.email)))",
           ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && (!data.exists() || data.child('uid').val() == auth.uid) && (!newData.exists() || (newData.child('uid').val() == auth.uid && newData.hasChildren(['uid','username']) && newData.child('username').isString() && root.child('config/users/' + newData.child('username').val() + '/authUid').val() == auth.uid)))",
           ".validate": "newData.hasChildren(['username']) && newData.child('username').isString() && (!newData.child('uid').exists() || newData.child('uid').isString())",
           "username": {
