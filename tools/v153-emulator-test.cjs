@@ -135,6 +135,42 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  console.log('PASS board room create, join, host start, fresh client read, outsider deletion denial: '+game);
 }
 await assertFails(set(ref(player,'rooms-papan/CT135790'),{game:'ttt',host:'alice',hostUid:'alice',status:'tunggu',dibuat:Date.now(),pemain:{alice:{t:Date.now()}}}));
-console.log('193 emulator authorization checks passed; board lobby coverage 19/19; full match, network reconnect and direct email privacy remain out of scope.');
+// Bingo 75 lobby: host approval, owner-only requests, reconnect snapshot and closed-room denial.
+const bg='rooms/BG246810',ts=Date.now();
+await assertSucceeds(set(ref(player,bg),{kode:'BG246810',hostUid:'alice',createdAt:ts,status:'menunggu',hostKeluar:false,v135:true,putaran:1}));
+const entry={nama:'bob',kartu:Array.from({length:25},(_,i)=>i+1),bingo:false,waktu:ts,deviceId:'test-bob'};
+await assertFails(set(ref(anon,bg+'/pending/bob'),entry));
+await assertFails(set(ref(mod,bg+'/pending/bob'),entry));
+await assertSucceeds(set(ref(bob,bg+'/pending/bob'),entry));
+await assertFails(set(ref(bob,bg+'/pemain/bob'),entry));
+await assertSucceeds(set(ref(player,bg+'/pemain/bob'),entry));
+await assertSucceeds(remove(ref(player,bg+'/pending/bob')));
+const bgFresh=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
+const bgSnap=await assertSucceeds(get(ref(bgFresh,bg)));
+if(bgSnap.val()?.pemain?.bob?.nama!=='bob')throw Error('Bingo approved player missing');
+await assertFails(remove(ref(mod,bg)));
+await assertSucceeds(set(ref(player,bg+'/status'),'ditutup'));
+await assertSucceeds(set(ref(player,bg+'/hostKeluar'),true));
+await assertFails(set(ref(mod,bg+'/pending/mod'),{...entry,nama:'mod'}));
+console.log('PASS Bingo 75 lobby, approval, fresh-client read and closed-room denial');
+// Multi lobby: independent users, matching code, readiness, and fresh-client read.
+const mp='rooms-multi/MP246810';
+const multiWaiting={kode:'MP246810',penarik:'alice',hostUid:'alice',createdAt:ts,status:'tunggu',putaran:1,v135:true,pemain:{alice:{nama:'alice',kartu:entry.kartu,ready:false,deviceId:'test-alice',lastSeen:ts}}};
+await assertFails(set(ref(bob,mp),multiWaiting));
+await assertSucceeds(set(ref(player,mp),multiWaiting));
+const multiJoined={...multiWaiting,pemain:{...multiWaiting.pemain,bob:{...entry,ready:false,lastSeen:ts}}};
+await assertSucceeds(set(ref(bob,mp),multiJoined));
+await assertFails(set(ref(mod,mp),{...multiJoined,status:'main'}));
+await assertSucceeds(set(ref(player,mp+'/pemain/alice/ready'),true));
+await assertSucceeds(set(ref(bob,mp+'/pemain/bob/ready'),true));
+const ready=(await get(ref(player,mp))).val();
+await assertSucceeds(set(ref(bob,mp),{...ready,status:'main',giliran:'alice',giliranMulai:ts}));
+const mpFresh=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
+const mpSnap=await assertSucceeds(get(ref(mpFresh,mp)));
+if(mpSnap.val()?.status!=='main'||mpSnap.val()?.giliran!=='alice')throw Error('Multi lobby state mismatch');
+await assertFails(remove(ref(mod,mp)));
+await assertFails(set(ref(bob,mp+'/hostUid'),'bob'));
+console.log('PASS Multi lobby, readiness, start, fresh-client read and host identity protection');
+console.log('215 emulator authorization checks passed; lobby coverage 21/21; full matches, network reconnect and direct email privacy remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
