@@ -650,7 +650,7 @@ myCard=acakKartu();
 if(disetujui){ await api('PATCH','/rooms/'+roomId+'/pemain/'+encodeURIComponent(myName)+'.json',{kartu:myCard}); }
 else if(sudahAjukan){ await api('PATCH','/rooms/'+roomId+'/pending/'+encodeURIComponent(myName)+'.json',{kartu:myCard}); }
 renderKartu(riwayat);
-await api('PUT','/rooms/'+roomId+'/pengumuman.json',{teks:'Kartu baru ' + myName + ' sudah diacak. Semoga beruntung!',waktu:serverNow()});
+await api('PUT','/rooms/'+roomId+'/pengumuman.json',{teks:'Kartu baru ' + myName + ' sudah diacak. Semoga beruntung!',waktu:serverNow(),oleh:myName||hostUser||''});
 }catch(e){ popupInfo('Gagal acak kartu: '+e.message); }
 }
 async function tambahKartu(){
@@ -666,7 +666,7 @@ if(!await tanya('Tambah kartu baru atas nama "'+namaBaru+'"? Harus disetujui Hos
 let kartuBaru=acakKartu();
 await api('PUT','/rooms/'+roomId+'/pending/'+encodeURIComponent(namaBaru)+'.json',{nama:namaBaru,kartu:kartuBaru,bingo:false,waktu:serverNow(),deviceId:deviceId,kartuMilik:myName});
 document.getElementById('namaKartuBaru').value='';
-await api('PUT','/rooms/'+roomId+'/pengumuman.json',{teks:'Pemain ' + myName + ' menambah kartu baru atas nama ' + namaBaru + '. Menunggu persetujuan Host.',waktu:serverNow()});
+await api('PUT','/rooms/'+roomId+'/pengumuman.json',{teks:'Pemain ' + myName + ' menambah kartu baru atas nama ' + namaBaru + '. Menunggu persetujuan Host.',waktu:serverNow(),oleh:myName||hostUser||''});
 popupInfo('Kartu "'+namaBaru+'" dikirim. Tunggu Host klik Setuju.');
 }catch(e){ popupInfo('Gagal tambah kartu: '+e.message); }
 }
@@ -679,7 +679,7 @@ if(!await tanya('Acak kartu "'+nama+'"? Kartu lama diganti kartu baru.')) return
 let kartuBaru=acakKartu();
 if(data.pemain && data.pemain[nama]){ await api('PATCH','/rooms/'+roomId+'/pemain/'+encodeURIComponent(nama)+'.json',{kartu:kartuBaru}); }
 else if(data.pending && data.pending[nama]){ await api('PATCH','/rooms/'+roomId+'/pending/'+encodeURIComponent(nama)+'.json',{kartu:kartuBaru}); }
-await api('PUT','/rooms/'+roomId+'/pengumuman.json',{teks:'Kartu baru ' + nama + ' sudah diacak. Semoga beruntung!',waktu:serverNow()});
+await api('PUT','/rooms/'+roomId+'/pengumuman.json',{teks:'Kartu baru ' + nama + ' sudah diacak. Semoga beruntung!',waktu:serverNow(),oleh:myName||hostUser||''});
 }catch(e){ popupInfo('Gagal acak kartu: '+e.message); }
 }
 function renderSatuKartu(kartu, riwayat, isPemenang){ if(!kartu || !kartu.length) return '<div class="kartu-kosong">⏳ Kartu belum keluar.</div>'; let garis = garisBingo(kartu, riwayat); let hampir = (modeGame==='multi') ? (hitungGaris(kartu, riwayat)===4) : (!garis && hampirBingo(kartu, riwayat));
