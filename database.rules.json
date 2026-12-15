@@ -8,7 +8,7 @@
           ".read": true
         },
         "pin": {
-          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && newData.exists()",
           ".validate": "newData.isString() && newData.val().matches(/^sha256:[a-f0-9]{64}$/)"
         }
       },
