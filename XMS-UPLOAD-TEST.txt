@@ -1,0 +1,3 @@
+XMS Bingo — uji akses tulis ChatGPT ke GitHub.
+Tanggal: 2026-12-16.
+File pengujian pada branch terpisah; tidak mengubah aplikasi atau rilis.
