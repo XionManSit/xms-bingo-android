@@ -36,6 +36,8 @@ jobs:
           for(const g of games)for(const h of games)assert.equal(room.valid(room.create(g,'123456'),h),g===h);
           console.log('Syntax scripts:',scripts,'; room namespace checks:',21*21);
           JS
+      - name: Game engine smoke checks (20 of 21)
+        run: node tools/v153-game-smoke.cjs
       - name: Audit Rules structure (not an emulator test)
         run: python3 tools/firebase-rules-deploy.py audit database.rules.json
       - name: Install emulator test dependencies (isolated)
