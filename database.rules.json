@@ -54,7 +54,17 @@
       "emailIndex": {
         "$k": {
           ".read": true,
-          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && (!data.exists() || data.child('uid').val() == auth.uid) && (!newData.exists() || (newData.child('uid').val() == auth.uid && newData.child('username').isString() && root.child('config/users/' + newData.child('username').val() + '/authUid').val() == auth.uid)))"
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && (!data.exists() || data.child('uid').val() == auth.uid) && (!newData.exists() || (newData.child('uid').val() == auth.uid && newData.hasChildren(['uid','username']) && newData.child('username').isString() && root.child('config/users/' + newData.child('username').val() + '/authUid').val() == auth.uid)))",
+          ".validate": "newData.hasChildren(['username']) && newData.child('username').isString() && (!newData.child('uid').exists() || newData.child('uid').isString())",
+          "username": {
+            ".validate": true
+          },
+          "uid": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       },
       "userAktif": {
@@ -105,9 +115,10 @@
         }
       },
       "moderator": {
-        ".read": "auth != null",
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
         "$k": {
-          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())"
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+          ".read": "auth != null && auth.uid == $k"
         }
       },
       ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())"
