@@ -1,0 +1,36 @@
+XMS BINGO V145 HYBRID EMBEDDED ASSETS — LAPORAN QA
+Basis: ZIP Web Spark dan ZIP lengkap V144 yang tersedia. Tanggal: 15 Desember 2026.
+Status: kandidat sumber build Android, BUKAN APK/AAB yang sudah dikompilasi atau dinyatakan siap produksi.
+
+PERUBAHAN NYATA
+- 57 file web root (56 V144 + platform boundary V145), versi shell/cache V145.
+- Konfigurasi Capacitor 8.0.0, webDir www, HTTPS localhost, tanpa server.url eksternal, SDK lokal saat build.
+- Staging menyalin semua file web, menandai mode embedded pada HTML, mengganti 2 path CDN Auth ke file SDK lokal, menghapus font eksternal (fallback font sistem), tidak mendaftarkan SW pada mode embedded.
+- Java MainActivity dan XmsNativePlugin untuk tautan HTTPS dan share text; WebView hardwareAccelerated=true, cleartext=false, Android cloud backup dinonaktifkan, ikon asli.
+- Build GitHub Actions manual: debug ID .test terpisah; release memakai ID asli, signing key via secrets, APK/AAB dan pemeriksaan isi/hash/signature.
+- Undangan Bingo berawalan BG/MP dan undangan board memakai alamat website publik; tidak menghasilkan URL localhost.
+- 141 WebP (termasuk seluruh 130 key aset lama), engine, animasi V144, mode grafis, logo dan ikon dipertahankan byte demi byte; audio masih sintesis lokal, bukan rekaman audio.
+- Rules identik byte demi byte dengan V144; fungsi backend opsional tidak digunakan oleh build kit.
+
+UJI YANG DIJALANKAN
+1. 12 suite Node warisan V144 lulus. Meliputi 21 kode room unik, mesin game baru, 36 simulasi bot, perft catur 20/400/8902, cache, moderasi, replay, validasi struktur rules, dan profil animasi.
+2. Suite embedded145.test.cjs lulus: 21 link undangan publik, mode native, staging 59 file, hash art/engine/animasi/logo, path SDK lokal, share/external bridge mock. SDK yang dipakai dalam TES STAGING ini adalah fixture temporer yang dihapus setelah tes, BUKAN SDK produksi; tidak masuk ZIP. SDK produksi harus diambil oleh npm pada CI.
+3. Browser Chromium headless, HTML asli dengan JS/CSS dan aset lokal inline, data akun/room simulasi: aksi 21/21 latihan memicu animasi, 0 request HTTP baru pada jendela pengamatan aksi, 19 renderer online papan + 2 Bingo = 21/21. Mode Hemat, dedup dan reduced motion lulus. Ini bukan pengujian Android WebView atau Firebase aktif. Angka animasi per aksi tercatat pada V145-browser.log.
+4. YAML workflow diparse; konfigurasi JSON diperiksa. Uji struktur sintaks JavaScript dan validasi daftar cache dilakukan. Tidak menjalankan workflow, cap add, Gradle, apksigner maupun AAB build dalam lingkungan ini.
+5. npm view gagal EAI_AGAIN (DNS registry.npmjs.org); Android SDK, Gradle, adb tidak tersedia. JDK 21/Node 22 tersedia. Tidak ada APK/AAB yang dapat dikompilasi di sini. Build pertama di GitHub dapat menemukan masalah integrasi tambahan.
+
+BELUM DIUJI / BATASAN
+- Signing key asli tidak disediakan dan tidak diminta untuk diunggah ke chat. Tidak bisa menjamin update in-place sebelum fingerprint/versionCode dicocokkan.
+- Firebase login aktif pada origin WebView baru, aturan keamanan di Emulator, multiplayer antar HP, share plugin Java fisik, file download/QR, push background, layar penuh dan Android back system belum teruji.
+- FPS nyata, RAM, baterai, latensi render pada Android RAM rendah, audio/vibrate, cold start mode pesawat belum diukur. Tidak menjamin bebas lag.
+- Browser yang sudah terpasang / TWA lama tetap tersedia via Web Spark, tetapi origin data browser dan WebView berbeda. Pengaturan lokal dan sesi login mungkin tidak ikut pindah.
+- Semua fungsi anti-cheat/kompetisi Spark lama tetap memiliki keterbatasan client-authoritative. Belum audit penuh semua jalur online.
+- Tidak ada native 3D engine baru. Capacitor menggunakan WebView dan grafis 2.5D + transform/opacity. Semua grafis permainan dan program animasi ada di aset APK yang dihasilkan; avatar eksternal/QR/layanan online tetap memerlukan internet.
+
+UJI PENERIMAAN SETELAH BUILD
+[ ] APK debug terpisah bisa diinstal tanpa mengganggu TWA lama.
+[ ] Mode pesawat dari cold start: 21 latihan dapat dibuka; gambar tidak hilang.
+[ ] Smart Auto/Hemat bekerja, tidak ada animasi berulang saat keadaan room tidak berubah.
+[ ] Login pemain/admin, autentikasi ulang, verifikasi email, buat/gabung room, undangan, chat, ranking, dan Smart Reconnect dengan dua akun/dua HP.
+[ ] APK release signature sama dengan APK lama; versionCode lebih tinggi.
+[ ] Pengujian Play Console dan privasi sebelum distribusi luas.

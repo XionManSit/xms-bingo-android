@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id" data-ui="admin"><head><script src="xms-platform145.js?v=145"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>XMS Bingo - Panel Admin</title>
+<style>*{box-sizing:border-box}input,select,textarea{font-size:16px !important}body:has(input:not([readonly]):focus,textarea:not([readonly]):focus,select:focus).salju-natal,body:has(input:not([readonly]):focus,textarea:not([readonly]):focus,select:focus).salju-natal span,body:has(input:not([readonly]):focus,textarea:not([readonly]):focus,select:focus).hero-bola span{animation-play-state:paused !important}body:has(input:not([readonly]):focus,textarea:not([readonly]):focus,select:focus).confetti{animation-play-state:paused !important}#popupPinHost{background:rgba(0,0,0,.6)!important;backdrop-filter:none}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(ellipse at 50% 0%,#1E2A5A 0%,#0F1B3D 60%);color:#E8ECFF;padding:16px;touch-action:pan-y}h1{font-size:28px;margin:6px 0 2px}.sub{color:#333;font-size:15px;margin-bottom:14px}.card{background:#fff;color:#1a1a1a;border:2px solid #222;border-radius:16px;padding:16px;margin-bottom:12px}.card input,.card select,.card textarea{color:#1a1a1a}input::placeholder,textarea::placeholder{color:var(--placeholder-color);opacity:1}button{width:100%;padding:14px;border-radius:12px;border:2px solid #111;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px}.btn-host{background:#7c2d12;color:#fff}.btn-player{background:#fff;color:#111}input{width:100%;padding:12px;border-radius:10px;border:2px solid var(--input-border);font-size:16px;margin-top:6px}input,select,textarea{font-size:16px !important}.big{width:160px;height:160px;margin:12px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff;line-height:1;background:radial-gradient(circle at 35% 30%,#FF8A8A,#D32F2F 55%,#8E0000);box-shadow:0 0 40px rgba(255,60,60,.55),0 10px 24px rgba(0,0,0,.5),inset 0 -8px 16px rgba(0,0,0,.35)}.status{font-weight:800;padding:8px;border-radius:8px;background:#dcfce7;color:#111;display:inline-block}#statusHome,#statusHost,#statusPlayer{position:fixed;top:6px;left:8px;z-index:999999;max-width:65vw}*{-webkit-tap-highlight-color:transparent !important}button:disabled{opacity:.7;cursor:not-allowed}*{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important}input,textarea,select{-webkit-user-select:text !important;user-select:text !important;-webkit-touch-callout:default !important}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.bingo-header{margin-top:10px;margin-bottom:6px}.bingo-header+.grid{margin-top:0}.bingo-h{border:2px solid #111;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff;padding:6px 0}.bingo-h.b-B{background:radial-gradient(circle at 35% 30%,#FF8A8A,#D32F2F 60%);color:#111}.bingo-h.b-I{background:radial-gradient(circle at 35% 30%,#FFB066,#F97316 60%);color:#111}.bingo-h.b-N{background:radial-gradient(circle at 35% 30%,#FDE68A,#EAB308 60%);color:#111}.bingo-h.b-G{background:radial-gradient(circle at 35% 30%,#86EFAC,#22C55E 60%);color:#111}.bingo-h.b-O{background:radial-gradient(circle at 35% 30%,#93C5FD,#3B82F6 60%);color:#111}.cell{aspect-ratio:1;border:2px solid #111;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;background:#fff}.cell.mark{background:#15803d;color:#fff}.cell.free{background:#f59e0b;color:#111}.cell{pointer-events:none !important;cursor:default !important;user-select:none !important;-webkit-user-select:none !important;-webkit-tap-highlight-color:transparent !important}.grid{pointer-events:none !important}.kartu-kosong{border:2px dashed #999;border-radius:12px;padding:22px 12px;text-align:center;color:#555;font-weight:700;background:#fff}.hist{display:flex;flex-wrap:wrap;gap:6px}.hist .pill{width:auto;min-width:42px;height:32px;padding:0 6px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 -3px 5px rgba(0,0,0,.25)}.hist .pill.b-B{background:radial-gradient(circle at 35% 30%,#FF8A8A,#D32F2F 60%);color:#111}.hist .pill.b-I{background:radial-gradient(circle at 35% 30%,#FFB066,#F97316 60%);color:#111}.hist .pill.b-N{background:radial-gradient(circle at 35% 30%,#FDE68A,#EAB308 60%);color:#111}.hist .pill.b-G{background:radial-gradient(circle at 35% 30%,#86EFAC,#22C55E 60%);color:#111}.hist .pill.b-O{background:radial-gradient(circle at 35% 30%,#93C5FD,#3B82F6 60%);color:#111}.pill{background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700}.hidden{display:none}.small{font-size:14px;color:#000}.linkbox{word-break:break-all;background:#f3f4f6;padding:10px;border-radius:10px;font-size:13px}#daftarKartuSaya{width:100% !important;margin:0 !important;padding:0 !important}#daftarKartuSaya .card{width:100% !important;max-width:460px !important;margin:10px auto !important;padding:16px !important;box-sizing:border-box !important}.grid{display:grid !important;grid-template-columns:repeat(5,1fr)!important;gap:6px !important;width:100% !important;max-width:420px !important;margin:10px auto 0 auto !important}.cell{pointer-events:none !important;cursor:default !important;user-select:none !important;-webkit-user-select:none !important;-webkit-tap-highlight-color:transparent !important;aspect-ratio:1/1 !important;min-height:0 !important;height:auto !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:19px !important;font-weight:800 !important;border:2px solid #111 !important;border-radius:10px !important;box-sizing:border-box !important}.cell.mark{background:#15803d !important;color:#fff !important}.cell.free{background:#f59e0b !important;color:#111 !important}.cell.free.mark{background:#f59e0b !important;border-color:#b45309 !important;color:#111 !important}.card{box-sizing:border-box !important;width:100% !important;max-width:460px !important;margin:10px auto !important;padding:16px !important}@keyframes bingoPelangi{from{filter:brightness(1)saturate(1.5);transform:scale(1)}to{filter:brightness(1.3)saturate(2.2)hue-rotate(45deg);transform:scale(1.04)}}.grid.bingo-menang{box-shadow:0 0 18px rgba(250,204,21,.9);border-radius:14px}.grid.bingo-menang .cell.bingo-line{animation:bingoPelangi 0.9s ease-in-out infinite alternate !important;box-shadow:0 0 0 3px #fff inset,0 0 16px #facc15 !important}#host.fokus-spin .sembunyi-fokus{display:none !important}#player.fokus-spin .sembunyi-fokus-pemain{display:none !important}.kartu{contain:content}.cell{contain:content}.angka-rolling{animation:angkaGoyang .25s ease-in-out infinite alternate;color:#f59e0b !important;will-change:transform;transform:translateZ(0)}@keyframes jatuhConfetti{0%{transform:translateY(-30px)rotate(0deg);opacity:1}100%{transform:translateY(600px)rotate(360deg);opacity:0}}.confetti{position:absolute;top:0;font-size:30px;animation:jatuhConfetti 2.5s ease-in infinite;pointer-events:none}table.tabel-kartu{width:100%;border-collapse:separate;border-spacing:6px;margin-top:10px}table.tabel-kartu.bingo-menang{box-shadow:0 0 18px rgba(250,204,21,.9);border-radius:14px}table.tabel-kartu .sel-kartu.bingo-line{animation:bingoPelangi 0.9s ease-in-out infinite alternate !important;box-shadow:0 0 0 3px #fff inset,0 0 16px #facc15 !important}@keyframes angkaGoyang{from{transform:scale(1)translateZ(0)}to{transform:scale(1.08)translateZ(0)}}.modal-awal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99990;overflow-y:auto;padding:24px 12px}#popupInfo,#popupTanya,#popupWA,#popupBingo,#modalProfilHost{color:#111}.modal-awal .modal-box{background:#fff;color:#111;border:2px solid #111;border-radius:16px;padding:16px;max-width:420px;margin:6vh auto}.hero-bola{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}.hero-bola span{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff;border:2px solid #111;animation:bolaLoncat 1.6s ease-in-out infinite;will-change:transform;transform:translateZ(0)}.hero-bola span:nth-child(1){background:#dc2626;animation-delay:0s}.hero-bola span:nth-child(2){background:#15803d;animation-delay:.15s}.hero-bola span:nth-child(3){background:#ca8a04;animation-delay:.3s}.hero-bola span:nth-child(4){background:#dc2626;animation-delay:.45s}.hero-bola span:nth-child(5){background:#15803d;animation-delay:.6s}@keyframes bolaLoncat{0%,100%{transform:translateY(0)translateZ(0)}50%{transform:translateY(-10px)translateZ(0)}}.contoh-bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px;text-align:center;font-weight:800}.contoh-bingo .h{background:#111;color:#fff;border-radius:8px;padding:6px 0}.contoh-bingo .c{background:#f5f5f5;color:#111;border:1px solid #ccc;border-radius:8px;padding:8px 0}.contoh-bingo .c.kena{background:#facc15;color:#111;border-color:#a16207}.contoh-bingo .c.free{background:#f59e0b;color:#111}.wrap{max-width:480px;margin:0 auto}.salju-natal{position:fixed;inset:0;pointer-events:none;z-index:999998;overflow:hidden}.salju-natal span{position:absolute;top:-30px;opacity:.55;animation:saljuJatuh linear infinite;will-change:transform}@keyframes saljuJatuh{to{transform:translateY(105vh)rotate(360deg)}}body{padding-bottom:70px}:root{--bg-page:radial-gradient(circle at 15% 0%,#1a0533 0%,#070124 45%,#02010a 100%);--text-main:#ffffff;--text-muted:#b8c6ff;--title-grad:linear-gradient(90deg,#00f0ff 0%,#ff2ea6 50%,#a3ff12 100%);--title-shadow:0 0 16px rgba(0,240,255,.75),0 0 34px rgba(255,46,166,.45);--card-bg:rgba(18,5,48,.88);--card-border:rgba(0,240,255,.45);--card-shadow:0 0 22px rgba(0,240,255,.22),0 0 48px rgba(255,46,166,.14),0 4px 14px rgba(0,0,0,.5);--tile-bg:#1c0640;--tile-border:rgba(0,240,255,.55);--tile-text:#ffffff;--linkbox-bg:#150838;--particle-opacity:.6;--accent:#00f0ff;--btn-sec-bg:#230a55;--btn-sec-text:#00f0ff;--btn-dis-bg:#2a2a3d;--btn-dis-text:#8a8aa5;--input-bg:#0e0233;--input-border:rgba(0,240,255,.5);--input-ro-bg:#180538;--modal-bg:#150838;--placeholder-color:#8b8bb5;--danger-text:#ff5470;--warn-text:#ffd166;--ok-text:#3dff88;--box-danger-bg:rgba(255,20,90,.14);--box-danger-border:rgba(255,20,90,.6);--box-warn-bg:rgba(255,209,102,.12);--box-warn-border:rgba(255,209,102,.55)}::selection{background:#ff2ea6;color:#fff}body{max-width:900px;margin:0 auto;padding:12px 12px 40px}#headerAdmin{position:sticky;top:0;z-index:50;background:#fff;border:2px solid #111;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="xms.css?v=145">
+<style>[id^="pinLamaAdmin-"],[id^="pinAdmin-"],label.small:has(+ [id^="pinLamaAdmin-"]),label.small:has(+ [id^="pinAdmin-"]){display:none!important}</style>
+<link rel="stylesheet" href="xms-modern.css?v=145">
+<link rel="stylesheet" href="xms-redesign.css?v=145">
+<link rel="stylesheet" href="xms-135.css?v=145"><link rel="stylesheet" href="xms-android137.css?v=145">
+<link rel="stylesheet" href="xms-140.css?v=145">
+<link rel="stylesheet" href="xms-141.css?v=145">
+</head>
+<body>
+<div id="headerAdmin"><b style="font-size:17px">👑 PANEL ADMIN</b><span class="small">Login sebagai: <b id="namaAdminLogin">-</b></span></div>
+<div id="isiAdminDitolak" style="display:none" class="card"><b>⛔ Akses ditolak.</b><p class="small">Halaman ini hanya untuk Admin. Login dulu sebagai Admin.</p><button onclick="try{ parent.switchView('landing'); }catch(e){}" style="background:#111;color:#fff">🔑 Ke Halaman Login</button></div>
+<div id="kontenAdmin">
+<div id="admin" ><nav class="arena-admin-nav" aria-label="Kategori admin"><button type="button" data-admin-tab="ringkas" onclick="arenaAdmin('ringkas')" aria-current="page">Ringkasan</button><button type="button" data-admin-tab="room" onclick="arenaAdmin('room')">Room</button><button type="button" data-admin-tab="akun" onclick="arenaAdmin('akun')">Akun</button><button type="button" data-admin-tab="pesan" onclick="arenaAdmin('pesan')">Pesan</button><button type="button" data-admin-tab="sistem" onclick="arenaAdmin('sistem')">Sistem</button><button type="button" data-admin-tab="semua" onclick="arenaAdmin('semua')">Semua</button></nav>
+<span class="status" id="statusAdmin">Terhubung ✓ Admin</span>
+ <div class="card" data-admin-group="ringkas"><b>📊 Statistik Akun & Room</b><p class="small" id="statAdmin">Memuat...</p></div>
+<div class="card" data-admin-group="sistem"><b>🛠️ Alat Admin</b>
+<p class="small" id="infoDaftar">Memuat status pendaftaran...</p>
+<button id="btnDaftar" onclick="toggleDaftar()" style="background:#7c3aed;color:#fff;padding:10px 12px;font-size:14px;width:100%;margin-bottom:8px">🚪 Tutup / Buka Pendaftaran</button>
+<button onclick="cekRoomMacet()" style="background:#0e7490;color:#fff;padding:10px 12px;font-size:14px;width:100%">🧹 Cek Room Macet</button>
+<div id="hasilRoom" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="sistem"><b>🔧 Pemeliharaan & Game</b>
+<p class="small" id="infoPemel">Memuat...</p>
+<input id="pesanPemel" type="text" maxlength="100" placeholder="Pesan, misal: Perbaikan sampai jam 21.00" style="width:100%;padding:10px;font-size:15px">
+<button id="btnPemel" onclick="togglePemel()" style="background:#b91c1c;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">🔧 Nyalakan / Matikan Pemeliharaan</button>
+<hr style="opacity:.3"><b>🎮 Nyalakan / Matikan Game Papan</b>
+<div id="daftarGameOff" style="margin-top:6px"></div></div>
+<div class="card" data-admin-group="room"><b>🟢 Room Aktif</b>
+<p class="small">Semua room Bingo 75, Multi, dan Game Papan. Tombol Tutup menghapus room itu.</p>
+<button onclick="muatRoomAktif()" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;width:100%">🔄 Muat Room Aktif</button>
+<div id="hasilRoomAktif" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="akun"><b>🔍 Cek Pemain</b>
+<input id="cekUser" type="text" placeholder="Username pemain" autocapitalize="off" style="width:100%;padding:10px;font-size:15px">
+<button onclick="cekPemain()" style="background:#7c3aed;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">🔍 Cek</button>
+<div id="hasilCekUser" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="ringkas"><b>📅 Pendaftaran 14 Hari</b>
+<button onclick="muatGrafikDaftar()" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;width:100%">📅 Muat Grafik</button>
+<div id="hasilGrafik" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="pesan"><b>📥 Saran & Laporan Pemain</b>
+<button onclick="muatSaran()" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;width:100%">📥 Muat Kotak Masuk</button>
+<div id="hasilSaran" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="ringkas"><b>🟢 Pemain Online & Ringkasan Hari Ini</b>
+<div style="display:flex;gap:6px"><button onclick="muatOnline()" style="background:#16a34a;color:#fff;padding:10px;font-size:14px;flex:1">🟢 Pemain Online</button><button onclick="muatRingkasan()" style="background:#7c3aed;color:#fff;padding:10px;font-size:14px;flex:1">📊 Ringkasan Hari Ini</button></div>
+<div id="hasilOnline" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="ringkas"><b>💾 Pemakaian Database (persen)</b>
+<button onclick="muatPakaiPersen()" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;width:100%">💾 Hitung Pemakaian</button>
+<div id="hasilPakaiPersen" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="akun"><b>👤 Kelola Akun (satu layar)</b>
+<input id="kelolaUser" type="text" placeholder="Username" autocapitalize="off" style="width:100%;padding:10px;font-size:15px">
+<button onclick="muatKelola()" style="background:#7c3aed;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">🔍 Muat Akun</button>
+<div id="hasilKelola" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="pesan"><b>✉️ Pesan Pribadi ke Satu Pemain</b>
+<input id="ppUser" type="text" placeholder="Username" autocapitalize="off" style="width:100%;padding:10px;font-size:15px">
+<input id="ppTeks" type="text" maxlength="140" placeholder="Pesan, misal: Mohon jaga sikap saat bermain" style="width:100%;padding:10px;font-size:15px;margin-top:6px">
+<div style="display:flex;gap:6px;margin-top:6px"><button onclick="kirimPesanPribadi()" style="background:#2563eb;color:#fff;padding:10px;font-size:14px;flex:1">✉️ Kirim</button><button onclick="hapusPesanPribadi()" style="background:#475569;color:#fff;padding:10px;font-size:14px;flex:1">🗑️ Cabut</button></div>
+<p class="small" id="infoPP" style="margin-top:6px"></p></div>
+<div class="card" data-admin-group="akun"><b>🛡️ Moderator</b>
+<p class="small">Moderator bisa memblokir sementara, menutup room Multi dan Game Papan, dan membaca kotak saran. Tidak bisa menghapus akun atau mengubah pengaturan.</p>
+<input id="modUser" type="text" placeholder="Username" autocapitalize="off" style="width:100%;padding:10px;font-size:15px">
+<button onclick="tambahMod()" style="background:#16a34a;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">🛡️ Jadikan Moderator</button>
+<div id="daftarMod" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="sistem"><b>⚙️ Pengaturan Batas</b>
+<label class="small">Room dianggap macet setelah (menit)</label><input id="bMacet" type="number" min="3" max="120" style="width:100%;padding:10px;font-size:15px">
+<label class="small">Room Multi/Game Papan dihapus setelah (jam)</label><input id="bJam" type="number" min="1" max="72" style="width:100%;padding:10px;font-size:15px">
+<label class="small">Maksimal pemain Game Papan (2 sampai 6)</label><input id="bMaks" type="number" min="2" max="6" style="width:100%;padding:10px;font-size:15px">
+<label class="small">Tutup pendaftaran otomatis jika akun baru dalam 10 menit lebih dari</label><input id="bLonjak" type="number" min="3" max="100" style="width:100%;padding:10px;font-size:15px">
+<label class="small" style="display:block;margin-top:6px"><input id="bAuto" type="checkbox" style="width:auto"> Bersihkan room lama otomatis saat panel dibuka</label>
+<button onclick="simpanBatas()" style="background:#2563eb;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">💾 Simpan Batas</button>
+<p class="small" id="infoBatas" style="margin-top:6px"></p></div>
+<div class="card" data-admin-group="pesan"><b>📢 Pengumuman & Event Beranda</b>
+<p class="small">Muncul di Beranda semua pemain yang sudah login.</p>
+<input id="teksPengumuman" type="text" maxlength="140" placeholder="Misal: Event Bingo malam ini jam 20.00" style="width:100%;padding:10px;font-size:15px">
+<div style="display:flex;gap:6px;margin-top:6px"><button onclick="pasangPengumuman()" style="background:#2563eb;color:#fff;padding:10px;font-size:14px;flex:1">📢 Pasang</button><button onclick="cabutPengumuman()" style="background:#475569;color:#fff;padding:10px;font-size:14px;flex:1">❌ Cabut</button></div>
+<p class="small" id="infoPengumuman" style="margin-top:6px"></p>
+<hr style="opacity:.3"><b>🎉 Jadwal Event</b>
+<input id="judulEvent" type="text" maxlength="60" placeholder="Judul event, misal: Bingo Arisan RT" style="width:100%;padding:10px;font-size:15px;margin-top:6px">
+<input id="waktuEvent" type="datetime-local" style="width:100%;padding:10px;font-size:15px;margin-top:6px">
+<div style="display:flex;gap:6px;margin-top:6px"><button onclick="pasangEvent()" style="background:#7c3aed;color:#fff;padding:10px;font-size:14px;flex:1">🎉 Pasang Event</button><button onclick="hapusEvent()" style="background:#475569;color:#fff;padding:10px;font-size:14px;flex:1">❌ Hapus</button></div>
+<p class="small" id="infoEvent" style="margin-top:6px"></p></div>
+<div class="card" data-admin-group="akun"><b>⏳ Blokir Sementara</b>
+<p class="small">Akun aktif lagi otomatis setelah waktunya habis.</p>
+<input id="blokirUser" type="text" placeholder="Username" autocapitalize="off" style="width:100%;padding:10px;font-size:15px">
+<select id="blokirHari" style="width:100%;padding:10px;font-size:15px;margin-top:6px"><option value="1">1 hari</option><option value="7">7 hari</option><option value="30">30 hari</option></select>
+<input id="blokirAlasan" type="text" maxlength="80" placeholder="Alasan (boleh kosong)" style="width:100%;padding:10px;font-size:15px;margin-top:6px">
+<button onclick="blokirSementara()" style="background:#b91c1c;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">⏳ Blokir</button>
+<div id="daftarBlokir" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="ringkas"><b>📈 Statistik Game & Peringkat</b>
+<button onclick="muatStatGame()" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;width:100%">📈 Muat Statistik</button>
+<div id="hasilStat" class="small" style="margin-top:8px"></div>
+<button onclick="resetPeringkat()" style="background:#b91c1c;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">🗑️ Reset Peringkat (diarsipkan dulu)</button></div>
+<div class="card" data-admin-group="akun"><b>🔑 Reset Password Pemain</b>
+<p class="small">Kirim tautan ganti password ke email pemain. Kamu tidak melihat passwordnya.</p>
+<input id="resetUser" type="text" placeholder="Username" autocapitalize="off" style="width:100%;padding:10px;font-size:15px">
+<button onclick="resetPassPemain()" style="background:#2563eb;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">📧 Kirim Tautan Reset</button></div>
+<div class="card" data-admin-group="sistem"><b>💾 Pemakaian & Cadangan</b>
+<button onclick="cekPemakaian()" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;width:100%">📊 Cek Pemakaian Database</button>
+<div id="hasilPakai" class="small" style="margin-top:8px"></div>
+<button onclick="unduhCadangan()" style="background:#15803d;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">💾 Unduh Cadangan Data</button>
+<button onclick="cekRoomLain()" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">🧹 Cek Room Game Papan & Multi</button>
+<div id="hasilRoomLain" class="small" style="margin-top:8px"></div></div>
+<div class="card" data-admin-group="akun"><b>🔍 Cari & Filter Akun</b><input id="cariHostAdmin" type="text" placeholder="Cari username..." oninput="window._cariHost=this.value; refreshAdmin()" style="width:100%;padding:10px;font-size:15px"><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button onclick="setFilterAdmin('all',this)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">Semua</button><button onclick="setFilterAdmin('host',this)" style="background:#7c2d12;color:#fff;padding:8px 12px;font-size:13px;width:auto">🎙️ Host</button><button onclick="setFilterAdmin('player',this)" style="background:#2563eb;color:#fff;padding:8px 12px;font-size:13px;width:auto">👤 Pemain</button><button onclick="setFilterAdmin('online',this)" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto">( 🟢 )</button><button onclick="setFilterAdmin('nyangkut',this)" style="background:#b45309;color:#fff;padding:8px 12px;font-size:13px;width:auto">🟡 Kunci Nyangkut</button><button onclick="setFilterAdmin('nonaktif',this)" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto">⛔ Nonaktif</button></div><label class="small">Urutkan:</label><select id="urutHostAdmin" onchange="window._urutHost=this.value; refreshAdmin()" style="width:100%;padding:10px;font-size:15px"><option value="nama">Nama A-Z</option><option value="online">Online duluan</option><option value="role">Host duluan</option></select><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button onclick="minimizeSemuaHost(true)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">📂 Minimize Semua</button><button onclick="minimizeSemuaHost(false)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">📂 Buka Semua</button></div></div>
+<div class="card" data-admin-group="pesan"><b>📣 Broadcast ke Semua Room</b><p class="small">1 pesan muncul & dibacakan di semua Room yang lagi jalan.</p><input id="pesanBroadcast" type="text" placeholder="Misal: Game istirahat 10 menit ya" style="width:100%;padding:10px;font-size:15px"><button onclick="kirimBroadcast()" style="background:#7c3aed;color:#fff;margin-top:8px">📣 Kirim Broadcast</button><p class="small" id="infoBroadcast"></p></div>
+<div class="card" data-admin-group="sistem"><b>📜 Log Aktivitas Admin</b><div id="logAdmin" class="small">Belum ada log.</div><button onclick="hapusLogAdmin()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin-top:6px">🗑️ Hapus Log</button></div>
+<div class="card" data-admin-group="akun"><b>📋 Daftar Semua Akun (Host & Pemain)</b><p class="small" id="infoAdmin">Memuat...</p><div id="daftarAdmin"></div></div>
+</div>
+</div>
+<div id="popupInfo" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">ℹ️ Info</h3><p id="teksPopupInfo" style="margin:0 0 14px;color:#333;white-space:pre-line"></p><button onclick="tutupPopupInfo()" style="background:#111;color:#fff">Oke</button></div></div>
+<div id="popupTanya" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">❓ Konfirmasi</h3><p id="teksPopupTanya" style="margin:0 0 14px;color:#111;white-space:pre-line"></p><div style="display:flex;gap:10px"><button onclick="jawabTanya(false)" style="background:#333;color:#fff;flex:1">Batal</button><button onclick="jawabTanya(true)" style="background:#b00;color:#fff;flex:1">Ya</button></div></div></div>
+<div id="popupWA" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">⚠️ Login Gagal</h3><p id="teksPopupWA" style="margin:0 0 14px;color:#333"></p><a href="https://wa.me/qr/VKA34QOB5H62G1" target="_blank" rel="noopener" style="display:block;background:#25D366;color:#06281a;padding:12px;border-radius:12px;font-weight:800;text-decoration:none">📲 Hubungi Admin via WhatsApp</a><button onclick="tutupPopupWA()" style="background:#111;color:#fff;margin-top:10px">Tutup</button></div></div>
+<script>function switchView(nama){
+try{
+var peta = {landing:'landing.html', bingo75:'bingo75.html', multi:'multi.html', admin:'admin.html'};
+if(peta[nama]) location.href = peta[nama];
+}catch(e){}
+}
+const DB = "https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app";
+let deviceId = (function(){ try{ if(parent && typeof parent.getDeviceId==='function') return parent.getDeviceId(); }catch(e){} return localStorage.getItem('xms_device_id'); })();
+async function api(method,path,body){if(parent===window||typeof parent.xmsApi!=='function')throw new Error('Buka aplikasi dari index.html.');return parent.xmsApi(method,path,body);}
+async function hashPin(pin){
+let plain = String(pin || '').trim();
+if(plain.startsWith('sha256:')) return plain;
+try{
+if(window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined'){
+let buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('XMS_BINGO_V6:' + plain));
+let arr = Array.from(new Uint8Array(buf));
+return 'sha256:' + arr.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+}catch(e){}
+return 'sha256:' + _sha256Fallback('XMS_BINGO_V6:' + plain);
+}
+function _sha256Fallback(ascii){
+function rightRotate(v, amount){ return (v >>> amount) | (v << (32 - amount)); }
+var mathPow = Math.pow, maxWord = mathPow(2, 32), i, j, result = '';
+var words = [], asciiBitLength = ascii.length * 8;
+var hash = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+var k = [
+0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+];
+ascii += '\x80';
+while (ascii.length % 64 - 56) ascii += '\x00';
+for (i = 0; i < ascii.length; i++) {
+j = ascii.charCodeAt(i);
+words[i >> 2] |= j << ((3 - i) % 4) * 8;
+}
+words[words.length] = ((asciiBitLength / maxWord) | 0);
+words[words.length] = (asciiBitLength);
+for (j = 0; j < words.length;) {
+var w = words.slice(j, j += 16), oldHash = hash.slice(0);
+for (i = 0; i < 64; i++) {
+var w15 = w[i - 15], w2 = w[i - 2];
+var a = hash[0], e = hash[4];
+var temp1 = hash[7]
++ (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
++ ((e & hash[5]) ^ ((~e) & hash[6]))
++ k[i]
++ (w[i] = (i < 16) ? w[i] : (
+w[i - 16]
++ (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
++ w[i - 7]
++ (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+) | 0);
+var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
++ ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+hash = [(temp1 + temp2) | 0].concat(hash);
+hash[4] = (hash[4] + temp1) | 0;
+hash.pop();
+}
+for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+}
+for (i = 0; i < 8; i++) {
+for (j = 3; j + 1; j--) {
+var b = (hash[i] >> (j * 8)) & 255;
+result += ((b < 16) ? 0 : '') + b.toString(16);
+}
+}
+return result;
+}
+async function verifikasiPin(inputPin, storedPin){
+let rawIn = String(inputPin || '').trim();
+let rawSt = String(storedPin || '').trim();
+if(!rawIn || !rawSt) return {ok: false, needsUpgrade: false};
+if(rawSt.startsWith('sha256:')){
+let h = await hashPin(rawIn);
+return {ok: (h === rawSt), needsUpgrade: false};
+}
+return {ok: (rawIn === rawSt), needsUpgrade: (rawIn === rawSt)};
+}
+function serverNow(){ try{ if(parent && typeof parent.xmsServerNow==='function') return parent.xmsServerNow(); }catch(e){} return Date.now()+serverOffset; }
+function popupInfo(pesan, cb){ let el=document.getElementById('teksPopupInfo'); if(el) el.textContent=pesan; let p=document.getElementById('popupInfo'); if(p) p.style.display='flex'; _popupInfoCallback=(typeof cb==='function')?cb:null; }
+function tutupPopupInfo(){ let p=document.getElementById('popupInfo'); if(p) p.style.display='none'; let cb=_popupInfoCallback; _popupInfoCallback=null; if(cb){ try{ cb(); }catch(e){} } }
+function tanya(pesan){ return new Promise((resolve)=>{ _tanyaResolve=resolve; let el=document.getElementById('teksPopupTanya'); if(el) el.textContent=pesan; let p=document.getElementById('popupTanya'); if(p) p.style.display='flex'; }); }
+function jawabTanya(ya){ let p=document.getElementById('popupTanya'); if(p) p.style.display='none'; let r=_tanyaResolve; _tanyaResolve=null; if(r) r(!!ya); }
+function xmsTerimaStatusOnline(online){ try{ var e=document.getElementById("badgeOnlineMengambang"); if(e) e.textContent=online?"( 🟢 )":"( 🔴 )"; }catch(err){} }
+function tampilkanPopupWA(pesan){ let el=document.getElementById('teksPopupWA'); if(el) el.textContent=pesan; let p=document.getElementById('popupWA'); if(p) p.style.display='flex'; }
+function tutupPopupWA(){ let p=document.getElementById('popupWA'); if(p) p.style.display='none'; }
+function tampilkanAdmin(){ tampilkanResetPin(); muatStatusDaftar(); try{ muatInfoBeranda(); muatBlokir(); }catch(e){} refreshAdmin(); if(window._adminTimer) clearInterval(window._adminTimer); window._adminTimer=setInterval(function(){if(!document.hidden)refreshAdmin();}, 10000); }
+async function refreshAdmin(){
+try{
+let users = await api('GET','/config/users.json') || {};
+let hosts = await api('GET','/config/hosts.json') || {};
+let locks = await api('GET','/config/hostAktif.json') || {};
+let userLocks = await api('GET','/config/userAktif.json') || {};
+let allAccounts = {};
+for(let k in hosts){
+allAccounts[k] = {
+username: k,
+pin: String(hosts[k].pin || ''),
+role: 'host',
+nonaktif: !!hosts[k].nonaktif
+};
+}
+for(let k in users){
+if(k === 'admin') continue;
+allAccounts[k] = {
+username: k,
+pin: String(users[k].pin || (allAccounts[k] && allAccounts[k].pin) || ''),
+role: users[k].role || (allAccounts[k] ? 'host' : 'player'),
+nonaktif: !!(users[k].nonaktif || (allAccounts[k] && allAccounts[k].nonaktif))
+};
+}
+let info=document.getElementById('infoAdmin'); if(info) info.textContent='Terakhir dicek: '+new Date().toLocaleTimeString('id-ID');
+let dk=document.getElementById('daftarAdmin'); if(!dk) return;
+let names=Object.keys(allAccounts);
+var cari=(window._cariHost||'').toLowerCase().trim();
+var filt=window._filterHost||'all';
+var urut=window._urutHost||'nama';
+var _st={};
+names.forEach(function(_u){
+var _acc = allAccounts[_u];
+var _l = locks[_u];
+var _ul = userLocks[_u];
+var _kRoom = _l && _l.roomId;
+var _onRoom = _kRoom && serverNow()-(_l.waktu||0)<30000;
+var _onApp = _ul && serverNow()-(_ul.waktu||0)<60000;
+var _ny = _kRoom && !_onRoom;
+_st[_u]={
+role: _acc.role,
+kunciRoom: !!_kRoom,
+kunciDevice: !!(_ul && _onApp),
+online: !!(_onRoom || _onApp),
+nyangkut: !!_ny,
+nonaktif: !!_acc.nonaktif
+};
+});
+if(cari) names=names.filter(function(n){ return n.toLowerCase().indexOf(cari)>=0; });
+if(filt==='host') names=names.filter(function(n){ return _st[n].role==='host'; });
+if(filt==='player') names=names.filter(function(n){ return _st[n].role==='player'; });
+if(filt==='online') names=names.filter(function(n){ return _st[n].online; });
+if(filt==='nyangkut') names=names.filter(function(n){ return _st[n].nyangkut; });
+if(filt==='nonaktif') names=names.filter(function(n){ return _st[n].nonaktif; });
+if(urut==='online') names.sort(function(a,b){ return (_st[b].online - _st[a].online) || a.localeCompare(b); });
+else if(urut==='role') names.sort(function(a,b){ return ((_st[b].role==='host') - (_st[a].role==='host')) || a.localeCompare(b); });
+else names.sort(function(a,b){ return a.localeCompare(b); });
+var _tot=Object.keys(allAccounts).length;
+var _totHost=Object.keys(_st).filter(k=>_st[k].role==='host').length;
+var _totPlayer=Object.keys(_st).filter(k=>_st[k].role==='player').length;
+var _on2=Object.keys(_st).filter(k=>_st[k].online).length;
+var _room=Object.keys(_st).filter(k=>_st[k].kunciRoom).length;
+var _statEl=document.getElementById('statAdmin');
+if(_statEl) _statEl.innerHTML='Total Akun: <b>'+_tot+'</b> (🎙️ Host: <b>'+_totHost+'</b> • 👤 Pemain: <b>'+_totPlayer+'</b>) • ( 🟢 ): <b>'+_on2+'</b> • Room Jalan: <b>'+_room+'</b>';
+try{ var _now=serverNow(), _h=0,_m=0; Object.keys(allAccounts).forEach(function(k){ var c=(users[k]&&users[k].createdAt)||(hosts[k]&&hosts[k].createdAt)||0; if(c&&_now-c<86400000)_h++; if(c&&_now-c<7*86400000)_m++; }); if(_statEl) _statEl.innerHTML+='<br>🆕 Akun baru: <b>'+_h+'</b> hari ini • <b>'+_m+'</b> dalam 7 hari'; }catch(e){}
+tampilkanLogAdmin();
+if(!names.length){ dk.innerHTML='<div class="small">Tidak ada akun yang cocok dengan filter.</div>'; return; }
+let html='';
+for(let idx=0; idx<names.length; idx++){
+let u=names[idx];
+let acc=allAccounts[u];
+let st=_st[u];
+let lock=locks[u];
+let adaKunci = st.kunciRoom;
+let online = st.online;
+let nyangkut = st.nyangkut;
+let jml=''; let roomTxt='-';
+if(adaKunci){ roomTxt=lock.roomId; try{ let r=await api('GET','/rooms/'+lock.roomId+'.json'); jml = r && r.pemain ? Object.keys(r.pemain).length : 0; }catch(e){} }
+let umurKunci = adaKunci ? Math.max(0, Math.round((serverNow()-(lock.waktu||0))/1000)) : 0;
+let roleBadge = acc.role==='host'
+? '<span style="background:#7c2d12;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;margin-left:6px">🎙️ HOST</span>'
+: '<span style="background:#2563eb;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;margin-left:6px">👤 PEMAIN</span>';
+html += '<div style="border:2px solid #111;border-radius:12px;padding:12px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="display:flex;align-items:center;flex-wrap:wrap"><b style="font-size:17px">'+u+'</b>'+roleBadge+'</div><span style="font-size:12px;font-weight:800;color:'+(online?'#15803d':(nyangkut?'#b45309':'#888'))+'">'+(online?'( 🟢 )':(nyangkut?'( 🟡 )':'( ⚪ )'))+'</span><button onclick="toggleHostAdmin('+idx+',this)" style="background:#111;color:#fff;padding:6px 10px;font-size:12px;width:auto;margin:0">▲</button></div>'
++ '<div id="isiHost-'+idx+'" style="margin-top:6px">'
++ '<div class="small">Status: '+(acc.nonaktif?'<b style="color:var(--danger-text)">⛔ Nonaktif</b>':'Aktif')+(adaKunci?' • Room: <b>'+roomTxt+'</b> • Pemain: '+jml+(nyangkut?' ('+umurKunci+'d lalu)':''):'')+'</div>'
++ '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'
++ (acc.role==='player'
+? '<button onclick="ubahRoleUserOlehAdmin(\''+u+'\',\'host\')" style="background:#7c2d12;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⬆️ Jadikan Host</button>'
+: '<button onclick="ubahRoleUserOlehAdmin(\''+u+'\',\'player\')" style="background:#2563eb;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⬇️ Jadikan Pemain</button>')
++ '<button onclick="toggleEditAdmin('+idx+',this)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">✏️ Ubah Username ▼</button>'
++ '</div>'
++ '<div id="editAdmin-'+idx+'" style="display:none;margin-top:8px;padding:10px;background:#f8fafc;border-radius:10px;color:#111">'
++ '<label class="small">Username baru</label><input id="userAdmin-'+idx+'" type="text" value="'+u+'" style="width:100%;padding:10px;font-size:15px">'
++ '<label class="small">PIN lama (kosongkan jika reset Admin)</label><input id="pinLamaAdmin-'+idx+'" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,\'\')" placeholder="Kosongkan untuk reset" style="width:100%;padding:10px;font-size:15px">'
++ '<label class="small">PIN baru (kosongkan jika tidak ganti PIN)</label><input id="pinAdmin-'+idx+'" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,\'\')" value="" placeholder="'+(String(acc.pin||'').startsWith('sha256:')?'🔒 Terenkripsi (isi angka baru untuk ubah)':'Minimal 4 angka')+'" style="width:100%;padding:10px;font-size:15px;margin-top:6px">'
++ '<button onclick="simpanHostOlehAdmin(\''+u+'\','+idx+')" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto">💾 Simpan Perubahan</button>'
++ '</div>'
++ '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'
++ (adaKunci?'<button onclick="ambilAlihHost(\''+u+'\',\''+lock.roomId+'\')" style="background:#7c3aed;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">👑 Ambil Alih Room</button><button onclick="lepasPaksaHost(\''+u+'\',\''+lock.roomId+'\')" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⛔ Lepas Paksa Room</button>':'')
++ (st.kunciDevice || st.kunciRoom ? '<button onclick="lepasKunciUser(\''+u+'\')" style="background:#0369a1;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🔓 Lepas Kunci HP</button>' : '')
++ '<button onclick="toggleNonaktifHost(\''+u+'\')" style="background:#b45309;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">'+(acc.nonaktif?'✅ Aktifkan Lagi':'⛔ Nonaktifkan')+'</button>'
++ '<button onclick="hapusHostOlehAdmin(\''+u+'\',\''+(adaKunci?lock.roomId:'')+'\')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🗑️ Hapus Akun</button>'
++ '</div></div></div>';
+}
+let aktif=document.activeElement;
+if(aktif && aktif.tagName==='INPUT' && dk.contains(aktif)){ return; }
+let simpanNilai={}; try{ dk.querySelectorAll('input').forEach(function(el){ simpanNilai[el.id]=el.value; }); }catch(e2){}
+if(html !== window._lastAdminHtml){ dk.innerHTML=html; window._lastAdminHtml=html; }
+try{ Object.keys(simpanNilai).forEach(function(id){ let el=document.getElementById(id); if(el && el.value!==simpanNilai[id]) el.value=simpanNilai[id]; }); }catch(e2){}
+tampilkanResetPin();
+}catch(e){ let dk=document.getElementById('daftarAdmin'); if(dk) dk.innerHTML='<div class="small">Gagal memuat: '+e.message+'</div>'; }
+}
+async function tampilkanResetPin(){
+return;
+let dk = document.getElementById('daftarResetPin'); if(!dk) return;
+let req = {};
+try{ req = await api('GET','/config/mintaResetPin.json') || {}; }catch(e){}
+let names = Object.keys(req);
+if(!names.length){ dk.innerHTML = 'Tidak ada permintaan reset PIN.'; return; }
+let html = '';
+for(let u of names){
+let w = req[u] && req[u].waktu ? new Date(req[u].waktu).toLocaleString('id-ID') : '-';
+html += '<div style="border:2px solid #111;border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">'
++ '<div><b>' + u + '</b><br><span style="opacity:.7">Minta reset: ' + w + '</span></div>'
++ '<div style="display:flex;gap:6px"><button onclick="resetPinOlehAdmin(\'' + u + '\')" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🔑 Reset jadi 1234</button>'
++ '<button onclick="tolakResetPin(\'' + u + '\')" style="background:#57534e;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">✕ Tolak</button></div></div>';
+}
+dk.innerHTML = html;
+}
+async function resetPinOlehAdmin(u){
+if(!await tanya('Reset PIN akun "' + u + '" jadi 1234?')) return;
+try{
+let hashed = await hashPin('1234');
+let ud = await api('GET','/config/users/' + encodeURIComponent(u) + '.json');
+if(ud){ await api('PUT','/config/users/' + encodeURIComponent(u) + '.json', Object.assign({}, ud, {pin: hashed})); }
+else { await api('PUT','/config/users/' + encodeURIComponent(u) + '.json', {username: u, pin: hashed, role: 'player', createdAt: serverNow()}); }
+try{ await api('DELETE','/config/mintaResetPin/' + encodeURIComponent(u) + '.json'); }catch(e){}
+try{ await api('DELETE','/config/userAktif/' + encodeURIComponent(u) + '.json'); }catch(e){}
+try{ await api('DELETE','/config/kunciLogin/' + encodeURIComponent(u) + '.json'); }catch(e){}
+catatLogAdmin('Reset PIN (lupa PIN): "' + u + '" -> 1234');
+popupInfo('PIN "' + u + '" sudah direset jadi 1234. Kasih tahu dia lewat WA, suruh login pakai 1234 lalu Ganti PIN sendiri.');
+tampilkanResetPin(); refreshAdmin();
+}catch(e){ popupInfo('Gagal reset PIN: ' + e.message); }
+}
+async function tolakResetPin(u){
+try{ await api('DELETE','/config/mintaResetPin/' + encodeURIComponent(u) + '.json'); }catch(e){}
+tampilkanResetPin();
+}
+async function simpanPinAdmin(){
+let pLama=(document.getElementById('pinAdminLama').value||'').trim();
+let p=(document.getElementById('pinAdminBaru').value||'').trim();
+if(!/^\d{4,}$/.test(p)){ popupInfo('PIN Admin hanya angka, minimal 4 angka.'); return; }
+try{
+let sh = await api('GET','/config/admin.json');
+let cekAdm = await verifikasiPin(pLama, sh && sh.pin);
+if(!sh || !cekAdm.ok){ popupInfo('PIN Admin lama salah. Cek lagi.'); return; }
+await api('PUT','/config/admin.json', {pin: await hashPin(p)});
+document.getElementById('pinAdminLama').value=''; document.getElementById('pinAdminBaru').value='';
+popupInfo('PIN Admin tersimpan & terenkripsi.');
+}catch(e){ popupInfo('Gagal simpan PIN Admin: '+e.message); }
+}
+async function muatStatusDaftar(){ try{ var t=await api('GET','/config/pengaturan/daftarTutup.json'); window._daftarTutup=(t===true); var el=document.getElementById('infoDaftar'); if(el) el.innerHTML='Pendaftaran akun baru: <b>'+(window._daftarTutup?'🔴 DITUTUP':'🟢 DIBUKA')+'</b>'; var b=document.getElementById('btnDaftar'); if(b) b.textContent=window._daftarTutup?'🟢 Buka Pendaftaran':'🔴 Tutup Pendaftaran'; }catch(e){ var el2=document.getElementById('infoDaftar'); if(el2) el2.textContent='Gagal cek status pendaftaran.'; } }
+async function toggleDaftar(){ var tutup=!window._daftarTutup; if(!await tanya(tutup?'TUTUP pendaftaran akun baru?\n\nAkun lama tetap bisa login.':'BUKA pendaftaran akun baru?')) return; try{ if(tutup){ await api('PUT','/config/pengaturan/daftarTutup.json',true); } else { await api('DELETE','/config/pengaturan/daftarTutup.json'); } try{ catatLogAdmin(tutup?'Tutup pendaftaran':'Buka pendaftaran'); }catch(e){} }catch(e){ popupInfo('Gagal ubah: '+e.message); return; } muatStatusDaftar(); }
+function _umurTeks(ms){ var m=Math.round(ms/60000); if(m<60) return m+' menit'; var j=Math.round(m/60); return j<48?j+' jam':Math.round(j/24)+' hari'; }
+async function cekRoomMacet(){ var el=document.getElementById('hasilRoom'); if(el) el.textContent='Memeriksa room...'; try{ var rooms=await api('GET','/rooms.json')||{}; var locks=await api('GET','/config/hostAktif.json')||{}; var hostDari={}; for(var u in locks){ if(locks[u]&&locks[u].roomId) hostDari[locks[u].roomId]=u; } var now=serverNow(); var jalan=0,macet=[],totalPemain=0; for(var id in rooms){ var r=rooms[id]||{}; var np=r.pemain?Object.keys(r.pemain).length:0; var terakhir=r.hostLastSeen||r.createdAt||0; var umur=terakhir?now-terakhir:Infinity; var tutup=(r.status==='ditutup'||r.hostKeluar===true); if(tutup||umur>(window._batas?window._batas.macetMenit:10)*60000){ macet.push({id:id,np:np,umur:umur,tutup:tutup,host:hostDari[id]||'-'}); } else { jalan++; totalPemain+=np; } } window._roomMacet=macet.map(function(x){return x.id;}); var h='Room total: <b>'+Object.keys(rooms).length+'</b> • Jalan: <b>'+jalan+'</b> (pemain: '+totalPemain+') • Macet/ditutup: <b>'+macet.length+'</b>'; if(macet.length){ h+='<div style="margin-top:6px">'+macet.slice(0,30).map(function(x){ return '<div>#'+String(x.id).replace(/[<>&"]/g,'')+' • host: '+String(x.host).replace(/[<>&"]/g,'')+' • '+x.np+' pemain • '+(x.tutup?'ditutup':'sepi '+_umurTeks(x.umur))+'</div>'; }).join('')+(macet.length>30?'<div>...dan '+(macet.length-30)+' lainnya</div>':'')+'</div><button onclick="hapusRoomMacet()" style="background:#b91c1c;color:#fff;padding:10px 12px;font-size:14px;width:100%;margin-top:8px">🗑️ Hapus '+macet.length+' Room Macet</button>'; } else { h+='<div style="margin-top:6px">✅ Tidak ada room macet.</div>'; } if(el) el.innerHTML=h; }catch(e){ if(el) el.textContent='Gagal cek room: '+e.message; } }
+async function hapusRoomMacet(){ var ids=(window._roomMacet||[]).slice(); if(!ids.length) return; if(!await tanya('HAPUS '+ids.length+' room macet?\n\nHanya room yang ditutup atau ditinggal host lebih dari 10 menit.')) return; var ok=0; for(var i=0;i<ids.length;i++){ try{ var r=await api('GET','/rooms/'+encodeURIComponent(ids[i])+'.json'); if(!r) continue; var terakhir=r.hostLastSeen||r.createdAt||0; var masihMacet=(r.status==='ditutup'||r.hostKeluar===true||(terakhir&&serverNow()-terakhir>10*60000)); if(!masihMacet) continue; await api('DELETE','/rooms/'+encodeURIComponent(ids[i])+'.json'); ok++; }catch(e){} } try{ catatLogAdmin('Hapus '+ok+' room macet'); }catch(e){} popupInfo(ok+' room macet dihapus.'); cekRoomMacet(); }
+async function kirimBroadcast(){ var pesan=(document.getElementById('pesanBroadcast').value||'').trim(); if(!pesan){ popupInfo('Isi pesan broadcast dulu.'); return; } if(!await tanya('Kirim broadcast ke SEMUA room yang lagi jalan?\n\n"'+pesan+'"')) return; try{ var locks = await api('GET','/config/hostAktif.json') || {}; var n=0; var payloadPengumuman = {teks: pesan, waktu: serverNow()}; for(var u in locks){ var r = locks[u] && locks[u].roomId; if(r){ try{ await api('PATCH','/rooms/'+r+'.json',{pengumuman:payloadPengumuman}); n++; }catch(e){} } } try{ await api('PUT','/config/broadcast.json',{pesan:pesan, waktu:serverNow()}); }catch(e){} var info=document.getElementById('infoBroadcast'); if(info) info.textContent='Broadcast terkirim ke '+n+' room: "'+pesan+'"'; document.getElementById('pesanBroadcast').value=''; catatLogAdmin('Broadcast ke '+n+' room: "'+pesan+'"'); popupInfo('Broadcast terkirim ke '+n+' room.'); }catch(e){ popupInfo('Gagal broadcast: '+e.message); } }
+async function tampilkanLogAdmin(){ try{ var el0=document.getElementById('logAdmin'); if(!el0) return; var sv=await api('GET','/log.json?orderBy=%22$key%22&limitToLast=50'); if(sv && typeof sv==='object' && Object.keys(sv).length){ var ks=Object.keys(sv).sort().reverse(); el0.innerHTML=ks.map(function(k){ var x=sv[k]||{}; return '<div style="border-bottom:1px solid #eee;padding:4px 0">'+new Date(x.t||0).toLocaleString('id-ID')+' - '+String(x.teks||'').replace(/[<>&]/g,'')+'</div>'; }).join(''); return; } }catch(e){} try{ var el=document.getElementById('logAdmin'); if(!el) return; var arr=[]; try{ arr=JSON.parse(localStorage.getItem('xms_log_admin')||'[]'); }catch(e){} if(!arr.length){ el.innerHTML='Belum ada log.'; return; } el.innerHTML = arr.map(function(x){ return '<div style="border-bottom:1px solid #eee;padding:4px 0">'+x+'</div>'; }).join(''); }catch(e){} }
+function catatLogAdmin(teks){ try{ api('POST','/log.json',{t:serverNow(),teks:teks}).then(function(){ tampilkanLogAdmin(); }).catch(function(){}); }catch(e){} try{ var arr = []; try{ arr = JSON.parse(localStorage.getItem('xms_log_admin')||'[]'); }catch(e){ arr=[]; } arr.unshift(new Date().toLocaleString('id-ID')+' - '+teks); arr = arr.slice(0,50); localStorage.setItem('xms_log_admin', JSON.stringify(arr)); tampilkanLogAdmin(); try{ tampilkanResetPin(); }catch(e){} }catch(e){} }
+function hapusLogAdmin(){ try{ localStorage.removeItem('xms_log_admin'); tampilkanLogAdmin(); popupInfo('Log dihapus.'); }catch(e){} }
+function setFilterAdmin(f, btn){ window._filterHost = f; try{ var p = btn && btn.parentElement; if(p){ p.querySelectorAll('button').forEach(function(b){ b.style.outline=''; }); if(btn) btn.style.outline='3px solid #facc15'; } }catch(e){} refreshAdmin(); }
+async function toggleHostAdmin(idx, btn){ try{ var el=document.getElementById('isiHost-'+idx); if(!el) return; var sembunyi = el.style.display==='none'; el.style.display = sembunyi ? 'block' : 'none'; if(btn) btn.textContent = sembunyi ? '▲ Minimize' : '▼ Lihat'; }catch(e){} }
+async function ubahRoleUserOlehAdmin(u, roleBaru){
+var labelRole = (roleBaru === 'host') ? 'HOST' : 'PEMAIN';
+if(!await tanya('Ubah role akun "'+u+'" menjadi '+labelRole+'?')) return;
+try{
+var ud = await api('GET','/config/users/'+encodeURIComponent(u)+'.json');
+var hd = await api('GET','/config/hosts/'+encodeURIComponent(u)+'.json');
+var pin = (ud && ud.pin) || (hd && hd.pin) || null;
+var nonaktif = !!((ud && ud.nonaktif) || (hd && hd.nonaktif));
+var userObj = {...ud, username: u, pin: pin, role: roleBaru, createdAt: (ud && ud.createdAt) || serverNow()};
+if(nonaktif) userObj.nonaktif = true;
+await api('PUT','/config/users/'+encodeURIComponent(u)+'.json', userObj);
+if(roleBaru === 'host'){
+var hostObj = {...hd, username: u, email: (ud && ud.email) || null, authUid: (ud && ud.authUid) || null, pin: pin};
+if(nonaktif) hostObj.nonaktif = true;
+await api('PUT','/config/hosts/'+encodeURIComponent(u)+'.json', hostObj);
+} else {
+await api('DELETE','/config/hosts/'+encodeURIComponent(u)+'.json');
+try{ await api('DELETE','/statistik/'+encodeURIComponent(u)+'.json'); await api('DELETE','/config/blokir/'+encodeURIComponent(u)+'.json'); }catch(e){}
+try{ await api('DELETE','/config/hostAktif/'+encodeURIComponent(u)+'.json'); }catch(e){}
+}
+catatLogAdmin('Ubah role "'+u+'" -> '+labelRole);
+popupInfo('Role "'+u+'" berhasil diubah menjadi '+labelRole+'.');
+refreshAdmin();
+}catch(e){ popupInfo('Gagal ubah role: '+e.message); }
+}
+async function simpanHostOlehAdmin(uLama, idx){
+let uBaru=(document.getElementById('userAdmin-'+idx).value||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+let pLama=(document.getElementById('pinLamaAdmin-'+idx).value||'').trim();
+let pBaru=(document.getElementById('pinAdmin-'+idx).value||'').trim();
+if(!uBaru || uBaru.length<3){ popupInfo('Username minimal 3 huruf/angka, tanpa spasi.'); return; }
+if(uBaru==='admin'){ popupInfo('Username "admin" dipakai untuk Admin.'); return; }
+if(pBaru && !/^\d{4,}$/.test(pBaru)){ popupInfo('PIN hanya angka, minimal 4 angka.'); return; }
+try{
+let users = await api('GET','/config/users.json') || {};
+let hosts = await api('GET','/config/hosts.json') || {};
+let curAcc = users[uLama] || (hosts[uLama] ? {username:uLama, pin:hosts[uLama].pin, role:'host', nonaktif:hosts[uLama].nonaktif} : null);
+if(pLama){
+let cekLama = await verifikasiPin(pLama, curAcc && curAcc.pin);
+if(!curAcc || !cekLama.ok){ popupInfo('PIN lama salah. Kosongkan kalau mau reset.'); return; }
+}
+if(uBaru!==uLama && (users[uBaru] || hosts[uBaru])){ popupInfo('Username "'+uBaru+'" sudah dipakai akun lain.'); return; }
+let pinSimpan = pBaru ? (await hashPin(pBaru)) : ((curAcc && curAcc.pin) ? String(curAcc.pin) : null);
+let roleSimpan = (curAcc && curAcc.role) || 'player';
+let newUserObj = {...curAcc, username: uBaru, pin: pinSimpan, role: roleSimpan, createdAt: (curAcc && curAcc.createdAt) || serverNow()};
+if(curAcc && curAcc.nonaktif) newUserObj.nonaktif = true;
+await api('PUT','/config/users/'+encodeURIComponent(uBaru)+'.json', newUserObj);
+if(uBaru!==uLama) await api('DELETE','/config/users/'+encodeURIComponent(uLama)+'.json');
+if(uBaru!==uLama && newUserObj.email) await api('PUT','/config/emailIndex/'+String(newUserObj.email).trim().toLowerCase().split('@').join('_at_').split('.').join(',').replace(/[^a-z0-9_,-]/g,'_')+'.json', {username:uBaru, uid:newUserObj.authUid||null});
+if(roleSimpan === 'host'){
+let hObj = {...hosts[uLama], username: uBaru, email: newUserObj.email || null, authUid: newUserObj.authUid || null, pin: pinSimpan}; if(newUserObj.nonaktif) hObj.nonaktif = true;
+await api('PUT','/config/hosts/'+encodeURIComponent(uBaru)+'.json', hObj);
+if(uBaru!==uLama) await api('DELETE','/config/hosts/'+encodeURIComponent(uLama)+'.json');
+}
+if(uBaru!==uLama){
+try{ let locks=await api('GET','/config/hostAktif.json')||{}; if(locks[uLama]){ await api('PUT','/config/hostAktif/'+encodeURIComponent(uBaru)+'.json', {roomId:locks[uLama].roomId, waktu:serverNow(), username:uBaru, deviceId:locks[uLama].deviceId}); await api('DELETE','/config/hostAktif/'+encodeURIComponent(uLama)+'.json'); } }catch(e){}
+try{ await api('DELETE','/config/userAktif/'+encodeURIComponent(uLama)+'.json'); }catch(e){}
+}
+catatLogAdmin('Update akun: '+uLama+' -> '+uBaru);
+popupInfo('Akun tersimpan: '+uBaru); refreshAdmin();
+}catch(e){ popupInfo('Gagal simpan akun: '+e.message); }
+}
+async function hapusHostOlehAdmin(u, roomIdTarget){
+if(!await tanya('HAPUS Akun "'+u+'"?\n\nUsername + PIN-nya hilang permanen dan tidak bisa login lagi.'+(roomIdTarget?'\nRoom-nya juga ikut ditutup.':''))) return;
+try{
+await api('DELETE','/config/users/'+encodeURIComponent(u)+'.json');
+await api('DELETE','/config/hosts/'+encodeURIComponent(u)+'.json');
+try{ catatLogAdmin('Hapus Akun: "'+u+'"'); }catch(e){}
+}catch(e){ popupInfo('Gagal hapus akun: '+e.message); return; }
+let targetRoom = roomIdTarget;
+if(!targetRoom){ try{ let lockDel = await api('GET','/config/hostAktif/'+encodeURIComponent(u)+'.json'); if(lockDel && lockDel.roomId) targetRoom = lockDel.roomId; }catch(e){} }
+if(targetRoom){
+let sesiLamaHapus=null;
+try{ let rHapus = await api('GET','/rooms/'+targetRoom+'.json'); if(rHapus) sesiLamaHapus = rHapus.sesi || null; }catch(e){}
+try{ await api('PATCH','/rooms/'+targetRoom+'.json',{hostKeluar:true, diambilAlih:true, status:'ditutup'}); }catch(e){}
+setTimeout(async()=>{ try{
+let cekHapus = await api('GET','/rooms/'+targetRoom+'.json');
+if(!cekHapus) return;
+if(((cekHapus && cekHapus.sesi) || null) !== sesiLamaHapus) return;
+await api('DELETE','/rooms/'+targetRoom+'.json');
+}catch(e){} }, 2500);
+}
+try{ await api('DELETE','/config/hostAktif/'+encodeURIComponent(u)+'.json'); }catch(e){}
+try{ await api('DELETE','/config/userAktif/'+encodeURIComponent(u)+'.json'); }catch(e){}
+popupInfo('Akun "'+u+'" sudah dihapus.'); refreshAdmin();
+}
+async function lepasKunciUser(u){
+if(!await tanya('Lepas kunci perangkat akun "'+u+'"? Akun ini akan bisa login lagi dari HP lain.')) return;
+try{
+await api('DELETE','/config/userAktif/'+encodeURIComponent(u)+'.json');
+await api('DELETE','/config/hostAktif/'+encodeURIComponent(u)+'.json');
+catatLogAdmin('Lepas kunci perangkat: "'+u+'"');
+popupInfo('Kunci perangkat "'+u+'" sudah dilepas.');
+refreshAdmin();
+}catch(e){ popupInfo('Gagal lepas kunci: '+e.message); }
+}
+async function toggleNonaktifHost(u){
+try{
+var users = await api('GET','/config/users.json') || {};
+var hosts = await api('GET','/config/hosts.json') || {};
+var curNon = (users[u] && users[u].nonaktif) || (hosts[u] && hosts[u].nonaktif);
+var baru = !curNon;
+if(users[u]){ users[u].nonaktif = baru; if(!baru) delete users[u].nonaktif; await api('PUT','/config/users/'+encodeURIComponent(u)+'.json', users[u]); }
+if(hosts[u]){ hosts[u].nonaktif = baru; if(!baru) delete hosts[u].nonaktif; await api('PUT','/config/hosts/'+encodeURIComponent(u)+'.json', hosts[u]); }
+if(baru){ try{ await api('DELETE','/config/userAktif/'+encodeURIComponent(u)+'.json'); }catch(e){} }
+catatLogAdmin((baru?'NONAKTIFKAN':'AKTIFKAN LAGI')+' Akun "'+u+'"');
+popupInfo(baru ? 'Akun "'+u+'" dinonaktifkan. Dia tidak bisa login sampai diaktifkan lagi.' : 'Akun "'+u+'" diaktifkan lagi.');
+refreshAdmin();
+}catch(e){ popupInfo('Gagal: '+e.message); }
+}
+function toggleEditAdmin(idx, btn){ let w=document.getElementById('editAdmin-'+idx); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(btn) btn.textContent=(buka?'✏️ Ubah Username ▲':'✏️ Ubah Username ▼'); }
+function toggleAdminPin(){ let w=document.getElementById('isiAdminPin'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; let b=document.getElementById('btnAdminPin'); if(b) b.textContent=buka?'▲ Minimize':'▼ Tampilkan'; }
+async function lepasPaksaHost(u, roomIdTarget){
+if(!await tanya('LEPAS PAKSA Host "'+u+'"?\n\nHost + SEMUA pemain di room itu balik ke menu awal.')) return;
+let sesiLamaPaksa=null;
+try{ let rPaksa = await api('GET','/rooms/'+roomIdTarget+'.json'); if(rPaksa) sesiLamaPaksa = rPaksa.sesi || null; }catch(e){}
+try{ await api('PATCH','/rooms/'+roomIdTarget+'.json',{hostKeluar:true, diambilAlih:true, status:'ditutup'}); }catch(e){}
+try{ await api('DELETE','/config/hostAktif/'+encodeURIComponent(u)+'.json'); }catch(e){}
+setTimeout(async()=>{ try{
+let cekPaksa = await api('GET','/rooms/'+roomIdTarget+'.json');
+if(!cekPaksa) return;
+if(((cekPaksa && cekPaksa.sesi) || null) !== sesiLamaPaksa) return;
+await api('DELETE','/rooms/'+roomIdTarget+'.json');
+}catch(e){} }, 2500);
+popupInfo('Host "'+u+'" sudah dilepas paksa. Kuncinya sudah dihapus, dia bisa login lagi.'); refreshAdmin();
+}
+function minimizeSemuaHost(tutup){ try{ document.querySelectorAll('[id^="isiHost-"]').forEach(function(el){ el.style.display = tutup ? 'none' : 'block'; }); document.querySelectorAll('#daftarAdmin button').forEach(function(b){ if(b.textContent.indexOf('Minimize')>=0 || b.textContent.indexOf('Lihat')>=0){ b.textContent = tutup ? '▼ Lihat' : '▲ Minimize'; } }); }catch(e){} }
+function syncAuthAdmin(){
+let auth = null;
+try{ if(parent && typeof parent.getAuthUser === 'function') auth = parent.getAuthUser(); }catch(e){}
+if(!auth){ try{ let raw = localStorage.getItem('xms_auth'); if(raw) auth = JSON.parse(raw); }catch(e){} }
+if(!auth || auth.role !== 'admin' || !window._xmsAdminVerified){
+let dk = document.getElementById('isiAdminDitolak'); if(dk) dk.style.display = 'block';
+let kp = document.getElementById('kontenAdmin'); if(kp) kp.style.display = 'none';
+return null;
+}
+let dk2 = document.getElementById('isiAdminDitolak'); if(dk2) dk2.style.display = 'none';
+let kp2 = document.getElementById('kontenAdmin'); if(kp2) kp2.style.display = 'block';
+let nm = document.getElementById('namaAdminLogin'); if(nm) nm.textContent = auth.username;
+return auth;
+}
+window.masukModeAdmin = async function(){
+window._xmsAdminVerified=await parent.xmsAdminTerverifikasi();let auth = syncAuthAdmin();
+if(!auth){ popupInfo('Akses ditolak. Bukan akun Admin.'); return; }
+tampilkanAdmin();
+};
+window.syncAuthAdmin = syncAuthAdmin;
+function keluarAdmin(){
+try{ if(window._adminTimer) clearInterval(window._adminTimer); }catch(e){}
+try{ parent.switchView('landing'); }catch(e){}
+}
+async function ambilAlihHost(u, roomIdTarget){
+try{ parent.switchView('bingo75'); }catch(e){}
+try{ parent.jalankanDiFrame('frame-bingo75', 'ambilAlihHost', u, roomIdTarget); }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', async function(){ try{ window._xmsAdminVerified=await parent.xmsAdminTerverifikasi();if(syncAuthAdmin()) tampilkanAdmin(); }catch(e){} });</script>
+
+<style>@keyframes xmsBallRoll{0%{transform:translateY(-70px)rotate(-140deg)scale(.4);opacity:0}55%{transform:translateY(8px)rotate(12deg)scale(1.12);opacity:1}75%{transform:translateY(-6px)rotate(-4deg)scale(.96)}100%{transform:translateY(0)rotate(0)scale(1);opacity:1}}@keyframes xmsBallIdle{0%,100%{transform:translateY(0)rotate(-2deg)}50%{transform:translateY(-5px)rotate(2deg)}}@keyframes xmsCellPop{0%{transform:scale(1)}40%{transform:scale(1.35)rotate(-4deg)}100%{transform:scale(1)rotate(0)}}@keyframes xmsSparkFly{0%{transform:translate(0,0)scale(1);opacity:1}100%{transform:translate(var(--sx),var(--sy))scale(.2);opacity:0}}@keyframes xmsConfettiFall{0%{transform:translateY(-8vh)rotate(0deg);opacity:1}100%{transform:translateY(108vh)rotate(620deg);opacity:.9}}@keyframes xmsShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,3px)}}@keyframes xmsBingoPop{0%{transform:scale(.3)rotate(-8deg);opacity:0}60%{transform:scale(1.12)rotate(2deg);opacity:1}100%{transform:scale(1)rotate(0);opacity:1}}@keyframes xmsNearGlow{0%,100%{box-shadow:0 0 0 2px rgba(250,204,21,.0),0 0 12px rgba(250,204,21,.25)}50%{box-shadow:0 0 0 3px rgba(250,204,21,.95),0 0 26px rgba(250,204,21,.75)}}@keyframes xmsTimerDanger{0%,100%{transform:scale(1);color:#fff}50%{transform:scale(1.18);color:#fca5a5}}@keyframes xmsFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}@keyframes xmsShineSweep{0%{transform:translateX(-120%)skewX(-18deg);opacity:0}15%{opacity:.85}100%{transform:translateX(240%)skewX(-18deg);opacity:0}}@keyframes xmsSlideInHist{0%{transform:translateX(26px)scale(.7);opacity:0}100%{transform:translateX(0)scale(1);opacity:1}}@keyframes xmsDealIn{0%{transform:translateY(34px)rotate(2deg)scale(.92);opacity:0}100%{transform:translateY(0)rotate(0)scale(1);opacity:1}}@keyframes xmsPageIn{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}@keyframes xmsPopIn{0%{transform:scale(.85)translateY(10px);opacity:0}100%{transform:scale(1)translateY(0);opacity:1}}@keyframes xmsSpotPulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.55),0 0 24px rgba(250,204,21,.35)}50%{box-shadow:0 0 0 10px rgba(250,204,21,0),0 0 46px rgba(250,204,21,.7)}}@keyframes xmsComboPop{0%{transform:scale(.4)rotate(-10deg);opacity:0}60%{transform:scale(1.25)rotate(3deg);opacity:1}100%{transform:scale(1)rotate(0);opacity:1}}@keyframes xmsSisaPop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}@keyframes xmsBallsJiggle{0%,100%{transform:translate(0,0)rotate(0)}25%{transform:translate(2px,-3px)rotate(4deg)}75%{transform:translate(-2px,2px)rotate(-4deg)}}button{transition:transform .08s ease}button:active{transform:scale(.95)}.big{animation:xmsBallIdle 3.2s ease-in-out infinite}.big.xms-ball-hit{animation:xmsBallIdle 3.2s ease-in-out infinite,xmsBallRoll .65s cubic-bezier(.34,1.4,.64,1)both}.sel-kartu.xms-cell-pop{animation:xmsCellPop .35s ease both}.xms-spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:999999;animation:xmsSparkFly .55s ease-out forwards}body.xms-shake{animation:xmsShake .5s ease}#popupBingo>div{animation:xmsBingoPop .5s cubic-bezier(.34,1.56,.64,1)both,xmsSpotPulse 1.4s ease-in-out infinite}.xms-confetti{position:fixed;top:-4vh;pointer-events:none;z-index:999998;animation:xmsConfettiFall linear forwards}#home,#host,#player,#admin,#game,#areaMainPemain,#areaMain{animation:xmsPageIn .35s ease both}[id^="modal"]>div,#popupBingo>div{animation:xmsPopIn .3s ease both}#bgParticles>*{animation:xmsFloatY 5s ease-in-out infinite alternate}#daftarKartuSaya>*{animation:xmsDealIn .45s ease both}#daftarKartuSaya>*:nth-child(2){animation-delay:.1s}#daftarKartuSaya>*:nth-child(3){animation-delay:.2s}#daftarKartuSaya>*:nth-child(4){animation-delay:.3s}#daftarKartuSaya>*:nth-child(5){animation-delay:.4s}#wadahKartu>*{animation:xmsDealIn .45s ease both}#wadahKartu>*:nth-child(2){animation-delay:.1s}#wadahKartu>*:nth-child(3){animation-delay:.2s}#hitungMundur.xms-timer-danger{animation:xmsTimerDanger .5s ease-in-out infinite}.hist>*{animation:xmsSlideInHist .3s ease both}table.xms-near-bingo{animation:xmsNearGlow 1s ease-in-out infinite}table.xms-near-bingo .sel-kartu{border-color:#facc15}.xms-item-baru{position:relative;overflow:hidden}.xms-item-baru::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:xmsShineSweep 1.1s ease forwards;pointer-events:none}#xmsComboBadge{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#dc2626;color:#fff;font-weight:900;font-size:20px;padding:10px 22px;border-radius:999px;z-index:999997;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;pointer-events:none}#xmsComboBadge.xms-show{display:block;animation:xmsComboPop .4s cubic-bezier(.34,1.56,.64,1)both}#sisaAngka.xms-sisa-pop,#sisaAngkaP.xms-sisa-pop{display:inline-block;animation:xmsSisaPop .35s ease both}#angkaTerakhir,#angkaPlayer{animation:xmsBallIdle 3.2s ease-in-out infinite,xmsBallsJiggle 2.6s ease-in-out infinite}</style>
+
+<script>(function(){
+try{
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+['#angkaTerakhir','#angkaPlayer'].forEach(function(sel){
+var el = $(sel); if(!el) return;
+var last = el.textContent;
+var mo = new MutationObserver(function(){
+try{
+var cur = el.textContent;
+if(cur !== last && cur.trim() !== '' && cur.trim() !== '-'){
+last = cur;
+el.classList.remove('xms-ball-hit'); void el.offsetWidth;
+el.classList.add('xms-ball-hit');
+setTimeout(function(){ el.classList.remove('xms-ball-hit'); }, 750);
+} else { last = cur; }
+}catch(e){}
+});
+mo.observe(el, {childList:true, characterData:true, subtree:true});
+});
+var combo = 0, comboTimer = null, badge = null;
+function comboBadge(n){
+try{
+if(!badge){ badge = document.createElement('div'); badge.id = 'xmsComboBadge'; document.body.appendChild(badge); }
+badge.textContent = 'COMBO x' + n + ' \uD83D\uDD25';
+badge.classList.remove('xms-show'); void badge.offsetWidth;
+badge.classList.add('xms-show');
+clearTimeout(comboTimer);
+comboTimer = setTimeout(function(){ badge.classList.remove('xms-show'); combo = 0; }, 2600);
+}catch(e){}
+}
+document.addEventListener('click', function(ev){
+try{
+var cell = ev.target.closest ? ev.target.closest('.sel-kartu') : null;
+if(!cell) return;
+cell.classList.remove('xms-cell-pop'); void cell.offsetWidth;
+cell.classList.add('xms-cell-pop');
+setTimeout(function(){ cell.classList.remove('xms-cell-pop'); }, 400);
+var colors = ['#facc15','#f87171','#4ade80','#60a5fa','#e879f9','#fb923c'];
+for(var i=0;i<6;i++){
+var sp = document.createElement('span');
+sp.className = 'xms-spark';
+sp.style.left = ev.clientX + 'px'; sp.style.top = ev.clientY + 'px';
+sp.style.background = colors[i % colors.length];
+var ang = (Math.PI*2*i)/6 + Math.random()*0.6;
+sp.style.setProperty('--sx', Math.cos(ang)*46 + 'px');
+sp.style.setProperty('--sy', Math.sin(ang)*46 + 'px');
+document.body.appendChild(sp);
+setTimeout((function(s){ return function(){ s.remove(); }; })(sp), 600);
+}
+combo++;
+if(combo >= 3) comboBadge(combo);
+clearTimeout(comboTimer);
+comboTimer = setTimeout(function(){ combo = 0; }, 3000);
+}catch(e){}
+}, true);
+function confettiBurst(){
+try{
+var em = ['\uD83C\uDF89','\u2B50','\uD83C\uDF8A','\u2728','\uD83D\uDCA5','\uD83C\uDF88'];
+for(var i=0;i<36;i++){
+var c = document.createElement('span');
+c.className = 'xms-confetti';
+c.textContent = em[i % em.length];
+c.style.left = (Math.random()*96) + 'vw';
+c.style.fontSize = (16 + Math.random()*18) + 'px';
+c.style.animationDuration = (2 + Math.random()*1.6) + 's';
+c.style.animationDelay = (Math.random()*0.7) + 's';
+document.body.appendChild(c);
+setTimeout((function(n){ return function(){ n.remove(); }; })(c), 4200);
+}
+}catch(e){}
+}
+var bingoEl = $('#popupBingo');
+if(bingoEl){
+var bingoMo = new MutationObserver(function(){
+try{
+var vis = getComputedStyle(bingoEl).display;
+if(vis && vis !== 'none'){
+document.body.classList.add('xms-shake');
+setTimeout(function(){ document.body.classList.remove('xms-shake'); }, 550);
+confettiBurst();
+}
+}catch(e){}
+});
+bingoMo.observe(bingoEl, {attributes:true, attributeFilter:['style']});
+}
+function watchSisa(sel){
+return;
+var el = $(sel); if(!el) return;
+var last = parseInt(el.textContent, 10);
+if(isNaN(last)) last = 0;
+var mo = new MutationObserver(function(){
+try{
+var cur = parseInt(el.textContent, 10);
+if(isNaN(cur) || cur === last) return;
+var from = last, to = cur, t0 = null;
+last = cur;
+el.classList.remove('xms-sisa-pop'); void el.offsetWidth;
+el.classList.add('xms-sisa-pop');
+function step(ts){
+if(!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 300);
+el.textContent = Math.round(from + (to - from) * p);
+if(p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+}catch(e){}
+});
+mo.observe(el, {childList:true, characterData:true, subtree:true});
+}
+watchSisa('#sisaAngka'); watchSisa('#sisaAngkaP');
+var ht = $('#hitungMundur');
+if(ht){
+setInterval(function(){
+try{
+var v = parseInt(ht.textContent, 10);
+ht.classList.toggle('xms-timer-danger', !isNaN(v) && v <= 5 && v > 0);
+}catch(e){}
+}, 500);
+}
+function cekHampirBingo(){ if(document.hidden) return; try{
+$$('table').forEach(function(tbl){
+if(!tbl.querySelector('.sel-kartu')) return;
+var lines = [];
+var rows = tbl.querySelectorAll('tr');
+rows.forEach(function(tr){
+var cells = tr.querySelectorAll('.sel-kartu');
+if(cells.length) lines.push(Array.prototype.slice.call(cells));
+});
+if(rows.length){
+for(var c=0;c<5;c++){
+var col = [];
+rows.forEach(function(tr){
+var cells = tr.querySelectorAll('.sel-kartu');
+if(cells[c]) col.push(cells[c]);
+});
+if(col.length) lines.push(col);
+}
+var d1=[], d2=[];
+rows.forEach(function(tr, i){
+var cells = tr.querySelectorAll('.sel-kartu');
+if(cells[i]) d1.push(cells[i]);
+if(cells[4-i]) d2.push(cells[4-i]);
+});
+if(d1.length) lines.push(d1);
+if(d2.length) lines.push(d2);
+}
+var near = lines.some(function(line){
+var marked = line.filter(function(c){ return c.classList.contains('mark'); }).length;
+return line.length === 5 && marked === 4;
+});
+tbl.classList.toggle('xms-near-bingo', near);
+});
+}catch(e){}
+}
+setInterval(cekHampirBingo, 1200);
+['#riwayat','#riwayatP','#daftarPemain','#daftarPemainPlayer','#daftarPending','#daftarMenungguSaya'].forEach(function(sel){
+var box = $(sel); if(!box) return;
+var mo = new MutationObserver(function(muts){
+muts.forEach(function(m){
+m.addedNodes.forEach(function(n){
+try{
+if(n.nodeType === 1){
+n.classList.add('xms-item-baru');
+setTimeout(function(){ n.classList.remove('xms-item-baru'); }, 1400);
+}
+}catch(e){}
+});
+});
+});
+mo.observe(box, {childList:true});
+});
+}catch(e){}
+})();</script>
+
+<style>#statusAdmin{position:fixed !important;top:6px !important;left:50% !important;transform:translateX(-50%)!important;z-index:999999 !important;background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);font-weight:800;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}</style>
+
+<style>body{background:var(--bg-page)!important;color:var(--text-main)!important}.small{color:var(--text-muted)!important}.card .small{color:var(--text-muted) !important}.modal-awal .modal-box .small,#popupInfo .small,#popupTanya .small,#popupWA .small,#popupBingo .small,#modalProfilHost .small{color:#444 !important}.sub{color:var(--text-muted)!important}.card .sub{color:var(--text-muted) !important}.modal-awal .modal-box .sub{color:#333 !important}</style>
+
+<style>.card{background:var(--card-bg)!important;border:2px solid var(--card-border)!important;box-shadow:var(--card-shadow)!important;color:var(--text-main)!important}.card .small,.card .sub{color:var(--text-muted)!important}.card h1,.card h2,.card h3,.card h4,.card b,.card strong{color:var(--text-main)!important}</style>
+
+<style>#statAdmin{font-size:20px !important;font-weight:800 !important;color:var(--text-main)!important;line-height:1.6}table{width:100%;border-collapse:collapse}table th{background:rgba(0,229,255,.15);color:var(--text-main);padding:8px;text-align:left}table td{padding:8px;border-bottom:1px solid rgba(255,255,255,.08)}table tr:nth-child(even)td{background:rgba(255,255,255,.03)}table tr:hover td{background:rgba(0,229,255,.08)}button[onclick*="hapus"],button[onclick*="resetPin"]{background:#dc2626 !important;color:#fff !important;box-shadow:0 0 12px rgba(220,38,38,.5)!important}button[onclick*="hapus"]::before,button[onclick*="resetPin"]::before{content:'\26A0\FE0F '}button:active{transform:scale(.97)}</style>
+
+<style>.xms-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%)translateY(20px);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:100001;opacity:0;transition:all .3s ease;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:90vw;text-align:center}.xms-toast-ok{border:2px solid #22c55e}.xms-toast-info{border:2px solid #00e5ff}.xms-toast-err{border:2px solid #ff5252}.xms-toast-show{opacity:1 !important;transform:translateX(-50%)translateY(0)!important}@keyframes xmsShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}.xms-skeleton{background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(0,229,255,.2),rgba(255,255,255,.05))!important;background-size:200% 100% !important;animation:xmsShimmer 1.2s infinite !important;border-radius:8px}#xms-ringkas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.xms-mini{background:var(--card-bg);border:2px solid var(--card-border);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--card-shadow)}.xms-mini b{display:block;font-size:28px;color:var(--text-main);font-family:'Orbitron',sans-serif}.xms-mini span{font-size:12px;color:var(--text-muted);font-weight:700}.xms-mark{background:#ffc107 !important;color:#111 !important;border-radius:3px;padding:0 2px}h1,h2{font-family:'Orbitron',sans-serif}</style>
+
+<script>window.xmsToast=function(msg,tipe){try{var t=document.createElement('div');t.className='xms-toast xms-toast-'+(tipe||'ok');t.textContent=msg;document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('xms-toast-show');});setTimeout(function(){t.classList.remove('xms-toast-show');setTimeout(function(){t.remove();},350);},2200);}catch(e){}};
+setInterval(function(){try{if(!document.querySelector('.xms-skeleton') && !document.body.textContent.includes('Memuat...')) return; document.querySelectorAll('p,div,span').forEach(function(el){if(el.children.length===0){if(el.textContent.trim()==='Memuat...')el.classList.add('xms-skeleton');else el.classList.remove('xms-skeleton');}});}catch(e){}},1500);</script>
+
+<script>function xmsRingkas(){try{var st=document.getElementById('statAdmin');if(!st)return;var t=st.textContent||'';var mTot=t.match(/Total Akun:\s*(\d+)/);var mOn=t.match(/\( \uD83D\uDFE2 \):\s*(\d+)/);var mRoom=t.match(/Room Jalan:\s*(\d+)/);if(!mTot)return;var box=document.getElementById('xms-ringkas');if(!box){box=document.createElement('div');box.id='xms-ringkas';var card=st.closest('.card');if(card&&card.parentNode)card.parentNode.insertBefore(box,card);}box.innerHTML='<div class="xms-mini"><b>'+mTot[1]+'</b><span>Total Akun</span></div><div class="xms-mini"><b>'+(mOn?mOn[1]:'0')+'</b><span>Online</span></div><div class="xms-mini"><b>'+(mRoom?mRoom[1]:'0')+'</b><span>Room Jalan</span></div>';}catch(e){}}
+(function(){try{var input=document.getElementById('cariHostAdmin');var box=document.getElementById('daftarAdmin');if(!input||!box)return;var obs=null;function sorot(){try{var q=(input.value||'').trim();box.querySelectorAll('mark.xms-mark').forEach(function(mk){var p=mk.parentNode;while(mk.firstChild)p.insertBefore(mk.firstChild,mk);p.removeChild(mk);if(p)p.normalize();});if(!q)return;var walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);var nodes=[];var nd;while(nd=walker.nextNode()){nodes.push(nd);}nodes.forEach(function(t){var s=t.nodeValue;var idx=s.toLowerCase().indexOf(q.toLowerCase());if(idx<0)return;var p=t.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE')return;var after=t.splitText(idx);var rest=after.splitText(q.length);var mark=document.createElement('mark');mark.className='xms-mark';mark.appendChild(after);p.insertBefore(mark,rest);});}catch(e){}}function jalankan(){if(obs)obs.disconnect();sorot();if(obs)obs.observe(box,{childList:true,subtree:true});}input.addEventListener('input',function(){setTimeout(jalankan,150);});obs=new MutationObserver(function(){setTimeout(jalankan,250);});obs.observe(box,{childList:true,subtree:true});}catch(e){}})();
+(function(){try{['hapusHostOlehAdmin','resetPinOlehAdmin','hapusLogAdmin'].forEach(function(fnName){var orig=window[fnName];if(typeof orig!=='function'||orig._xmsBungkus)return;var bungkus=async function(){var args=Array.prototype.slice.call(arguments);var label=fnName==='hapusLogAdmin'?'semua log aktivitas':fnName==='resetPinOlehAdmin'?'PIN akun '+(args[0]||''):'akun '+(args[0]||'')+(args[1]?' (room '+args[1]+')':'');var ok=false;try{ok=await window.tanya('Yakin mau lanjut? Tindakan ini akan menghapus / mengatur ulang '+label+'. Tindakan tidak bisa dibatalkan.');}catch(e){ok=false;}if(ok)orig.apply(null,args);};bungkus._xmsBungkus=true;window[fnName]=bungkus;});}catch(e){}})();
+function xmsWaktuRelatif(){try{var el=document.getElementById('logAdmin');if(!el)return;var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);var nodes=[];var nd;while(nd=walker.nextNode()){nodes.push(nd);}nodes.forEach(function(t){var s=t.nodeValue;if(!s)return;var m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4}),\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);if(!m)return;var d=new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+(m[6]||0));if(isNaN(d.getTime()))return;var diff=Math.floor((Date.now()-d.getTime())/1000);if(diff<0||diff>30*86400)return;var rel=diff<60?'baru saja':diff<3600?Math.floor(diff/60)+' menit lalu':diff<86400?Math.floor(diff/3600)+' jam lalu':Math.floor(diff/86400)+' hari lalu';t.nodeValue=s.replace(m[0],rel);});}catch(e){}}
+setInterval(xmsRingkas,2000);setInterval(xmsWaktuRelatif,3000);</script>
+
+<style id="xmsSembunyiPilLama">#badgeOnlineMengambang{display:none!important}</style>
+<script src="xms-hemat.js?v=145"></script>
+<script>
+function _e(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+// ---- Pengumuman & Event
+async function muatInfoBeranda(){ try{ var p=await api('GET','/config/pengaturan.json')||{}; var a=document.getElementById('infoPengumuman'); if(a) a.textContent=p.pengumuman&&p.pengumuman.teks?('Aktif: "'+p.pengumuman.teks+'"'):'Belum ada pengumuman.'; var e=document.getElementById('infoEvent'); if(e) e.textContent=p.event&&p.event.judul?('Aktif: '+p.event.judul+' - '+new Date(p.event.waktu).toLocaleString('id-ID')):'Belum ada event.'; }catch(x){} }
+async function pasangPengumuman(){ var t=(document.getElementById('teksPengumuman').value||'').trim(); if(!t){ popupInfo('Isi teks pengumuman dulu.'); return; } try{ await api('PUT','/config/pengaturan/pengumuman.json',{teks:t,waktu:serverNow()}); document.getElementById('teksPengumuman').value=''; catatLogAdmin('Pasang pengumuman: "'+t+'"'); muatInfoBeranda(); popupInfo('Pengumuman terpasang.'); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function cabutPengumuman(){ try{ await api('DELETE','/config/pengaturan/pengumuman.json'); catatLogAdmin('Cabut pengumuman'); muatInfoBeranda(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function pasangEvent(){ var j=(document.getElementById('judulEvent').value||'').trim(); var w=document.getElementById('waktuEvent').value; if(!j||!w){ popupInfo('Isi judul dan waktu event.'); return; } var ts=new Date(w).getTime(); if(isNaN(ts)){ popupInfo('Waktu tidak valid.'); return; } try{ await api('PUT','/config/pengaturan/event.json',{judul:j,waktu:ts}); catatLogAdmin('Pasang event: "'+j+'"'); document.getElementById('judulEvent').value=''; muatInfoBeranda(); popupInfo('Event terpasang.'); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function hapusEvent(){ try{ await api('DELETE','/config/pengaturan/event.json'); catatLogAdmin('Hapus event'); muatInfoBeranda(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+// ---- Blokir sementara
+async function muatBlokir(){ try{ var d=await api('GET','/config/blokir.json')||{}; var now=serverNow(); var h=''; Object.keys(d).forEach(function(u){ var b=d[u]||{}; if(b.sampai&&b.sampai>now){ h+='<div style="border-bottom:1px solid #eee;padding:5px 0"><b>'+_e(u)+'</b> sampai '+new Date(b.sampai).toLocaleString('id-ID')+(b.alasan?' ('+_e(b.alasan)+')':'')+' <button onclick="bukaBlokir(\''+_e(u)+'\')" style="background:#15803d;color:#fff;padding:4px 8px;font-size:12px;width:auto;margin:0">Buka</button></div>'; } }); var el=document.getElementById('daftarBlokir'); if(el) el.innerHTML=h||'Tidak ada akun yang sedang diblokir sementara.'; }catch(e){} }
+async function blokirSementara(){ var u=(document.getElementById('blokirUser').value||'').trim().toLowerCase(); var hari=parseInt(document.getElementById('blokirHari').value,10)||1; var alasan=(document.getElementById('blokirAlasan').value||'').trim(); if(!u){ popupInfo('Isi username.'); return; } try{ var ada=await api('GET','/config/users/'+encodeURIComponent(u)+'.json'); if(!ada){ popupInfo('Username "'+u+'" tidak ditemukan.'); return; } if(ada.role==='admin'){ popupInfo('Akun admin tidak bisa diblokir.'); return; } if(!await tanya('Blokir "'+u+'" selama '+hari+' hari?')) return; await api('PUT','/config/blokir/'+encodeURIComponent(u)+'.json',{sampai:serverNow()+hari*86400000,alasan:alasan,oleh:'admin'}); try{ await api('DELETE','/config/userAktif/'+encodeURIComponent(u)+'.json'); }catch(e){} catatLogAdmin('Blokir "'+u+'" '+hari+' hari'+(alasan?' ('+alasan+')':'')); document.getElementById('blokirUser').value=''; document.getElementById('blokirAlasan').value=''; muatBlokir(); popupInfo('Akun "'+u+'" diblokir '+hari+' hari.'); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function bukaBlokir(u){ try{ await api('DELETE','/config/blokir/'+encodeURIComponent(u)+'.json'); catatLogAdmin('Buka blokir "'+u+'"'); muatBlokir(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+// ---- Statistik game & peringkat
+async function muatStatGame(){ var el=document.getElementById('hasilStat'); el.textContent='Memuat...'; try{ var d=await api('GET','/statistik.json')||{}; var pem=Object.keys(d); var main=0,menang=0,pg={},jam={}; pem.forEach(function(u){ var x=d[u]||{}; main+=x.main||0; menang+=x.menang||0; var g=x.game||{}; Object.keys(g).forEach(function(k){ pg[k]=(pg[k]||0)+(g[k].m||0); }); if(x.terakhir){ var j=new Date(x.terakhir).getHours(); jam[j]=(jam[j]||0)+1; } }); var top=pem.map(function(u){ return {u:u,m:(d[u].main||0)}; }).sort(function(a,b){ return b.m-a.m; }).slice(0,5); var jr=Object.keys(jam).sort(function(a,b){ return jam[b]-jam[a]; })[0]; var h='Pemain tercatat: <b>'+pem.length+'</b> • Total partisipasi: <b>'+main+'</b> • Kemenangan: <b>'+menang+'</b>'; h+='<div style="margin-top:6px">Per game: '+(Object.keys(pg).map(function(k){ return _e(k)+' '+pg[k]; }).join(' • ')||'-')+'</div>'; h+='<div style="margin-top:6px">Paling aktif: '+(top.map(function(x){ return _e(x.u)+' ('+x.m+')'; }).join(', ')||'-')+'</div>'; h+='<div style="margin-top:6px">Jam terakhir main paling ramai: '+(jr!==undefined?(jr+':00'):'-')+'</div>'; el.innerHTML=h; }catch(e){ el.textContent='Gagal memuat: '+e.message; } }
+async function resetPeringkat(){ if(!await tanya('RESET papan peringkat?\n\nData diarsipkan dulu, lalu semua statistik dikosongkan.')) return; try{ var d=await api('GET','/statistik.json'); if(!d){ popupInfo('Peringkat sudah kosong.'); return; } await api('PUT','/statistikArsip/'+serverNow()+'.json',d); await api('DELETE','/statistik.json'); catatLogAdmin('Reset peringkat ('+Object.keys(d).length+' pemain diarsipkan)'); popupInfo('Peringkat direset. Data lama diarsipkan.'); document.getElementById('hasilStat').textContent=''; }catch(e){ popupInfo('Gagal: '+e.message); } }
+// ---- Reset password
+async function resetPassPemain(){ var u=(document.getElementById('resetUser').value||'').trim().toLowerCase(); if(!u){ popupInfo('Isi username.'); return; } try{ var d=await api('GET','/config/users/'+encodeURIComponent(u)+'.json'); if(!d||!d.email){ popupInfo('Akun "'+u+'" atau emailnya tidak ditemukan.'); return; } if(!await tanya('Kirim tautan reset password ke email milik "'+u+'"?')) return; var w=parent.frameWindow('frame-landing'); await w.firebase.auth().sendPasswordResetEmail(d.email); catatLogAdmin('Kirim reset password ke "'+u+'"'); document.getElementById('resetUser').value=''; popupInfo('Tautan reset dikirim ke email "'+u+'".'); }catch(e){ popupInfo('Gagal mengirim: '+(e&&e.message||e)); } }
+// ---- Pemakaian, cadangan, room lain
+async function cekPemakaian(){ var el=document.getElementById('hasilPakai'); el.textContent='Memeriksa...'; try{ var jalur=['config/users','statistik','rooms','rooms-multi','rooms-papan','log']; var h=''; for(var i=0;i<jalur.length;i++){ var p=jalur[i]; var sh=await api('GET','/'+p+'.json?shallow=true'); var n=sh&&typeof sh==='object'?Object.keys(sh).length:0; h+='<div>'+_e(p)+': <b>'+n+'</b> data</div>'; } var u=await api('GET','/config/users.json'); var kb=Math.round(JSON.stringify(u||{}).length/1024); h+='<div style="margin-top:6px">Ukuran data akun: ± <b>'+kb+' KB</b></div><div style="margin-top:6px">Batas paket gratis Firebase: 1 GB simpanan, 10 GB unduhan/bulan, 100 koneksi bersamaan. Cek angka pastinya di Firebase Console, tab Usage.</div>'; el.innerHTML=h; }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function unduhCadangan(){ try{ var data={dibuat:new Date().toISOString(),users:await api('GET','/config/users.json'),statistik:await api('GET','/statistik.json'),pengaturan:await api('GET','/config/pengaturan.json')}; var blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cadangan-xms-bingo-'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(a.href); }catch(e){} },1500); catatLogAdmin('Unduh cadangan data'); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function cekRoomLain(){ var el=document.getElementById('hasilRoomLain'); el.textContent='Memeriksa...'; try{ var batas=(window._batas?window._batas.jamRoomLama:6)*3600000,now=serverNow(),tp=[]; var pa=await api('GET','/rooms-papan.json')||{}; Object.keys(pa).forEach(function(k){ var t=(pa[k]||{}).dibuat||0; if(t&&Date.now()-t>batas) tp.push('rooms-papan/'+k); }); var mu=await api('GET','/rooms-multi.json')||{}; Object.keys(mu).forEach(function(k){ var t=(mu[k]||{}).createdAt||0; if(t&&now-t>batas) tp.push('rooms-multi/'+k); }); window._roomLain=tp; el.innerHTML='Room Game Papan: <b>'+Object.keys(pa).length+'</b> • Multi: <b>'+Object.keys(mu).length+'</b> • Lebih dari 6 jam: <b>'+tp.length+'</b>'+(tp.length?'<button onclick="hapusRoomLain()" style="background:#b91c1c;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">🗑️ Hapus '+tp.length+' Room Lama</button>':''); }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function hapusRoomLain(){ var tp=(window._roomLain||[]).slice(); if(!tp.length) return; if(!await tanya('HAPUS '+tp.length+' room yang dibuat lebih dari 6 jam lalu?')) return; var ok=0; for(var i=0;i<tp.length;i++){ try{ await api('DELETE','/'+tp[i]+'.json'); ok++; }catch(e){} } catatLogAdmin('Hapus '+ok+' room papan/multi lama'); popupInfo(ok+' room dihapus.'); cekRoomLain(); }
+</script>
+<script>
+var NAMA_PAPAN={gomo:'Gomoku',kilat:'Bingo Kilat',emo:'Tebak Emoji',ttt:'Tic Tac Toe',ular:'Ular Tangga',c4:'Connect Four',suit:'Suit',memory:'Memory Match',tebak:'Tebak Angka',kuis:'Kuis Cepat',kata:'Tebak Kata',ludo:'Ludo',gaple:'Domino Gaple',warna:'Kartu Warna',kapal:'Perang Kapal',kotak:'Sambung Kotak',reversi:'Reversi',catur:'Catur',gambar:'Tebak Gambar'};
+function _h(t){return String(t==null?'':t).replace(/[<>&"']/g,'');}
+async function muatPemel(){ try{ var p=await api('GET','/config/pengaturan/pemeliharaan.json'); window._pemel=!!(p&&p.aktif); var el=document.getElementById('infoPemel'); if(el) el.innerHTML='Mode pemeliharaan: <b>'+(window._pemel?'🔴 MENYALA':'🟢 MATI')+'</b>'+(window._pemel&&p.pesan?' • '+_h(p.pesan):'')+'<br>Saat menyala, pemain biasa tidak bisa membuka game. Admin tetap bisa.'; var go=await api('GET','/config/pengaturan/gameOff.json')||{}; window._gameOff=go; var h=''; Object.keys(NAMA_PAPAN).forEach(function(k){ var off=!!go[k]; h+='<button onclick="toggleGameOff(\''+k+'\')" style="display:block;width:100%;text-align:left;padding:10px;margin:5px 0;border-radius:10px;border:2px solid '+(off?'#b91c1c':'#22c55e')+';background:transparent;color:inherit;font-size:14px;cursor:pointer">'+(off?'🔴 MATI':'🟢 NYALA')+' — '+NAMA_PAPAN[k]+'</button>'; }); var d=document.getElementById('daftarGameOff'); if(d) d.innerHTML=h; }catch(e){ var el2=document.getElementById('infoPemel'); if(el2) el2.textContent='Gagal memuat: '+e.message; } }
+async function togglePemel(){ var nyala=!window._pemel; if(!await tanya(nyala?'NYALAKAN mode pemeliharaan?\n\nPemain biasa tidak bisa membuka game baru.':'MATIKAN mode pemeliharaan?')) return; try{ if(nyala){ var pesan=(document.getElementById('pesanPemel').value||'').trim()||'Game sedang dalam pemeliharaan. Coba lagi nanti.'; await api('PUT','/config/pengaturan/pemeliharaan.json',{aktif:true,pesan:pesan,waktu:serverNow()}); } else { await api('DELETE','/config/pengaturan/pemeliharaan.json'); } catatLogAdmin('Pemeliharaan '+(nyala?'dinyalakan':'dimatikan')); await muatPemel(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function toggleGameOff(k){ var go=Object.assign({},window._gameOff||{}); var mati=!go[k]; if(mati) go[k]=true; else delete go[k]; try{ if(Object.keys(go).length) await api('PUT','/config/pengaturan/gameOff.json',go); else await api('DELETE','/config/pengaturan/gameOff.json'); catatLogAdmin((mati?'Mematikan ':'Menyalakan ')+NAMA_PAPAN[k]); await muatPemel(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function muatRoomAktif(){ var el=document.getElementById('hasilRoomAktif'); el.textContent='Memuat...'; try{ var now=serverNow(),rows=[]; var r1=await api('GET','/rooms.json')||{}; Object.keys(r1).forEach(function(k){ var r=r1[k]||{}; rows.push({j:'rooms',k:k,n:'Bingo 75',np:r.pemain?Object.keys(r.pemain).length:0,t:r.hostLastSeen||r.createdAt||0,st:r.status||'-'}); }); var r2=await api('GET','/rooms-multi.json')||{}; Object.keys(r2).forEach(function(k){ var r=r2[k]||{}; rows.push({j:'rooms-multi',k:k,n:'Multi Player',np:r.players?Object.keys(r.players).length:(r.pemain?Object.keys(r.pemain).length:0),t:r.createdAt||0,st:r.status||'-'}); }); var r3=await api('GET','/rooms-papan.json')||{}; Object.keys(r3).forEach(function(k){ var r=r3[k]||{}; rows.push({j:'rooms-papan',k:k,n:NAMA_PAPAN[r.game]||'Game Papan',np:r.pemain?Object.keys(r.pemain).length:0,t:r.dibuat||0,st:r.status||'-'}); }); if(!rows.length){ el.textContent='Tidak ada room aktif.'; return; } rows.sort(function(a,b){return b.t-a.t;}); window._roomAktif=rows; el.innerHTML='Total: <b>'+rows.length+'</b>'+rows.slice(0,40).map(function(x,i){ var m=x.t?Math.max(0,Math.round((now-x.t)/60000)):null; return '<div style="display:flex;gap:6px;align-items:center;border-top:1px solid rgba(255,255,255,.12);padding:6px 0"><span style="flex:1">'+_h(x.n)+' #'+_h(x.k)+'<br>'+x.np+' pemain • '+_h(x.st)+(m!=null?' • '+m+' menit':'')+'</span><button onclick="tutupRoomAktif('+i+')" style="background:#b91c1c;color:#fff;padding:8px 10px;font-size:13px;margin:0">Tutup</button></div>'; }).join(''); }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function tutupRoomAktif(i){ var x=(window._roomAktif||[])[i]; if(!x) return; if(!await tanya('TUTUP paksa room '+x.n+' #'+x.k+'?\n\nPemain di dalamnya akan dikeluarkan.')) return; try{ await api('DELETE','/'+x.j+'/'+encodeURIComponent(x.k)+'.json'); catatLogAdmin('Menutup paksa room '+x.n+' #'+x.k); await muatRoomAktif(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function cekPemain(){ var el=document.getElementById('hasilCekUser'); var u=(document.getElementById('cekUser').value||'').trim().toLowerCase(); if(!u){ el.textContent='Isi username dulu.'; return; } el.textContent='Memeriksa...'; try{ var enc=encodeURIComponent(u); var us=await api('GET','/config/users/'+enc+'.json'); var ho=us?null:await api('GET','/config/hosts/'+enc+'.json'); var akun=us||ho; if(!akun){ el.textContent='Akun "'+_h(u)+'" tidak ditemukan.'; return; } var st=await api('GET','/statistik/'+enc+'.json')||{}; var bl=await api('GET','/config/blokir/'+enc+'.json'); var h='<b>'+_h(akun.username||u)+'</b> • '+(us?(akun.role||'player'):'host')+(akun.email?'<br>Email: '+_h(akun.email):'')+(akun.createdAt?'<br>Daftar: '+new Date(akun.createdAt).toLocaleString('id-ID'):'')+'<br>Status: '+(akun.nonaktif?'🔴 nonaktif':'🟢 aktif'); if(bl&&bl.sampai&&bl.sampai>serverNow()) h+='<br>⏳ Diblokir sampai '+new Date(bl.sampai).toLocaleString('id-ID')+(bl.alasan?' ('+_h(bl.alasan)+')':''); h+='<br>Main: <b>'+(st.main||0)+'</b> • Menang: <b>'+(st.menang||0)+'</b>'+(st.terakhir?' • Terakhir: '+new Date(st.terakhir).toLocaleString('id-ID'):''); var g=st.game||{}; var gk=Object.keys(g); if(gk.length) h+='<br>'+gk.map(function(k){ return _h(k)+': '+(g[k].w||0)+'/'+(g[k].m||0); }).join(' • '); el.innerHTML=h; }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function muatGrafikDaftar(){ var el=document.getElementById('hasilGrafik'); el.textContent='Memuat...'; try{ var us=await api('GET','/config/users.json')||{}; var ho=await api('GET','/config/hosts.json')||{}; var hari={}; function kunci(t){ var d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); } [us,ho].forEach(function(o){ Object.keys(o).forEach(function(k){ var c=(o[k]||{}).createdAt; if(c){ var kk=kunci(c); hari[kk]=(hari[kk]||0)+1; } }); }); var now=serverNow(),arr=[],mx=1,tot=0; for(var i=13;i>=0;i--){ var t=now-i*86400000; var kk=kunci(t); var v=hari[kk]||0; tot+=v; if(v>mx)mx=v; arr.push({l:new Date(t).getDate(),v:v}); } el.innerHTML='Total 14 hari: <b>'+tot+'</b> akun baru<div style="display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px">'+arr.map(function(x){ return '<div style="flex:1;text-align:center;font-size:10px"><div style="font-size:10px">'+(x.v||'')+'</div><div style="background:#2563eb;border-radius:4px 4px 0 0;height:'+Math.max(2,Math.round(x.v/mx*80))+'px"></div>'+x.l+'</div>'; }).join('')+'</div>'; }catch(e){ el.textContent='Gagal: '+e.message; } }
+setTimeout(function(){ try{ muatPemel(); }catch(e){} },1500);
+</script>
+<script>
+window._batas={macetMenit:10,jamRoomLama:6,maxPapan:4,lonjakan:10,autoBersih:true};
+function _e(t){return String(t==null?'':t).replace(/[<>&"']/g,'');}
+async function muatBatas(){ try{ var b=await api('GET','/config/pengaturan/batas.json'); if(b) Object.keys(b).forEach(function(k){ window._batas[k]=b[k]; }); }catch(e){} var B=window._batas; var set=function(i,v){ var el=document.getElementById(i); if(el) el.value=v; }; set('bMacet',B.macetMenit); set('bJam',B.jamRoomLama); set('bMaks',B.maxPapan); set('bLonjak',B.lonjakan); var a=document.getElementById('bAuto'); if(a) a.checked=B.autoBersih!==false; }
+async function simpanBatas(){ var g=function(i,mn,mx,def){ var v=parseInt(document.getElementById(i).value,10); if(isNaN(v)) v=def; return Math.max(mn,Math.min(mx,v)); }; var b={macetMenit:g('bMacet',3,120,10),jamRoomLama:g('bJam',1,72,6),maxPapan:g('bMaks',2,6,4),lonjakan:g('bLonjak',3,100,10),autoBersih:document.getElementById('bAuto').checked}; try{ await api('PUT','/config/pengaturan/batas.json',b); window._batas=b; catatLogAdmin('Mengubah pengaturan batas'); document.getElementById('infoBatas').textContent='✅ Tersimpan.'; await muatBatas(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function bersihOtomatis(){ try{ var B=window._batas; if(B.autoBersih===false) return; var now=serverNow(), batas=B.jamRoomLama*3600000, n=0; var pa=await api('GET','/rooms-papan.json')||{}; for(var k in pa){ var t=(pa[k]||{}).dibuat||0; if(t&&Date.now()-t>batas){ await api('DELETE','/rooms-papan/'+encodeURIComponent(k)+'.json'); n++; } } var mu=await api('GET','/rooms-multi.json')||{}; for(var k2 in mu){ var t2=(mu[k2]||{}).createdAt||0; if(t2&&now-t2>batas){ await api('DELETE','/rooms-multi/'+encodeURIComponent(k2)+'.json'); n++; } } var ro=await api('GET','/rooms.json')||{}; for(var k3 in ro){ var r=ro[k3]||{}; if(r.status==='ditutup'||r.hostKeluar===true){ await api('DELETE','/rooms/'+encodeURIComponent(k3)+'.json'); n++; } } if(n) catatLogAdmin('Pembersihan otomatis: '+n+' room dihapus'); }catch(e){} }
+async function cekLonjakan(){ try{ var lim=window._batas.lonjakan||10; var us=await api('GET','/config/users.json')||{}; var now=serverNow(),n=0; Object.keys(us).forEach(function(k){ var c=(us[k]||{}).createdAt; if(c&&now-c<600000) n++; }); if(n>=lim){ var t=await api('GET','/config/pengaturan/daftarTutup.json'); if(t!==true){ await api('PUT','/config/pengaturan/daftarTutup.json',true); window._daftarTutup=true; catatLogAdmin('Pendaftaran ditutup otomatis: '+n+' akun baru dalam 10 menit'); try{ muatStatusDaftar(); }catch(e){} popupInfo('⚠️ '+n+' akun baru dalam 10 menit. Pendaftaran ditutup otomatis. Cek akunnya, lalu buka lagi kalau aman.'); } } }catch(e){} }
+async function muatSaran(){ var el=document.getElementById('hasilSaran'); el.textContent='Memuat...'; try{ var s=await api('GET','/saran.json')||{}; var ids=Object.keys(s).sort(function(a,b){ return (s[b].waktu||0)-(s[a].waktu||0); }); window._saranIds=ids; if(!ids.length){ el.textContent='Kotak masuk kosong.'; return; } var baru=ids.filter(function(i){ return s[i].status!=='selesai'; }).length; el.innerHTML='Total: <b>'+ids.length+'</b> • Belum selesai: <b>'+baru+'</b>'+ids.slice(0,30).map(function(i,ix){ var x=s[i]; return '<div style="border-top:1px solid rgba(255,255,255,.12);padding:6px 0;'+(x.status==='selesai'?'opacity:.55':'')+'"><b>'+_e(x.jenis)+'</b> dari <b>'+_e(x.dari)+'</b> • '+new Date(x.waktu||0).toLocaleString('id-ID')+'<br>'+_e(x.teks)+'<div style="display:flex;gap:6px;margin-top:4px">'+(x.status==='selesai'?'':'<button onclick="selesaiSaran(\''+_e(i)+'\')" style="background:#16a34a;color:#fff;padding:6px 10px;font-size:13px;margin:0">✔ Selesai</button>')+'<button onclick="hapusSaran(\''+_e(i)+'\')" style="background:#b91c1c;color:#fff;padding:6px 10px;font-size:13px;margin:0">🗑️</button></div></div>'; }).join(''); }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function selesaiSaran(i){ try{ await api('PATCH','/saran/'+encodeURIComponent(i)+'.json',{status:'selesai'}); await muatSaran(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function hapusSaran(i){ if(!await tanya('Hapus pesan ini?')) return; try{ await api('DELETE','/saran/'+encodeURIComponent(i)+'.json'); await muatSaran(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function muatOnline(){ var el=document.getElementById('hasilOnline'); el.textContent='Memuat...'; try{ var ua=await api('GET','/config/userAktif.json')||{}; var ha=await api('GET','/config/hostAktif.json')||{}; var now=serverNow(),rows=[]; Object.keys(ua).forEach(function(u){ var w=(ua[u]||{}).waktu||0; if(now-w<60000){ var h=ha[u]; var room=(h&&h.roomId&&now-(h.waktu||0)<30000)?h.roomId:''; rows.push({u:u,role:ua[u].role||'-',det:Math.round((now-w)/1000),room:room}); } }); if(!rows.length){ el.textContent='Tidak ada pemain online saat ini.'; return; } el.innerHTML='Online: <b>'+rows.length+'</b>'+rows.map(function(x){ return '<div style="border-top:1px solid rgba(255,255,255,.12);padding:5px 0">🟢 <b>'+_e(x.u)+'</b> ('+_e(x.role)+') • terlihat '+x.det+' dtk lalu'+(x.room?' • host room #'+_e(x.room):'')+'</div>'; }).join('')+'<p class="small">Catatan: game dan lama bermain belum tercatat di database, jadi hanya host yang terlihat room-nya.</p>'; }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function muatRingkasan(){ var el=document.getElementById('hasilOnline'); el.textContent='Menghitung...'; try{ var us=await api('GET','/config/users.json')||{}; var st=await api('GET','/statistik.json')||{}; var r1=await api('GET','/rooms.json')||{}; var r2=await api('GET','/rooms-multi.json')||{}; var r3=await api('GET','/rooms-papan.json')||{}; var m=new Date(); m.setHours(0,0,0,0); var awal=m.getTime(),baru=0,aktif=0,totalMenang=0,totalMain=0; Object.keys(us).forEach(function(k){ var c=(us[k]||{}).createdAt; if(c&&c>=awal) baru++; }); Object.keys(st).forEach(function(k){ var x=st[k]||{}; if(x.terakhir&&x.terakhir>=awal) aktif++; totalMenang+=x.menang||0; totalMain+=x.main||0; }); el.innerHTML='<b>📊 Hari ini</b><br>Akun baru: <b>'+baru+'</b><br>Pemain yang main hari ini: <b>'+aktif+'</b><br>Room aktif sekarang: <b>'+(Object.keys(r1).length+Object.keys(r2).length+Object.keys(r3).length)+'</b> (Bingo 75: '+Object.keys(r1).length+', Multi: '+Object.keys(r2).length+', Papan: '+Object.keys(r3).length+')<br>Total semua waktu: main <b>'+totalMain+'</b> • menang <b>'+totalMenang+'</b><p class="small">Jumlah game per hari belum dicatat, jadi yang dihitung hari ini adalah pemain yang terakhir main hari ini.</p>'; }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function muatPakaiPersen(){ var el=document.getElementById('hasilPakaiPersen'); el.textContent='Menghitung...'; try{ var jalur=['config','statistik','statistikArsip','rooms','rooms-multi','rooms-papan','log','saran','pesanPribadi']; var tot=0,rows=[]; for(var i=0;i<jalur.length;i++){ var v=null; try{ v=await api('GET','/'+jalur[i]+'.json'); }catch(e){} var b=v==null?0:JSON.stringify(v).length; tot+=b; rows.push(jalur[i]+': '+(b/1024).toFixed(1)+' KB'); } var batas=1073741824; var p=tot/batas*100; var warna=p>70?'#b91c1c':(p>40?'#d97706':'#16a34a'); el.innerHTML='Penyimpanan terpakai: <b>'+(tot/1024).toFixed(1)+' KB</b> dari 1 GB = <b>'+p.toFixed(3)+'%</b><div style="background:rgba(255,255,255,.15);border-radius:6px;height:10px;margin:6px 0"><div style="background:'+warna+';height:10px;border-radius:6px;width:'+Math.max(1,Math.min(100,p))+'%"></div></div>'+rows.join(' • ')+'<p class="small">'+(p>70?'⚠️ Mendekati batas. Hapus data lama atau naik paket.':'Aman.')+' Unduhan bulanan (batas 10 GB) hanya terlihat di Firebase Console, tab Usage.</p>'; }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function muatKelola(){ var el=document.getElementById('hasilKelola'); var u=(document.getElementById('kelolaUser').value||'').trim().toLowerCase(); if(!u){ el.textContent='Isi username dulu.'; return; } try{ var a=await api('GET','/config/users/'+encodeURIComponent(u)+'.json'); if(!a){ el.textContent='Akun tidak ditemukan.'; return; } var admin=a.role==='admin'; var q="'"+_e(u)+"'"; el.innerHTML='<b>'+_e(u)+'</b> • '+_e(a.role||'player')+' • '+(a.nonaktif?'🔴 nonaktif':'🟢 aktif')+(a.email?'<br>'+_e(a.email):'')+(admin?'<p>Akun admin tidak bisa diubah dari sini.</p>':'<div style="display:grid;gap:6px;margin-top:8px"><button onclick="resetPinOlehAdmin('+q+')" style="background:#d97706;color:#fff;padding:10px;font-size:14px;margin:0">🔑 Reset PIN jadi 1234</button><button onclick="ubahRoleUserOlehAdmin('+q+',\'host\')" style="background:#7c3aed;color:#fff;padding:10px;font-size:14px;margin:0">🎙️ Jadikan Host</button><button onclick="ubahRoleUserOlehAdmin('+q+',\'player\')" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;margin:0">👤 Jadikan Pemain</button><button onclick="toggleNonaktifHost('+q+')" style="background:#475569;color:#fff;padding:10px;font-size:14px;margin:0">⛔ Nonaktifkan / Aktifkan</button></div>'); }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function kirimPesanPribadi(){ var u=(document.getElementById('ppUser').value||'').trim().toLowerCase(); var t=(document.getElementById('ppTeks').value||'').trim(); var el=document.getElementById('infoPP'); if(!u||!t){ el.textContent='Isi username dan pesan.'; return; } try{ var a=await api('GET','/config/users/'+encodeURIComponent(u)+'.json'); if(!a){ el.textContent='Username tidak ditemukan.'; return; } await api('PUT','/pesanPribadi/'+encodeURIComponent(u)+'.json',{teks:t,waktu:serverNow()}); catatLogAdmin('Pesan pribadi ke "'+u+'"'); el.textContent='✅ Terkirim. Muncul di Beranda "'+u+'" saat dia membuka game.'; }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function hapusPesanPribadi(){ var u=(document.getElementById('ppUser').value||'').trim().toLowerCase(); if(!u) return; try{ await api('DELETE','/pesanPribadi/'+encodeURIComponent(u)+'.json'); document.getElementById('infoPP').textContent='Pesan dicabut.'; }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function muatMod(){ var el=document.getElementById('daftarMod'); try{ var m=await api('GET','/config/moderator.json')||{}; var ks=Object.keys(m); el.innerHTML=ks.length?ks.map(function(k){ return '<div style="display:flex;gap:6px;align-items:center;padding:4px 0"><span style="flex:1">🛡️ <b>'+_e(m[k])+'</b></span><button onclick="cabutMod(\''+_e(k)+'\')" style="background:#b91c1c;color:#fff;padding:6px 10px;font-size:13px;margin:0">Cabut</button></div>'; }).join(''):'Belum ada moderator.'; }catch(e){ el.textContent='Gagal: '+e.message; } }
+async function tambahMod(){ var u=(document.getElementById('modUser').value||'').trim().toLowerCase(); if(!u) return; try{ var a=await api('GET','/config/users/'+encodeURIComponent(u)+'.json'); if(!a){ popupInfo('Username tidak ditemukan.'); return; } if(a.role==='admin'){ popupInfo('Akun admin sudah punya semua akses.'); return; } if(!a.authUid){ popupInfo('Akun ini belum pernah login, jadi belum bisa dijadikan moderator. Minta dia login sekali dulu.'); return; } if(!await tanya('Jadikan "'+u+'" moderator?')) return; await api('PUT','/config/moderator/'+encodeURIComponent(a.authUid)+'.json',u); catatLogAdmin('Moderator ditambah: '+u); await muatMod(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+async function cabutMod(k){ if(!await tanya('Cabut moderator ini?')) return; try{ await api('DELETE','/config/moderator/'+encodeURIComponent(k)+'.json'); catatLogAdmin('Moderator dicabut'); await muatMod(); }catch(e){ popupInfo('Gagal: '+e.message); } }
+setTimeout(async function(){ try{ await muatBatas(); muatMod(); bersihOtomatis(); cekLonjakan(); }catch(e){} },2200);
+setInterval(function(){ if(!document.hidden){ try{ cekLonjakan(); }catch(e){} } },60000);
+setInterval(function(){ if(!document.hidden){ try{ bersihOtomatis(); }catch(e){} } },600000);
+</script>
+<script>
+function muatInfoCadangan(){ var el=document.getElementById('infoCadangan'); if(!el){ var b=document.getElementById('infoDaftar'); if(!b) return; el=document.createElement('p'); el.id='infoCadangan'; el.className='small'; b.parentNode.insertBefore(el,b.nextSibling); } var t=0; try{ t=parseInt(localStorage.getItem('xms_cadangan_terakhir')||'0',10)||0; }catch(e){} var hari=t?Math.floor((Date.now()-t)/86400000):null; if(hari===null) el.innerHTML='⚠️ <b>Belum pernah mencadangkan data.</b> Tekan Unduh Cadangan di bawah.'; else if(hari>=7) el.innerHTML='⚠️ Cadangan terakhir <b>'+hari+' hari lalu</b>. Sebaiknya unduh cadangan baru.'; else el.innerHTML='💾 Cadangan terakhir: '+(hari===0?'hari ini':hari+' hari lalu')+'.'; }
+if(typeof unduhCadangan==='function'){ var _uc=unduhCadangan; unduhCadangan=async function(){ var r=await _uc.apply(this,arguments); try{ localStorage.setItem('xms_cadangan_terakhir',String(Date.now())); }catch(e){} muatInfoCadangan(); return r; }; }
+setTimeout(muatInfoCadangan,2500);
+</script>
+<script src="xms-redesign.js?v=145"></script>
+<script src="xms-frame137.js?v=145"></script>
+</body></html>

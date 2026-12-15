@@ -1,0 +1,86 @@
+XMS BINGO V134 — SMART MULTIPLAYER & ARENA
+Dasar: ZIP resmi dalam percakapan XMS Bingo V133 Kode Room Unik.
+Status: kandidat uji, belum diuji pada database Firebase aktif atau Emulator.
+
+PEMASANGAN (gunakan proyek/branch uji dulu)
+1. Cadangkan aplikasi V133, rules aktif, dan data Realtime Database. Jangan hapus database lama.
+2. Ekstrak ZIP. File HTML/CSS/JS/aset berada di root folder hosting yang sama dengan V133.
+3. Di proyek Firebase UJI, pasang seluruh isi database.rules.json melalui Realtime Database > Rules.
+   Rules V134 berasal dari file database.rules.V133-opsional.json, bukan salinan rules produksi yang diverifikasi.
+   Periksa setiap perbedaan dengan rules yang benar-benar aktif sebelum publish. Perubahan rules harus diuji bersama aplikasi.
+4. Upload file web ke hosting uji; buka index.html. Cache PWA berubah ke xms-bingo-v134. Perbarui aplikasi pada semua perangkat.
+   Jangan campur klien V133 dan V134 ketika menguji rules baru. V134 menulis identitas UID/username pada xms134/identity.
+5. Login dengan dua akun pemain, dan satu akun admin/host. Uji pembuatan room, gabung, keluar, permainan dan fitur baru.
+6. Bila gagal, simpan pesan kesalahan, kembalikan aplikasi dan rules dari cadangan. Node xms134 baru tidak perlu dihapus.
+   Firebase config di ZIP sekarang hanya memetakan database.rules.json; folder functions tidak ada dalam sumber V133.
+   Jika Anda memiliki Cloud Functions terpisah, pertahankan konfigurasi fungsi asli dan jangan deploy ulang fungsi dari ZIP ini.
+   Rules yang dipasang di Firebase Console tidak otomatis diterapkan saat mengunggah file ke GitHub Pages.
+
+FITUR & CARA PAKAI
+- Beranda > Buka Arena V134: menu tambahan, tanpa menambah tata letak. Semua 21 kode game dan lima tema tetap tersedia.
+- Main cepat: pilih jenis permainan; Cari Lawan akan memilih room publik aktif yang masih menunggu dan tidak penuh.
+  Jika kosong, buat room publik baru untuk Multi/Papan. Bingo 75 tetap memerlukan host membuat room secara manual.
+  Ini pencarian langsung berdasarkan direktori, bukan antrean matchmaking global yang terus berjalan; dua pencari bersamaan
+  dapat membuat dua room berbeda. Tidak ada bot tersembunyi di ranking atau room publik.
+- Room+: saat berada dalam room, tombol kanan atas membuka pengaturan publik/privat (host), chat, dan undangan teman.
+  Default privat artinya tidak terdaftar pada direktori; kode tetap dapat dibagikan manual. Room lama angka tetap bisa dimainkan
+  tetapi tidak dapat dipublikasikan ke direktori baru. Privat BUKAN akses rahasia secara kriptografis: rules lama masih
+  mengizinkan pengguna login membaca data room. Jangan gunakan untuk taruhan atau kompetisi bernilai uang.
+- Daftar publik mengambil maksimal 80 entri terbaru. Host menyegarkan daftar sekitar 45 detik saat aktif; entri kedaluwarsa
+  setelah 2 menit. Room diperiksa ulang ketika bergabung. Tonton hanya bisa dari entri publik aktif: status, peserta, skor
+  bila tersedia, papan terbuka untuk beberapa game, dan ringkasan Bingo. Tidak mengungkap kartu/kapal/jawaban di UI penonton.
+- Reconnect: mempertahankan fungsi pemulihan V133, memanggil kembali stream/poll ketika jaringan atau tab aktif, dan
+  menyediakan daftar sesi tersimpan akun. Sesi sudah ditutup atau keluar eksplisit tidak dapat dipulihkan.
+- Chat: sesi terpisah menurut jenis/kode/waktu dibuat; anggota/host dapat baca dan mengirim, 240 karakter, tampilan 30 terbaru.
+  Tidak menyimpan chat pada room yang sama setelah digunakan ulang; data chat lama tetap ada di database (admin perlu retensi).
+  Pembatasan frekuensi 1,5 detik hanya di klien, bukan rate limit server.
+- Latihan lawan bot lokal: Tic Tac Toe (minimax), Suit, Ludo, Gaple, Kartu Warna, Perang Kapal, Sambung Kotak, Reversi,
+  Catur. Tujuh engine menggunakan langkah sah dengan strategi dasar/random; tidak ada tingkat sulit untuk semua game.
+  12 game lain belum memiliki bot. Latihan tidak memberi statistik, EXP, ranking atau koin online.
+- Level/EXP: 20 EXP/main + 30 bonus/menang, 250 EXP per level. Koin virtual = 5/main + 10/menang + 25 per klaim harian.
+  Koin tidak dapat ditukar, dibelanjakan, dipertaruhkan atau diuangkan. Reset statistik oleh admin juga mengubah EXP/koin
+  yang dihitung dari statistik. Koin klaim harian tetap ada. Klaim manual sekali sehari menurut WIB menggunakan waktu server
+  sebagai batas aturan. Statistik lama dipakai sebagai dasar, tetapi hasil V133 yang gagal dicatat tidak direkonstruksi.
+- Ranking per game: 50 pemain teratas berdasarkan menang lalu main, diambil dari statistik yang ada.
+- Riwayat pertandingan: maksimal 50 hasil sejak V134, per UID, tersimpan terpisah dan tidak dipakai sebagai bukti skor.
+  Pencatatan stats diperbaiki untuk kode room berawalan huruf. Jika koneksi terputus antara penyimpanan stats dan riwayat,
+  klien mencoba ulang ketika hasil room masih tersedia. Jika room sudah hilang, entri riwayat mungkin tidak tersimpan.
+- Turnamen: 4 peserta pertama, semifinal dan final; 7 game dua pemain (TTT, Connect Four, Suit, Gomoku, Perang Kapal,
+  Reversi, Catur). Penyelenggara mengonfirmasi kode room selesai yang berisi pasangan pemain dan dibuat setelah turnamen
+  dimulai; hasil seri diulang. Pemain membuat room pertandingan secara manual. Ini turnamen komunitas, bukan sistem
+  kompetitif otomatis, tanpa pendaftaran berbayar atau hadiah uang. Penyelenggara tetap memiliki kontrol bagan.
+- Favorit tersimpan menurut UID. Undangan lama dan undangan Room+ menggunakan jalur undangan yang ada, badge dalam aplikasi
+  disegarkan berkala (~25 detik). Tidak ada push notification saat aplikasi ditutup.
+
+RULES / KEAMANAN
+Rules menambah node xms134/identity, directory, chat, daily, favorites, history, tournaments, signup. Akses per UID, validasi
+pemilik room, kode/game, waktu sesi, panjang chat, validasi klaim per hari, serta gate anggota pada rooms-multi/rooms-papan.
+Rules mempertahankan akses room dan akun lama yang diperlukan oleh aplikasi. Validasi update satu room penuh tidak dapat
+menjamin seluruh langkah legal; anggota jahat dan proses join masih berpotensi memanipulasi state. Statistik lama juga masih
+mempercayai sebagian input klien; EXP dan koin turunan tidak tahan manipulasi penuh. Identitas akun/email pada jalur login
+lama masih terbuka sesuai rules dasar. Data rahasia pada game kartu/kapal/gambar masih berada di room yang dapat dibaca
+oleh akun login, meski tidak ditampilkan di UI penonton. Untuk keamanan kompetitif dibutuhkan backend server-authoritative,
+migrasi data rahasia dan login, serta pengujian Rules Emulator. Jangan menganggap rules ini anti-cheat 100%.
+
+PENGUJIAN LOKAL
+Node.js: node tests/room133.test.cjs, node tests/game132.test.cjs, node tests/arena134.test.cjs.
+- 58 blok/file JS lolos node --check; tidak ada ID HTML ganda; JSON valid.
+- 21 awalan kode unik dan simulasi conditional PUT untuk room duplikat lulus.
+- 8 mesin V132 lulus simulasi sampai selesai. Perft catur 20/400/8902; skakmat diuji.
+- V134: kalkulasi EXP/koin, batas hari WIB dan klaim ganda, seleksi/kedaluwarsa room, riwayat, bagan eliminasi dan
+  langkah bot diuji. TTT minimax diuji secara menyeluruh terhadap pilihan pemain; tujuh engine bot disimulasikan.
+- Chromium viewport 390x844 dengan mock API in-memory: buka Arena, cari room publik, gabung (routing mock), tonton,
+  klaim hadiah, ranking, riwayat, favorit, undangan masuk/keluar, daftar turnamen, bot catur/TTT, publik/privat, chat
+  teks ter-escape. Tidak ada pageerror pada skenario mock. Bukan tes integrasi Firebase atau tes 21 game antarperangkat.
+- Rules hanya diperiksa struktur JSON dan referensi path; belum dikompilasi/dites melalui Firebase Emulator.
+
+DAFTAR TES SEBELUM PRODUKSI
+[ ] Firebase Emulator menerima sintaks rules dan pengujian allow/deny (admin, host, anggota, orang luar, belum login).
+[ ] Login lama, pendaftaran, reset kata sandi, profil, semua fitur admin, teman dan undangan.
+[ ] Buat/join/keluar/main ulang seluruh 21 game pada dua atau lebih perangkat; room lama dan kode prefiks.
+[ ] Matchmaking dua pemain bersamaan, room penuh, host keluar, publik->privat, mode maintenance dan gameOff.
+[ ] Reconnect: offline/online, reload, perubahan akun, browser ditutup/dibuka.
+[ ] Chat: anggota vs orang luar, kode dipakai ulang, pesan panjang, pengiriman dari akun lain.
+[ ] Klaim harian dua tab sekaligus, reset WIB, ranking, hasil seri/menang/kalah, riwayat dan reset statistik.
+[ ] Favorit per akun, notifikasi undangan ketiga jenis room, turnamen empat peserta dan final.
+[ ] Lima tema, layar kecil, indikator online atas tengah, PWA update dan cache.

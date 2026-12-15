@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id" data-ui="multi"><head><script src="xms-platform145.js?v=145"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
+<title>Game Bingo Multi Player - XMS Bingo</title>
+<meta name="xms-versi" content="142">
+<style>@keyframes denyutGiliran{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}#hitungMundur.giliran-saya{animation:denyutGiliran 0.8s ease-in-out infinite}*{box-sizing:border-box}input,select,textarea{font-size:16px !important}body:has(input:not([readonly]):focus,textarea:not([readonly]):focus,select:focus).salju-natal,body:has(input:not([readonly]):focus,textarea:not([readonly]):focus,select:focus).salju-natal span,body:has(input:not([readonly]):focus,textarea:not([readonly]):focus,select:focus).hero-bola span{animation-play-state:paused !important}body:has(input:not([readonly]):focus,textarea:not([readonly]):focus,select:focus).confetti{animation-play-state:paused !important}#popupPinHost{background:rgba(0,0,0,.6)!important;backdrop-filter:none}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(ellipse at 50% 0%,#1E2A5A 0%,#0F1B3D 60%);color:#E8ECFF;padding:16px;touch-action:pan-y}h1{font-size:28px;margin:6px 0 2px}.sub{color:#333;font-size:15px;margin-bottom:14px}.card{background:#fff;color:#1a1a1a;border:2px solid #222;border-radius:16px;padding:16px;margin-bottom:12px}.card input,.card select,.card textarea{color:#1a1a1a}input::placeholder,textarea::placeholder{color:var(--placeholder-color);opacity:1}button{width:100%;padding:14px;border-radius:12px;border:2px solid #111;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px}.btn-host{background:#7c2d12;color:#fff}.btn-player{background:#fff;color:#111}input{width:100%;padding:12px;border-radius:10px;border:2px solid var(--input-border);font-size:16px;margin-top:6px}input,select,textarea{font-size:16px !important}.big{width:160px;height:160px;margin:12px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff;line-height:1;background:radial-gradient(circle at 35% 30%,#FF8A8A,#D32F2F 55%,#8E0000);box-shadow:0 0 40px rgba(255,60,60,.55),0 10px 24px rgba(0,0,0,.5),inset 0 -8px 16px rgba(0,0,0,.35)}.status{font-weight:800;padding:8px;border-radius:8px;background:#dcfce7;color:#111;display:inline-block}#statusHome,#statusHost,#statusPlayer{position:fixed;top:6px;left:8px;z-index:999999;max-width:65vw}*{-webkit-tap-highlight-color:transparent !important}button:disabled{opacity:.7;cursor:not-allowed}*{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important}input,textarea,select{-webkit-user-select:text !important;user-select:text !important;-webkit-touch-callout:default !important}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.bingo-header{margin-top:10px;margin-bottom:6px}.bingo-header+.grid{margin-top:0}.bingo-h{border:2px solid #111;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff;padding:6px 0}.bingo-h.b-B{background:radial-gradient(circle at 35% 30%,#FF8A8A,#D32F2F 60%);color:#111}.bingo-h.b-I{background:radial-gradient(circle at 35% 30%,#FFB066,#F97316 60%);color:#111}.bingo-h.b-N{background:radial-gradient(circle at 35% 30%,#FDE68A,#EAB308 60%);color:#111}.bingo-h.b-G{background:radial-gradient(circle at 35% 30%,#86EFAC,#22C55E 60%);color:#111}.bingo-h.b-O{background:radial-gradient(circle at 35% 30%,#93C5FD,#3B82F6 60%);color:#111}.cell{aspect-ratio:1;border:2px solid #111;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;background:#fff;color:#111}.cell.mark{background:#15803d;color:#fff}.cell.free{background:#f59e0b;color:#111}.cell{pointer-events:none !important;cursor:default !important;user-select:none !important;-webkit-user-select:none !important;-webkit-tap-highlight-color:transparent !important}.grid{pointer-events:none !important}.kartu-kosong{border:2px dashed #999;border-radius:12px;padding:22px 12px;text-align:center;color:#555;font-weight:700;background:#fff}.hist{display:flex;flex-wrap:wrap;gap:6px}.hist .pill{width:auto;min-width:42px;height:32px;padding:0 6px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 -3px 5px rgba(0,0,0,.25)}.hist .pill.b-B{background:radial-gradient(circle at 35% 30%,#FF8A8A,#D32F2F 60%);color:#111}.hist .pill.b-I{background:radial-gradient(circle at 35% 30%,#FFB066,#F97316 60%);color:#111}.hist .pill.b-N{background:radial-gradient(circle at 35% 30%,#FDE68A,#EAB308 60%);color:#111}.hist .pill.b-G{background:radial-gradient(circle at 35% 30%,#86EFAC,#22C55E 60%);color:#111}.hist .pill.b-O{background:radial-gradient(circle at 35% 30%,#93C5FD,#3B82F6 60%);color:#111}.pill{background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700}.hidden{display:none}.small{font-size:14px;color:#000}.linkbox{word-break:break-all;background:#f3f4f6;padding:10px;border-radius:10px;font-size:13px}#daftarKartuSaya{width:100% !important;margin:0 !important;padding:0 !important}#daftarKartuSaya .card{width:100% !important;max-width:460px !important;margin:10px auto !important;padding:16px !important;box-sizing:border-box !important}.grid{display:grid !important;grid-template-columns:repeat(5,1fr)!important;gap:6px !important;width:100% !important;max-width:420px !important;margin:10px auto 0 auto !important}.cell{pointer-events:none !important;cursor:default !important;user-select:none !important;-webkit-user-select:none !important;-webkit-tap-highlight-color:transparent !important;aspect-ratio:1/1 !important;min-height:0 !important;height:auto !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:19px !important;font-weight:800 !important;border:2px solid #111 !important;border-radius:10px !important;box-sizing:border-box !important}.cell.mark{background:#15803d !important;color:#fff !important}.cell.free{background:#f59e0b !important;color:#111 !important}.cell.free.mark{background:#f59e0b !important;border-color:#b45309 !important;color:#111 !important}.card{box-sizing:border-box !important;width:100% !important;max-width:460px !important;margin:10px auto !important;padding:16px !important}@keyframes bingoPelangi{from{filter:brightness(1)saturate(1.5);transform:scale(1)}to{filter:brightness(1.3)saturate(2.2)hue-rotate(45deg);transform:scale(1.04)}}.grid.bingo-menang{box-shadow:0 0 18px rgba(250,204,21,.9);border-radius:14px}.grid.bingo-menang .cell.bingo-line{animation:bingoPelangi 0.9s ease-in-out infinite alternate !important;box-shadow:0 0 0 3px #fff inset,0 0 16px #facc15 !important}#host.fokus-spin .sembunyi-fokus{display:none !important}#player.fokus-spin .sembunyi-fokus-pemain{display:none !important}.kartu{contain:content}.cell{contain:content}.angka-rolling{animation:angkaGoyang .25s ease-in-out infinite alternate;color:#f59e0b !important;will-change:transform;transform:translateZ(0)}@keyframes jatuhConfetti{0%{transform:translateY(-30px)rotate(0deg);opacity:1}100%{transform:translateY(600px)rotate(360deg);opacity:0}}.confetti{position:absolute;top:0;font-size:30px;animation:jatuhConfetti 2.5s ease-in infinite;pointer-events:none}@keyframes angkaGoyang{from{transform:scale(1)translateZ(0)}to{transform:scale(1.08)translateZ(0)}}.modal-awal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99990;overflow-y:auto;padding:24px 12px}#popupInfo,#popupTanya,#popupWA,#popupBingo,#modalProfilHost{color:#111}.modal-awal .modal-box{background:#fff;color:#111;border:2px solid #111;border-radius:16px;padding:16px;max-width:420px;margin:6vh auto}.hero-bola{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}.hero-bola span{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff;border:2px solid #111;animation:bolaLoncat 1.6s ease-in-out infinite;will-change:transform;transform:translateZ(0)}.hero-bola span:nth-child(1){background:#dc2626;animation-delay:0s}.hero-bola span:nth-child(2){background:#15803d;animation-delay:.15s}.hero-bola span:nth-child(3){background:#ca8a04;animation-delay:.3s}.hero-bola span:nth-child(4){background:#dc2626;animation-delay:.45s}.hero-bola span:nth-child(5){background:#15803d;animation-delay:.6s}@keyframes bolaLoncat{0%,100%{transform:translateY(0)translateZ(0)}50%{transform:translateY(-10px)translateZ(0)}}.contoh-bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px;text-align:center;font-weight:800}.contoh-bingo .h{background:#111;color:#fff;border-radius:8px;padding:6px 0}.contoh-bingo .c{background:#f5f5f5;color:#111;border:1px solid #ccc;border-radius:8px;padding:8px 0}.contoh-bingo .c.kena{background:#facc15;color:#111;border-color:#a16207}.contoh-bingo .c.free{background:#f59e0b;color:#090d16}#kartu.bisa-pilih{pointer-events:auto !important}#kartu.bisa-pilih .cell{pointer-events:auto !important;cursor:pointer !important}#kartu.bisa-pilih .cell.bisa-pilih-angka{border-color:#7c3aed !important;background:#ede9fe !important}.badge-multi{background:#7c3aed;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}.wrap{max-width:480px;margin:0 auto}.salju-natal{position:fixed;inset:0;pointer-events:none;z-index:999998;overflow:hidden}.salju-natal span{position:absolute;top:-30px;opacity:.55;animation:saljuJatuh linear infinite;will-change:transform}@keyframes saljuJatuh{to{transform:translateY(105vh)rotate(360deg)}}body{padding-bottom:70px}:root{--bg-page:radial-gradient(circle at 15% 0%,#1a0533 0%,#070124 45%,#02010a 100%);--text-main:#ffffff;--text-muted:#b8c6ff;--title-grad:linear-gradient(90deg,#00f0ff 0%,#ff2ea6 50%,#a3ff12 100%);--title-shadow:0 0 16px rgba(0,240,255,.75),0 0 34px rgba(255,46,166,.45);--card-bg:rgba(18,5,48,.88);--card-border:rgba(0,240,255,.45);--card-shadow:0 0 22px rgba(0,240,255,.22),0 0 48px rgba(255,46,166,.14),0 4px 14px rgba(0,0,0,.5);--tile-bg:#1c0640;--tile-border:rgba(0,240,255,.55);--tile-text:#ffffff;--linkbox-bg:#150838;--particle-opacity:.6;--accent:#00f0ff;--btn-sec-bg:#230a55;--btn-sec-text:#00f0ff;--btn-dis-bg:#2a2a3d;--btn-dis-text:#8a8aa5;--input-bg:#0e0233;--input-border:rgba(0,240,255,.5);--input-ro-bg:#180538;--modal-bg:#150838;--placeholder-color:#8b8bb5;--danger-text:#ff5470;--warn-text:#ffd166;--ok-text:#3dff88;--box-danger-bg:rgba(255,20,90,.14);--box-danger-border:rgba(255,20,90,.6);--box-warn-bg:rgba(255,209,102,.12);--box-warn-border:rgba(255,209,102,.55)}::selection{background:#ff2ea6;color:#fff}#kartu .cell{contain:layout paint}.xmsV38Ledak{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:99999}.xmsV38BintangLedak{position:absolute;font-size:24px;animation:xmsV38Ledak 1.1s ease-out forwards}@keyframes xmsV38Ledak{0%{transform:translate(0,0)scale(.3)rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy))scale(1.35)rotate(200deg);opacity:0}}.xmsV38Mahkota{font-size:46px;display:block;text-align:center;animation:xmsV38Mahkota .6s cubic-bezier(.34,1.56,.64,1)}@keyframes xmsV38Mahkota{0%{transform:scale(0)rotate(-25deg);opacity:0}100%{transform:scale(1)rotate(0deg);opacity:1}}.xmsV38Emas{box-shadow:0 0 30px 6px rgba(253,224,71,.9)!important}#xmsV38Tepi{position:fixed;inset:0;pointer-events:none;z-index:99990;box-shadow:inset 0 0 46px 8px rgba(253,224,71,.65);opacity:0;transition:opacity .4s}body.xmsV38Giliran #xmsV38Tepi{opacity:1}#xmsV38Cincin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:66px;height:66px;pointer-events:none;z-index:1}#xmsV38CincinIsi{fill:none;stroke:#f59e0b;stroke-width:5;stroke-linecap:round;stroke-dasharray:163.36;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .4s linear,stroke .3s}.hist .pill.xmsV38Panas{background:#dc2626 !important;color:#fff !important;box-shadow:0 0 14px rgba(220,38,38,.85)!important;animation:xmsV38Panas 1s ease-in-out infinite}@keyframes xmsV38Panas{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}.hist .pill.xmsV38Masuk{animation:xmsV38Masuk .45s ease,xmsV38Panas 1s ease-in-out .45s infinite}@keyframes xmsV38Masuk{0%{transform:translateX(-30px)scale(.6);opacity:0}100%{transform:translateX(0)scale(1);opacity:1}}#xmsV38TiraiWrap{position:fixed;inset:0;z-index:99998;pointer-events:none;display:flex}.xmsV38Tirai{flex:1;display:flex;align-items:center;justify-content:center;font-size:52px;transition:transform .8s ease;color:#fff}#xmsV38TiraiKiri{background:linear-gradient(90deg,#7c2d12,#b45309);justify-content:flex-end;padding-right:10px}#xmsV38TiraiKanan{background:linear-gradient(270deg,#7c2d12,#b45309);justify-content:flex-start;padding-left:10px}#xmsV38TiraiWrap.xmsV38Buka #xmsV38TiraiKiri{transform:translateX(-102%)}#xmsV38TiraiWrap.xmsV38Buka #xmsV38TiraiKanan{transform:translateX(102%)}.xmsV38Kilau{position:fixed;pointer-events:none;z-index:99997;animation:xmsV38Kilau .6s ease-out forwards}@keyframes xmsV38Kilau{0%{transform:translate(-50%,-50%)scale(.4)rotate(0deg);opacity:1}100%{transform:translate(-50%,-80%)scale(1.3)rotate(90deg);opacity:0}}#xmsV39BolaBesar{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:99999}.xmsV39BolaBesarIsi{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f59e0b 45%,#b45309);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);box-shadow:0 10px 40px rgba(0,0,0,.45);animation:xmsV39BolaMasuk 1.6s ease forwards}.xmsV39BolaBesarIsi b{font-size:64px;line-height:1}.xmsV39BolaBesarIsi span{font-size:13px;font-weight:800;letter-spacing:2px}@keyframes xmsV39BolaMasuk{0%{transform:scale(0)rotate(-40deg);opacity:0}15%{transform:scale(1.15)rotate(5deg);opacity:1}25%{transform:scale(1)rotate(0deg)}75%{transform:scale(1);opacity:1}100%{transform:scale(.6)translateY(-40px);opacity:0}}.xmsV39Pecah{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:99999;animation:xmsV39Pecah .7s ease-out forwards}@keyframes xmsV39Pecah{0%{transform:translate(-50%,-50%)scale(1);opacity:1}100%{transform:translate(calc(-50%+var(--dx)),calc(-50%+var(--dy)))scale(.2);opacity:0}}#xmsV39Huruf{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:none;z-index:99999;animation:xmsV39HurufHilang 2.6s ease forwards}.xmsV39Huruf{font-size:64px;font-weight:900;animation:xmsV39HurufJatuh .6s cubic-bezier(.34,1.56,.64,1)both;text-shadow:0 4px 0 rgba(0,0,0,.25)}@keyframes xmsV39HurufJatuh{0%{transform:translateY(-160px)scale(.5)rotate(-15deg);opacity:0}100%{transform:translateY(0)scale(1)rotate(0deg);opacity:1}}@keyframes xmsV39HurufHilang{0%,85%{opacity:1}100%{opacity:0}}.cell.mark.xmsV39Chase{animation:xmsV39Chase 1s ease-in-out infinite}@keyframes xmsV39Chase{0%,100%{box-shadow:0 0 4px rgba(253,224,71,.4)}50%{box-shadow:0 0 22px 8px rgba(253,224,71,1);transform:scale(1.12)}}#xmsV39Kilat{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:99998;animation:xmsV39Kilat .8s linear forwards;display:flex;align-items:flex-start;justify-content:center;padding-top:8vh}#xmsV39Kilat span{font-size:96px;animation:xmsV39KilatPetir .8s linear}@keyframes xmsV39Kilat{0%{opacity:0}10%{opacity:.9}25%{opacity:0}40%{opacity:.7}100%{opacity:0}}@keyframes xmsV39KilatPetir{0%,100%{opacity:0}10%,40%{opacity:1}25%{opacity:0}}body.xmsV39Goyang{animation:xmsV39Goyang .5s ease}@keyframes xmsV39Goyang{0%,100%{transform:translate(0,0)rotate(0)}20%{transform:translate(-6px,3px)rotate(-.5deg)}40%{transform:translate(6px,-3px)rotate(.5deg)}60%{transform:translate(-4px,-2px)rotate(-.3deg)}80%{transform:translate(4px,2px)rotate(.3deg)}}.xmsV39EmojiJatuh{position:fixed;top:-40px;pointer-events:none;z-index:99997;animation:xmsV39EmojiJatuh 3s linear forwards}@keyframes xmsV39EmojiJatuh{0%{transform:translateY(0)rotate(0deg);opacity:1}100%{transform:translateY(110vh)rotate(320deg);opacity:.9}}#xmsV39Disko{position:fixed;inset:0;pointer-events:none;z-index:99996;background:linear-gradient(45deg,rgba(255,0,0,.22),rgba(255,255,0,.22),rgba(0,255,0,.22),rgba(0,0,255,.22));animation:xmsV39Disko 1s linear infinite}@keyframes xmsV39Disko{0%{filter:hue-rotate(0deg);opacity:.9}50%{opacity:.5}100%{filter:hue-rotate(360deg);opacity:.9}}#xmsV39Ticker{position:fixed;top:0;left:0;right:0;background:#111;color:#fff;overflow:hidden;white-space:nowrap;z-index:99999;pointer-events:none;padding:8px 0;font-weight:900;font-size:16px}#xmsV39Ticker span{display:inline-block;animation:xmsV39Ticker 6s linear forwards;padding-left:100%}@keyframes xmsV39Ticker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="xms.css?v=145">
+<link rel="stylesheet" href="xms-modern.css?v=145">
+<link rel="stylesheet" href="xms-redesign.css?v=145">
+<script src="xms-room133.js?v=145"></script>
+<link rel="stylesheet" href="xms-135.css?v=145"><link rel="stylesheet" href="xms-android137.css?v=145">
+<link rel="stylesheet" href="xms-140.css?v=145">
+<link rel="stylesheet" href="xms-141.css?v=145">
+<link rel="stylesheet" href="xms-142.css?v=145">
+<link rel="stylesheet" href="xms-143.css?v=145">
+<script src="xms-art143.js?v=145"></script>
+<script src="xms-142.js?v=145"></script>
+<script src="xms-motion144.js?v=145"></script>
+<link rel="stylesheet" href="xms-144.css?v=145">
+</head>
+<body>
+<div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
+<div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
+<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V145</div>
+<div class="wrap">
+<h1 style="text-align:center;margin:44px 0 2px">XMS Bingo</h1><p style="text-align:center;margin:0 0 2px;font-weight:700">PvP • 2–4 pemain</p>
+<div class="hero-bola"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+<div id="home">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">🎮 Mulai Bermain</b><button id="btnMulaiMain" onclick="toggleMulaiMain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▲ Minimize</button></div><div id="isiMulaiMain" style="margin-top:10px"><button onclick="bukaPopupBuatRoom()" style="background:#15803d;color:#fff;width:100%">➕ Buat Room (PvP)</button><p class="small" style="margin:6px 0 0">Buat room baru, tentukan Kode Room sendiri (angka, max 6 digit), bagikan ke teman. Kamu dapat giliran pertama.</p><button onclick="bukaPopupGabungRoom()" style="background:#111;color:#fff;width:100%;margin-top:10px">🚪 Gabung Room (PvP)</button><p class="small" style="margin:6px 0 0">Masukkan Kode Room dari temanmu.</p></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraMain" onclick="toggleCaraMain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▶️ Lihat</button></div><div id="isiCaraMain" style="display:none;margin-top:8px"><p class="small" style="margin:0">1️⃣ Isi nama, pencet <b>Buat Room</b> (dapat Kode Room) atau <b>Gabung Room</b> (isi Kode Room).<br>2️⃣ Tunggu <b>2 pemain</b> (maks 4).<br>3️⃣ <b>Giliran main bergantian!</b> Kalau giliran kamu, <b>pilih 1 angka di kartumu</b> (yang belum keluar). Angka itu keluar & ketanda di kartu semua orang, lalu giliran pindah ke pemain berikutnya.<br>4️⃣ Kalau kamu <b>tidak pilih dalam 15 detik</b>, sistem pilih otomatis buat kamu.<br>5️⃣ Dapat <b>1 garis</b> (mendatar / tegak / diagonal) → <b>1 huruf BINGO</b> kecoret. Dapat <b>5 garis</b> (semua huruf B-I-N-G-O kecoret) = <b>BINGO, menang!</b> 🏆<br>6️⃣ <b>Tidak ada Host</b> — semua pemain sama, Player vs Player.</p></div></div>
+<div class="card"><b>🎮 Contoh Game Bingo Multi Player</b><div class="contoh-bingo"><div class="c kena">3</div><div class="c kena">18</div><div class="c kena">7</div><div class="c kena">24</div><div class="c kena">11</div><div class="c kena">15</div><div class="c">2</div><div class="c">20</div><div class="c">9</div><div class="c">25</div><div class="c kena">6</div><div class="c">13</div><div class="c">22</div><div class="c">4</div><div class="c">17</div><div class="c kena">12</div><div class="c">1</div><div class="c">19</div><div class="c">8</div><div class="c">23</div><div class="c kena">5</div><div class="c">14</div><div class="c">21</div><div class="c">10</div><div class="c">16</div></div><div style="text-align:center;font-weight:900;font-size:20px;margin-top:6px"><span style="text-decoration:line-through;color:var(--danger-text)">B</span> <span style="text-decoration:line-through;color:var(--danger-text)">I</span> <span>N</span> <span>G</span> <span>O</span></div><p class="small" style="margin:6px 0 0">Dapat 2 garis → B & I kecoret. Dapat 5 garis → BINGO, menang!</p></div>
+</div>
+<div id="game" class="hidden">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>🎮 Room <span id="labelKodeRoom">-</span> • 👤 <span id="labelNamaSaya">-</span></b><button onclick="keluarRoom()" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto">🚪 Keluar</button></div><p class="small" id="statusTunggu" style="margin:8px 0 0;font-weight:800">⏳ Menunggu 1 pemain lagi... (butuh 2 pemain untuk mulai)</p><p id="hitungMundur" style="margin:6px 0 0;font-size:24px;font-weight:900;text-align:center;color:var(--accent)"></p><div id="barGiliran" style="display:none;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:6px 0 0"><div id="barGiliranIsi" style="height:100%;width:100%;background:#dc2626;border-radius:999px"></div></div></div>
+<div class="card" style="padding:10px"><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button onclick="kirimReaksiM('👏')" class="rkM">👏</button><button onclick="kirimReaksiM('😂')" class="rkM">😂</button><button onclick="kirimReaksiM('😮')" class="rkM">😮</button><button onclick="kirimReaksiM('🔥')" class="rkM">🔥</button><button onclick="kirimReaksiM('❤️')" class="rkM">❤️</button></div><div id="reaksiTampilM" style="text-align:center;font-weight:800;min-height:26px;margin-top:6px"></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraRoomM" onclick="toggleCaraRoom('btnCaraRoomM','isiCaraRoomM')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▶️ Lihat</button></div><div id="isiCaraRoomM" style="display:none;margin-top:8px"><p class="small" style="margin:0">1️⃣ Tunggu <b>2 pemain</b> (maks 4), lalu semua pencet <b>READY</b>.<br>2️⃣ <b>Giliran main bergantian!</b> Kalau giliran kamu, <b>pilih 1 angka di kartumu</b> (yang belum keluar). Angka itu ketanda di kartu semua orang, lalu giliran pindah.<br>3️⃣ Kalau kamu <b>tidak pilih dalam 15 detik</b>, sistem pilih otomatis buat kamu.<br>4️⃣ Dapat <b>1 garis</b> (mendatar / tegak / diagonal) → <b>1 huruf BINGO</b> kecoret. Dapat <b>5 garis</b> = <b>BINGO, menang!</b> 🏆<br>5️⃣ <b>Tidak ada Host</b>, semua pemain sama (PvP).</p></div></div>
+<p id="infoDiam" style="margin:6px 0 0;font-size:13px;font-weight:800;text-align:center;color:var(--accent)"></p> <div id="lobbyReady" class="card" style="text-align:center"><button onclick="xmsBagikanWA('multi')" style="background:#25D366;color:#06281a;width:100%;margin-top:8px;font-weight:800">📲 Bagikan ke WhatsApp</button><b style="font-size:20px">⏳ Tunggu Semua Ready</b><p class="small" style="margin:8px 0 0">Game mulai kalau <b>semua pemain</b> sudah pencet Ready (min 2 pemain).<br><b id="labelReadyCount">0/0 sudah Ready</b></p><div style="margin-top:10px;text-align:left"><b>🃏 Pratinjau Kartu Kamu (1–25)</b><div class="grid" id="kartuLobbyPreview" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px"></div></div><button id="btnAcakKartuMulti" onclick="acakKartuMultiSaya()" class="btn-sec" style="margin-top:10px">🔄 Acak Kartu Saya</button><button id="btnReady" onclick="tekanReady()" style="background:#15803d;color:#fff;margin-top:10px">✅ READY - Saya Siap Main!</button><button id="btnBatalReady" onclick="batalReady()" style="background:#dc2626;color:#fff;margin-top:8px;display:none">❌ Batal Ready</button></div>
+<div id="areaMain"><div class="card"><b>Angka Terakhir</b><div class="angka-terakhir" id="angkaTerakhir" style="font-size:64px">-</div><p class="small" style="margin:4px 0 0" id="labelSuara">🔊 Suara: ON (pencet untuk matikan)</p></div>
+<div id="bannerPemenang" class="hidden card" style="text-align:center"><b style="font-size:22px" id="teksPemenang">🏆 BINGO!</b><p style="margin:6px 0 0" id="subPemenang"></p><button onclick="mainLagi()" style="background:#fff;color:#111;width:100%;margin-top:10px">🔄 Main Lagi (Kartu Sama)</button></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🃏 Kartu Kamu</b><span class="small" id="labelGarisKu">0/5 garis</span></div><div id="wadahKartu"><div class="grid" id="kartu" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div><div id="bingoHurufKu"></div></div></div>
+<div class="card"><b>Riwayat - Sisa <span id="sisaAngka">25</span> angka</b><div class="hist" id="riwayat"></div></div>
+</div><div class="card"><b>👥 Pemain (<span id="jmlPemain">0</span> / 4)</b><div id="daftarPemain" style="margin-top:8px"></div></div>
+</div>
+</div>
+<div id="popupInfo" onclick="if(event.target===this) tutupPopupInfo()" style="position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000000"><div style="background:#fff;color:#111;border-radius:14px;padding:20px;max-width:320px;width:90%;text-align:center"><b>ℹ️ Info</b><p id="teksPopupInfo" style="margin:10px 0;color:#333;white-space:pre-line"></p><button onclick="tutupPopupInfo()" style="background:#111;color:#fff;width:100%">Oke</button></div></div>
+<div id="popupBingo" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden">
+<span class="confetti" style="left:8%">🎉</span><span class="confetti" style="left:22%;animation-delay:.4s">⭐</span><span class="confetti" style="left:38%;animation-delay:.8s">🎊</span><span class="confetti" style="left:55%;animation-delay:.2s">🎉</span><span class="confetti" style="left:70%;animation-delay:.6s">⭐</span><span class="confetti" style="left:85%;animation-delay:1s">🎊</span>
+<div style="background:#fff;border:3px solid #111;border-radius:20px;padding:28px 22px;text-align:center;max-width:400px;width:100%">
+<div style="font-size:64px">🏆</div>
+<h2 style="font-size:32px;margin:8px 0">BINGO!</h2>
+<div style="font-size:40px;font-weight:900;line-height:1.1"><span id="namaMenangPopup"></span><br>MENANG! 🎉</div>
+<p class="small" style="margin-top:14px">Dapat 5 garis duluan!<br>Pencet Main Lagi buat ronde baru.</p>
+<button onclick="tutupPopupBingo()" style="background:#15803d;color:#fff;margin-top:12px">OK, Lanjut Main</button>
+</div>
+</div>
+<div id="popupBuatRoom" class="modal-awal" onclick="if(event.target===this) tutupPopupBuatRoom()"><div class="modal-box"><b style="font-size:20px">➕ Buat Room (PvP)</b><p class="small" style="margin:6px 0 0">Buat room baru, bagikan Kode Room ke teman.</p><label style="display:block;margin-top:12px;font-weight:800">👤 Nama Kamu</label><input id="namaBuat" type="text" readonly placeholder="Nama akun" maxlength="20" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px;background:#f3f4f6;font-weight:800;color:#111"><label style="display:block;margin-top:12px;font-weight:800">🔢 Buat Kode Room</label><input id="kodeBuat" type="text" inputmode="numeric" placeholder="MP + angka (kosong = acak)" maxlength="6" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px"><p class="small" style="margin:6px 0 0">Kode Room angka saja, max 6 digit. Kosongkan = dibuat acak otomatis.</p><button onclick="buatRoom()" style="background:#15803d;color:#fff;width:100%;margin-top:12px">➕ Buat Room</button><button onclick="tutupPopupBuatRoom()" class="btn-sec" style="width:100%;margin-top:8px">Batal</button></div></div>
+<div id="popupGabungRoom" class="modal-awal" onclick="if(event.target===this) tutupPopupGabungRoom()"><div class="modal-box"><b style="font-size:20px">🚪 Gabung Room (PvP)</b><p class="small" style="margin:6px 0 0">Masukkan Kode Room dari temanmu.</p><label style="display:block;margin-top:12px;font-weight:800">👤 Nama Kamu</label><input id="namaGabung" type="text" readonly placeholder="Nama akun" maxlength="20" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px;background:#f3f4f6;font-weight:800;color:#111"><label style="display:block;margin-top:12px;font-weight:800">🔢 Kode Room</label><input id="kodeGabung" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px" type="text" inputmode="text" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="Contoh: MP123456"><button onclick="gabungRoom()" style="background:#111;color:#fff;width:100%;margin-top:12px">🚪 Gabung Room</button><button onclick="tutupPopupGabungRoom()" class="btn-sec" style="width:100%;margin-top:8px">Batal</button></div></div>
+<script>function switchView(nama){
+try{
+var peta = {landing:'landing.html', bingo75:'bingo75.html', multi:'multi.html', admin:'admin.html'};
+if(peta[nama]) location.href = peta[nama];
+}catch(e){}
+}
+async function keHomeMulti(){ try{ await keluarRoom(); }catch(e){} try{ parent.switchView('landing'); }catch(e){} }
+let DB = 'https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app';
+function applyFirebasePatch(cache,path,data,isPatch){return parent.XMS139Core.patch(cache,path,data,isPatch);}
+async function api(method,path,body){if(parent===window||typeof parent.xmsApi!=='function')throw new Error('Buka aplikasi dari index.html.');return parent.xmsApi(method,path,body);}
+let _versiApp = 128;
+let roomId=null, myName='', myCard=[], pollTimer=null, suara=(function(){ try{ return localStorage.getItem('xms_suara')!=='OFF'; }catch(e){ return true; } })(), lastBingoSent=false, homeOnlineTimer=null, serverTimeTimer=null;
+let serverOffset=0;
+function serverNow(){ try{ if(parent && typeof parent.xmsServerNow==='function') return parent.xmsServerNow(); }catch(e){} return Date.now()+serverOffset; }
+async function syncServerTime(){}
+syncServerTime();
+let deviceIdMulti = (function(){ try{ if(parent && typeof parent.getDeviceId==='function') return parent.getDeviceId(); }catch(e){} return localStorage.getItem('xms_device_id') || ''; })();
+function renderLobbyPreview(){
+let el = document.getElementById('kartuLobbyPreview');
+if(!el || !myCard || !myCard.length) return;
+el.innerHTML = '';
+myCard.forEach(v => {
+let d = document.createElement('div');
+d.className = 'cell';
+d.textContent = v;
+el.appendChild(d);
+});
+}
+async function acakKartuMultiSaya(){
+if(!roomId || !myName) return;
+try{
+let data = await api('GET','/rooms-multi/'+roomId+'.json');
+if(!data) return;
+if((data.status||'tunggu') !== 'tunggu'){ popupInfo('Game sudah mulai. Kartu tidak bisa diacak lagi.'); return; }
+if(data.pemain && data.pemain[myName] && data.pemain[myName].ready){ popupInfo('Klik Batal Ready dulu jika ingin mengacak kartu.'); return; }
+myCard = acakKartu();
+renderLobbyPreview();
+await api('PATCH','/rooms-multi/'+roomId+'/pemain/'+encodeURIComponent(myName)+'.json',{kartu:myCard});
+if(suara) bicara('Kartu diacak ulang');
+}catch(e){ popupInfo('Gagal acak kartu: ' + e.message); }
+}
+window.bukaJoinMultiTerpadu = function(kodeOpt){
+let auth = syncAuthMulti();
+if(!auth) return;
+if(roomId) return;
+let kEl = document.getElementById('kodeGabung');
+if(kEl && kodeOpt) kEl.value = XMSRoom.normalize(kodeOpt);
+bukaPopupGabungRoom();
+};
+async function pulihkanPemainMulti(){
+try{
+let auth = getAuthMulti();
+if(!auth || !auth.username) return;
+let raw = localStorage.getItem('xms_last_multi');
+if(!raw) return;
+let s = JSON.parse(raw);
+if(!s || !s.roomId || !s.nama) return;
+if(s.nama.toLowerCase() !== auth.username.toLowerCase()){
+localStorage.removeItem('xms_last_multi');
+return;
+}
+let room = await api('GET','/rooms-multi/'+encodeURIComponent(s.roomId)+'.json');
+if(!room || roomDitinggal(room) || !room.pemain || !room.pemain[s.nama]){
+localStorage.removeItem('xms_last_multi');
+return;
+}
+let pEnt = room.pemain[s.nama];
+if(pEnt.deviceId && deviceIdMulti && pEnt.deviceId !== deviceIdMulti){
+localStorage.removeItem('xms_last_multi');
+return;
+}
+roomId = s.roomId;
+myName = s.nama;
+myCard = (pEnt.kartu && pEnt.kartu.length) ? pEnt.kartu : acakKartu();
+lastBingoSent = !!(room.pemenang && room.pemenang === myName);
+tutupPopupBuatRoom(); tutupPopupGabungRoom();
+masukGame();
+try{ if(parent && typeof parent.showView==='function') parent.showView('multi', false); }catch(e){}
+}catch(e){}
+}
+setTimeout(pulihkanPemainMulti, 250);
+// V128: Wake Lock di Multi - layar dijaga tetap menyala saat main (sama seperti Bingo 75)
+function mintaWakeLock(){ try{ var _wl=document.getElementById('infoWakeLock'); if(!_wl){ var _mm=document.getElementById('menuMelayang'); if(_mm){ _wl=document.createElement('div'); _wl.id='infoWakeLock'; _wl.style.cssText='font-size:11px;font-weight:800;margin-top:6px;color:#4ade80'; _mm.appendChild(_wl); } } if(_wl){ _wl.textContent = ('wakeLock' in navigator) ? '🔆 Layar dijaga tetap menyala (Wake Lock aktif)' : '⚠️ Browser ini tidak mendukung Wake Lock — layar bisa mati sendiri'; } }catch(e){} try{ if(parent && typeof parent.xmsMintaWakeLock==='function'){ parent.xmsMintaWakeLock(); return; } }catch(e){} }
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) mintaWakeLock(); });
+document.addEventListener('pointerdown', ()=>{ mintaWakeLock(); });
+setInterval(()=>{ if(!document.hidden) mintaWakeLock(); }, 60000);
+mintaWakeLock();
+async function hitungOnlineMultiHome(){
+if(roomId || document.hidden) return;
+try{
+let fEl = parent && parent.document && parent.document.getElementById('frame-multi');
+if(fEl && fEl.style.display === 'none') return;
+}catch(e){}
+try{
+await api('GET','/config/pengaturan/daftarTutup.json');
+let bf=document.getElementById('badgeOnlineMengambang');
+if(bf){ bf.textContent='( 🟢 )'; bf.style.background='#dcfce7'; }
+}catch(e){
+let bf=document.getElementById('badgeOnlineMengambang');
+if(bf){ bf.textContent='( 🔴 )'; bf.style.background='#fecaca'; }
+}
+}
+hitungOnlineMultiHome(); homeOnlineTimer=setInterval(function(){if(!document.hidden)hitungOnlineMultiHome();}, 30000);
+function giliranBerikutnya(pemain, giliranSekarang){
+let namaList=Object.keys(pemain||{});
+if(!namaList.length) return null;
+let idx=namaList.indexOf(giliranSekarang);
+if(idx<0) return namaList[0];
+return namaList[(idx+1)%namaList.length];
+}
+let _daftarSuaraTTS=[]; let _infoTTSUdah=false;
+try{ if(typeof speechSynthesis!=='undefined' && speechSynthesis){ _daftarSuaraTTS=speechSynthesis.getVoices()||[]; speechSynthesis.onvoiceschanged=function(){ try{ _daftarSuaraTTS=speechSynthesis.getVoices()||[]; }catch(e){} }; } }catch(e){}
+function bicara(teks){ try{ if(parent && typeof parent.xmsSuaraAktif==='function') suara = parent.xmsSuaraAktif(); else suara = (localStorage.getItem('xms_suara')!=='OFF'); }catch(e){} if(!suara) return; try{ if(parent && typeof parent.xmsBicara==='function'){ parent.xmsBicara(teks); return; } }catch(e){} try{ if(typeof speechSynthesis==='undefined' || !speechSynthesis){ if(!_infoTTSUdah){ _infoTTSUdah=true; try{ popupInfo('Suara tidak didukung di browser ini. Buka dari Chrome biar suara bunyi.'); }catch(e){} } return; } speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(teks); u.lang='id-ID'; u.rate=1; u.volume=1; try{ let indo=null; for(let i=0;i<_daftarSuaraTTS.length;i++){ let lg=(_daftarSuaraTTS[i].lang||'').toLowerCase(); if(lg.indexOf('id')===0){ indo=_daftarSuaraTTS[i]; break; } } if(indo) u.voice=indo; }catch(e){} speechSynthesis.speak(u); }catch(e){} }
+var _pilihSibuk=false;
+async function pilihAngka(n){
+if(!roomId||_pilihSibuk||!Number.isInteger(n)||n<1||n>25)return;_pilihSibuk=true;try{
+let data=await api('GET','/rooms-multi/'+roomId+'.json');
+if(!data || data.pemenang||data.status!=='main'||!data.pemain||!data.pemain[myName]) return;
+if(data.giliran!==myName){ popupInfo('Bukan giliran kamu! Giliran '+data.giliran+'.'); return; }
+let riwayat=data.riwayat||[];
+if(riwayat.includes(n)){ popupInfo('Angka '+n+' sudah keluar. Pilih angka lain.'); return; }
+riwayat.push(n);
+let next=giliranBerikutnya(data.pemain||{}, data.giliran);
+await multiCommitAngka(data,n,false);
+if(suara) bicara('Angka '+n);
+}catch(e){popupInfo('Gagal memilih angka: '+e.message);}finally{_pilihSibuk=false;}
+}
+async function multiCommitAngka(expected,n,otomatis){return parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{if(!cur||cur.status!=='main'||cur.pemenang||cur.giliran!==expected.giliran||cur.giliranMulai!==expected.giliranMulai||(cur.putaran||0)!==(expected.putaran||0)||!cur.pemain||!cur.pemain[myName])throw new Error('Giliran sudah berubah.');if(otomatis?serverNow()-cur.giliranMulai<15000:cur.giliran!==myName)throw new Error('Bukan giliran.');var a=(cur.riwayat||[]).slice();if(a.includes(n)||!Number.isInteger(n)||n<1||n>25)throw new Error('Angka sudah keluar atau tidak valid.');a.push(n);return parent.xmsGabungPatch(cur,{angkaTerakhir:n,riwayat:a,giliran:giliranBerikutnya(cur.pemain,cur.giliran),giliranMulai:serverNow()});},true);}
+setInterval(()=>{
+if(!roomId) return; if(document.hidden) return;
+let el=document.getElementById('hitungMundur'); if(!el) return;
+let bar=document.getElementById('barGiliran'); let barIsi=document.getElementById('barGiliranIsi');
+let mulai=window._giliranMulai||0; let nama=window._giliranNama||'';
+if(!mulai || window._adaPemenang || !window._jmlPemain || window._jmlPemain<2){ el.textContent=''; el.classList.remove('giliran-saya'); el.style.color='var(--accent)'; if(bar) bar.style.display='none'; window._giliranSebelumnya=''; return; }
+let sisa=15-Math.floor((serverNow()-mulai)/1000); if(sisa<0) sisa=0;
+let saya=(nama===myName);
+el.textContent = (saya ? '⏰ Giliran kamu! Pilih 1 angka — sisa ' : '⏳ Giliran '+nama+' — sisa ') + sisa + ' detik dari 15 detik';
+if(saya){
+el.classList.add('giliran-saya'); el.style.color='var(--danger-text)';
+if(bar){ bar.style.display='block'; if(barIsi) barIsi.style.width=(sisa/15*100)+'%'; }
+if(window._giliranSebelumnya!==myName){ try{ if(navigator.vibrate) navigator.vibrate([200,100,200]); }catch(e){} try{ if(suara){ let u=new SpeechSynthesisUtterance('Giliran kamu! Pilih 1 angka!'); u.lang='id-ID'; speechSynthesis.speak(u); } }catch(e){} }
+} else {
+el.classList.remove('giliran-saya'); el.style.color='var(--accent)';
+if(bar) bar.style.display='none';
+}
+window._giliranSebelumnya=nama;
+}, 1000);
+setInterval(()=>{ try{ var _di=document.getElementById('infoDiam'); if(!_di) return; if(!roomId){ _di.textContent=''; return; } var _dasar=(window._multiCache&&window._multiCache.giliranMulai)||(window._multiCache&&window._multiCache.createdAt)||0; if(!_dasar){ _di.textContent='Room dianggap ditinggal kalau tidak ada aktivitas selama 5 menit.'; _di.style.color='var(--accent)'; } else { var _sisaDiam=300-Math.floor((serverNow()-_dasar)/1000); if(_sisaDiam<=0){ _di.textContent='Sudah 5 menit tanpa aktivitas — room ini dianggap ditinggal & kodenya bisa dipakai orang lain.'; _di.style.color='#dc2626'; } else { var _mm=Math.floor(_sisaDiam/60), _dd=_sisaDiam%60; _di.textContent='Room dianggap ditinggal kalau tidak ada aktivitas 5 menit — sisa waktu: '+_mm+':'+(_dd<10?'0':'')+_dd; _di.style.color=_sisaDiam<60?'#dc2626':'var(--accent)'; } } }catch(e){} }, 1000);
+function tampilPopupBingo(nama){ document.getElementById('namaMenangPopup').textContent=nama; let p=document.getElementById('popupBingo'); p.style.display='flex'; }
+function tutupPopupBingo(){ document.getElementById('popupBingo').style.display='none'; }
+async function tekanReady(){
+if(!roomId || !myName) return;
+await api('PATCH','/rooms-multi/'+roomId+'/pemain/'+encodeURIComponent(myName)+'.json',{ready:true});
+document.getElementById('btnReady').textContent='✅ Kamu Sudah Ready'; document.getElementById('btnReady').disabled=true; let btnB=document.getElementById('btnBatalReady'); if(btnB) btnB.style.display='block';
+}
+async function batalReady(){
+if(!roomId || !myName) return;
+await api('PATCH','/rooms-multi/'+roomId+'/pemain/'+encodeURIComponent(myName)+'.json',{ready:false});
+let btnR=document.getElementById('btnReady'); if(btnR){ btnR.textContent='✅ READY - Saya Siap Main!'; btnR.disabled=false; }
+let btnB=document.getElementById('btnBatalReady'); if(btnB) btnB.style.display='none';
+}
+function popupInfo(t){ if(!t) t='Terjadi kesalahan. Coba lagi.'; let el=document.getElementById('teksPopupInfo'); if(el){ el.textContent=t; el.style.color='#333'; } let p=document.getElementById('popupInfo'); p.style.display='flex'; p.classList.remove('hidden'); }
+function tutupPopupInfo(){ let p=document.getElementById('popupInfo'); p.style.display='none'; p.classList.add('hidden'); }
+function toggleCaraRoom(b,i){ var w=document.getElementById(i),t=document.getElementById(b); if(!w) return; var buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(t) t.textContent=buka?'▼ Tutup':'▶️ Lihat'; }
+function toggleCaraMain(){ let w=document.getElementById('isiCaraMain'); let b=document.getElementById('btnCaraMain'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(b) b.textContent=buka?'▲ Sembunyikan':'▶️ Lihat'; } function toggleMulaiMain(){ let w=document.getElementById('isiMulaiMain'); let b=document.getElementById('btnMulaiMain'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(b) b.textContent=buka?'▲ Minimize':'▼ Tampilkan'; }
+function hurufBingo(n){ return n<=15?'B': n<=30?'I': n<=45?'N': n<=60?'G':'O'; }
+function labelBingo(n){ return ''+n; }
+function acakKartu(){ let pool=[]; for(let n=1;n<=25;n++) pool.push(n); pool.sort(()=>Math.random()-0.5); return pool.slice(0,25); }
+function hitungGaris(kartu, riwayat){
+if(!kartu || !kartu.length) return 0;
+let mk=kartu.map(v=>riwayat.includes(v));
+let lines=[];
+for(let r=0;r<5;r++) lines.push(mk.slice(r*5,r*5+5));
+for(let c=0;c<5;c++) lines.push([0,1,2,3,4].map(r=>mk[r*5+c]));
+lines.push([0,6,12,18,24].map(i=>mk[i])); lines.push([4,8,12,16,20].map(i=>mk[i]));
+return lines.filter(l=>l.every(Boolean)).length;
+}
+function garisBingo(kartu, riwayat){
+if(!kartu || !kartu.length) return null;
+let mk=kartu.map(v=>riwayat.includes(v));
+let garis=[];
+for(let r=0;r<5;r++) garis.push([0,1,2,3,4].map(c=>r*5+c));
+for(let c=0;c<5;c++) garis.push([0,1,2,3,4].map(r=>r*5+c));
+garis.push([0,6,12,18,24]); garis.push([4,8,12,16,20]);
+let semua=[]; for(let g of garis) if(g.every(i=>mk[i])) semua.push(...g);
+return semua.length ? [...new Set(semua)] : null;
+}
+function hurufBingoRow(jml){
+let huruf=['B','I','N','G','O'];
+return '<div style="display:flex;justify-content:center;gap:10px;margin-top:8px;font-weight:900;font-size:22px">' + huruf.map((h,ix)=>'<span style="'+(ix<jml?'text-decoration:line-through;color:var(--danger-text)':'color:var(--text-main)')+'">'+h+'</span>').join('') + '</div>';
+}
+function renderKartuKu(riwayat, giliranSaya, sesi=''){
+let el=document.getElementById('kartu'); if(!el) return;
+let garis = garisBingo(myCard, riwayat);
+el.innerHTML='';
+el.classList.toggle('bisa-pilih', !!giliranSaya);
+myCard.forEach((v,idx)=>{
+let d=document.createElement('div');
+let sudahKeluar=riwayat.includes(v);
+d.className='cell row'+Math.floor(idx/5)+(sudahKeluar?' mark':'')+(garis && garis.includes(idx)?' bingo-line':'')+((giliranSaya && !sudahKeluar)?' bisa-pilih-angka':'');
+d.textContent=v;
+if(giliranSaya && !sudahKeluar){ d.onclick=function(){ pilihAngka(v); }; }
+el.appendChild(d);
+});
+let jml = hitungGaris(myCard, riwayat);
+document.getElementById('bingoHurufKu').innerHTML = hurufBingoRow(jml);
+document.getElementById('labelGarisKu').textContent = jml+'/5 garis';
+el.classList.toggle('bingo-menang', jml>=5);window.XMS144?.context(el,String(roomId)+':'+String(sesi||''));window.XMS142?.decorate(el,'multi',jml>=5);
+}
+function getAuthMulti(){
+try{ if(parent && typeof parent.getAuthUser==='function') return parent.getAuthUser(); }catch(e){}
+try{ return JSON.parse(localStorage.getItem('xms_auth')||'null'); }catch(e){ return null; }
+}
+function syncAuthMulti(){
+let auth = getAuthMulti();
+if(!auth || !auth.username){
+try{ parent.switchView('landing'); }catch(e){}
+return null;
+}
+let nb = document.getElementById('namaBuat'); if(nb){ nb.value = auth.username; nb.readOnly = true; }
+let ng = document.getElementById('namaGabung'); if(ng){ ng.value = auth.username; ng.readOnly = true; }
+return auth;
+}
+window.syncAuthMulti = syncAuthMulti;
+syncAuthMulti();
+function bukaPopupBuatRoom(){ let auth=syncAuthMulti(); if(!auth) return; let p=document.getElementById('popupBuatRoom'); if(p) p.style.display='block'; } function tutupPopupBuatRoom(){ let p=document.getElementById('popupBuatRoom'); if(p) p.style.display='none'; } function bukaPopupGabungRoom(){ let auth=syncAuthMulti(); if(!auth) return; let p=document.getElementById('popupGabungRoom'); if(p) p.style.display='block'; } function tutupPopupGabungRoom(){ let p=document.getElementById('popupGabungRoom'); if(p) p.style.display='none'; }
+function roomDitinggal(room){
+if(!room) return true;
+let pemain=room.pemain||{}; let namaList=Object.keys(pemain);
+if(!namaList.length) return true;
+let adaLastSeen=false, adaAktif=false;
+for(let n of namaList){ let ls=pemain[n].lastSeen; if(typeof ls==='number'){ adaLastSeen=true; if(serverNow()-ls<60000) adaAktif=true; } }
+if(adaLastSeen) return !adaAktif;
+let aktivitasTerakhir=room.giliranMulai||room.createdAt||0;
+return (serverNow()-aktivitasTerakhir>5*60*1000);
+}
+// Jangan hapus pemain saat reload; keluarRoom menangani keluar eksplisit.
+async function buatRoom(){try{
+let auth=syncAuthMulti(); if(!auth){ return; } let nama=auth.username;
+let angka=(document.getElementById('kodeBuat').value||'').trim(); let kode=XMSRoom.create('multi',angka||XMSRoom.random());
+let cekRoom=await api('GET','/rooms-multi/'+encodeURIComponent(kode)+'.json'); if(cekRoom){popupInfo('Kode Room sudah dipakai. Pilih kode lain.');return;}
+myName=nama; myCard=acakKartu(); lastBingoSent=false;
+await parent.xmsBuatRoom('/rooms-multi/'+encodeURIComponent(kode)+'.json',{kode:kode,penarik:nama,hostUid:parent.xmsUid(),putaran:1,status:'tunggu',angkaTerakhir:null,riwayat:[],pemenang:null,giliran:null,giliranMulai:null,pemain:{[nama]:{nama:nama,kartu:myCard,ready:false,deviceId:deviceIdMulti,lastSeen:serverNow()}},createdAt:serverNow()});
+try{ localStorage.setItem('xms_last_multi', JSON.stringify({roomId:kode, nama:nama})); }catch(e){}
+tutupPopupBuatRoom(); roomId=kode; masukGame();
+}catch(e){popupInfo('Gagal membuat room: '+e.message);}}
+async function gabungRoom(){try{
+let auth=syncAuthMulti(); if(!auth){ return; } let nama=auth.username;
+let kode=XMSRoom.normalize(document.getElementById('kodeGabung').value); if(!XMSRoom.valid(kode,'multi')){popupInfo('Kode Multiplayer harus diawali MP atau kode angka lama.');return;}
+let room=await api('GET','/rooms-multi/'+encodeURIComponent(kode)+'.json');
+if(!room){ popupInfo('Room tidak ditemukan. Cek Kode Room-nya.'); return; }
+if(roomDitinggal(room)){popupInfo('Room sudah ditinggal. Buat room baru.');return;}
+if(room.pemain && room.pemain[nama]){ popupInfo('Nama sudah dipakai di room ini. Ganti nama lain.'); return; }
+let jml=Object.keys(room.pemain||{}).length;
+if(jml>=4){ popupInfo('Room penuh (4 pemain). Coba room lain.'); return; }
+myName=nama; myCard=acakKartu(); lastBingoSent=false;
+let siap = (room.status==='main');
+await parent.xmsTransaksi('/rooms-multi/'+encodeURIComponent(kode)+'.json',cur=>{if(!cur||roomDitinggal(cur))throw new Error('Room tidak aktif.');if(cur.pemain&&cur.pemain[nama])throw new Error('Nama sudah terdaftar.');if(Object.keys(cur.pemain||{}).length>=4)throw new Error('Room penuh.');return parent.xmsGabungPatch(cur,{['pemain/'+nama]:{nama:nama,kartu:myCard,ready:cur.status==='main',deviceId:deviceIdMulti,lastSeen:serverNow()}});},true);
+try{ localStorage.setItem('xms_last_multi', JSON.stringify({roomId:kode, nama:nama})); }catch(e){}
+tutupPopupGabungRoom(); roomId=kode; masukGame();
+}catch(e){popupInfo('Gagal gabung: '+e.message);}}
+let _multiSSE = null, _multiSSERoom = null, _multiCache = null;
+function stopMultiStream(){
+if(_multiSSE){ try{ _multiSSE.close(); }catch(e){} _multiSSE = null; _multiSSERoom = null; }
+if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+}
+function startMultiStream(){
+if(!roomId || typeof EventSource === 'undefined') return;
+if(_multiSSE && _multiSSERoom === roomId) return;
+if(_multiSSERoom!==roomId)_multiCache=null;
+stopMultiStream();
+_multiSSERoom = roomId;
+try{
+let es = new EventSource(DB + parent.xmsDenganToken('/rooms-multi/' + encodeURIComponent(roomId) + '.json'));
+es.addEventListener('auth_revoked', function(){ es.onerror(); });
+_multiSSE = es;
+es.addEventListener('put', function(ev){
+if(_multiSSE!==es||!roomId)return;
+try{
+let pkt = JSON.parse(ev.data);
+_multiCache = applyFirebasePatch(_multiCache, pkt.path, pkt.data, false);
+prosesDataMulti(_multiCache);
+}catch(err){}
+});
+es.addEventListener('patch', function(ev){
+if(_multiSSE!==es||!roomId)return;
+try{
+let pkt = JSON.parse(ev.data);
+_multiCache = applyFirebasePatch(_multiCache, pkt.path, pkt.data, true);
+prosesDataMulti(_multiCache);
+}catch(err){}
+});
+es.onerror = function(){
+try{ es.close(); }catch(e){}
+if(_multiSSE === es){ _multiSSE = null; _multiSSERoom = null; }
+if(roomId && !pollTimer){
+pollTimer = setInterval(function(){if(!document.hidden&&navigator.onLine)pollOnce();}, 3500);
+}
+};
+}catch(e){
+_multiSSE = null; _multiSSERoom = null;
+if(!pollTimer) pollTimer = setInterval(function(){if(!document.hidden&&navigator.onLine)pollOnce();}, 3500);
+}
+}
+function cariPanelGame(k){var c=document.querySelectorAll('#areaMain > div.card');for(var i=0;i<c.length;i++){if((c[i].textContent||'').indexOf(k)>-1)return c[i];}return null;}function pindahPanelGame(keRoom){try{var g=document.getElementById('game');var a=document.getElementById('areaMain');var l=document.getElementById('lobbyReady');if(!g||!a||!l)return;if(keRoom){g.appendChild(l);var u=['Kartu Kamu','Angka Terakhir','Riwayat','Pemain','Main Lagi'];for(var i=0;i<u.length;i++){var c=cariPanelGame(u[i]);if(c)a.appendChild(c);}window.scrollTo(0,0);}else{g.insertBefore(l,a);var w=['Angka Terakhir','Main Lagi','Kartu Kamu','Riwayat','Pemain'];for(var j=0;j<w.length;j++){var d=cariPanelGame(w[j]);if(d)a.appendChild(d);}}}catch(e){}}function masukGame(){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('game').classList.remove('hidden');
+document.getElementById('labelKodeRoom').textContent=roomId;
+var _lnKamu=document.getElementById('labelNamaSaya'); if(_lnKamu) _lnKamu.textContent=myName;
+renderLobbyPreview();
+window._giliranMulai=0; window._giliranNama=''; window._adaPemenang=false; window._jmlPemain=0; window._popupBingoUdah=false;
+window._giliranSebelumnya='';
+document.getElementById('statusTunggu').textContent='⏳ Menunggu 1 pemain lagi... (butuh 2 pemain untuk mulai)';
+stopMultiStream();
+if(homeOnlineTimer) clearInterval(homeOnlineTimer); homeOnlineTimer=null;
+pollOnce();
+startMultiStream();
+if(pollTimer) clearInterval(pollTimer); pollTimer = setInterval(function(){ if(document.hidden) return;
+if(!_multiSSE){ pollOnce(); }
+else if(myName){
+api('PATCH','/rooms-multi/'+roomId+'/pemain/'+encodeURIComponent(myName)+'.json',{lastSeen:serverNow()}).catch(()=>{});
+}
+}, 15000);
+syncServerTime(); if(serverTimeTimer) clearInterval(serverTimeTimer); serverTimeTimer=setInterval(syncServerTime, 60000);
+}
+function xms140Esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function xms140Avatar(v,size){try{let u=new URL(String(v));if(u.protocol==='https:')return '<img src="'+xms140Esc(u.href)+'" alt="" style="width:'+size+'px;height:'+size+'px;border-radius:50%;object-fit:cover;vertical-align:middle">';}catch(e){}return '<span style="font-size:18px">'+xms140Esc(v||'👤')+'</span>';}
+async function prosesDataMulti(data){if(data)window._x144SessionMulti=data.putaran||'';if(roomId&&data)parent.XMS138?.observe('/rooms-multi/'+roomId+'.json',data); try{ cekReaksiM(data); }catch(e){}
+if(!roomId) return;
+if(window._pollJalan) return; window._pollJalan=true;const code140=roomId,uid140=parent.xmsUid();
+try{
+if(!data){ popupInfo('Room sudah dihapus / pembuat keluar.'); keluarRoom(true); return; }
+let riwayat=data.riwayat||[];
+let pemain=data.pemain||{};
+let jml=Object.keys(pemain).length;
+let bf=document.getElementById('badgeOnlineMengambang'); if(bf){ bf.textContent='( 🟢 )'; bf.style.background='#dcfce7'; }
+document.getElementById('jmlPemain').textContent=jml;
+document.getElementById('sisaAngka').textContent=25-riwayat.length;
+let at=document.getElementById('angkaTerakhir');
+if(at) at.textContent = data.angkaTerakhir!=null ? data.angkaTerakhir : '-';
+let rh=document.getElementById('riwayat');
+if(rh) rh.innerHTML = riwayat.map(n=>'<span style="display:inline-block;background:#111;color:#fff;border-radius:8px;padding:4px 8px;margin:2px;font-weight:800">'+xms140Esc(n)+'</span>').join('');
+let statusGame = data.status||'tunggu';if(statusGame==='tunggu'&&!data.pemenang){lastBingoSent=false;window._popupBingoUdah=false;}
+window._giliranMulai = (statusGame==='main' ? (data.giliranMulai||0) : 0); window._giliranNama = data.giliran||''; window._adaPemenang = !!data.pemenang; window._jmlPemain = jml;
+let lobby=document.getElementById('lobbyReady'); let area=document.getElementById('areaMain');
+if(lobby) lobby.style.display = (statusGame==='tunggu' ? 'block' : 'none');
+if(area) area.style.display = (statusGame==='main' ? 'block' : 'none');window.XMS144?.ball(at,'multi',data.angkaTerakhir,String(roomId)+':'+String(data.putaran||''));
+let siapList=Object.values(pemain).filter(p=>p.ready);
+let lblReady=document.getElementById('labelReadyCount');
+if(lblReady) lblReady.textContent = siapList.length+'/'+jml+' sudah Ready';
+let btnR=document.getElementById('btnReady');
+if(btnR){ let sayaSiap = !!(pemain[myName]||{}).ready; btnR.textContent = sayaSiap ? '✅ Kamu Sudah Ready' : '✅ READY - Saya Siap Main!'; btnR.disabled = sayaSiap; let btnB=document.getElementById('btnBatalReady'); if(btnB) btnB.style.display = sayaSiap ? 'block' : 'none'; let btnAcakM=document.getElementById('btnAcakKartuMulti'); if(btnAcakM){ btnAcakM.disabled = sayaSiap; btnAcakM.textContent = sayaSiap ? '🔒 Kartu Terkunci (Sudah Ready)' : '🔄 Acak Kartu Saya'; } }
+if(statusGame==='tunggu' && jml>=2 && siapList.length===jml){
+let pertama=Object.keys(pemain)[0];
+await parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{var ps=Object.values((cur&&cur.pemain)||{});if(!cur||cur.status!=='tunggu'||ps.length<2||!ps.every(x=>x.ready))return;return parent.xmsGabungPatch(cur,{status:'main',giliran:Object.keys(cur.pemain)[0],giliranMulai:serverNow()});},true);
+}
+renderKartuKu(riwayat, statusGame==='main' && !data.pemenang && jml>=2 && data.giliran===myName,data.putaran);
+let dp=document.getElementById('daftarPemain');
+if(dp){
+let _usersProf = {};
+try{ _usersProf = await ambilProfilUsers(Object.keys(pemain)); }catch(e){}
+if(roomId!==code140||parent.xmsUid()!==uid140)return;
+try{ let ln = document.getElementById('labelNamaSaya'); if(ln){ let mp = _usersProf[myName] || {}; let mav = mp.avatar || '👤'; let mAvHtml = xms140Avatar(mav,22); ln.innerHTML = mAvHtml + ' ' + xms140Esc(mp.nama || myName); } }catch(e){}
+let rows=Object.values(pemain).map(p=>{
+let isMe = p.nama===myName;
+let prof = _usersProf[p.nama] || {};
+let tampil = prof.nama || p.nama || '-';
+let av = prof.avatar || '👤';
+let avHtml = xms140Avatar(av,28);
+let namaHtml = '<span style="display:flex;align-items:center;gap:8px">' + avHtml + '<b>' + xms140Esc(tampil) + (isMe?' (Kamu)':'') + '</b></span>';
+if(statusGame==='tunggu') return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee">' + namaHtml + '<span style="font-weight:800;color:'+(p.ready?'var(--ok-text)':'var(--warn-text)')+'">' + (p.ready?'✅ Ready':'⏳ Belum Ready') + '</span></div>';
+let g=hitungGaris(p.kartu||[], riwayat);
+return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee">' + namaHtml + '<span style="font-weight:800;color:'+(g>=5?'var(--ok-text)':g>=4?'var(--warn-text)':'var(--text-main)')+'">' + g + '/5 garis</span></div>';
+}).join('');
+dp.innerHTML = rows || '<p class="small">Belum ada pemain.</p>';
+}
+let st=document.getElementById('statusTunggu');
+if(st) st.textContent = (statusGame==='tunggu' ? (jml<2 ? '⏳ Menunggu 1 pemain lagi... (butuh 2 pemain untuk mulai)' : '⏳ Tunggu semua pencet Ready...') : (data.pemenang ? '🏆 Sudah ada pemenang!' : (data.giliran===myName ? '🎯 Giliran kamu! Pilih 1 angka di kartumu.' : '⏳ Giliran '+data.giliran+'...')));
+if(statusGame==='main' && !data.pemenang && !lastBingoSent && hitungGaris(myCard, riwayat)>=5){
+lastBingoSent=true;
+try{await parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{if(!cur||cur.status!=='main'||cur.pemenang||!cur.pemain||!cur.pemain[myName]||hitungGaris(cur.pemain[myName].kartu||[],cur.riwayat||[])<5)return;return parent.xmsGabungPatch(cur,{pemenang:myName});},true);}catch(e){lastBingoSent=false;throw e;}
+}
+let bp=document.getElementById('bannerPemenang');
+if(data.pemenang){
+if(bp) bp.classList.remove('hidden');
+document.getElementById('teksPemenang').textContent = '🏆 BINGO! '+data.pemenang+' Menang!';
+document.getElementById('subPemenang').textContent = data.pemenang===myName ? 'Kamu menang! 🎉' : '5 garis duluan. Pencet Main Lagi, semua pencet Ready lagi buat ronde baru.';
+if(!window._popupBingoUdah){ window._popupBingoUdah=true; tampilPopupBingo(data.pemenang); }try{parent.xmsCatatHasil('multi',data.pemenang,roomId+':'+(data.putaran||0)+':'+data.pemenang+':'+(data.createdAt||0)+':'+((data.riwayat||[]).length));}catch(e){}
+if(suara && !window._suaraPemenangUdah){ window._suaraPemenangUdah=true; bicara('Bingo! '+data.pemenang+' menang!'); }
+} else {
+if(bp) bp.classList.add('hidden');
+window._suaraPemenangUdah=false;
+}
+if(statusGame==='main' && !data.pemenang && jml>=2){
+if(!data.giliran || !pemain[data.giliran]){
+let pertama=Object.keys(pemain)[0];
+await parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{if(!cur||cur.status!=='main'||cur.pemenang||!cur.pemain||cur.pemain[cur.giliran])return;return parent.xmsGabungPatch(cur,{giliran:Object.keys(cur.pemain)[0],giliranMulai:serverNow()});},true);
+}
+else if(data.giliranMulai && (serverNow()-data.giliranMulai>=15000)){
+let kartuGiliran=(pemain[data.giliran]||{}).kartu||[];
+let sisa=kartuGiliran.filter(n=>!riwayat.includes(n));
+if(!sisa.length) for(let n=1;n<=25;n++) if(!riwayat.includes(n)) sisa.push(n);
+if(sisa.length){
+let angka=sisa[Math.floor(Math.random()*sisa.length)];
+riwayat.push(angka);
+let next=giliranBerikutnya(pemain, data.giliran);
+await multiCommitAngka(data,angka,true);
+if(suara) bicara('Angka '+angka);
+}
+}
+}
+}catch(e){} finally{ window._pollJalan=false; }
+}
+let _read135=false;async function pollOnce(){
+if(!roomId||_read135||!navigator.onLine||document.hidden)return;_read135=true;let code135=roomId;
+if(myName && (!window._lastHb || serverNow()-window._lastHb>30000)){ window._lastHb=serverNow(); api('PATCH','/rooms-multi/'+roomId+'/pemain/'+encodeURIComponent(myName)+'.json',{lastSeen:serverNow()}).catch(()=>{}); }
+try{
+let data=await api('GET','/rooms-multi/'+roomId+'.json');
+if(roomId!==code135)return;_multiCache = data;
+await prosesDataMulti(data);
+}catch(e){}finally{_read135=false;}
+}
+async function mainLagi(){
+ if(!roomId)return;try{await parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{if(!cur||!cur.pemenang||!cur.pemain||!cur.pemain[myName])return;var patch={status:'tunggu',angkaTerakhir:null,riwayat:[],pemenang:null,giliran:null,giliranMulai:null,putaran:(cur.putaran||0)+1};Object.keys(cur.pemain).forEach(n=>patch['pemain/'+n+'/ready']=false);return parent.xmsGabungPatch(cur,patch);},true);lastBingoSent=false;window._popupBingoUdah=false;tutupPopupBingo();}catch(e){popupInfo('Gagal mulai ulang: '+e.message);}
+}
+
+async function keluarRoom(diam){
+if(roomId && myName){
+try{ await api('DELETE','/rooms-multi/'+roomId+'/pemain/'+encodeURIComponent(myName)+'.json'); }catch(e){}
+try{
+let r=await api('GET','/rooms-multi/'+roomId+'.json');
+if(r && (!r.pemain || !Object.keys(r.pemain).length)) await api('DELETE','/rooms-multi/'+roomId+'.json');
+}catch(e){}
+}
+stopMultiStream();
+try{ localStorage.removeItem('xms_last_multi'); }catch(e){}
+if(serverTimeTimer) clearInterval(serverTimeTimer); serverTimeTimer=null;
+if(!homeOnlineTimer){ hitungOnlineMultiHome(); homeOnlineTimer=setInterval(function(){if(!document.hidden)hitungOnlineMultiHome();}, 30000); }
+roomId=null; myName=''; myCard=[]; window._giliranMulai=0; window._giliranNama=''; window._adaPemenang=false; window._jmlPemain=0; window._popupBingoUdah=false; tutupPopupBingo();
+document.getElementById('game').classList.add('hidden');
+document.getElementById('home').classList.remove('hidden');
+if(!diam) popupInfo('Kamu keluar dari room.');
+}
+document.getElementById('labelSuara').addEventListener('click', function(){
+suara=!suara; try{ localStorage.setItem('xms_suara', suara?'ON':'OFF'); }catch(e){} this.textContent = suara ? '🔊 Suara: ON (pencet untuk matikan)' : '🔇 Suara: OFF (pencet untuk nyalakan)'; syncMenuMelayang();
+});
+function xmsTerimaStatusOnline(online){ try{ var e=document.getElementById("badgeOnlineMengambang"); if(e) e.textContent=online?"( 🟢 )":"( 🔴 )"; }catch(err){} }
+window.addEventListener('storage', function(e){ if(e && e.key==='xms_suara'){ try{ suara = (e.newValue!=='OFF'); }catch(_){} try{ syncMenuMelayang(); }catch(_){} } });
+function syncMenuMelayang(){ try{ var mB=document.getElementById('btnMusikFloat'); if(mB){ var mOn=false; try{ mOn = (parent && typeof parent.xmsMusikAktif==='function') ? parent.xmsMusikAktif() : (localStorage.getItem('xms_musik')==='ON'); }catch(e){} mB.textContent = mOn ? '🎵 Musik: ON' : '🎵 Musik: OFF'; mB.style.background = mOn ? '#7c3aed' : '#b00'; } }catch(e){} let bS=document.getElementById('btnSuaraFloat'); if(bS){ bS.textContent=suara?'🔊 Suara: ON':'🔇 Suara: OFF'; bS.style.background=suara?'#15803d':'#b00'; } let ls=document.getElementById('labelSuara'); if(ls) ls.textContent=suara?'🔊 Suara: ON (pencet untuk matikan)':'🔇 Suara: OFF (pencet untuk nyalakan)'; }
+function toggleSuaraFloat(){ try{ if(parent && typeof parent.xmsSuaraToggle==='function'){ parent.xmsSuaraToggle(); suara=parent.xmsSuaraAktif(); syncMenuMelayang(); return; } }catch(e){} suara=!suara; try{ localStorage.setItem('xms_suara', suara?'ON':'OFF'); }catch(e){} let ls=document.getElementById('labelSuara'); if(ls) ls.textContent=suara?'🔊 Suara: ON (pencet untuk matikan)':'🔇 Suara: OFF (pencet untuk nyalakan)'; syncMenuMelayang(); }
+function toggleMusikFloat(){ try{ if(parent && typeof parent.xmsMusikToggle==='function'){ parent.xmsMusikToggle(); } }catch(e){} try{ syncMenuMelayang(); }catch(e){} }
+try{ suara = localStorage.getItem('xms_suara')!=='OFF'; }catch(e){}
+syncMenuMelayang(); setInterval(syncMenuMelayang, 10000);
+function togglePopupMenuFloat(){ let p=document.getElementById('popupMenuFloat'); if(!p) return; p.style.display=(p.style.display==='flex')?'none':'flex'; }
+(function(){
+var _lastPing = 0;
+function pingParentActivity(){
+var now = Date.now();
+if(now - _lastPing < 1000) return;
+_lastPing = now;
+try{ if(parent && typeof parent.catatAktivitasUser === 'function') parent.catatAktivitasUser(); }catch(e){}
+}
+['pointerdown','touchstart','keydown','click','scroll','input'].forEach(function(ev){
+document.addEventListener(ev, pingParentActivity, {passive: true, capture: true});
+});
+})();
+document.addEventListener('click', function(e){ let m=document.getElementById('menuMelayang'); if(m && !m.contains(e.target)){ let p=document.getElementById('popupMenuFloat'); if(p) p.style.display='none'; } });</script>
+<div id="menuMelayang" style="position:fixed;bottom:16px;left:16px;z-index:9999;display:flex;flex-direction:column;align-items:flex-start;gap:8px"><div id="popupMenuFloat" style="display:none;flex-direction:column;gap:8px;background:rgba(15,23,42,0.95);padding:12px;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,0.55);min-width:210px;border:1px solid rgba(255,255,255,0.15)"><button id="btnSuaraFloat" onclick="toggleSuaraFloat()" style="background:#15803d;color:#fff;padding:10px 14px;font-size:14px;width:100%;border-radius:10px;margin:0;white-space:nowrap">🔊 Suara: ON</button><button id="btnMusikFloat" onclick="toggleMusikFloat()" style="background:#b00;color:#fff;padding:10px 14px;font-size:14px;width:100%;border-radius:10px;margin:4px 0 0;white-space:nowrap;font-weight:800;cursor:pointer">🎵 Musik: OFF</button><div style="font-size:12px;font-weight:900;color:#00f0ff;margin-top:6px;padding:8px 10px;border:1px solid rgba(0,240,255,.55);border-radius:10px;background:rgba(0,240,255,.08);box-shadow:0 0 14px rgba(0,240,255,.25);text-shadow:0 0 10px rgba(0,240,255,.8)">🎮 Tema: Neon Gaming Premium</div><button onclick="togglePopupMenuFloat()" style="background:#475569;color:#fff;padding:8px 14px;font-size:13px;width:100%;border-radius:10px;margin:2px 0 0">✕ Tutup</button></div><button id="btnMenuFloat" onclick="togglePopupMenuFloat()" style="background:#111;color:#fff;padding:10px 18px;font-size:14px;width:auto;border-radius:999px;margin:0;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,0.45)">☰ Menu</button></div>
+<script>let _profilUsersCache = null; let _profilUsersCacheWaktu = 0;
+const _profiles140=new Map();let _profileUid140=null;
+async function ambilProfilUsers(names){let uid=parent.xmsUid(),now=serverNow(),out=Object.create(null);if(uid!==_profileUid140){_profiles140.clear();_profileUid140=uid;}if(!uid)return out;let users=[...new Set((names||[]).filter(n=>typeof n==='string'&&n.length<=40&&!/[.#$\[\]\/]/.test(n)))].slice(0,40);for(let i=0;i<users.length;i+=6){await Promise.all(users.slice(i,i+6).map(async n=>{let row=_profiles140.get(n);if(!row||now-row.time>60000){try{let p=await api('GET','/config/users/'+encodeURIComponent(n)+'.json')||{};if(parent.xmsUid()!==uid)return;row={time:now,profile:{nama:typeof p.nama==='string'?p.nama.slice(0,80):n,avatar:typeof p.avatar==='string'?p.avatar.slice(0,500):'👤'}};_profiles140.set(n,row);}catch(e){return;}}out[n]=row.profile;}));if(parent.xmsUid()!==uid)return Object.create(null);}while(_profiles140.size>60)_profiles140.delete(_profiles140.keys().next().value);return out;}
+function _sha256Fallback(ascii){
+function rightRotate(v, amount){ return (v >>> amount) | (v << (32 - amount)); }
+var mathPow = Math.pow, maxWord = mathPow(2, 32), i, j, result = '';
+var words = [], asciiBitLength = ascii.length * 8;
+var hash = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+var k = [
+0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+];
+ascii += '\x80';
+while (ascii.length % 64 - 56) ascii += '\x00';
+for (i = 0; i < ascii.length; i++) {
+j = ascii.charCodeAt(i);
+words[i >> 2] |= j << ((3 - i) % 4) * 8;
+}
+words[words.length] = ((asciiBitLength / maxWord) | 0);
+words[words.length] = (asciiBitLength);
+for (j = 0; j < words.length;) {
+var w = words.slice(j, j += 16), oldHash = hash.slice(0);
+for (i = 0; i < 64; i++) {
+var w15 = w[i - 15], w2 = w[i - 2];
+var a = hash[0], e = hash[4];
+var temp1 = hash[7]
++ (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
++ ((e & hash[5]) ^ ((~e) & hash[6]))
++ k[i]
++ (w[i] = (i < 16) ? w[i] : (
+w[i - 16]
++ (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
++ w[i - 7]
++ (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+) | 0);
+var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
++ ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+hash = [(temp1 + temp2) | 0].concat(hash);
+hash[4] = (hash[4] + temp1) | 0;
+hash.pop();
+}
+for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+}
+for (i = 0; i < 8; i++) {
+for (j = 3; j + 1; j--) {
+var b = (hash[i] >> (j * 8)) & 255;
+result += ((b < 16) ? 0 : '') + b.toString(16);
+}
+}
+return result;
+}
+async function hashPin(pin){
+let plain = String(pin || '').trim();
+if(plain.startsWith('sha256:')) return plain;
+try{
+if(window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined'){
+let buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('XMS_BINGO_V6:' + plain));
+let arr = Array.from(new Uint8Array(buf));
+return 'sha256:' + arr.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+}catch(e){}
+return 'sha256:' + _sha256Fallback('XMS_BINGO_V6:' + plain);
+}
+async function verifikasiPin(inputPin, storedPin){
+let rawIn = String(inputPin || '').trim();
+let rawSt = String(storedPin || '').trim();
+if(!rawIn || !rawSt) return {ok: false, needsUpgrade: false};
+if(rawSt.startsWith('sha256:')){
+let h = await hashPin(rawIn);
+return {ok: (h === rawSt), needsUpgrade: false};
+}
+return {ok: (rawIn === rawSt), needsUpgrade: (rawIn === rawSt)};
+}
+function tampilkanAvatarPemain(el, avatar){
+if(!el) return;
+if(avatar && String(avatar).startsWith('http')){ el.innerHTML = '<img src="' + String(avatar).replace(/"/g,'') + '" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.textContent=\'👤\'">'; }
+else { el.textContent = avatar || '👤'; }
+}</script>
+
+<style>@keyframes xmsBallRoll{0%{transform:translateY(-70px)rotate(-140deg)scale(.4);opacity:0}55%{transform:translateY(8px)rotate(12deg)scale(1.12);opacity:1}75%{transform:translateY(-6px)rotate(-4deg)scale(.96)}100%{transform:translateY(0)rotate(0)scale(1);opacity:1}}@keyframes xmsBallIdle{0%,100%{transform:translateY(0)rotate(-2deg)}50%{transform:translateY(-5px)rotate(2deg)}}@keyframes xmsCellPop{0%{transform:scale(1)}40%{transform:scale(1.35)rotate(-4deg)}100%{transform:scale(1)rotate(0)}}@keyframes xmsSparkFly{0%{transform:translate(0,0)scale(1);opacity:1}100%{transform:translate(var(--sx),var(--sy))scale(.2);opacity:0}}@keyframes xmsConfettiFall{0%{transform:translateY(-8vh)rotate(0deg);opacity:1}100%{transform:translateY(108vh)rotate(620deg);opacity:.9}}@keyframes xmsShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,3px)}}@keyframes xmsBingoPop{0%{transform:scale(.3)rotate(-8deg);opacity:0}60%{transform:scale(1.12)rotate(2deg);opacity:1}100%{transform:scale(1)rotate(0);opacity:1}}@keyframes xmsNearGlow{0%,100%{box-shadow:0 0 0 2px rgba(250,204,21,.0),0 0 12px rgba(250,204,21,.25)}50%{box-shadow:0 0 0 3px rgba(250,204,21,.95),0 0 26px rgba(250,204,21,.75)}}@keyframes xmsTimerDanger{0%,100%{transform:scale(1);color:#fff}50%{transform:scale(1.18);color:#fca5a5}}@keyframes xmsFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}@keyframes xmsShineSweep{0%{transform:translateX(-120%)skewX(-18deg);opacity:0}15%{opacity:.85}100%{transform:translateX(240%)skewX(-18deg);opacity:0}}@keyframes xmsSlideInHist{0%{transform:translateX(26px)scale(.7);opacity:0}100%{transform:translateX(0)scale(1);opacity:1}}@keyframes xmsDealIn{0%{transform:translateY(34px)rotate(2deg)scale(.92);opacity:0}100%{transform:translateY(0)rotate(0)scale(1);opacity:1}}@keyframes xmsPageIn{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}@keyframes xmsPopIn{0%{transform:scale(.85)translateY(10px);opacity:0}100%{transform:scale(1)translateY(0);opacity:1}}@keyframes xmsSpotPulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.55),0 0 24px rgba(250,204,21,.35)}50%{box-shadow:0 0 0 10px rgba(250,204,21,0),0 0 46px rgba(250,204,21,.7)}}@keyframes xmsComboPop{0%{transform:scale(.4)rotate(-10deg);opacity:0}60%{transform:scale(1.25)rotate(3deg);opacity:1}100%{transform:scale(1)rotate(0);opacity:1}}@keyframes xmsSisaPop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}@keyframes xmsBallsJiggle{0%,100%{transform:translate(0,0)rotate(0)}25%{transform:translate(2px,-3px)rotate(4deg)}75%{transform:translate(-2px,2px)rotate(-4deg)}}button{transition:transform .08s ease}button:active{transform:scale(.95)}.big{animation:xmsBallIdle 3.2s ease-in-out infinite}.big.xms-ball-hit{animation:xmsBallIdle 3.2s ease-in-out infinite,xmsBallRoll .65s cubic-bezier(.34,1.4,.64,1)both}.sel-kartu.xms-cell-pop{animation:xmsCellPop .35s ease both}.xms-spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:999999;animation:xmsSparkFly .55s ease-out forwards}body.xms-shake{animation:xmsShake .5s ease}#popupBingo>div{animation:xmsBingoPop .5s cubic-bezier(.34,1.56,.64,1)both,xmsSpotPulse 1.4s ease-in-out infinite}.xms-confetti{position:fixed;top:-4vh;pointer-events:none;z-index:999998;animation:xmsConfettiFall linear forwards}#home,#host,#player,#admin,#game,#areaMainPemain,#areaMain{animation:xmsPageIn .35s ease both}[id^="modal"]>div,#popupBingo>div{animation:xmsPopIn .3s ease both}#bgParticles>*{animation:xmsFloatY 5s ease-in-out infinite alternate}#daftarKartuSaya>*{animation:xmsDealIn .45s ease both}#daftarKartuSaya>*:nth-child(2){animation-delay:.1s}#daftarKartuSaya>*:nth-child(3){animation-delay:.2s}#daftarKartuSaya>*:nth-child(4){animation-delay:.3s}#daftarKartuSaya>*:nth-child(5){animation-delay:.4s}#wadahKartu>*{animation:xmsDealIn .45s ease both}#wadahKartu>*:nth-child(2){animation-delay:.1s}#wadahKartu>*:nth-child(3){animation-delay:.2s}#hitungMundur.xms-timer-danger{animation:xmsTimerDanger .5s ease-in-out infinite}.hist>*{animation:xmsSlideInHist .3s ease both}table.xms-near-bingo{animation:xmsNearGlow 1s ease-in-out infinite}table.xms-near-bingo .sel-kartu{border-color:#facc15}.xms-item-baru{position:relative;overflow:hidden}.xms-item-baru::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:xmsShineSweep 1.1s ease forwards;pointer-events:none}#xmsComboBadge{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#dc2626;color:#fff;font-weight:900;font-size:20px;padding:10px 22px;border-radius:999px;z-index:999997;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;pointer-events:none}#xmsComboBadge.xms-show{display:block;animation:xmsComboPop .4s cubic-bezier(.34,1.56,.64,1)both}#sisaAngka.xms-sisa-pop,#sisaAngkaP.xms-sisa-pop{display:inline-block;animation:xmsSisaPop .35s ease both}#angkaTerakhir,#angkaPlayer{animation:xmsBallIdle 3.2s ease-in-out infinite,xmsBallsJiggle 2.6s ease-in-out infinite}</style>
+
+<script>(function(){
+try{
+var $ = function(s){ try{ if(typeof s!=='string') return null; if(s.charAt(0)==='#') return document.getElementById(s.slice(1)); var el=document.getElementById(s); if(el) return el; return document.querySelector(s); }catch(e){ return null; } };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+['#angkaTerakhir','#angkaPlayer'].forEach(function(sel){
+if(window.XMS144)return;
+var el = $(sel); if(!el) return;
+var last = el.textContent;
+var mo = new MutationObserver(function(){
+try{
+var cur = el.textContent;
+if(cur !== last && cur.trim() !== '' && cur.trim() !== '-'){
+last = cur;
+el.classList.remove('xms-ball-hit'); void el.offsetWidth;
+el.classList.add('xms-ball-hit');
+setTimeout(function(){ el.classList.remove('xms-ball-hit'); }, 750);
+} else { last = cur; }
+}catch(e){}
+});
+mo.observe(el, {childList:true, characterData:true, subtree:true});
+});
+var combo = 0, comboTimer = null, comboHideTimer = null, badge = null;
+function comboBadge(n){
+try{
+if(!badge){ badge = document.createElement('div'); badge.id = 'xmsComboBadge'; document.body.appendChild(badge); }
+badge.textContent = 'COMBO x' + n + ' \uD83D\uDD25';
+badge.classList.remove('xms-show'); void badge.offsetWidth;
+badge.classList.add('xms-show');
+clearTimeout(comboHideTimer); comboHideTimer = setTimeout(function(){ badge.classList.remove('xms-show'); combo = 0; }, 2600);
+}catch(e){}
+}
+document.addEventListener('click', function(ev){
+try{
+var cell = ev.target.closest ? ev.target.closest('.sel-kartu') : null;
+if(!cell) return; if(!cell.closest('#wadahKartu')) return;
+cell.classList.remove('xms-cell-pop'); void cell.offsetWidth;
+cell.classList.add('xms-cell-pop');
+setTimeout(function(){ cell.classList.remove('xms-cell-pop'); }, 1000);
+var colors = ['#facc15','#f87171','#4ade80','#60a5fa','#e879f9','#fb923c'];
+for(var i=0;i<6;i++){
+var sp = document.createElement('span');
+sp.className = 'xms-spark';
+sp.style.left = ev.clientX + 'px'; sp.style.top = ev.clientY + 'px';
+sp.style.background = colors[i % colors.length];
+var ang = (Math.PI*2*i)/6 + Math.random()*0.6;
+sp.style.setProperty('--sx', Math.cos(ang)*46 + 'px');
+sp.style.setProperty('--sy', Math.sin(ang)*46 + 'px');
+document.body.appendChild(sp);
+setTimeout((function(s){ return function(){ s.remove(); }; })(sp), 600);
+}
+combo++;
+if(combo >= 3) comboBadge(combo);
+clearTimeout(comboTimer);
+comboTimer = setTimeout(function(){ combo = 0; }, 3000);
+}catch(e){}
+}, true);
+function confettiBurst(){
+if(window.XMS144)return;
+try{
+var em = ['\uD83C\uDF89','\u2B50','\uD83C\uDF8A','\u2728','\uD83D\uDCA5','\uD83C\uDF88'];
+for(var i=0;i<36;i++){
+var c = document.createElement('span');
+c.className = 'xms-confetti';
+c.textContent = em[i % em.length];
+c.style.left = (Math.random()*96) + 'vw';
+c.style.fontSize = (16 + Math.random()*18) + 'px';
+c.style.animationDuration = (2 + Math.random()*1.6) + 's';
+c.style.animationDelay = (Math.random()*0.7) + 's';
+document.body.appendChild(c);
+setTimeout((function(n){ return function(){ n.remove(); }; })(c), 4200);
+}
+}catch(e){}
+}
+var bingoEl = $('#popupBingo');
+if(bingoEl){
+var bingoMo = new MutationObserver(function(){
+try{
+var vis = getComputedStyle(bingoEl).display;
+if(vis && vis !== 'none'){
+if(window.XMS144){window.XMS144.victory(bingoEl.firstElementChild||bingoEl,'multi',String(roomId)+':'+String(window._x144SessionMulti||'')+':'+String(document.getElementById('namaMenangPopup')?.textContent||''));return;}
+document.body.classList.add('xms-shake');
+setTimeout(function(){ document.body.classList.remove('xms-shake'); }, 550);
+confettiBurst();
+}
+}catch(e){}
+});
+bingoMo.observe(bingoEl, {attributes:true, attributeFilter:['style']});
+}
+function watchSisa(sel){
+return;
+var el = $(sel); if(!el) return;
+var last = parseInt(el.textContent, 10);
+if(isNaN(last)) last = 0;
+var mo = new MutationObserver(function(){
+try{
+var cur = parseInt(el.textContent, 10);
+if(isNaN(cur) || cur === last) return;
+var from = last, to = cur, t0 = null;
+last = cur;
+el.classList.remove('xms-sisa-pop'); void el.offsetWidth;
+el.classList.add('xms-sisa-pop');
+function step(ts){
+if(!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 300);
+el.textContent = Math.round(from + (to - from) * p);
+if(p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+}catch(e){}
+});
+mo.observe(el, {childList:true, characterData:true, subtree:true});
+}
+watchSisa('#sisaAngka'); watchSisa('#sisaAngkaP');
+var ht = $('#hitungMundur');
+if(ht){
+setInterval(function(){
+try{
+var v = parseInt(ht.textContent, 10);
+ht.classList.toggle('xms-timer-danger', !isNaN(v) && v <= 5 && v > 0);
+}catch(e){}
+}, 1000);
+}
+function cekHampirBingo(){ if(document.hidden) return; try{
+$$('table').forEach(function(tbl){
+if(!tbl.querySelector('.sel-kartu')) return;
+var lines = [];
+var rows = tbl.querySelectorAll('tr');
+rows.forEach(function(tr){
+var cells = tr.querySelectorAll('.sel-kartu');
+if(cells.length) lines.push(Array.prototype.slice.call(cells));
+});
+if(rows.length){
+for(var c=0;c<5;c++){
+var col = [];
+rows.forEach(function(tr){
+var cells = tr.querySelectorAll('.sel-kartu');
+if(cells[c]) col.push(cells[c]);
+});
+if(col.length) lines.push(col);
+}
+var d1=[], d2=[];
+rows.forEach(function(tr, i){
+var cells = tr.querySelectorAll('.sel-kartu');
+if(cells[i]) d1.push(cells[i]);
+if(cells[4-i]) d2.push(cells[4-i]);
+});
+if(d1.length) lines.push(d1);
+if(d2.length) lines.push(d2);
+}
+var near = lines.some(function(line){
+var marked = line.filter(function(c){ return c.classList.contains('mark'); }).length;
+return line.length === 5 && marked === 4;
+});
+tbl.classList.toggle('xms-near-bingo', near);
+});
+}catch(e){}
+}
+setInterval(cekHampirBingo, 2500);
+['#riwayat','#riwayatP','#daftarPemain','#daftarPemainPlayer','#daftarPending','#daftarMenungguSaya'].forEach(function(sel){
+var box = $(sel); if(!box) return;
+var mo = new MutationObserver(function(muts){
+muts.forEach(function(m){
+m.addedNodes.forEach(function(n){
+try{
+if(n.nodeType === 1){
+n.classList.add('xms-item-baru');
+setTimeout(function(){ n.classList.remove('xms-item-baru'); }, 1400);
+}
+}catch(e){}
+});
+});
+});
+mo.observe(box, {childList:true});
+});
+}catch(e){}
+})();</script>
+
+<style>body.xms-v36-grad{background:linear-gradient(120deg,#0f172a,#1e1b4b,#312e81,#0f172a)!important;background-size:300% 300% !important;animation:xmsV36Grad 18s ease-in-out infinite}@keyframes xmsV36Grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}.sel-kartu{position:relative;overflow:hidden}.xms-v36-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.65);transform:scale(0);animation:xmsV36Ripple .55s ease-out forwards;pointer-events:none;z-index:2}@keyframes xmsV36Ripple{to{transform:scale(2.4);opacity:0}}#angkaTerakhir.xms-v36-bola{animation:xmsV36BolaTrail 1.2s ease-in-out}@keyframes xmsV36BolaTrail{0%{box-shadow:0 0 0 0 rgba(250,204,21,.8)}100%{box-shadow:0 0 32px 10px rgba(250,204,21,0)}}body.xms-v36-zoom #kartu{animation:xmsV36Zoom 2.2s ease-in-out infinite}@keyframes xmsV36Zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}#xmsV36Flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:99998}#xmsV36Flash.xms-v36-on{animation:xmsV36Flash .5s ease-out}@keyframes xmsV36Flash{0%{opacity:.85}100%{opacity:0}}#xmsV36Fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:99997}.xms-v36-fw{position:absolute;width:8px;height:8px;border-radius:50%;animation:xmsV36Fw .9s ease-out forwards}@keyframes xmsV36Fw{to{transform:translate(var(--dx),var(--dy))scale(.2);opacity:0}}.xms-v36-coin{position:absolute;top:-40px;font-size:26px;animation:xmsV36CoinFall linear forwards}@keyframes xmsV36CoinFall{to{transform:translateY(110vh)rotate(720deg);opacity:.9}}.xms-v36-balloon{position:absolute;bottom:-90px;font-size:52px;animation:xmsV36Balloon linear forwards}@keyframes xmsV36Balloon{to{transform:translateY(-115vh)rotate(12deg);opacity:.9}}.xms-v36-flip{animation:xmsV36Flip .7s ease both}@keyframes xmsV36Flip{from{transform:perspective(700px)rotateY(90deg);opacity:0}to{transform:perspective(700px)rotateY(0);opacity:1}}#xmsV36Count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:99999;font-size:120px;font-weight:900;color:#facc15;text-shadow:0 0 30px rgba(250,204,21,.9)}#xmsV36Count.xms-v36-show{display:flex}#xmsV36Count span{animation:xmsV36CountPop .5s ease both}@keyframes xmsV36CountPop{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}.xms-v36-type::after{content:'\25CD';animation:xmsV36Blink .7s steps(1)infinite}@keyframes xmsV36Blink{50%{opacity:0}}</style>
+
+<script>(function(){
+if(window.__xmsV36) return; window.__xmsV36 = true;
+try{ document.body.classList.add('xms-v36-grad'); }catch(e){}
+function el(id){ return document.getElementById(id); }
+function fxLayer(){ var l = el('xmsV36Fx'); if(!l){ l = document.createElement('div'); l.id='xmsV36Fx'; document.body.appendChild(l);} return l; }
+function flash(){ var f = el('xmsV36Flash'); if(!f){ f=document.createElement('div'); f.id='xmsV36Flash'; document.body.appendChild(f);} f.classList.remove('xms-v36-on'); void f.offsetWidth; f.classList.add('xms-v36-on'); }
+document.addEventListener('click', function(ev){
+var c = ev.target && ev.target.closest ? ev.target.closest('.sel-kartu') : null;
+if(!c) return;
+var r = c.getBoundingClientRect();
+var s = document.createElement('span'); s.className='xms-v36-ripple';
+var sz = Math.max(r.width, r.height);
+s.style.width = s.style.height = sz+'px';
+s.style.left = (ev.clientX - r.left - sz/2)+'px';
+s.style.top = (ev.clientY - r.top - sz/2)+'px';
+c.appendChild(s); setTimeout(function(){ s.remove(); }, 600);
+});
+function pantauBola(){
+if(window.XMS144)return;
+var b = el('angkaTerakhir'); if(!b || !window.MutationObserver) return;
+var o = new MutationObserver(function(){
+b.classList.remove('xms-v36-bola'); void b.offsetWidth; b.classList.add('xms-v36-bola');
+});
+o.observe(b, {childList:true, characterData:true, subtree:true});
+}
+var wasNear = false;
+function cekZoom(){
+var near = !!document.querySelector('table.xms-near-bingo');
+try{ document.body.classList.toggle('xms-v36-zoom', near); }catch(e){}
+if(near && !wasNear) flash();
+wasNear = near;
+}
+if(typeof cekHampirBingo === 'function'){
+var _cek = cekHampirBingo;
+cekHampirBingo = function(){ var r = _cek.apply(this, arguments); cekZoom(); return r; };
+}
+var warna = ['#f87171','#facc15','#4ade80','#60a5fa','#e879f9','#fb923c'];
+function kembangApi(){
+var L = fxLayer();
+for(var k=0;k<3;k++){
+(function(k){
+setTimeout(function(){
+var cx = (15 + Math.random()*70); var cy = (10 + Math.random()*35);
+for(var i=0;i<26;i++){
+var p = document.createElement('div'); p.className='xms-v36-fw';
+var a = Math.random()*Math.PI*2, d = 40 + Math.random()*90;
+p.style.left = cx+'%'; p.style.top = cy+'%';
+p.style.background = warna[i % warna.length];
+p.style.setProperty('--dx', (Math.cos(a)*d)+'px');
+p.style.setProperty('--dy', (Math.sin(a)*d)+'px');
+L.appendChild(p); setTimeout((function(pp){ return function(){ pp.remove(); }; })(p), 950);
+}
+}, k*350);
+})(k);
+}
+}
+function hujanKoin(){
+var L = fxLayer();
+for(var i=0;i<24;i++){
+(function(i){
+setTimeout(function(){
+var c = document.createElement('div'); c.className='xms-v36-coin'; c.textContent='\uD83E\uDE99';
+c.style.left = (Math.random()*96)+'%';
+c.style.animationDuration = (2.2 + Math.random()*1.8)+'s';
+L.appendChild(c); setTimeout(function(){ c.remove(); }, 4500);
+}, i*90);
+})(i);
+}
+}
+function balon(){
+var L = fxLayer(); var em = ['\uD83C\uDF88','\uD83C\uDF88','\uD83C\uDF88','\uD83C\uDF89'];
+for(var i=0;i<8;i++){
+(function(i){
+setTimeout(function(){
+var bl = document.createElement('div'); bl.className='xms-v36-balloon'; bl.textContent = em[i % em.length];
+bl.style.left = (4 + Math.random()*90)+'%';
+bl.style.animationDuration = (4 + Math.random()*2.5)+'s';
+L.appendChild(bl); setTimeout(function(){ bl.remove(); }, 7000);
+}, i*220);
+})(i);
+}
+}
+var ketikJalan = false;
+function ketikNama(){
+var np = el('namaMenangPopup'); if(!np || ketikJalan) return;
+var nama = np.textContent || ''; if(!nama) return;
+ketikJalan = true; np.classList.add('xms-v36-type');
+var i = 0; np.textContent = '';
+var t = setInterval(function(){
+i++; np.textContent = nama.slice(0, i);
+if(i >= nama.length){ clearInterval(t); np.classList.remove('xms-v36-type'); ketikJalan = false; }
+}, 70);
+}
+function countUpPopup(){
+var p = el('popupBingo'); if(!p) return;
+p.querySelectorAll('[data-poin]').forEach(function(node){
+var target = parseInt(node.getAttribute('data-poin'), 10); if(isNaN(target)) return;
+var cur = 0, step = Math.max(1, Math.round(target/30));
+var t = setInterval(function(){ cur += step; if(cur >= target){ cur = target; clearInterval(t);} node.textContent = cur; }, 40);
+});
+}
+var pop = el('popupBingo');
+if(pop && window.MutationObserver){
+var popObs = new MutationObserver(function(){
+var tampil = pop.style.display && pop.style.display !== 'none' && !pop.classList.contains('hidden');
+if(tampil){ kembangApi(); hujanKoin(); balon(); ketikNama(); countUpPopup(); }
+});
+popObs.observe(pop, {attributes:true, attributeFilter:['style','class']});
+}
+var kartu = el('kartu');
+if(kartu && window.MutationObserver){
+var kObs = new MutationObserver(function(muts){
+muts.forEach(function(mu){
+mu.addedNodes.forEach(function(nd){
+if(nd.nodeType === 1){
+var tbls = nd.tagName === 'TABLE' ? [nd] : (nd.querySelectorAll ? nd.querySelectorAll('table') : []);
+tbls.forEach(function(t){ t.classList.add('xms-v36-flip'); });
+}
+});
+});
+});
+kObs.observe(kartu, {childList:true, subtree:true});
+}
+var countTerakhir = 0;
+function countdown(){
+if(Date.now() - countTerakhir < 10000) return; countTerakhir = Date.now();
+var o = el('xmsV36Count'); if(!o){ o = document.createElement('div'); o.id='xmsV36Count'; document.body.appendChild(o); }
+o.classList.add('xms-v36-show');
+var angka = ['3','2','1','GO!'];
+var i = 0;
+function next(){
+if(i >= angka.length){ o.classList.remove('xms-v36-show'); return; }
+o.innerHTML = '<span>'+angka[i]+'</span>'; i++;
+setTimeout(next, 550);
+}
+next();
+}
+if(typeof tekanReady === 'function'){
+var _r = tekanReady;
+tekanReady = function(){ var res = _r.apply(this, arguments); countdown(); return res; };
+}
+var bolaPertama = true;
+function pantauBolaPertama(){
+var b = el('angkaTerakhir'); if(!b || !window.MutationObserver) return;
+var o2 = new MutationObserver(function(){
+if(bolaPertama){ bolaPertama = false; countdown(); }
+});
+o2.observe(b, {childList:true, characterData:true, subtree:true});
+var p2 = el('popupBingo');
+if(p2){
+var o3 = new MutationObserver(function(){
+if(p2.style.display && p2.style.display !== 'none') bolaPertama = true;
+});
+o3.observe(p2, {attributes:true, attributeFilter:['style','class']});
+}
+}
+if(typeof tekanReady !== 'function'){ pantauBolaPertama(); }
+pantauBola();
+})();</script>
+
+<style>#badgeOnlineMengambang{position:fixed !important;top:6px !important;left:50% !important;transform:translateX(-50%)!important;z-index:999999 !important}</style>
+
+<script>(function(){
+var CFG = {bingo:['popupBingo'], namaPemenang:['namaMenangPopup'], namaSaya:['labelNamaSaya'], giliran:'hitungMundur', timer:'hitungMundur', gameView:['game'], kartu:'wadahKartu'};
+/* $ disatukan di atas: definisi ganda dihapus */
+function namaSaya(){
+for(var i = 0; i < CFG.namaSaya.length; i++){ var el = $(CFG.namaSaya[i]); if(el && el.textContent.trim() && el.textContent.trim() !== '-') return el.textContent.trim(); }
+return '';
+}
+function getar(pola){ try{ if(navigator.vibrate) navigator.vibrate(pola); }catch(e){} }
+function ledakanBintang(){
+try{
+var wrap = document.createElement('div');
+wrap.className = 'xmsV38Ledak';
+var emoji = ['\u2B50','\u2728','\uD83C\uDF89','\u2B50','\u2728'];
+for(var i = 0; i < 26; i++){
+var s = document.createElement('span');
+s.className = 'xmsV38BintangLedak';
+s.textContent = emoji[i % emoji.length];
+var ang = (i / 26) * Math.PI * 2 + Math.random() * 0.3;
+var jarak = 90 + Math.random() * 140;
+s.style.setProperty('--dx', (Math.cos(ang) * jarak).toFixed(0) + 'px');
+s.style.setProperty('--dy', (Math.sin(ang) * jarak).toFixed(0) + 'px');
+s.style.fontSize = (18 + Math.random() * 14).toFixed(0) + 'px';
+s.style.animationDelay = (Math.random() * 0.15).toFixed(2) + 's';
+wrap.appendChild(s);
+}
+document.body.appendChild(wrap);
+setTimeout(function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 1400);
+}catch(e){}
+}
+
+function terlihat(el){ try{ if(!el) return false; if(el.classList.contains('hidden')) return false; return getComputedStyle(el).display !== 'none'; }catch(e){ return false; } }
+function siap(fn){ if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+siap(function(){
+try{
+CFG.bingo.forEach(function(id){
+var el = $(id);
+if(!el) return;
+new MutationObserver(function(){
+if(terlihat(el)) rayakanBingo(el);
+else el.dataset.xmsV38Done = '';
+}).observe(el, {attributes:true, attributeFilter:['class','style'], childList:true, subtree:true, characterData:true});
+if(terlihat(el)) rayakanBingo(el);
+});
+}catch(e){}
+try{
+if(CFG.giliran){
+var tepi = document.createElement('div');
+tepi.id = 'xmsV38Tepi';
+document.body.appendChild(tepi);
+var ht = $(CFG.giliran);
+if(ht){
+var cekGiliran = function(){ document.body.classList.toggle('xmsV38Giliran', ht.classList.contains('giliran-saya')); };
+new MutationObserver(cekGiliran).observe(ht, {attributes:true, attributeFilter:['class']});
+cekGiliran();
+}
+}
+}catch(e){}
+try{
+if(CFG.timer){
+var t = $(CFG.timer);
+if(t){
+t.style.position = 'relative';
+var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+svg.setAttribute('id', 'xmsV38Cincin');
+svg.setAttribute('viewBox', '0 0 60 60');
+svg.innerHTML = '<circle cx="30" cy="30" r="26" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="5"/><circle id="xmsV38CincinIsi" cx="30" cy="30" r="26"/>';
+t.appendChild(svg);
+setInterval(function(){
+try{
+var v = parseInt(t.textContent, 10);
+var isi = $('xmsV38CincinIsi');
+if(!isi || isNaN(v)) return;
+v = Math.max(0, Math.min(15, v));
+isi.style.strokeDashoffset = (163.36 * (1 - v / 15)).toFixed(1);
+isi.style.stroke = v <= 5 ? '#dc2626' : '#f59e0b';
+}catch(e){}
+}, 400);
+}
+}
+}catch(e){}
+try{
+document.querySelectorAll('.hist').forEach(function(hist){
+var terakhir = '';
+new MutationObserver(function(){
+try{
+var pills = hist.querySelectorAll('.pill');
+if(!pills.length) return;
+var last = pills[pills.length - 1];
+pills.forEach(function(p){ p.classList.remove('xmsV38Panas'); });
+last.classList.add('xmsV38Panas');
+var teks = last.textContent.trim();
+if(teks !== terakhir){
+terakhir = teks;
+last.classList.remove('xmsV38Masuk');
+void last.offsetWidth;
+last.classList.add('xmsV38Masuk');
+}
+}catch(e){}
+}).observe(hist, {childList:true, subtree:true});
+});
+}catch(e){}
+try{
+CFG.gameView.forEach(function(id){
+var el = $(id);
+if(!el) return;
+new MutationObserver(function(muts){
+try{
+var duluSembunyi = muts.some(function(mu){ return mu.oldValue && mu.oldValue.indexOf('hidden') >= 0; });
+if(duluSembunyi && terlihat(el)){
+if(document.getElementById('xmsV38TiraiWrap')) return;
+var wrap = document.createElement('div');
+wrap.id = 'xmsV38TiraiWrap';
+wrap.innerHTML = '<div class="xmsV38Tirai" id="xmsV38TiraiKiri">\uD83C\uDFAD</div><div class="xmsV38Tirai" id="xmsV38TiraiKanan">\uD83C\uDFB1</div>';
+document.body.appendChild(wrap);
+requestAnimationFrame(function(){ requestAnimationFrame(function(){ wrap.classList.add('xmsV38Buka'); }); });
+setTimeout(function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 1100);
+}
+}catch(e){}
+}).observe(el, {attributes:true, attributeFilter:['class'], attributeOldValue:true});
+});
+}catch(e){}
+try{
+var kartu = $(CFG.kartu);
+if(kartu){
+var terakhirKilau = 0;
+kartu.addEventListener('pointermove', function(ev){
+try{
+var now = Date.now();
+if(now - terakhirKilau < 50) return;
+terakhirKilau = now;
+if(document.querySelectorAll('.xmsV38Kilau').length > 30) return;
+var s = document.createElement('span');
+s.className = 'xmsV38Kilau';
+s.textContent = ['\u2728','\u2B50','\uD83D\uDCAB'][Math.floor(Math.random() * 3)];
+s.style.left = ev.clientX + 'px';
+s.style.top = ev.clientY + 'px';
+s.style.fontSize = (10 + Math.random() * 10).toFixed(0) + 'px';
+document.body.appendChild(s);
+setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 650);
+}catch(e){}
+});
+}
+}catch(e){}
+});
+})();</script>
+
+
+
+<style>body{background:var(--bg-page)!important;color:var(--text-main)!important}.small{color:var(--text-muted)!important}.card .small{color:var(--text-muted) !important}.modal-awal .modal-box .small,#popupInfo .small,#popupTanya .small,#popupWA .small,#popupBingo .small,#modalProfilHost .small{color:#444 !important}.sub{color:var(--text-muted)!important}.card .sub{color:var(--text-muted) !important}.modal-awal .modal-box .sub{color:#333 !important}</style>
+
+<style>.card{background:var(--card-bg)!important;border:2px solid var(--card-border)!important;box-shadow:var(--card-shadow)!important;color:var(--text-main)!important}.card .small,.card .sub{color:var(--text-muted)!important}.card h1,.card h2,.card h3,.card h4,.card b,.card strong{color:var(--text-main)!important}</style>
+
+<style>#hitungMundur{font-size:20px !important;text-shadow:0 0 16px rgba(0,229,255,.8)}#hitungMundur.giliran-saya{text-shadow:0 0 20px rgba(0,229,255,1)}@keyframes xmsTimerDanger{0%{transform:scale(1)}100%{transform:scale(1.08)}}#hitungMundur.xms-timer-danger{color:#ff5252 !important;text-shadow:0 0 18px rgba(255,82,82,.9)!important;animation:xmsTimerDanger .5s ease-in-out infinite alternate}#kartu.bisa-pilih .cell{border-color:#00e5ff !important;box-shadow:0 0 10px rgba(0,229,255,.5)}@keyframes xmsPop{0%{transform:scale(1.25)}100%{transform:scale(1)}}#kartu .cell.kena{background:#00e5ff !important;color:#06121f !important;border-color:#00b8d4 !important;box-shadow:0 0 14px rgba(0,229,255,.8)!important;animation:xmsPop .3s ease}#kartu .cell:active{transform:scale(.9)}#daftarPemain>div{background:rgba(255,255,255,.06)!important;border:1px solid rgba(0,229,255,.3)!important;border-radius:12px !important;padding:8px 10px !important;margin-bottom:6px !important}#labelGarisKu{background:#ffc107 !important;color:#111 !important;border-radius:999px !important;padding:3px 10px !important;font-weight:900 !important;box-shadow:0 0 12px rgba(255,193,7,.6)!important}button:active{transform:scale(.97)}</style>
+
+<style>.xms-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%)translateY(20px);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:100001;opacity:0;transition:all .3s ease;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:90vw;text-align:center}.xms-toast-ok{border:2px solid #22c55e}.xms-toast-info{border:2px solid #00e5ff}.xms-toast-err{border:2px solid #ff5252}.xms-toast-show{opacity:1 !important;transform:translateX(-50%)translateY(0)!important}@keyframes xmsShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}.xms-skeleton{background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(0,229,255,.2),rgba(255,255,255,.05))!important;background-size:200% 100% !important;animation:xmsShimmer 1.2s infinite !important;border-radius:8px}#daftarPemain .xms-giliran{border-color:#00e5ff !important;box-shadow:0 0 14px rgba(0,229,255,.7)!important;background:rgba(0,229,255,.12)!important}#daftarPemain .xms-giliran::after{content:' \25B6 GILIRAN';color:#00e5ff;font-weight:900;font-size:12px}#xms-lawan{display:none;text-align:center;font-weight:800;color:var(--text-muted);margin:6px 0 0;animation:xmsDenyutTitik 1s ease-in-out infinite}@keyframes xmsDenyutTitik{0%,100%{opacity:.5}50%{opacity:1}}#xms-reaksi{display:flex;gap:8px;justify-content:center;margin:10px 0}#xms-reaksi button{width:48px !important;height:48px;font-size:24px;border-radius:50% !important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(0,229,255,.4)!important;padding:0 !important}#xms-reaksi button:active{transform:scale(.9)}@keyframes xmsEmojiNaik{0%{transform:translate(-50%,0)scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(-50%,-220px)scale(1.4);opacity:0}}.xms-emoji-terbang{position:fixed;left:50%;bottom:90px;font-size:56px;pointer-events:none;z-index:999999;animation:xmsEmojiNaik 1.6s ease-out forwards}#labelSuara{display:inline-block !important;background:rgba(0,229,255,.15)!important;border:1px solid rgba(0,229,255,.5)!important;border-radius:999px !important;padding:5px 12px !important;cursor:pointer}#labelSuara.xms-suara-off{background:rgba(255,82,82,.15)!important;border-color:rgba(255,82,82,.6)!important;opacity:.75}h1,h2,#hitungMundur,#kartu .cell{font-family:'Orbitron',sans-serif}</style>
+
+<script>window.xmsToast=function(msg,tipe){try{var t=document.createElement('div');t.className='xms-toast xms-toast-'+(tipe||'ok');t.textContent=msg;document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('xms-toast-show');});setTimeout(function(){t.classList.remove('xms-toast-show');setTimeout(function(){t.remove();},350);},2200);}catch(e){}};
+setInterval(function(){try{if(!document.querySelector('.xms-skeleton') && !document.body.textContent.includes('Memuat...')) return; document.querySelectorAll('p,div,span').forEach(function(el){if(el.children.length===0){if(el.textContent.trim()==='Memuat...')el.classList.add('xms-skeleton');else el.classList.remove('xms-skeleton');}});}catch(e){}},1500);</script>
+
+<script>function xmsGiliran(){try{var nama=window._giliranNama||'';var kartu=document.getElementById('kartu');var dp=document.getElementById('daftarPemain');if(dp){Array.prototype.forEach.call(dp.children,function(ch){if(nama&&ch.textContent.indexOf(nama)>-1)ch.classList.add('xms-giliran');else ch.classList.remove('xms-giliran');});}var lawan=document.getElementById('xms-lawan');if(!lawan){lawan=document.createElement('div');lawan.id='xms-lawan';var hm=document.getElementById('hitungMundur');if(hm&&hm.parentNode)hm.parentNode.insertBefore(lawan,hm.nextSibling);}if(nama&&kartu&&!kartu.classList.contains('bisa-pilih')&&!window._adaPemenang){lawan.style.display='block';lawan.textContent='\23F3 '+nama+' sedang memilih...';}else{lawan.style.display='none';}}catch(e){}}
+function xmsSuara(){try{var l=document.getElementById('labelSuara');if(!l)return;if(l.textContent.indexOf('OFF')>-1)l.classList.add('xms-suara-off');else l.classList.remove('xms-suara-off');}catch(e){}}
+setInterval(xmsGiliran,800);setInterval(xmsSuara,1000);</script>
+
+<style id="xmsSembunyiPilLama">#badgeOnlineMengambang{display:none!important}</style>
+
+<style id="xmsSembunyiBadgeVersi">#versiBadge{display:none!important}</style>
+
+<style id="xmsSembunyiMenuLama">#menuMelayang{display:none!important}</style>
+<script>function xmsBagikanWA(jenis){
+var kode = (document.getElementById(jenis === 'multi' ? 'labelKodeRoom' : 'kodeRoom').textContent || '').trim();
+kode=XMSRoom.normalize(kode);
+if(!XMSRoom.valid(kode,jenis==='multi'?'multi':'bingo75')) return;
+var dasar = XMS145.publicBase;
+var teks = 'Ayo main XMS Bingo! Kode Room: ' + kode + '\n' + dasar + '?' + (jenis === 'multi' ? 'multi' : 'room') + '=' + kode;
+window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
+}</script>
+<script src="xms-hemat.js?v=145"></script>
+<script>window.xmsSambungUlang=async function(){ let k=roomId;if(!k||!navigator.onLine)return;try{await parent.xmsToken();if(roomId!==k)return;stopMultiStream();startMultiStream();if(!pollTimer)pollTimer=setInterval(()=>{if(!document.hidden&&navigator.onLine)pollOnce();},5000);await pollOnce();}catch(e){} };</script>
+<script>
+var _reakBaseM,_reakRoomM=null,_reakKirimM=0,_reakHideM=null;
+function cekReaksiM(d){ if(_reakRoomM!==roomId){ _reakRoomM=roomId; _reakBaseM=undefined; } var x=d&&d.reaksi; if(_reakBaseM===undefined){ _reakBaseM=x?x.t:0; return; } if(x&&x.t!==_reakBaseM){ _reakBaseM=x.t; var el=document.getElementById('reaksiTampilM'); if(!el) return; el.textContent=x.e+' '+x.n; clearTimeout(_reakHideM); _reakHideM=setTimeout(function(){ el.textContent=''; },2500); } }
+async function kirimReaksiM(e){ if(!roomId||Date.now()-_reakKirimM<1500) return; _reakKirimM=Date.now(); try{ await api('PATCH','/rooms-multi/'+encodeURIComponent(roomId)+'.json',{reaksi:{n:myName,e:e,t:Date.now()}}); }catch(x){} }
+var _st=document.createElement('style'); _st.textContent='.rkM{background:rgba(128,128,128,.25);border:0;border-radius:12px;padding:8px 12px;font-size:20px;cursor:pointer;margin:0;width:auto}'; document.head.appendChild(_st);
+</script>
+<script>window.xms134Room=function(){return roomId?{game:'multi',type:'rooms-multi',code:roomId}:null;};window.xms134Create=async function(){if(roomId)throw Error('Keluar dari room aktif sebelum membuat room baru.');document.getElementById('kodeBuat').value='';await buatRoom();if(!roomId)throw Error('Room belum berhasil dibuat.');return {game:'multi',type:'rooms-multi',code:roomId};};</script>
+<script>window.xms135State=()=>roomId&&_multiCache?{type:'rooms-multi',code:roomId,session:_multiCache.createdAt,status:_multiCache.status,turn:_multiCache.giliran,round:_multiCache.putaran||0}:null;</script><script src="xms-frame137.js?v=145"></script>
+</body>
+</html>
+<div id="popupTanyaMulti" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000000;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;color:#111;border-radius:16px;padding:18px;max-width:360px;width:100%;text-align:center"><b id="teksPopupTanyaMulti" style="font-size:15px">Yakin?</b><div style="display:flex;gap:8px;margin-top:14px"><button onclick="jawabTanyaMulti(true)" style="background:#b00;color:#fff;flex:1;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">Ya</button><button onclick="jawabTanyaMulti(false)" style="background:#111;color:#fff;flex:1;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">Tidak</button></div></div></div>
+<script>var _tanyaMultiResolve = null;
+function tanyaMulti(pesan){ return new Promise(function(res){ _tanyaMultiResolve = res; var el = document.getElementById('teksPopupTanyaMulti'); if(el) el.textContent = pesan; var p = document.getElementById('popupTanyaMulti'); if(p) p.style.display = 'flex'; }); }
+function jawabTanyaMulti(ya){ var p = document.getElementById('popupTanyaMulti'); if(p) p.style.display = 'none'; var r = _tanyaMultiResolve; _tanyaMultiResolve = null; if(r) r(!!ya); }
+window.xmsCekKembaliRoom = async function(){
+try{
+if(roomId && myName){
+var sayaPenarik = false;
+try{ var d = await api('GET','/rooms-multi/'+roomId+'.json'); if(d && d.penarik) sayaPenarik = (d.penarik === myName); }catch(e){}
+if(sayaPenarik){
+if(!await tanyaMulti('Hapus room? Room akan ditutup dan semua pemain keluar dari room.')) return false;
+} else {
+if(!await tanyaMulti('Keluar room? Namamu akan dihapus dari daftar pemain room ini.')) return false;
+}
+await keluarRoom(true);
+return true;
+}
+}catch(e){}
+return true;
+};</script>

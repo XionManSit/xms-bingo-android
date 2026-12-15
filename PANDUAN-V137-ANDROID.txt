@@ -1,0 +1,40 @@
+XMS BINGO V137 — ANDROID PROFESSIONAL EDITION (kandidat uji)
+Basis: ZIP V136 Android Ready. Website dan identitas APK yang sudah dipasang tetap sama.
+
+PASANG DARI HP (GitHub Pages + Firebase)
+1. Cadangkan repository xmsbingonew dan rules aktif.
+2. Ekstrak ZIP. Unggah semua file web pada root ZIP (.html, .css, .js, manifest.json, robots.txt, ikon/gambar dan favicon) ke root hosting lama. Commit dan cek deployment berhasil. Jangan ubah alamat hosting.
+3. Jangan unggah functions/, tests/, android-prep/, rules, dokumen panduan, atau kunci penandatanganan ke folder hosting publik jika tidak diperlukan.
+4. Firebase Realtime Database: database.rules.json di ZIP identik byte demi byte dengan Rules V135. Jika sudah memakai Rules V135, tidak perlu Publish ulang. Jika masih memakai aturan lama, cadangkan dan uji aturan V135 pada proyek uji terlebih dulu.
+5. Buka APK yang ada. Jika versi belum berubah, sambungkan internet, Menu → Cek pembaruan (V137), atau ketuk banner update di V136/V135. Selesaikan/keluar dari room atau latihan dulu. Jika tidak muncul, cek website dan deployment dahulu. Jangan hapus data browser saat bermain.
+6. Identitas APK aktual berdasarkan screenshot: io.github.xionmansit.twa, versionCode 1, versionName 1.0.0.0. Versi website dan APK tidak sama. APK lama tidak perlu dibangun ulang hanya untuk perubahan web. Pertahankan assetlinks.json asli di https://xionmansit.github.io/.well-known/assetlinks.json; template dalam ZIP bukan file yang siap dipasang.
+
+FITUR V137
+- Splash web baru: logo, indikator loading ringan, tombol latihan offline. Ini bukan splash native APK.
+- Menu → Latihan offline membuka offline.html; 21 latihan lokal, 3 pilihan level, tidak memerlukan Firebase/login. Untuk penggunaan tanpa internet, buka V137 online dahulu sampai Service Worker berhasil menyimpan seluruh aset. Tidak ada jaminan jika cache dibersihkan sistem. Jika hanya ingin menguji latihan, gunakan URL /xmsbingonew/offline.html. Bot lama dan varian aturan tetap sama.
+- Menu → Pengaturan aplikasi: getaran, notifikasi undangan/giliran, suara/musik, hemat baterai. Mode hemat mematikan musik selama aktif, mencegah wake lock, getaran, dan animasi tambahan; pilihan musik tetap tersimpan dan dapat diaktifkan ulang setelah mode hemat dimatikan. Hemat Data lama tetap terpisah.
+- Undangan baru diberi toast jika fitur diaktifkan dan aplikasi sedang terbuka. Undangan lama yang masih berlaku dapat muncul sekali ketika sesi dibuka. Polling lama sekitar 45 detik; notifikasi bukan push. Pemberitahuan giliran menggunakan status room yang sebelumnya didukung V135. Notifikasi sistem opsional memerlukan izin browser/TWA dan dukungan perangkat; tidak dijamin muncul jika APK ditutup atau aplikasi tidak aktif. Tidak ada FCM baru.
+- Tombol Back: shell mencoba menutup menu/dialog atau memakai alur keluar room lama (konfirmasi). Implementasi History API perlu diuji di APK fisik; tidak ada perubahan native Android. Pada Beranda tombol Back browser dapat keluar dari aplikasi. Halaman latihan terpisah punya tombol tutup/kembali.
+- Menu → Bagikan aplikasi membagikan link website, bukan file APK. Menu → Pusat bantuan menampilkan petunjuk.
+- Smart Update memakai Service Worker V137 dan menunda aktivasi manual selama room/latihan aktif. Smart Reconnect memprioritaskan view aktif dan menghindari memulai ulang seluruh iframe saat online. Pemulihan room masih bergantung pada data Firebase, akun, dan sesi yang belum berakhir.
+- UI menu dapat digulir, ukuran sentuhan diperbaiki, strip Menu di atas navigasi untuk mengurangi tumpang tindih, lima tema dan indikator tengah atas dipertahankan.
+- Fitur backend V135 tidak diubah: backup, timer server dan transfer host memerlukan Cloud Functions yang telah dikonfigurasi. Anti-cheat belum server-authoritative. Spark gratis masih dapat menggunakan fitur web dalam batas kuota.
+
+PERSIAPAN PLAY STORE (BELUM SIAP RILIS OTOMATIS)
+Pertahankan package ID io.github.xionmansit.twa dan signing key yang sama. Jangan bagikan signing.keystore atau signing-key-info.txt. Untuk rebuild baru, gunakan versionCode lebih besar daripada APK/AAB terakhir yang pernah dipakai (137 hanya usulan). AAB untuk Play Console. Cek fingerprint Play App Signing jika menggunakan penandatanganan Google Play; assetlinks harus cocok dengan sertifikat distribusi aktual. Jangan mengganti fingerprint asli dengan template.
+Judul listing: XMS Bingo. Deskripsi singkat usulan: 21 game online bersama teman dan latihan bot lokal tanpa taruhan uang.
+Sebelum publikasi, siapkan screenshot aktual, ikon dan grafis listing, informasi kontak pengembang, kebijakan privasi akurat, Data safety, rating konten dan deklarasi fitur chat/UGC, mekanisme moderasi dan blokir. Karena aplikasi memungkinkan membuat akun, perlu jalur penghapusan akun di aplikasi dan di luar aplikasi yang benar-benar berfungsi, termasuk proses admin/penghapusan data terkait. Jalur bantuan lama belum diverifikasi memenuhi kebijakan. Selesaikan keamanan data, persyaratan target API dan testing akun Play Console yang berlaku sebelum rilis. Jangan klaim aplikasi sudah memenuhi semua persyaratan Google Play.
+Referensi: https://developer.chrome.com/docs/android/trusted-web-activity/integration-guide/
+https://support.google.com/googleplay/android-developer/answer/13327111
+https://support.google.com/googleplay/android-developer/answer/10787469
+https://support.google.com/googleplay/android-developer/answer/14151465
+
+CHECKLIST UJI HP
+- Buka APK lama, versi web V137 tampil; login admin/pemain, cek 5 tema, indikator online tengah atas.
+- Putuskan internet setelah cache siap, buka Latihan offline, jalankan game, kembali ke Beranda. Ulangi setelah menutup APK.
+- Dua akun: buat/join room, undangan, giliran, chat, reconnect, ranking. Pastikan pengaturan undangan/getaran dihormati. Uji izin notifikasi sistem.
+- Uji tombol Back saat dialog/menu terbuka, ketika di room (batal/konfirmasi), dan saat latihan. Uji layar kecil dan mode hemat.
+- Uji update pada dua perangkat: room aktif tidak dimuat ulang paksa. Periksa cache dan deployment.
+
+HASIL UJI LOKAL
+5 suite Node lama lulus, 74 pemeriksaan sintaks lulus (termasuk inline HTML), JSON terbaca, 35 aset precache tersedia. Browser Chromium inline: 21 pilihan latihan, render level sulit, langkah Tic Tac Toe, tutup/buka ulang, pengaturan hemat, suara, deduplikasi undangan, back handler dan bantuan lulus. Browser membatasi localhost sehingga cache offline/service worker aktual belum diuji. Firebase Emulator/live, APK fisik, push saat aplikasi ditutup, dan publikasi Google Play belum diuji. Lihat tests/android137.ui.py. Tidak ada APK/AAB baru dalam paket ini.

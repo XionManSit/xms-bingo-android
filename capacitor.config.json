@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.xionmansit.twa",
+  "appName": "XMS Bingo",
+  "webDir": "www",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

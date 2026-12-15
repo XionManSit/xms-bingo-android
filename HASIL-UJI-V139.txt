@@ -1,0 +1,51 @@
+V139 — LAPORAN HASIL UJI
+Sumber: ZIP V138. Kandidat uji, bukan rilis produksi.
+LULUS: 83 pemeriksaan sintaks JS/CJS/inline.
+LULUS: 7 suite Node.
+LULUS: 42 aset cache ada, tidak duplikat, struktur JSON rules/manifest terbaca.
+LULUS: stability139.ui.py (mock): ranking, liga, pembelian, klub, chat, filter tautan, notifikasi dedup/tandai baca, admin moderasi/hapus pesan, replay dan pengajuan hapus akun.
+LULUS: android137.ui.py: 21 pilihan latihan offline dan render hard mode, satu aksi TTT, setting suara/baterai/back/undangan. Tidak menguji cache jaringan offline nyata.
+LULUS: competition138.ui.py (regresi mock tanpa modul baru).
+
+LOG NODE
+android136.test.cjs:
+Install prompt, fallback, dismissal, installed and standalone states passed (mock).
+
+arena134.test.cjs:
+bot ludo finished 253
+bot gaple finished 14
+bot warna finished 145
+bot kapal finished 86
+bot kotak finished 24
+bot reversi finished 60
+bot catur finished 94
+V134 tests: daily boundary/duplicate, XP, directory/capacity/expiry, history, tournament and bot legal actions passed. Rules JSON structure only.
+
+competition138.test.cjs:
+V138: tiers, WIB boundaries, league scoring, purchase/duplicates/budget, replay privacy, authoritative TTT moves/win/draw, rules structure passed.
+
+game132.test.cjs:
+ludo finished 692 winner 2
+gaple finished 25 winner 0
+warna finished 77 winner 5
+kapal finished 19 winner 0
+kotak finished 24 winner -1
+reversi finished 60 winner 1
+catur finished 388 winner -1
+gambar finished 24 winner -1
+chess perft 20/400/8902
+Fool mate verified
+
+room133.test.cjs:
+21 unique prefixes, invalid/cross-game codes, legacy codes and atomic collision simulation passed.
+
+stability135.test.cjs:
+Local practice: 36 simulations (12 games × 3 levels) finished.
+Seven existing engine bots: legal action selection on all 3 levels.
+Maintenance tests: expiry, active-room safety, stale-session CAS, timer, transfer and rule structure passed.
+
+stability139.test.cjs:
+V139: 21 safe replay projections, dedup/storage limits, chat moderation, nested Firebase patch, prototype guard, rules structure passed.
+
+BELUM DIUJI: Firebase Emulator/compiler Rules, login & pendaftaran Firebase aktif, deployment Cloud Functions, push, pembaruan TWA, perangkat fisik, multiplayer seluruh 21 game. Rules hanya validasi JSON/struktur, bukan bukti dapat dipublish. Uji sebelum migrasi.
+Audit menyeluruh end-to-end 21 game belum selesai. Regresi mesin lokal dan replay projection seluruh game telah dilakukan. Bot 12 game ekstra diuji sampai selesai pada 3 level; 7 mesin lama diuji pilihan langkah legal pada 3 level, TTT dan Suit tidak diuji semua level sampai selesai. Replay snapshot bukan rekaman lengkap. Backend opsional tidak dikembangkan menjadi server authoritative 21 game; privacy lookup email dan skor santai masih memiliki batas. Tidak ada benchmark RAM, kuota, daya, login. Penghapusan akun/data masih manual.

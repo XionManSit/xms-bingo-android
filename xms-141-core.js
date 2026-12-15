@@ -1,0 +1,12 @@
+/* V143 device settings backup: no identity, tokens or match data. */
+(function(root){'use strict';
+const keys=['xms_tema','xms_suara','xms_musik','xms_hemat_data','xms_android137'],flags=['vibration','invite','turn','system','battery'];
+function settings(raw){let out={};if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Format pengaturan tidak sah.');for(let k of keys){if(!Object.hasOwn(raw,k))continue;let v=raw[k];if(k==='xms_tema'){if(!['neon','rapi','ceria','minimal','retro'].includes(v))throw Error('Tema tidak dikenal.');out[k]=v;}else if(k==='xms_android137'){let p=typeof v==='string'?JSON.parse(v):v;if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Preferensi tidak sah.');let q={};for(let f of flags)if(Object.hasOwn(p,f)){if(typeof p[f]!=='boolean')throw Error('Preferensi tidak sah.');q[f]=p[f];}out[k]=JSON.stringify(q);}else{if(!['ON','OFF'].includes(v))throw Error('Nilai pengaturan tidak sah.');out[k]=v;}}return out;}
+function encode(store){let raw={};for(let k of keys){let v=store.getItem(k);if(v!==null)raw[k]=v;}return JSON.stringify({format:'xms-settings',version:1,settings:settings(raw)},null,2);}
+function decode(text){if(typeof text!=='string'||text.length>16384)throw Error('File terlalu besar.');let a=JSON.parse(text);if(a?.format!=='xms-settings'||a.version!==1)throw Error('Bukan backup pengaturan XMS.');return settings(a.settings);}
+function restore(store,text){let a=decode(text),old={};for(let k of Object.keys(a))old[k]=store.getItem(k);try{for(let [k,v] of Object.entries(a))store.setItem(k,v);}catch(e){for(let [k,v] of Object.entries(old))try{v===null?store.removeItem(k):store.setItem(k,v);}catch(_){}throw e;}return Object.keys(a).length;}
+const number=v=>Number.isFinite(v)&&v>=0?Math.round(v):0;
+function diagnostic(d,env){return {version:'V143',online:!!env.online,standalone:!!env.standalone,cacheControlled:!!env.cacheControlled,viewport:{width:number(env.width),height:number(env.height)},requests:{ok:number(d?.ok),failed:number(d?.fail),lastLatencyMs:number(d?.ms)}};}
+function safePath(p){return typeof p==='string'&&/^\/(?!\/)[^#\s]*\.json(?:\?[^#\s]*)?$/.test(p)&&!p.includes('\\')&&!p.split('?')[0].split('/').some(x=>x==='..'||x==='.'||/%2e|%2f|%5c/i.test(x));}
+const api={keys,settings,encode,decode,restore,diagnostic,safePath};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.XMS141Core=api;
+})(typeof window==='undefined'?globalThis:window);

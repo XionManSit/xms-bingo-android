@@ -1,0 +1,107 @@
+/* XMS Bingo V132 Modern Edition — layer visual; no game logic. */
+html[data-ui]{--ui-primary:#4338ca;--ui-primary-text:#fff;--ui-surface:var(--card-bg,#172235);--ui-line:var(--card-border,#2b3b55);--ui-text:var(--text-main,#f8fafc);--ui-muted:var(--text-muted,#94a3b8);--ui-radius:18px;--ui-bg:var(--bg-page,#0b1120);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+html[data-ui][data-tema=neon]{--bg-page:#101027;--card-bg:#20203c;--card-border:#393858;--text-main:#f5f3ff;--text-muted:#c0bad8;--accent:#c4b5fd;--on-accent:#24144c;--tile-bg:#292846;--tile-border:#484568;--tile-text:#f5f3ff;--btn-sec-bg:#302e50;--btn-sec-text:#ddd6fe;--input-bg:#17172e;--input-border:#575478;--input-ro-bg:#292846;--modal-bg:#20203c;--placeholder-color:#a29bb9;--ui-primary:#6d28d9}
+html[data-ui][data-tema=ceria]{--ui-primary:#a91e66;--ui-primary-text:#fff}
+html[data-ui][data-tema=minimal]{--ui-primary:#1d4ed8;--ui-primary-text:#fff}
+html[data-ui][data-tema=retro]{--ui-primary:#facc15;--ui-primary-text:#281518}
+html[data-ui] body{font-family:inherit!important;background:var(--ui-bg)!important;color:var(--ui-text)!important;background-attachment:scroll!important;line-height:1.48}
+html[data-ui] :is(h1,h2,h3,h4,button,input,select,textarea){font-family:inherit!important}
+html[data-ui] :is(h1,h2,h3){letter-spacing:-.025em;line-height:1.22}
+html[data-ui] h1{font-size:clamp(25px,6vw,34px)!important}
+html[data-ui] button{border-radius:12px!important;font-weight:750;letter-spacing:0;touch-action:manipulation}
+html[data-ui] button:disabled{opacity:.55!important;cursor:not-allowed!important}
+html[data-ui] :is(button,a,input,textarea,select):focus-visible{outline:3px solid var(--accent,#818cf8)!important;outline-offset:3px}
+html[data-ui] .card{border:1px solid var(--ui-line)!important;border-radius:var(--ui-radius)!important;background:var(--ui-surface)!important;color:var(--ui-text)!important}
+html[data-ui] .card::before,html[data-ui] .card::after{content:none!important}
+html[data-ui] .card .small{line-height:1.5}
+html[data-ui] .small{font-size:13px;line-height:1.5}
+html[data-ui] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:12px!important;min-height:42px;max-width:100%;font-size:16px!important}
+html[data-ui] input::placeholder,html[data-ui] textarea::placeholder{opacity:1}
+html[data-ui] .wrap{width:100%;max-width:540px;margin-inline:auto}
+html[data-ui=landing] body,html[data-ui=bingo75] body,html[data-ui=multi] body,html[data-ui=papan] body,html[data-ui=admin] body{padding-inline:clamp(12px,3.5vw,24px);padding-bottom:100px!important}
+html[data-ui] :is(#versiBadge,#versiBadgeSatu){font-size:10px!important;letter-spacing:.07em;background:#1e293b!important;color:#e2e8f0!important;border:1px solid #475569!important;padding:4px 8px!important}
+html[data-ui] :is(#pilStatusSatu,#badgeOnlineMengambang){background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;border-radius:999px!important;font-size:11px!important;padding:4px 9px!important}
+/* Shell navigation stays in the same corners, same visibility rules. */
+html[data-ui=index] iframe.xms-frame{background:var(--ui-bg)!important}
+html[data-ui=index] #splash{background:var(--ui-bg)!important;color:var(--ui-text)!important}
+html[data-ui=index] #splash b{letter-spacing:.04em}
+html[data-ui=index] #splash button,html[data-ui] :is(#btnMenuShell,#btnKembaliShell,#btnMenuFloat){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:14px!important;min-height:44px;padding:10px 15px!important;font-size:14px!important;font-weight:750!important}
+html[data-ui=index] #menuMelayangSatu{left:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
+html[data-ui=index] #btnKembaliShell{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
+html[data-ui=index][data-view=landing] #menuMelayangSatu{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+html[data-ui] :is(#popupMenuShell,#popupMenuFloat){background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;border-radius:18px!important;max-height:65vh;overflow:auto;max-width:calc(100vw - 24px);width:260px;min-width:0!important}
+/* Landing hero and game library. */
+html[data-ui=landing] .wrap{padding-top:32px;gap:14px!important}
+html[data-ui=landing] .xms-modern-hero{order:0!important;position:relative;padding:18px 18px 16px;border:1px solid #5145a0;border-radius:24px;background:radial-gradient(ellipse at 95% 0%,#4842a8 0%,transparent 60%),linear-gradient(135deg,#27245c,#171b38);color:#fff;overflow:hidden}
+html[data-ui=landing][data-tema=ceria] .xms-modern-hero{background:linear-gradient(135deg,#a91e66,#642c8b);border-color:#b75b92}
+html[data-ui=landing][data-tema=minimal] .xms-modern-hero{background:linear-gradient(135deg,#1e3a8a,#3158b8);border-color:#3158b8}
+html[data-ui=landing][data-tema=retro] .xms-modern-hero{background:linear-gradient(135deg,#743d25,#3d2020);border-color:#a76a38}
+.xms-modern-eyebrow{font-size:10px;font-weight:800;letter-spacing:.17em;color:#dedbff}
+.xms-modern-brand{display:flex;align-items:center;gap:12px;margin-top:10px}
+html[data-ui=landing] .xms-modern-hero #logoAtas{width:66px!important;height:66px!important;margin:0!important;flex:none;object-fit:contain}
+html[data-ui=landing] .xms-modern-hero h1.judul-utama.xmsV37Judul{display:block!important;margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;filter:none!important;line-height:1.16!important;font-size:29px!important;text-align:left!important}
+html[data-ui=landing] .xms-modern-hero .sub-utama{color:#e0e7ff!important;font-size:13px!important;margin:4px 0 0!important;text-align:left!important}
+html[data-ui=landing] .xms-modern-hero .hero-bola{margin:14px 0 7px!important;gap:8px!important;justify-content:flex-start}
+html[data-ui] .hero-bola span{border:1px solid rgba(255,255,255,.22)!important;animation:none!important;background:#4338ca!important;color:#fff!important}
+html[data-ui] .hero-bola span:nth-child(2){background:#0e7490!important}html[data-ui] .hero-bola span:nth-child(3){background:#b45309!important}html[data-ui] .hero-bola span:nth-child(4){background:#be185d!important}html[data-ui] .hero-bola span:nth-child(5){background:#047857!important}
+.xms-modern-tag{font-size:12px;margin:8px 0 0;color:#e0e7ff;font-weight:600}
+html[data-ui=landing] #areaTombolLoginDaftar{text-align:left!important;padding:20px!important}
+html[data-ui=landing] #areaTombolLoginDaftar .small{margin-bottom:18px!important}
+html[data-ui=landing] #areaLoggedIn:not(.hidden)>.card{padding:16px!important;min-width:0}
+html[data-ui=landing] #areaLoggedIn>.card:has(#lblUserAktif){border-color:var(--accent,#a5b4fc)!important}
+html[data-ui=landing] #areaLoggedIn>.card:has(#lblUserAktif)>div>div:first-child{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 10px;min-width:0}
+html[data-ui=landing] #xmsV37Avatar{width:44px;height:44px;min-width:44px;background:var(--ui-primary)!important;box-shadow:none!important;animation:none!important}
+html[data-ui=landing] #lblUserAktif{overflow-wrap:anywhere}
+html[data-ui=landing] #areaLoggedIn>.card:has(#onlineBingo75)>div{padding:0!important}
+html[data-ui=landing] #areaLoggedIn>.card:has(#onlineBingo75)>div+div{margin-top:12px}
+html[data-ui=landing] #areaLoggedIn .xmsKartuPapan{border-radius:15px!important;min-width:0}
+html[data-ui=landing] #areaLoggedIn .xmsKartuPapan b{font-size:15px!important}
+html[data-ui=landing] .xmsJudulPapan{border:1px solid var(--ui-line);background:var(--ui-surface);border-radius:14px;padding:12px!important;margin:14px 0 8px!important;color:var(--ui-text)}
+html[data-ui=landing] .xmsJudulPapan .small{display:block;margin-top:4px;color:var(--ui-muted)}
+html[data-ui=landing] :is(#areaTombolLoginDaftar button[onclick*="bukaPopupMasuk"],#areaLoggedIn button[onclick*="openBingo75Home"],#areaLoggedIn button[onclick*="openMultiPlayer"],#areaLoggedIn button[onclick*="openPapan"]){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border:0!important}
+html[data-ui=landing] #areaLoggedIn .xmsKartuPapan button{font-size:13px!important;min-height:40px;padding:9px 12px!important}
+html[data-ui=landing] #barisBantuan{border-top:1px solid var(--ui-line)!important}
+/* Form surfaces retain their existing show/hide and validation. */
+html[data-ui=landing] :is(#modalMasuk,#modalDaftar) .card{border-radius:22px!important}
+html[data-ui=landing] .xaPanel{background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border-radius:0!important;padding:20px!important}
+html[data-ui=landing] .xaPanel b{color:var(--ui-primary-text)!important}
+html[data-ui=landing] .xaPanel button{color:var(--ui-primary-text)!important;border:1px solid currentColor!important}
+html[data-ui=landing] .xaForm{padding:22px 20px!important}
+html[data-ui=landing] :is(.xmsNav button,.btn):not(.xms-btn-keluar){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border:0!important}
+/* Bingo cards: keep gameplay state colors (mark, free, kena, winning). */
+html[data-ui=bingo75] .cell:not(.mark):not(.free),html[data-ui=multi] .cell:not(.mark):not(.free):not(.kena){border:1px solid #b8c4d7!important;background:#f1f5f9!important;color:#111827!important}
+html[data-ui] .cell{border-radius:10px!important;font-family:inherit!important;font-variant-numeric:tabular-nums}
+html[data-ui] .bingo-h{border:0!important;border-radius:9px!important;text-shadow:none!important}
+html[data-ui] .hist .pill{border-radius:9px!important;font-variant-numeric:tabular-nums}
+html[data-ui=bingo75] #btnSpin{background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border:0!important}
+html[data-ui=multi] #kartu.bisa-pilih .cell.bisa-pilih-angka:not(.kena):not(.mark):not(.free){background:#ede9fe!important;border-color:#7c3aed!important}
+html[data-ui=multi] #kartu .cell.kena{background:#a5f3fc!important;color:#083344!important;border-color:#0891b2!important}
+html[data-ui=bingo75] .grid.bingo-menang .cell.bingo-line,html[data-ui=multi] .grid.bingo-menang .cell.bingo-line{outline:2px solid #eab308!important;outline-offset:-2px}
+html[data-ui] :is(.modal-box,#modalProfilHost .kotak){border-radius:20px!important}
+/* Board games: preserve special state styles and compact grids. */
+html[data-ui=papan] .btn:not(.sec):not(.merah):not(:disabled){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important}
+html[data-ui=papan] .ttt button,html[data-ui=papan] .mem button{border-width:1px!important}
+html[data-ui=papan] .gomo button{border-radius:4px!important;min-width:0}
+html[data-ui=papan] .kode{font-variant-numeric:tabular-nums;letter-spacing:.12em}
+html[data-ui=papan] .org{border-width:1px;border-radius:10px}
+html[data-ui=papan] .org.giliran{outline:2px solid #eab308;outline-offset:-2px}
+/* Admin and informational screens. */
+html[data-ui=admin] #headerAdmin{background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;border-radius:16px!important;top:8px;padding:14px!important;flex-wrap:wrap}
+html[data-ui=admin] #kontenAdmin{max-width:960px;margin:auto}
+html[data-ui=admin] #kontenAdmin .card{max-width:760px!important}
+html[data-ui=admin] #headerAdmin{max-width:760px;margin-inline:auto}
+html[data-ui=admin] .card table{max-width:100%;font-variant-numeric:tabular-nums}
+html[data-ui=tentang] .w{max-width:700px;padding:24px 18px 64px}
+html[data-ui=tentang] .k{background:#172235;border:1px solid #2b3b55;border-radius:18px}
+html[data-ui=tentang] a{color:#a5b4fc}
+html[data-ui=404] h1{font-size:64px!important}
+html[data-ui=404] a{background:#4338ca;color:#fff;border-radius:14px}
+@media(max-width:360px){html[data-ui=landing] .xms-modern-hero{padding:14px}html[data-ui=landing] .xms-modern-hero h1.judul-utama.xmsV37Judul{font-size:25px!important}html[data-ui=landing] #areaLoggedIn .xmsKartuPapan b{font-size:14px!important}html[data-ui=landing] #areaLoggedIn .xmsKartuPapan button{padding:8px!important}}
+@media(prefers-reduced-motion:reduce){html[data-ui] *,html[data-ui] *::before,html[data-ui] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Final polish: old glow and thick outlines must not override modern controls. */
+html[data-ui=landing] body .btn.btn,html[data-ui=landing] body .btn.btn:hover{box-shadow:none!important;text-shadow:none!important}
+html[data-ui=landing] #areaLoggedIn button[onclick="keluarAkun()"]{background:transparent!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;min-height:38px}
+html[data-ui] :is(#home,#vMenu) button:is([onclick="bukaPopupBuatRoom()"],[onclick="bukaPopupBuat()"],[onclick="bukaPinHost()"]){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border:1px solid transparent!important}
+html[data-ui] :is(#home,#vMenu) button:is([onclick="bukaPopupGabungRoom()"],[onclick="bukaPopupGabung()"],[onclick="kePemain()"]){background:var(--btn-sec-bg,#26344b)!important;color:var(--btn-sec-text,#c7d2fe)!important;border:1px solid var(--ui-line)!important}
+html[data-ui] :is(#home,#vMenu) button:is([id="btnMulaiMain"],[id="btnCaraMain"],[id="btnCardHost"],[id="btnCaraMenu"]){background:var(--btn-sec-bg,#26344b)!important;color:var(--btn-sec-text,#c7d2fe)!important;border:1px solid var(--ui-line)!important}
+html[data-ui=404] body{box-sizing:border-box}

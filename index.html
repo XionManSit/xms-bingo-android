@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id" data-view="landing" data-ui="index">
+<head><script src="xms-platform145.js?v=145"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0330">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>XMS Bingo</title>
+<meta name="description" content="XMS Bingo — 21 permainan online bersama teman dan latihan bot lokal.">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XMS Bingo - Main Bingo 75 Bareng Teman">
+<meta property="og:description" content="Buat room, gabung, dan teriak BINGO! Main Bingo 75 online bareng teman.">
+<meta property="og:url" content="https://xionmansit.github.io/xmsbingonew/">
+<meta property="og:image" content="https://xionmansit.github.io/xmsbingonew/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0330;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}iframe.xms-frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#0a0330}iframe.xms-frame.aktif{display:block}#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 0%,#2a0a5e 0%,#0a0330 70%);color:#fff;text-align:center;padding:20px}#splash .bola{font-size:64px;animation:xmsPutar 2.4s ease-in-out infinite}@keyframes xmsPutar{0%,100%{transform:rotate(-8deg)scale(1)}50%{transform:rotate(8deg)scale(1.08)}}#splash b{font-size:26px;letter-spacing:2px}#splash p{margin:0;opacity:.8;font-size:14px}#splash button{background:#fff;color:#111;border:0;border-radius:999px;padding:10px 22px;font-size:15px;font-weight:800;cursor:pointer}#splash small{opacity:.6;font-size:12px}@keyframes xmsProfilDenyut{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}#btnProfilTetap{animation:xmsProfilDenyut 2.2s ease-in-out infinite}#modalProfilHost{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px}#modalProfilHost .kotak{background:#fff;color:#111;border-radius:18px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center}#modalProfilHost .avatar{width:84px;height:84px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:44px;margin:0 auto 10px;overflow:hidden}#modalProfilHost .avatar img{width:100%;height:100%;object-fit:cover}#modalProfilHost h3{margin:0 0 4px}#modalProfilHost .peran{font-size:13px;color:#555;margin-bottom:12px}#modalProfilHost input{width:100%;padding:10px;font-size:15px;border:2px solid #333;border-radius:10px;margin-top:6px}#modalProfilHost button{width:100%;padding:12px;font-size:15px;font-weight:800;border:0;border-radius:10px;cursor:pointer;margin-top:8px}#modalProfilHost .btn-utama{background:#111;color:#fff}#modalProfilHost .btn-suara{background:#15803d;color:#fff}#modalProfilHost .btn-tutup{background:#f3f4f6;color:#111}</style>
+<link rel="stylesheet" href="xms.css?v=145">
+<link rel="stylesheet" href="xms-modern.css?v=145">
+<link rel="stylesheet" href="xms-redesign.css?v=145">
+<script src="xms-room133.js?v=145"></script>
+<link rel="stylesheet" href="xms-134.css?v=145">
+<link rel="stylesheet" href="xms-135.css?v=145">
+<link rel="stylesheet" href="xms-game132.css?v=145">
+<link rel="stylesheet" href="xms-android136.css?v=145">
+<script defer src="xms-android136.js?v=145"></script>
+<link rel="stylesheet" href="xms-android137.css?v=145">
+<link rel="stylesheet" href="xms-138.css?v=145">
+<link rel="stylesheet" href="xms-139.css?v=145">
+<link rel="stylesheet" href="xms-140.css?v=145">
+<link rel="stylesheet" href="xms-141.css?v=145">
+<link rel="stylesheet" href="xms-142.css?v=145">
+<link rel="stylesheet" href="xms-143.css?v=145">
+<script src="xms-art143.js?v=145"></script>
+<script src="xms-142.js?v=145"></script>
+<script src="xms-motion144.js?v=145"></script>
+<link rel="stylesheet" href="xms-144.css?v=145">
+</head>
+<body>
+<div id="splash">
+<img src="logo.png" alt="Logo XMS Bingo" style="width:150px;height:150px;object-fit:contain">
+<div class="bola">🎱</div>
+<b>XMS BINGO</b>
+<p>21 permainan · Main bersama teman</p><div class="xms137load" aria-hidden="true"></div>
+<button onclick="location.reload()">🔄 Muat Ulang</button>
+<small>VERSI V145</small>
+</div>
+<div id="bannerSinyal" style="display:none;position:fixed;top:0;left:0;right:0;z-index:99999;color:#fff;text-align:center;padding:8px;font-weight:800;font-size:14px"></div>
+<iframe id="frame-landing" class="xms-frame aktif" src="landing.html?v=145" allow="autoplay"></iframe>
+<iframe id="frame-bingo75" class="xms-frame" data-src="bingo75.html?v=145" allow="autoplay"></iframe>
+<iframe id="frame-multi" class="xms-frame" data-src="multi.html?v=145" allow="autoplay"></iframe>
+<iframe id="frame-papan" class="xms-frame" data-src="papan.html?v=145" allow="autoplay"></iframe>
+<iframe id="frame-admin" class="xms-frame" data-src="admin.html?v=145" allow="autoplay"></iframe>
+<script>try{ if(location.search.indexOf('update=1') !== -1){ ['frame-landing','frame-bingo75','frame-multi','frame-papan','frame-admin'].forEach(function(id){ var f = document.getElementById(id); if(f){ var dasar = (f.getAttribute('src') || '').split('?')[0]; if(!dasar){ return; } f.src = dasar + '?update=1&v=' + Date.now(); } }); } }catch(e){}</script>
+<div id="modalProfilHost" onclick="if(event.target===this) tutupProfilShell()">
+<div class="kotak">
+<div class="avatar" id="fotoProfilPreview">👤</div>
+<h3 id="namaProfilShell">-</h3>
+<div class="peran" id="peranProfilShell">-</div>
+<label style="font-size:13px;font-weight:800;display:block;text-align:left">Avatar (emoji / link foto)</label>
+<input id="inputAvatarProfil" type="text" placeholder="Contoh: 😎 atau https://...">
+<button class="btn-utama" onclick="simpanAvatarShell()">💾 Simpan Avatar</button><label style="font-size:13px;font-weight:800;display:block;text-align:left;margin-top:10px">Email Verifikasi</label><div id="statusEmailProfil" style="font-size:13px;font-weight:800;margin:4px 0">⏳ Memeriksa email...</div><input id="inputEmailProfil" type="email" placeholder="email@contoh.com"><button class="btn-utama" id="btnVerifikasiEmail" onclick="xmsKirimVerifikasiEmailProfil()" style="background:#7c3aed">📧 Kirim Link Verifikasi</button>
+<label style="font-size:13px;font-weight:800;display:block;text-align:left;margin-top:10px">Ubah Password</label><button class="btn-utama" id="btnTampilUbahPassword" onclick="xmsToggleUbahPassword()" style="background:#0f766e">🔑 Ubah Password</button><div id="formUbahPassword" style="display:none"><input id="inputPassLama" type="password" placeholder="Password lama" style="margin-top:8px"><input id="inputPassBaru" type="password" placeholder="Password baru (min 6 karakter)"><button class="btn-utama" onclick="xmsSimpanPasswordBaru()" style="background:#0f766e">💾 Simpan Password Baru</button></div><button class="btn-suara" id="btnSuaraPengaturan" onclick="toggleSuaraShell()">🔊 Suara: ON</button>
+<button class="btn-tutup" onclick="keluarAkunShell()" style="background:#b91c1c;color:#fff">🚪 Keluar Akun</button><button class="btn-tutup" onclick="tutupProfilShell()">Tutup</button>
+</div>
+</div>
+<script>var VERSI_SHELL = 'V145';
+var DB = 'https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app';
+var serverOffset = 0;
+var pendingRoomCode = '';
+var pendingMultiCode = '';
+var pendingPapanCode = '';
+var _catatTerakhir = 0;
+async function syncServerOffset(){
+try{
+var r = await fetch(DB + '/.info/serverTimeOffset.json', {cache:'no-store'});
+var off = await r.json();
+if(typeof off === 'number') serverOffset = off;
+}catch(e){}
+}
+syncServerOffset(); setInterval(()=>{if(!document.hidden&&navigator.onLine)syncServerOffset();},300000);
+function xmsServerNow(){ return Date.now() + serverOffset; }
+var xmsTokenCache = '',xmsTokenCacheUid=null;var _token139=null;function xmsTokenOnce139(u){if(_token139?.user===u)return _token139.p;var p=Promise.resolve().then(()=>u.getIdToken());_token139={user:u,p:p};p.then(()=>{if(_token139?.p===p)_token139=null;},()=>{if(_token139?.p===p)_token139=null;});return p;}
+function xmsUid(){ try{ var u = document.getElementById('frame-landing').contentWindow.firebase.auth().currentUser; return u ? u.uid : null; }catch(e){ return null; } }
+async function xmsToken(context){
+ var f=document.getElementById('frame-landing');
+ for(var i=0;i<50 && !(f.contentWindow && f.contentWindow.xmsAuthSiap);i++) await new Promise(r=>setTimeout(r,100));
+ var w=f.contentWindow;
+ if(!w || !w.firebase || !w.xmsAuthSiap) throw new Error('Login belum siap. Coba lagi.');
+ await Promise.race([w.xmsAuthSiap,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Login belum siap')),5000))]);
+ var u=w.firebase.auth().currentUser;
+ if(!u)xmsTokenCache='';
+ var token=u?await xmsTokenOnce139(u):'';
+ if(w.firebase.auth().currentUser!==u) throw new Error('Sesi berubah. Coba lagi.');
+ xmsTokenCache=token;xmsTokenCacheUid=u?.uid||null; return context?{token,uid:u?.uid||null}:token;
+}
+function xmsDenganToken(path,token){ token=token===undefined?(xmsUid()&&xmsUid()===xmsTokenCacheUid?xmsTokenCache:''):token; return token?path+(path.includes('?')?'&':'?')+'auth='+encodeURIComponent(token):path; }
+async function xmsRequest(method,path,body,extra){
+ if(window.XMS141Core&&!window.XMS141Core.safePath(path))throw Error('Jalur database tidak sah.'); var _start135=performance.now(); var {token,uid:requestUid}=await xmsToken(true); if(xmsUid()!==requestUid)throw Error('Sesi berubah. Coba lagi.');
+ if(method!=='GET'&&/^\/rooms-(?:papan|multi)\//.test(path)&&token&&window.XMS134){await window.XMS134.identity();}
+ if(xmsUid()!==requestUid)throw Error('Sesi berubah. Coba lagi.');
+ var controller=new AbortController(), timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  if(method!=='GET')_readEpoch139++;
+  var r=await fetch(DB+xmsDenganToken(path,token),{method:method,headers:Object.assign({'Content-Type':'application/json'},extra||{}),body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:controller.signal});
+  if(!r.ok){var e=new Error(r.status===412?'Data sudah berubah. Coba lagi.':r.status===401||r.status===403?'Akses ditolak. Periksa sesi atau aturan database.':'HTTP '+r.status);e.status=r.status;throw e;}
+  var t=await r.text(); if(xmsUid()!==requestUid)throw Error('Sesi berubah. Coba lagi.'); if(window.XMS135){let d=window.XMS135.diag;d.ok++;d.ms=Math.round(performance.now()-_start135);d.last=Date.now();} var result=t?JSON.parse(t):null;if(method==='PUT'&&/^\/rooms(?:-multi|-papan)?\/[^/]+\.json$/.test(path))window.XMS138?.observe(path,result);return {data:result,etag:r.headers.get('ETag')};
+ }catch(e){if(window.XMS135)window.XMS135.diag.fail++;if(e.name==='AbortError')throw new Error('Koneksi terlalu lama. Periksa hasil sebelum mencoba lagi.');throw e;}finally{clearTimeout(timer);}
+}
+var _reads139=new Map(),_readEpoch139=0;
+async function xmsApi(method,path,body){if(method!=='GET'){_readEpoch139++;return (await xmsRequest(method,path,body)).data;}var u=xmsUid(),k=u+'|'+_readEpoch139+'|'+path; if(!u)return (await xmsRequest(method,path,body)).data; if(_reads139.has(k))return JSON.parse(JSON.stringify(await _reads139.get(k)));var p=(async()=>{var r=(await xmsRequest(method,path,body)).data;if(xmsUid()!==u)throw Error('Sesi berubah.');window.XMS138?.observe(path,r);return r;})();_reads139.set(k,p);try{return JSON.parse(JSON.stringify(await p));}finally{if(_reads139.get(k)===p)_reads139.delete(k);}}
+
+function xmsSama(a,b){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;var ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&xmsSama(a[k],b[k]));}
+function xmsGabungPatch(data,patch){return window.XMS139Core.patch(data||{},'/',patch,true);}
+// REST Firebase: conditional PUT, bukan PATCH (PATCH tidak mendukung If-Match).
+async function xmsTransaksi(path,ubah,ulang){
+ var uid=xmsUid();if(!uid)throw new Error('Login diperlukan.');
+ for(var i=0;i<(ulang?5:1);i++){
+  var before=await xmsRequest('GET',path,undefined,{'X-Firebase-ETag':'true'});
+  if(xmsUid()!==uid)throw new Error('Sesi berubah.');
+  if(!before.etag)throw new Error('Database tidak mengirim ETag.');
+  var next=ubah(before.data);if(next===undefined)return false;
+  try{await xmsRequest('PUT',path,next,{'If-Match':before.etag});return true;}catch(e){if(e.status!==412||!ulang||i===4)throw e;}
+ }
+}
+async function xmsBuatRoom(path,room){if(window.xmsPemel?.aktif&&!await xmsAdminTerverifikasi())throw Error('Pembuatan room baru sedang ditutup untuk pemeliharaan.');return xmsTransaksi(path,old=>{if(old)throw new Error('Kode room sudah dipakai.');return Object.assign({},room,{v135:true},path.startsWith('/rooms-papan/')&&['ttt','c4','gomo','kapal','reversi','catur'].includes(room.game)?{timerSeconds:90}:{});},false);}
+async function xmsPatchRoom(path,expected,patch,abaikan){
+ return xmsTransaksi(path,old=>{if(!old)throw new Error('Room sudah ditutup.');var a=Object.assign({},old),b=Object.assign({},expected);(abaikan||[]).forEach(k=>{delete a[k];delete b[k];});if(!xmsSama(a,b))throw new Error('Data room berubah. Coba lagi.');return xmsGabungPatch(old,patch);},true);
+}
+async function xmsAdminTerverifikasi(){try{var w=document.getElementById('frame-landing').contentWindow;await xmsToken();var u=w.firebase.auth().currentUser;if(!u)return false;var t=await u.getIdTokenResult();if(!t.claims.email_verified)return false;var em=await xmsApi('GET','/config/admin/email.json');return w.firebase.auth().currentUser===u&&!!em&&String(em).toLowerCase()===String(u.email).toLowerCase();}catch(e){return false;}}
+
+function getAuthUser(){ try{ return JSON.parse(localStorage.getItem('xms_auth') || 'null'); }catch(e){ return null; } }
+function setAuthUser(u){ try{ if(u) localStorage.setItem('xms_auth', JSON.stringify(u)); else localStorage.removeItem('xms_auth'); }catch(e){} xmsUpdateTombolProfil(); window.XMS140?.localProfile(); }
+function clearAuthUser(){ try{ localStorage.removeItem('xms_auth'); }catch(e){} xmsUpdateTombolProfil(); window.XMS140?.localProfile(); }
+function xmsUpdateTombolProfil(){ try{ var b=document.getElementById('btnProfilTetap'); if(!b) return; var u=getAuthUser(); var login=!!(u && (u.username || u.email)); b.style.display = login ? 'block' : 'none'; }catch(e){} }
+window.addEventListener('storage', function(e){ if(e && e.key==='xms_auth') xmsUpdateTombolProfil(); });
+document.addEventListener('visibilitychange', function(){ if(!document.hidden){ try{ var f=document.getElementById('frame-landing'); if(f && f.contentWindow && typeof f.contentWindow.xmsPulihkanDariFirebase==='function') f.contentWindow.xmsPulihkanDariFirebase(); }catch(e){} xmsUpdateTombolProfil(); } });
+xmsUpdateTombolProfil();
+function getDeviceId(){
+try{
+var d = localStorage.getItem('xms_device_id');
+if(!d){ d = 'HP-' + Math.random().toString(36).slice(2,8).toUpperCase() + '-' + Date.now().toString(36); localStorage.setItem('xms_device_id', d); }
+return d;
+}catch(e){ return 'HP-TANPA-ID'; }
+}
+async function catatAktivitasUser(){
+try{
+var now = Date.now();
+if(now - _catatTerakhir < 5000) return; _catatTerakhir = now;
+var u = getAuthUser();
+if(!u || !u.username || document.hidden || !navigator.onLine) return;
+await xmsApi('PUT', '/config/userAktif/' + encodeURIComponent(u.username) + '.json', {username: u.username, role: u.role, deviceId: getDeviceId(), waktu: xmsServerNow()});
+}catch(e){}
+}
+setInterval(catatAktivitasUser, 30000);
+var DAFTAR_VIEW = ['landing','bingo75','multi','papan','admin'];
+var _janjiFrame = {};
+function xmsMuatFrame(v){
+var f = document.getElementById('frame-' + v);
+if(!f || !f.getAttribute('data-src')) return Promise.resolve(f);
+if(!_janjiFrame[v]){
+_janjiFrame[v] = new Promise(function(ok){ f.addEventListener('load', function(){ setTimeout(function(){ ok(f); }, 100); }, {once:true}); });
+f.src = f.getAttribute('data-src');
+}
+return _janjiFrame[v];
+}
+
+var XMS_KUNCI_ROOM = {bingo75:['xms_host_room','xms_last_player'], multi:['xms_last_multi'], papan:['xms_last_papan']};
+function xmsAdaRoomAktif(v){ try{ var k = XMS_KUNCI_ROOM[v] || []; for(var i=0;i<k.length;i++){ if(localStorage.getItem(k[i])) return true; } }catch(e){ return true; } return false; }
+var _timerLepas={};
+function xmsJadwalLepas(v){
+clearTimeout(_timerLepas[v]);
+if(v === 'landing') return;
+_timerLepas[v]=setTimeout(function(){
+try{
+if(window.xmsViewAktif === v) return;
+if(xmsAdaRoomAktif(v)) return;
+var f = document.getElementById('frame-' + v);
+if(!f || !_janjiFrame[v] || !f.getAttribute('data-src')) return;
+f.src = 'about:blank';
+_janjiFrame[v] = null;
+}catch(e){}
+}, 20000);
+}
+
+var _statPending=new Set(),_statDone=new Set(),_statAttempt=new Map();
+async function xmsCatatHasil(game,pemenang,kunci){
+ var u=getAuthUser(),account139=xmsUid();if(!u||!u.username||!kunci||!account139)return;
+ var code=String(kunci).split(':')[0];if(!XMSRoom.valid(code,game))return;
+ var type=game==='multi'?'rooms-multi':game==='bingo75'?'rooms':'rooms-papan';
+ var lock=u.username+'|'+type+'|'+kunci;if(_statPending.has(lock)||_statDone.has(lock)||Date.now()-(_statAttempt.get(lock)||0)<10000)return;_statPending.add(lock);_statAttempt.set(lock,Date.now());if(_statAttempt.size>200)_statAttempt.delete(_statAttempt.keys().next().value);
+ try{
+  var r=await xmsApi('GET','/'+type+'/'+code+'.json');if(!r||!r.pemain||!r.pemain[u.username]||!r.pemenang||r.pemenang!==pemenang)return;
+  if(type==='rooms-papan'&&(r.game!==game||r.status!=='selesai'||String(r.putaran||0)!==String(kunci).split(':')[1]||String(r.dibuat||0)!==String(kunci).split(':')[2]))return;
+  if(type!=='rooms-papan'&&(String((r.riwayat||[]).length)!==String(kunci).split(':').pop()||String(r.putaran||0)!==String(kunci).split(':')[1]||String(r.createdAt||0)!==String(kunci).split(':')[3]))return;
+  var legacyId=[type,code,r.createdAt||r.dibuat||r.sesi||0,r.putaran||0,kunci].join('|').replace(/[.#$\[\]\/]/g,'_');
+  var id=[type,code,r.createdAt||r.dibuat||0,r.putaran||0].join('|');
+  if(xmsUid()!==account139||getAuthUser()?.username!==u.username)return;
+  var p='/statistik/'+encodeURIComponent(u.username)+'.json',menang=pemenang===u.username;
+  var saved=await xmsTransaksi(p,s=>{s=s||{};var receipts=s.hasilTercatat||{};if(receipts[id]||receipts[legacyId])return;receipts[id]=Date.now();var g=s.game||{},gg=g[game]||{};g[game]={m:(gg.m||0)+1,w:(gg.w||0)+(menang?1:0)};return Object.assign({},s,{main:(s.main||0)+1,menang:(s.menang||0)+(menang?1:0),terakhir:Date.now(),game:g,hasilTercatat:receipts,last139:{id:id,type:type,code:code,game:game,session:r.createdAt||r.dibuat||0,round:r.putaran||0,winner:pemenang},classified138:(s.classified138||0)+1,seri138:(s.seri138||0)+(pemenang==='seri'?1:0),kalah139:(s.kalah139||0)+(!menang&&pemenang!=='seri'?1:0)});},true);
+  if(saved)try{xmsMisiCatat(game,menang);}catch(e){}
+  if(window.XMS134){try{var hu=xmsUid();if(!hu||hu!==account139||getAuthUser()?.username!==u.username)throw Error('Sesi berubah.');await xmsTransaksi('/xms134/history/'+encodeURIComponent(hu)+'.json',old=>{old=old||{};if(old[id]||old[legacyId])return;old[id]={game:game,code:code,result:pemenang==='seri'?'Seri':menang?'Menang':'Kalah',time:xmsServerNow()};var ids=Object.keys(old).sort((a,b)=>old[b].time-old[a].time);ids.slice(50).forEach(k=>delete old[k]);return old;},true);}catch(e){console.warn('Riwayat belum tersimpan:',e.message);return;}}
+  _statDone.add(lock);if(_statDone.size>200)_statDone.delete(_statDone.values().next().value);
+ }catch(e){console.warn('Statistik belum tersimpan:',e.message);}finally{_statPending.delete(lock);}
+}
+
+function xmsBannerSinyal(tampil, teks, warna){ var b = document.getElementById('bannerSinyal'); if(!b) return; b.textContent = teks || ''; b.style.background = warna || '#b45309'; b.style.display = tampil ? 'block' : 'none'; }
+window.addEventListener('offline', function(){ xmsBannerSinyal(true, '📡 Sinyal terputus. Menyambung kembali...', '#b45309'); });
+window.addEventListener('online', function(){
+xmsBannerSinyal(true, '✅ Tersambung kembali', '#15803d'); setTimeout(function(){ xmsBannerSinyal(false); }, 2000);
+try{window.XMS135?.reconnect();}catch(e){}
+});
+try{ if(navigator.onLine === false) xmsBannerSinyal(true, '📡 Sinyal terputus. Menyambung kembali...', '#b45309'); }catch(e){}
+function switchView(nama){
+
+if(DAFTAR_VIEW.indexOf(nama) < 0) nama = 'landing'; try{ document.documentElement.setAttribute('data-view', nama); }catch(e){} try{ window.xmsRiwayat = window.xmsRiwayat || ["landing"]; if(!window.xmsSedangKembali){ if(window.xmsRiwayat[window.xmsRiwayat.length-1] !== nama) window.xmsRiwayat.push(nama); } window.xmsSedangKembali = false; if(typeof xmsSyncTombolKembali === "function") xmsSyncTombolKembali(); }catch(e){}
+var _viewSebelum = window.xmsViewAktif; window.xmsViewAktif = nama;
+if(_viewSebelum && _viewSebelum !== nama) xmsJadwalLepas(_viewSebelum);
+if(window.XMS135){setTimeout(()=>{window.XMS135.reconnect();window.XMS135.tick();},300);} if(nama==='landing'&&_wakeLock){try{_wakeLock.release();}catch(e){}}
+xmsMuatFrame(nama);
+DAFTAR_VIEW.forEach(function(v){
+var f = document.getElementById('frame-' + v);
+if(f) f.classList.toggle('aktif', v === nama);
+});
+try{ window.scrollTo(0,0); }catch(e){}
+}
+function showView(nama){ switchView(nama); }
+function jalankanDiFrame(frameId, namaFungsi){
+var semua = arguments;
+var el = document.getElementById(frameId);
+if(el && el.getAttribute('data-src') && !(el.contentWindow && typeof el.contentWindow[namaFungsi] === 'function')){
+return xmsMuatFrame(frameId.replace('frame-','')).then(function(){ var w = el.contentWindow; if(w && typeof w[namaFungsi] === 'function') return w[namaFungsi].apply(w, Array.prototype.slice.call(semua, 2)); });
+}
+try{
+var f = document.getElementById(frameId);
+if(!f || !f.contentWindow) return null;
+var fn = f.contentWindow[namaFungsi];
+if(typeof fn !== 'function') return null;
+var args = Array.prototype.slice.call(arguments, 2);
+return fn.apply(f.contentWindow, args);
+}catch(e){ return null; }
+}
+function frameWindow(frameId){
+try{ var f = document.getElementById(frameId); return f ? f.contentWindow : null; }catch(e){ return null; }
+}
+function openBingo75Home(){ switchView('bingo75'); }
+function openBingo75Player(code){
+pendingRoomCode = code || '';
+switchView('bingo75');
+xmsMuatFrame('bingo75').then(function(){ setTimeout(function(){
+try{
+var w = frameWindow('frame-bingo75'); if(!w) return;
+var el = w.document.getElementById('kode');
+if(el && pendingRoomCode) el.value = pendingRoomCode;
+if(typeof w.gabung === 'function' && pendingRoomCode) w.gabung();
+}catch(e){}
+}, 600); });
+}
+function openPapan(code,game){
+if(code){code=XMSRoom.normalize(code);if(!XMSRoom.board(code)){alert('Kode game papan tidak valid.');return;}var target=XMSRoom.game(code);if(target&&game&&game!==target){alert('Kode room milik game lain.');return;}game=target||game;}
+switchView('papan');
+xmsMuatFrame('papan').then(function(){ try{ var w0 = frameWindow('frame-papan'); if(w0 && typeof w0.xmsPapanPilih === 'function') w0.xmsPapanPilih(game || ''); }catch(e){} if(!code) return; setTimeout(function(){ try{ var w = frameWindow('frame-papan'); if(w && typeof w.xmsPapanGabung === 'function') w.xmsPapanGabung(code); }catch(e){} }, 600); });
+}
+function openMultiPlayer(code){
+pendingMultiCode = code || '';
+switchView('multi');
+xmsMuatFrame('multi').then(function(){ setTimeout(function(){
+try{
+var w = frameWindow('frame-multi'); if(!w) return;
+var el = w.document.getElementById('kodeGabung');
+if(el && pendingMultiCode) el.value = pendingMultiCode;
+if(typeof w.gabungRoom === 'function' && pendingMultiCode) w.gabungRoom();
+}catch(e){}
+}, 600); });
+}
+async function openAdminPanel(){if(await xmsAdminTerverifikasi())switchView('admin');else alert('Akses Admin ditolak. Login dengan email Admin terverifikasi.');}
+window.xmsPemel=null;
+async function xmsCekPemel(){ try{ var r=await xmsApi('GET','/config/pengaturan/pemeliharaan.json'); window.xmsPemel=(r&&r.aktif)?r:null; }catch(e){} }
+setTimeout(xmsCekPemel,2500); setInterval(function(){ if(!document.hidden&&navigator.onLine) xmsCekPemel(); },60000);
+function xmsTanya(pesan){ return new Promise(function(selesai){ try{ var m=document.getElementById('xmsTanya'); function tutup(jwb){ try{ m.style.display='none'; }catch(e){} selesai(jwb); } if(!m){ m=document.createElement('div'); m.id='xmsTanya'; m.style.cssText='position:fixed;inset:0;z-index:300000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;'; m.innerHTML='<div style="background:#fff;color:#111;border-radius:18px;padding:22px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)"><div id="xmsTanyaTeks" style="font-size:16px;font-weight:800;margin-bottom:16px"></div><button id="xmsTanyaYa" style="width:100%;padding:12px;font-size:15px;font-weight:800;border:0;border-radius:10px;background:#b91c1c;color:#fff;cursor:pointer;margin-bottom:8px">Ya, Keluar</button><button id="xmsTanyaTidak" style="width:100%;padding:12px;font-size:15px;font-weight:800;border:0;border-radius:10px;background:#f3f4f6;color:#111;cursor:pointer">Batal</button></div>'; document.body.appendChild(m); m.onclick=function(e){ if(e.target===m) tutup(false); }; document.getElementById('xmsTanyaYa').onclick=function(){ tutup(true); }; document.getElementById('xmsTanyaTidak').onclick=function(){ tutup(false); }; } document.getElementById('xmsTanyaTeks').textContent=String(pesan||''); m.style.display='flex'; }catch(e){ selesai(false); } }); }
+function xmsToast(pesan){ try{ var t=document.getElementById('xmsToast'); if(!t){ t=document.createElement('div'); t.id='xmsToast'; t.style.cssText='position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:200000;max-width:92vw;background:#111;color:#fff;border:2px solid #fff;border-radius:14px;padding:14px 18px;font-size:15px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:pre-wrap;word-break:break-word;display:none;'; t.onclick=function(){ t.style.display='none'; }; document.body.appendChild(t); } t.textContent=String(pesan==null?'':pesan); t.style.display='block'; if(window._xmsToastTimer) clearTimeout(window._xmsToastTimer); window._xmsToastTimer=setTimeout(function(){ t.style.display='none'; },4500); }catch(e){} }
+function xmsBukaProfil(){
+try{
+var u = getAuthUser();
+if(!(u && (u.username || u.email))){ xmsUpdateTombolProfil(); return; }
+var av = ''; try{ av = localStorage.getItem('xms_host_avatar') || ''; }catch(e){}
+var pv = document.getElementById('fotoProfilPreview');
+if(pv) pv.innerHTML = (av && av.indexOf('http') === 0) ? '<img src="' + av.replace(/"/g,'') + '" onerror="this.parentElement.textContent=\'👤\'">' : (av || '👤');
+var nm = document.getElementById('namaProfilShell'); if(nm) nm.textContent = (u && u.username) ? u.username : '-';
+var pr = document.getElementById('peranProfilShell'); if(pr) pr.textContent = (u && u.role) ? ('Peran: ' + u.role) : 'Belum login';
+var inp = document.getElementById('inputAvatarProfil'); if(inp) inp.value = av;
+syncTombolSuaraShell();
+document.getElementById('modalProfilHost').style.display = 'flex';
+try{ var st0=document.getElementById('statusEmailProfil'); if(st0){ st0.textContent='\u23f3 Memeriksa email...'; st0.style.color=''; } }catch(e){}
+xmsRefreshStatusEmailProfil();
+}catch(e){}
+}
+async function keluarAkunShell(){try{var u=getAuthUser();if(u&&u.username){var _xmsKeluarOk = await xmsTanya('Keluar dari akun "'+u.username+'"?'); if(!_xmsKeluarOk) return;}try{var f=document.getElementById('frame-landing');if(f&&f.contentWindow&&f.contentWindow.firebase&&f.contentWindow.firebase.auth){await f.contentWindow.firebase.auth().signOut();}}catch(e){}clearAuthUser();tutupProfilShell();try{switchView('landing');}catch(e){}try{var f2=document.getElementById('frame-landing');if(f2&&f2.contentWindow&&typeof f2.contentWindow.renderTampilanUser==='function'){f2.contentWindow.renderTampilanUser(null);}}catch(e){}}catch(e){}}async function xmsRefreshStatusEmailProfil(){try{var u=getAuthUser();var st=document.getElementById('statusEmailProfil');var inp=document.getElementById('inputEmailProfil');var btn=document.getElementById('btnVerifikasiEmail');if(!st||!inp||!btn)return;var verified=!!(u&&u.emailVerified);var email=(u&&u.email)||'';try{var f=document.getElementById('frame-landing');if(f&&f.contentWindow&&typeof f.contentWindow.xmsCekEmailTerverifikasi==='function'){var cek=f.contentWindow.xmsCekEmailTerverifikasi(); if(cek && cek.catch) cek=cek.catch(function(){ return null; }); var batas=new Promise(function(res){ setTimeout(function(){ res(null); },8000); }); var r=await Promise.race([cek,batas]);if(r&&r.ok){verified=!!r.verified;if(r.email)email=r.email;if(u){u.emailVerified=verified;if(email)u.email=email;setAuthUser(u);}}}}catch(e){}inp.value=email;if(verified){st.textContent='✅ Email terverifikasi';st.style.color='#15803d';inp.style.display='none';btn.style.display='none';}else{st.textContent=email?'⚠️ Email belum terverifikasi':'⚠️ Belum ada email';st.style.color='#b45309';inp.style.display='block';btn.style.display='block';btn.textContent=email?'📧 Verifikasi Email':'📧 Simpan & Kirim Link Verifikasi';}}catch(e){}}async function xmsKirimVerifikasiEmailProfil(){try{var inp=document.getElementById('inputEmailProfil');var email=(inp&&inp.value||'').trim();if(!email||email.indexOf('@')<0){xmsToast('Isi email yang benar dulu.');return;}var f=document.getElementById('frame-landing');if(!f||!f.contentWindow||typeof f.contentWindow.xmsKirimVerifikasiEmailProfil!=='function'){xmsToast('Halaman login belum siap. Tutup profil, buka landing, lalu coba lagi.');return;}var r=await f.contentWindow.xmsKirimVerifikasiEmailProfil(email);if(r&&r.ok){var u=getAuthUser();if(u){u.email=r.email||email;if(r.ganti)u.emailVerified=false;setAuthUser(u);}xmsToast('Link verifikasi dikirim ke '+(r.email||email)+'. Cek inbox & Spam, klik link-nya, lalu buka lagi profil ini, centangnya otomatis jadi hijau ✅.');xmsRefreshStatusEmailProfil();}else{xmsToast('Gagal kirim verifikasi: '+((r&&r.error)||'coba lagi'));}}catch(e){xmsToast('Gagal kirim verifikasi: '+e.message);}}function xmsToggleUbahPassword(){try{var f=document.getElementById('formUbahPassword');if(!f)return;var buka=f.style.display==='none';f.style.display=buka?'block':'none';if(!buka){var a=document.getElementById('inputPassLama');var b=document.getElementById('inputPassBaru');if(a)a.value='';if(b)b.value='';}}catch(e){}}async function xmsSimpanPasswordBaru(){try{var lama=(document.getElementById('inputPassLama').value||'');var baru=(document.getElementById('inputPassBaru').value||'');if(!lama){xmsToast('Isi password lama dulu.');return;}if(!baru||baru.length<6){xmsToast('Password baru minimal 6 karakter.');return;}if(baru===lama){xmsToast('Password baru harus beda dari password lama.');return;}var f=document.getElementById('frame-landing');if(!f||!f.contentWindow||typeof f.contentWindow.xmsUbahPasswordProfil!=='function'){xmsToast('Halaman login belum siap. Tutup profil, buka landing, lalu coba lagi.');return;}var r=await f.contentWindow.xmsUbahPasswordProfil(lama,baru);if(r&&r.ok){document.getElementById('inputPassLama').value='';document.getElementById('inputPassBaru').value='';document.getElementById('formUbahPassword').style.display='none';xmsToast('Password berhasil diubah ✅. Selanjutnya login pakai password baru.');}else{xmsToast('Gagal ubah password: '+((r&&r.error)||'coba lagi'));}}catch(e){xmsToast('Gagal ubah password: '+e.message);}}function tutupProfilShell(){ var m = document.getElementById('modalProfilHost'); if(m) m.style.display = 'none'; }
+function simpanAvatarShell(){
+try{
+var v = (document.getElementById('inputAvatarProfil').value || '').trim();
+localStorage.setItem('xms_host_avatar', v);
+var pv = document.getElementById('fotoProfilPreview');
+if(pv) pv.innerHTML = (v && v.indexOf('http') === 0) ? '<img src="' + v.replace(/"/g,'') + '" onerror="this.parentElement.textContent=\'👤\'">' : (v || '👤');
+}catch(e){}
+}
+function xmsSuaraAktif(){ try{ return localStorage.getItem('xms_suara') !== 'OFF'; }catch(e){ return true; } }
+function xmsSuaraToggle(){
+try{ localStorage.setItem('xms_suara', xmsSuaraAktif() ? 'OFF' : 'ON'); }catch(e){}
+syncTombolSuaraShell();
+}
+function toggleSuaraShell(){ xmsSuaraToggle(); } window.addEventListener('storage', function(e){ if(e && e.key==='xms_suara'){ try{ syncTombolSuaraShell(); }catch(_){} } });
+function syncTombolSuaraShell(){
+var b = document.getElementById('btnSuaraPengaturan'); if(!b) return;
+var on = xmsSuaraAktif();
+b.textContent = on ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+b.style.background = on ? '#15803d' : '#b00';
+}
+var _suaraTTS = [];
+try{
+if(typeof speechSynthesis !== 'undefined'){
+_suaraTTS = speechSynthesis.getVoices() || [];
+speechSynthesis.onvoiceschanged = function(){ try{ _suaraTTS = speechSynthesis.getVoices() || []; }catch(e){} };
+}
+}catch(e){}
+function xmsBicara(teks){
+try{
+if(!teks || typeof speechSynthesis === 'undefined') return; if(!xmsSuaraAktif()) return;
+speechSynthesis.cancel();
+var u = new SpeechSynthesisUtterance(String(teks));
+u.lang = 'id-ID'; u.rate = 1; u.pitch = 1;
+for(var i=0;i<_suaraTTS.length;i++){
+var v = _suaraTTS[i];
+if(v && v.lang && v.lang.toLowerCase().indexOf('id') === 0){ u.voice = v; break; }
+}
+speechSynthesis.speak(u);
+}catch(e){}
+}
+var _wakeLock = null;
+window.xms137ReleaseWake=function(){if(_wakeLock)_wakeLock.release().catch(()=>{});};
+async function xmsMintaWakeLock(){
+try{
+if(!('wakeLock' in navigator) || document.hidden || localStorage.getItem('xms_hemat_data')==='ON' || window.XMS137?.battery() || !['bingo75','multi','papan'].includes(window.xmsViewAktif)) return;
+if(_wakeLock) return;
+_wakeLock = await navigator.wakeLock.request('screen');
+_wakeLock.addEventListener('release', function(){ _wakeLock = null; });
+}catch(e){}
+}
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) xmsMintaWakeLock(); });
+document.addEventListener('pointerdown', function(){ xmsMintaWakeLock(); }, {passive:true});
+var _musikCtx = null, _musikTimer = null, _musikGain = null;
+function xmsMusikAktif(){ try{ return localStorage.getItem('xms_musik') === 'ON'; }catch(e){ return false; } }
+function mulaiMusikShell(){
+try{
+if(window.XMS137?.battery())return;
+if(_musikCtx) return;
+var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+_musikCtx = new AC();
+_musikGain = _musikCtx.createGain(); _musikGain.gain.value = 0.045;
+_musikGain.connect(_musikCtx.destination);
+var nada = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+var idx = 0;
+function mainSatu(){
+try{
+var o = _musikCtx.createOscillator(), g = _musikCtx.createGain();
+o.type = 'sine'; o.frequency.value = nada[idx % nada.length]; idx++;
+g.gain.setValueAtTime(0.0001, _musikCtx.currentTime);
+g.gain.exponentialRampToValueAtTime(1, _musikCtx.currentTime + 0.4);
+g.gain.exponentialRampToValueAtTime(0.0001, _musikCtx.currentTime + 2.2);
+o.connect(g); g.connect(_musikGain);
+o.start(); o.stop(_musikCtx.currentTime + 2.4);
+}catch(e){}
+}
+mainSatu();
+_musikTimer = setInterval(mainSatu, 1400);
+}catch(e){}
+}
+function stopMusikShell(){
+try{ if(_musikTimer) clearInterval(_musikTimer); _musikTimer = null; }catch(e){}
+try{ if(_musikCtx) _musikCtx.close(); _musikCtx = null; }catch(e){}
+}
+function xmsMusikToggle(){
+try{ localStorage.setItem('xms_musik', xmsMusikAktif() ? 'OFF' : 'ON'); }catch(e){}
+if(xmsMusikAktif()&&!window.XMS137?.battery()) mulaiMusikShell(); else stopMusikShell();
+}
+document.addEventListener('pointerdown', function(){
+if(xmsMusikAktif()&&!window.XMS137?.battery()) mulaiMusikShell();
+}, {passive:true, once:true});
+try{
+var _fl = document.getElementById('frame-landing');
+if(_fl) _fl.addEventListener('load', function(){
+var s = document.getElementById('splash'); if(s) s.style.display = 'none';
+});
+}catch(e){}
+setTimeout(function(){ var s = document.getElementById('splash'); if(s) s.style.display = 'none'; }, 12000);
+(function(){
+try{
+var p = new URLSearchParams(location.search);
+var kr=XMSRoom.normalize(p.get('room')),km=XMSRoom.normalize(p.get('multi')),kp=XMSRoom.normalize(p.get('papan'));
+if(!XMSRoom.valid(kr,'bingo75'))kr='';if(!XMSRoom.valid(km,'multi'))km='';if(!XMSRoom.board(kp))kp='';
+if(kr) pendingRoomCode = kr;
+if(km) pendingMultiCode = km;
+if(kp) pendingPapanCode = kp;
+var v = p.get('view');
+if(DAFTAR_VIEW.indexOf(v) >= 0) switchView(v);
+}catch(e){}
+})();
+document.getElementById('frame-landing').addEventListener('load', function(){
+try{
+if(!getAuthUser()) return;
+if(localStorage.getItem('xms_host_room') || localStorage.getItem('xms_last_player')) xmsMuatFrame('bingo75');
+if(localStorage.getItem('xms_last_multi')) xmsMuatFrame('multi');
+if(pendingPapanCode){ var kk = pendingPapanCode; pendingPapanCode = ''; openPapan(kk); }
+}catch(e){}
+});
+if(!window.XMS145?.embedded && 'serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{if(reg.waiting)setTimeout(()=>{if(typeof xmsBannerVersi==='function')xmsBannerVersi();},0);reg.addEventListener('updatefound',()=>{var nw=reg.installing;if(nw)nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller&&typeof xmsBannerVersi==='function')xmsBannerVersi();});});}).catch(e=>console.warn('Service Worker:',e.message));
+}
+</script>
+<button id="btnProfilTetap" onclick="xmsBukaProfil()" title="Buka Profil" style="display:none;position:fixed;top:8px;left:8px;z-index:50000;background:#111;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.45);white-space:nowrap">👤 Profil</button>
+<div id="xmsOffline" style="display:none;position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:60000;background:#dc2626;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:8px 16px;box-shadow:0 6px 20px rgba(0,0,0,0.45);white-space:nowrap">📶 Sinyal putus - mencoba nyambung lagi...</div>
+<script>function xmsCekKoneksi(){ var b = document.getElementById("xmsOffline"); if(b) b.style.display = navigator.onLine ? "none" : "block"; var p = document.getElementById("pilStatusSatu"); if(p){ p.textContent = navigator.onLine ? "🟢" : "🔴"; p.setAttribute("aria-label", navigator.onLine ? "Online" : "Offline"); p.title = navigator.onLine ? "Online" : "Offline"; p.style.background = navigator.onLine ? "#dcfce7" : "#fee2e2"; p.style.color = navigator.onLine ? "#15803d" : "#dc2626"; } }
+window.addEventListener("online", xmsCekKoneksi);
+window.addEventListener("offline", xmsCekKoneksi);
+document.addEventListener("DOMContentLoaded",xmsCekKoneksi);</script>
+<div id="pilStatusSatu" role="status" aria-label="Status koneksi" style="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60000;background:#dcfce7;color:#15803d;font-size:14px;font-weight:800;border-radius:999px;padding:6px 14px;box-shadow:0 6px 20px rgba(0,0,0,0.35);white-space:nowrap">🟢</div>
+<div id="versiBadgeSatu" style="display:none;position:fixed;top:8px;right:8px;z-index:60000;background:#111;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:6px 12px;box-shadow:0 6px 20px rgba(0,0,0,0.35);white-space:nowrap">VERSI V145</div>
+<div id="menuMelayangSatu" style="position:fixed;bottom:8px;left:8px;z-index:60000;display:flex;flex-direction:column;align-items:flex-start;gap:8px"><div id="popupMenuShell" style="display:none;flex-direction:column;gap:8px;background:rgba(15,23,42,0.95);padding:12px;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,0.55);min-width:210px;border:1px solid rgba(255,255,255,0.15)"><button id="btnSuaraShell" onclick="xmsMenuSuaraShell()" style="background:#15803d;color:#fff;padding:10px 14px;font-size:14px;width:100%;border-radius:10px;margin:0;white-space:nowrap;font-weight:800;cursor:pointer">🔊 Suara: ON</button><button id="btnMusikShell" onclick="xmsMenuMusikShell()" style="background:#b00;color:#fff;padding:10px 14px;font-size:14px;width:100%;border-radius:10px;margin:4px 0 0;white-space:nowrap;font-weight:800;cursor:pointer">🎵 Musik: OFF</button><div style="font-size:12px;font-weight:900;color:#fff;margin-top:6px">🎨 Pilih Tema</div><div id="daftarTemaShell" style="display:flex;flex-direction:column;gap:5px"></div><button id="btnHematShell" onclick="xmsMenuHemat()" style="background:#475569;color:#fff;padding:10px 14px;font-size:14px;width:100%;border-radius:10px;margin:4px 0 0;white-space:nowrap;font-weight:800;cursor:pointer">📶 Hemat Data: OFF</button><button onclick="window.open('tentang.html','_blank')" style="background:#334155;color:#fff;padding:9px 14px;font-size:13px;width:100%;border-radius:10px;margin:4px 0 0;font-weight:800;cursor:pointer">📘 Tentang & Aturan</button><button onclick="window.open('tentang.html#privasi','_blank')" style="background:#334155;color:#fff;padding:9px 14px;font-size:13px;width:100%;border-radius:10px;margin:4px 0 0;font-weight:800;cursor:pointer">🔒 Kebijakan Privasi</button><button onclick="togglePopupMenuShell()" style="background:#475569;color:#fff;padding:8px 14px;font-size:13px;width:100%;border-radius:10px;margin:2px 0 0;font-weight:800;cursor:pointer">✕ Tutup</button></div><button id="btnMenuShell" onclick="togglePopupMenuShell()" style="background:#111;color:#fff;padding:10px 18px;font-size:14px;width:auto;border-radius:999px;margin:0;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,0.45);font-weight:800;cursor:pointer">☰ Menu</button></div>
+<script>function xmsGambarTema(){var w=document.getElementById('daftarTemaShell');if(!w||!window.xmsDaftarTema)return;var a=window.xmsTemaAktif();w.innerHTML='';Object.keys(window.xmsDaftarTema).forEach(function(id){var b=document.createElement('button');b.textContent=(id===a?'✔ ':'')+window.xmsDaftarTema[id].nama;b.style.cssText='background:'+(id===a?'#facc15':'#334155')+';color:'+(id===a?'#111':'#fff')+';padding:8px 12px;font-size:13px;width:100%;border-radius:10px;margin:0;text-align:left;font-weight:800;cursor:pointer;border:0';b.onclick=function(){window.xmsSetTema(id);xmsGambarTema();};w.appendChild(b);});}
+document.addEventListener('DOMContentLoaded',xmsGambarTema);
+setInterval(function(){try{var u=getAuthUser();var bb=document.getElementById('versiBadgeSatu');if(bb)bb.style.display=(u&&u.role==='admin')?'':'none';}catch(e){}},1500);
+function togglePopupMenuShell(){ var p = document.getElementById("popupMenuShell"); if(!p) return; var buka = p.style.display !== "flex"; p.style.display = buka ? "flex" : "none"; if(buka){ xmsSyncMenuShell(); try{xmsGambarTema();}catch(e){} } }
+function xmsSyncMenuShell(){ try{ var s = document.getElementById("btnSuaraShell"); if(s){ var on = xmsSuaraAktif(); s.textContent = on ? "🔊 Suara: ON" : "🔇 Suara: OFF"; s.style.background = on ? "#15803d" : "#b00"; } var m = document.getElementById("btnMusikShell"); if(m){ var mon = xmsMusikAktif(); m.textContent = mon ? "🎵 Musik: ON" : "🎵 Musik: OFF"; m.style.background = mon ? "#15803d" : "#b00"; } }catch(e){} }
+function xmsMenuSuaraShell(){ try{ xmsSuaraToggle(); }catch(e){} xmsSyncMenuShell(); }
+function xmsMenuMusikShell(){ try{ xmsMusikToggle(); }catch(e){} xmsSyncMenuShell(); }
+document.addEventListener("click", function(e){ var m = document.getElementById("menuMelayangSatu"); if(m && !m.contains(e.target)){ var p = document.getElementById("popupMenuShell"); if(p) p.style.display = "none"; } });
+xmsSyncMenuShell();</script>
+<button id="btnKembaliShell" onclick="xmsKembali()" title="Kembali ke halaman sebelumnya" style="display:none;position:fixed;bottom:8px;right:8px;z-index:60000;background:#111;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.45);white-space:nowrap">⬅️ Kembali</button>
+<script>window.xmsRiwayat = window.xmsRiwayat || ["landing"];
+window.xmsSedangKembali = false;
+function xmsSyncTombolKembali(){ try{ var b = document.getElementById("btnKembaliShell"); if(b) b.style.display = (window.xmsRiwayat && window.xmsRiwayat.length > 1) ? "block" : "none"; }catch(e){} }
+async function xmsKembali(){ try{ if(!window.xmsRiwayat || window.xmsRiwayat.length < 2) return; var halaman = window.xmsRiwayat[window.xmsRiwayat.length-1]; if(halaman === 'bingo75' || halaman === 'multi' || halaman === 'papan'){ try{ var w = frameWindow('frame-' + halaman); if(w && typeof w.xmsCekKembaliRoom === 'function'){ var hasil = await w.xmsCekKembaliRoom(); if(hasil === false) return; } }catch(e){} } window.xmsRiwayat.pop(); var tujuan = window.xmsRiwayat[window.xmsRiwayat.length-1]; window.xmsSedangKembali = true; switchView(tujuan); }catch(e){} }
+xmsSyncTombolKembali();</script>
+<script src="xms-hemat.js?v=145"></script>
+<script>
+window.XMS_VER='xms-bingo-v145';
+async function xmsCekVersiBaru(){return window.XMS140?.checkUpdate();}
+function xmsBannerVersi(){ if(document.getElementById('bannerVersi')) return; var b=document.createElement('div'); b.id='bannerVersi'; b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99998;background:#2563eb;color:#fff;font-weight:800;text-align:center;padding:12px;cursor:pointer;font-size:14px'; b.textContent='🔄 Versi baru tersedia. Ketuk untuk memperbarui'; b.onclick=async function(){if(window.XMS137?.practiceOpen()||['bingo75','multi','papan'].some(xmsAdaRoomAktif)){alert('Selesaikan atau keluar dari room terlebih dahulu. Pembaruan tidak akan mengganggu permainan.');return;}if(b.dataset.busy)return;b.dataset.busy='1';try{var reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update();if(reg.installing){b.textContent='Memasang versi baru…';await new Promise((ok,fail)=>{let w=reg.installing,t=setTimeout(()=>fail(Error('Pemasangan belum selesai. Coba lagi.')),12000);let done=()=>{if(w.state==='installed'||w.state==='activated'){clearTimeout(t);ok();}else if(w.state==='redundant'){clearTimeout(t);fail(Error('Pemasangan gagal.'));}};w.addEventListener('statechange',done);done();});}if(window.XMS137?.practiceOpen()||['bingo75','multi','papan'].some(xmsAdaRoomAktif))throw Error('Room aktif. Selesaikan dulu.');if(reg.waiting){if(window.XMS140&&!await window.XMS140.guardUpdate())throw Error('Tutup tab atau jendela XMS lain, lalu coba lagi.');b.textContent='Mengaktifkan versi baru…';await new Promise((ok,fail)=>{let t=setTimeout(()=>fail(Error('Aktivasi belum selesai. Coba lagi.')),12000);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(t);ok();},{once:true});reg.waiting.postMessage('SKIP_WAITING');});}}location.reload();}catch(e){b.textContent=e.message||'Gagal memperbarui. Ketuk untuk coba lagi.';delete b.dataset.busy;}}; document.body.appendChild(b); }
+if(!window.XMS145?.embedded){setTimeout(xmsCekVersiBaru,20000); setInterval(function(){ if(!document.hidden) xmsCekVersiBaru(); },300000);}
+function xmsHematAktif(){ try{ return localStorage.getItem('xms_hemat_data')==='ON'; }catch(e){ return false; } }
+function xmsLabelHemat(){ var b=document.getElementById('btnHematShell'); if(!b) return; var on=xmsHematAktif(); b.textContent='📶 Hemat Data: '+(on?'ON':'OFF'); b.style.background=on?'#15803d':'#475569'; }
+function xmsMenuHemat(){ try{ localStorage.setItem('xms_hemat_data',xmsHematAktif()?'OFF':'ON');if(xmsHematAktif()&&_wakeLock)_wakeLock.release(); }catch(e){} xmsLabelHemat(); }
+setTimeout(xmsLabelHemat,500);
+function xmsTglLokal(t){ var d=new Date(t||Date.now()); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function xmsMisiBaca(){ var m={}; try{ m=JSON.parse(localStorage.getItem('xms_misi')||'{}'); }catch(e){} var h=xmsTglLokal(); if(m.tgl!==h){ m.tgl=h; m.main=0; m.menang=0; m.game=[]; } m.streak=m.streak||0; return m; }
+function xmsMisiCatat(game,menang){ var m=xmsMisiBaca(); m.main++; if(menang) m.menang++; if(m.game.indexOf(game)<0) m.game.push(game); var h=xmsTglLokal(); if(m.lastDone!==h){ m.streak=(m.lastDone===xmsTglLokal(Date.now()-86400000))?m.streak+1:1; m.lastDone=h; } try{ localStorage.setItem('xms_misi',JSON.stringify(m)); }catch(e){} }
+</script>
+<script src="xms-game132.js?v=145"></script>
+<script src="xms-bot135.js?v=145"></script>
+<script src="xms-134.js?v=145"></script>
+<script src="xms-135.js?v=145"></script>
+<script src="xms-android137.js?v=145"></script>
+<script src="xms-138-core.js?v=145"></script>
+<script src="xms-138-server.js?v=145"></script>
+<script src="xms-139-core.js?v=145"></script>
+<script src="xms-138.js?v=145"></script>
+<script src="xms-139.js?v=145"></script>
+<script src="xms-140-core.js?v=145"></script>
+<script src="xms-140.js?v=145"></script>
+<script src="xms-141-core.js?v=145"></script>
+<script src="xms-141.js?v=145"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* V132: structural UI, independent of the selected color theme. */
+html[data-ui=landing] body{padding:14px 14px 100px!important}
+html[data-ui=landing] .wrap{max-width:900px!important;padding-top:12px!important}
+html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden))>.xms-modern-hero{padding:8px 4px!important;background:none!important;border:0!important;box-shadow:none!important;margin:0 0 12px!important}
+html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden))>.xms-modern-hero :is(.hero-bola,.xms-modern-eyebrow,.xms-modern-tag,.sub-utama){display:none!important}
+html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden)) #logoAtas{width:44px!important;height:44px!important;margin:0!important}
+html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden)) .xms-modern-brand{justify-content:flex-start!important;text-align:left!important;gap:10px!important}
+html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden)) h1.judul-utama{font-size:23px!important;margin:0!important}
+#areaLoggedIn:not(.hidden){display:flex!important;flex-direction:column;gap:18px;min-width:0}
+#areaLoggedIn.hidden{display:none!important}
+#areaLoggedIn .arena-account,#areaLoggedIn .arena-admin{margin:0!important}
+.arena-account .xmsV37Avatar{width:44px!important;height:44px!important;min-width:44px!important}
+.arena-heading{font-size:19px!important;font-weight:800!important;margin:0 0 10px!important;letter-spacing:-.025em;color:var(--ui-text,var(--text-main))}
+.arena-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.arena-quick .arena-shortcut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:82px;padding:9px 3px!important;margin:0!important;border:1px solid var(--ui-line)!important;border-radius:14px!important;background:var(--ui-surface)!important;color:var(--ui-text)!important;box-shadow:none!important;font-size:11px!important;line-height:1.2}
+.arena-shortcut-icon{font-size:23px}.arena-shortcut-label{overflow-wrap:anywhere;text-align:center}
+.arena-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#areaLoggedIn .arena-feature{margin:0!important;min-width:0;padding:14px!important;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;overflow:hidden;isolation:isolate}
+#areaLoggedIn .arena-feature::before{content:'75';font-size:78px;line-height:1;font-weight:900;position:absolute;right:-8px;top:-6px;opacity:.10;color:var(--ui-text);z-index:-1;pointer-events:none}
+#areaLoggedIn .arena-multi::before{content:'25'}
+#areaLoggedIn .arena-feature>div{padding:0!important;border:0!important}
+#areaLoggedIn .arena-feature b{font-size:17px!important;line-height:1.25}
+#areaLoggedIn .arena-feature p{font-size:12px!important;line-height:1.45}
+#areaLoggedIn .arena-feature button{width:100%!important;font-size:12px!important;min-height:44px;padding:10px 5px!important;margin:0!important}
+.arena-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#areaLoggedIn .arena-game{flex-direction:column;align-items:stretch!important;justify-content:space-between;gap:8px!important;min-width:0;margin:0!important;padding:10px!important;overflow:hidden}
+.arena-game-art{height:62px;display:grid;place-items:center;font-size:36px;border-radius:10px;background:linear-gradient(130deg,#4338ca,#312e81);line-height:1}
+.arena-game-art[data-art='1']{background:linear-gradient(130deg,#047857,#134e4a)}.arena-game-art[data-art='2']{background:linear-gradient(130deg,#be123c,#881337)}.arena-game-art[data-art='3']{background:linear-gradient(130deg,#0369a1,#164e63)}.arena-game-art[data-art='4']{background:linear-gradient(130deg,#7e22ce,#4c1d95)}
+#areaLoggedIn .arena-game b{font-size:15px!important;line-height:1.25}#areaLoggedIn .arena-game p{font-size:12px!important;line-height:1.4}#areaLoggedIn .arena-game button{width:100%!important;margin:0!important}
+#areaLoggedIn .arena-search{margin:0 0 12px!important;width:100%;min-height:44px}
+#areaLoggedIn[data-papan=tutup] .arena-search,#areaLoggedIn[data-papan=tutup] .arena-empty{display:none!important}
+#areaLoggedIn .arena-game.arena-filtered{display:none!important}.arena-empty[hidden]{display:none!important}
+.arena-nav{display:none}.arena-extra{display:none}
+html[data-ui=landing] .arena-nav{display:flex;position:fixed;z-index:9000;bottom:0;left:0;right:0;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:var(--ui-surface);border-top:1px solid var(--ui-line);gap:3px;min-height:64px}
+.arena-nav button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;color:var(--ui-text)!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:5px 1px!important;font-size:11px!important;border-radius:10px!important;min-height:48px}
+.arena-nav button span{font-size:21px;line-height:1.1}.arena-nav button[aria-current=page]{color:var(--ui-primary-text)!important;background:var(--ui-primary)!important}
+html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden)) #barisBantuan{display:none!important}
+html[data-ui=landing] body{padding-bottom:145px!important}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=home] .arena-catalog{display:none}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=games] :is(.arena-account,.arena-quick,.arena-admin){display:none!important}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=home] .arena-featured::after{content:'';display:block}
+#areaLoggedIn .arena-all-games{display:none}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=home] .arena-all-games{display:block;width:100%;margin-top:10px!important;background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;min-height:44px;font-size:14px!important}
+html[data-ui=index][data-view=landing] :is(#menuMelayangSatu,#btnKembaliShell){bottom:calc(76px + env(safe-area-inset-bottom))!important}
+#barisBantuan{display:flex;gap:8px;margin:16px 0 0!important}#barisBantuan button{flex:1;font-size:12px!important;min-width:0;margin:0!important}
+/* Admin tabs and wider operational dashboard. */
+html[data-ui=admin] #kontenAdmin #admin{max-width:1100px!important;margin:auto}
+.arena-admin-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 12px;position:sticky;top:0;z-index:8;background:var(--bg-page,#0b1120)}
+.arena-admin-nav button{white-space:nowrap;width:auto!important;flex:none;margin:0!important;min-height:42px;font-size:13px!important;background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important}
+.arena-admin-nav button[aria-current=page]{background:var(--ui-primary)!important;color:var(--ui-primary-text)!important}
+#admin .arena-admin-filtered{display:none!important}
+/* Actual room layout changes: put gameplay and primary controls before auxiliary help. */
+html[data-ui=multi] .wrap,html[data-ui=papan] .wrap,html[data-ui=bingo75] .wrap{max-width:960px!important}
+html[data-ui=multi] #game:not(.hidden),html[data-ui=bingo75] #host:not(.hidden),html[data-ui=bingo75] #areaMainPemain:not(.hidden){display:flex;flex-direction:column;gap:10px}
+html[data-ui=multi] #game>.card:has(#labelKodeRoom){order:-5}html[data-ui=multi] #lobbyReady{order:-4}html[data-ui=multi] #areaMain{order:-3}html[data-ui=multi] #game>.card:has(#btnCaraRoomM){order:6}
+html[data-ui=multi] #areaMain{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+html[data-ui=multi] #areaMain>.card:has(#wadahKartu){order:-1}
+html[data-ui=bingo75] #host>.card:has(#angkaTerakhir){order:-6}html[data-ui=bingo75] #host>.card:has(#kodeRoom){order:-5}html[data-ui=bingo75] #host>.card:has(#jmlMenunggu){order:-4}html[data-ui=bingo75] #host>.card:has(#btnCaraHost){order:5}
+html[data-ui=bingo75] #areaMainPemain>.card:has(#isiKartuUtama){order:-1}html[data-ui=bingo75] #areaMainPemain>.card:has(#angkaPlayer){order:-2}html[data-ui=bingo75] #areaMainPemain>.card:has(#isiDaftarPemainPlayer){order:3}
+/* Use normal-flow grid for room cards at desktop widths only; do not override inline hidden state. */
+@media(min-width:680px){
+ .arena-game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-ui=admin] #admin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}html[data-ui=admin] #admin>.arena-admin-nav,html[data-ui=admin] #admin>#statusAdmin,html[data-ui=admin] #admin>.card:has(#daftarAdmin){grid-column:1/-1}
+ html[data-ui=multi] #areaMain{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}html[data-ui=multi] #areaMain>.card:has(#wadahKartu){grid-row:span 2}html[data-ui=multi] #bannerPemenang{grid-column:1/-1}
+ html[data-ui=papan] #vRoom:not([style*='display: none']):not([style*='display:none']){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}html[data-ui=papan] #vRoom>.card:has(#kodeRoom),html[data-ui=papan] #vRoom>#pesanRoom{grid-column:1/-1}html[data-ui=papan] #vRoom>#areaMain{grid-row:2/span 3;grid-column:1}
+}
+@media(max-width:360px){.arena-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-feature-grid{grid-template-columns:1fr}}
+/* Catalog is the first destination of the Game tab. Notices stay ahead of it. */
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=games] #xmsInfoBeranda{order:-2}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=games] .arena-catalog{order:-1}
+html[data-ui=landing] .arena-search{background:var(--input-bg)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important}
+html[data-ui=papan] #vRoom[style*='display: block']{display:flex!important;flex-direction:column;gap:10px}
+html[data-ui=papan] #vRoom>.card:has(#kodeRoom){order:-4}html[data-ui=papan] #vRoom>#areaMain{order:-3}html[data-ui=papan] #vRoom>.card:has(#daftarPemain){order:-2}html[data-ui=papan] #vRoom>.card:has(#btnCaraRoom){order:4}
+@media(min-width:680px){html[data-ui=papan] #vRoom[style*='display: block']{display:grid!important}}
+/* V132: status tunggal di tengah atas shell, berlaku untuk semua halaman. */
+html[data-ui=index] body #pilStatusSatu{position:fixed!important;top:calc(8px + env(safe-area-inset-top))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin:0!important;min-width:32px;text-align:center;}
+
+/* V133: room codes now have up to eight characters. */
+#kodeRoom{overflow-wrap:anywhere;letter-spacing:clamp(1px,0.7vw,4px)!important;font-size:clamp(25px,7vw,40px)!important;}
+#labelKodeRoom{overflow-wrap:anywhere;}

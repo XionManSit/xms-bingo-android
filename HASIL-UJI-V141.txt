@@ -1,0 +1,65 @@
+XMS BINGO V141 — LAPORAN AUDIT DAN HASIL UJI
+Basis ZIP V140; kandidat uji, bukan rilis produksi.
+
+HASIL:
+- 9 suite Node lulus; 89 pemeriksaan sintaks JS/CJS/inline, 0 gagal.
+- 5 skrip browser simulasi lulus: Android/offline inline, premium V140, komunitas V139, QA141, replay141.
+- 48 aset cache tercantum dan tersedia, unik; semua JSON dapat diparse. Ini bukan bukti SW aktif atau Rules compiler lulus.
+- 1 percobaan Service Worker HTTP lokal terblokir: Chromium ERR_BLOCKED_BY_ADMINISTRATOR pada 127.0.0.1; aktivasi cache dan reload offline tidak dapat diverifikasi. Tes reproduksi tests/cache141.ui.py disertakan.
+- 21 kode room, 21 latihan bot tersedia dalam kode; 36 simulasi untuk 12 game/3 level, 7 engine bot memilih langkah legal, 8 engine V132 simulasi sampai selesai, catur perft dan skakmat. UI inline membuka semua 21 game latihan; bukan tes semua game online.
+- Replay: checkpoint pertama, perubahan tertunda di-flush setelah observasi 5 detik, reinit modul, simpan akhir, pemisahan UID, data rahasia tidak ikut dalam proyeksi uji.
+- Backup: whitelist, restore, menolak format invalid, >16 KB dan preferensi tidak sah, tidak membawa token/identitas; download browser, guard room aktif dan dialog 320px diuji. Pemulihan file browser sesungguhnya sampai reload belum diuji; helper restore diuji Node.
+- Keamanan: guard jalur REST, perubahan status penghapusan akun dan perlindungan receipt terakhir diuji struktur/helper; belum diuji Firebase Rules Compiler atau akses nyata. Beberapa receipt lama masih bisa dihapus pada update berikutnya, hasil room klien masih dapat dipalsukan. Jangan anggap koin/EXP atau ranking Spark aman secara kompetitif. Tidak ada klaim anti-cheat menyeluruh.
+- UI responsif parsial; tidak desain ulang individual 21 game. Bot hard C4/Gomoku ditingkatkan; tidak ada pengembangan ulang 21 AI. Peningkatan login/performa tidak diukur. Smart reconnect, admin, liga, klub, turnamen, backend dan fitur Android lama dipertahankan dengan perubahan terbatas. Replay masih snapshot. Penghapusan akun manual. Backup data server hanya opsi lama/ekspor manual. Persiapan Play Store berupa checklist.
+- Tidak ada pengujian Firebase aktif, emulator, multiplayer antar-HP, perangkat APK/TWA nyata, benchmark kuota, RAM, daya, keamanan menyeluruh, atau review Play Store. Tidak ada deploy. Pembersihan kode lama hanya perubahan aman terbatas, bukan penghapusan besar.
+
+LOG NODE DAN SINTAKS:
+=== tests/android136.test.cjs
+Install prompt, fallback, dismissal, installed and standalone states passed (mock).
+=== tests/arena134.test.cjs
+bot ludo finished 310
+bot gaple finished 26
+bot warna finished 56
+bot kapal finished 70
+bot kotak finished 24
+bot reversi finished 60
+bot catur finished 360
+V134 tests: daily boundary/duplicate, XP, directory/capacity/expiry, history, tournament and bot legal actions passed. Rules JSON structure only.
+=== tests/competition138.test.cjs
+V138: tiers, WIB boundaries, league scoring, purchase/duplicates/budget, replay privacy, authoritative TTT moves/win/draw, rules structure passed.
+=== tests/game132.test.cjs
+ludo finished 584 winner 2
+gaple finished 26 winner 1
+warna finished 119 winner 3
+kapal finished 19 winner 0
+kotak finished 24 winner -1
+reversi finished 60 winner 1
+catur finished 348 winner -1
+gambar finished 24 winner -1
+chess perft 20/400/8902
+Fool mate verified
+=== tests/premium140.test.cjs
+V140: profile entitlements, ticket validation, maintenance guard, update policy helper, actual Memory Match reconnect scheduling and HTML escape helpers passed; rule structure only.
+=== tests/qa141.test.cjs
+V141: backup whitelist/restore, diagnostics redaction, path guard, rules structural checks passed.
+=== tests/room133.test.cjs
+21 unique prefixes, invalid/cross-game codes, legacy codes and atomic collision simulation passed.
+=== tests/stability135.test.cjs
+Local practice: 36 simulations (12 games × 3 levels) finished.
+Seven existing engine bots: legal action selection on all 3 levels.
+Maintenance tests: expiry, active-room safety, stale-session CAS, timer, transfer and rule structure passed.
+=== tests/stability139.test.cjs
+V139: 21 safe replay projections, dedup/storage limits, chat moderation, nested Firebase patch, prototype guard, rules structure passed.
+JS syntax checks: 89 failures: 0
+
+Cache assets: 48
+All JSON parsed
+
+LOG BROWSER SIMULASI:
+V141 browser: diagnostics and backup downloads, active room restore guard, narrow dialog passed.
+Offline training UI: 21 selections, hard mode render, TTT action, home/close/reopen passed (inline browser).
+Settings, battery, sound, invite opt-out/dedup, back handler and help passed (mock).
+V140 mock browser: profile save, support submission, maintenance toggle, admin ticket reply and user status passed.
+V139 mock UI: ranking, league, profile, shop, escaped global chat, clubs, replay, deletion request & admin workflow passed.
+V141 replay browser: checkpoint, unchanged-state flush, reinitialization resume, terminal save and UID separation passed.
+Cache141 real HTTP: BLOCKED (net::ERR_BLOCKED_BY_ADMINISTRATOR); no assertion executed.

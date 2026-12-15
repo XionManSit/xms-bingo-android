@@ -1,0 +1,69 @@
+XMS BINGO V140 — LAPORAN AUDIT DAN HASIL UJI
+Basis: ZIP V139; uji lokal, kandidat uji. Tidak ada akses ke database produksi dan APK fisik.
+
+Ringkasan lulus: 8 suite Node, 3 skrip browser simulasi, 86 pemeriksaan sintaks JS/CJS/inline, 45 aset cache ada dan unik, JSON terbaca. Suite game132 menjalankan 8 mesin game hingga selesai dan chess perft; stability135 menjalankan 36 simulasi (12 game x 3 level) dan 7 mesin bot memilih aksi legal; android137.ui memuat pilihan 21 latihan, satu aksi TTT; stability139 menguji proyeksi replay 21 game. Bukan audit end-to-end penuh 21 game online.
+
+Temuan audit yang ditangani:
+- Memory Match: timer penyelesaian pasangan tertunda bisa berjalan pada room lama; reconnect saat tunda dapat macet. Timer dikaitkan dengan kode/sesi/ronde/pasangan, dijadwal kembali setelah membaca status. Tes fungsi asli dengan VM lulus untuk timer ganda dan room yang berubah.
+- Multiplayer: beberapa nama/riwayat/avatar disusun dari HTML mentah. Helper escape dan avatar HTTPS; pengujian payload markup dan javascript: lulus. Tidak berarti audit XSS seluruh aplikasi selesai.
+- Multiplayer membaca seluruh daftar pengguna; sekarang ambil profil peserta (maks. 40), cache hanya nama/avatar 60 detik, reset jika UID berubah. Belum ada benchmark jaringan.
+- Token cache tidak sebelumnya dikaitkan dengan UID; V140 menyimpan UID dan memeriksa sesi saat API/admin. Belum diuji Firebase Auth nyata.
+- Maintenance sebelumnya hanya blokir UI: V140 tambah validasi sesi room pada Rules, menjaga room lama; mock penjagaan pembuatan room lulus. Rules belum diuji oleh compiler/emulator.
+- Update: cek browser SW, validasi shell V140, guard multi-window; belum diuji aktivasi cache nyata. Tes helper kebijakan saja.
+- Profil & tiket: uji entitlement, validasi panjang input, flow simpan profil, kirim tiket, maintenance toggle, balas/tutup dan lihat status pada mock. Rules JSON/struktur saja.
+- Liga: fetch history baru dan cek periode saat sinkron, regresi mock lulus. Pembelian mengambil saldo ulang; regresi shop lulus. Bot Suit adaptif berdasarkan pilihan sebelumnya; belum diuji semua level hingga akhir.
+
+LOG NODE DAN SINTAKS (hasil run terakhir)
+=== tests/android136.test.cjs
+Install prompt, fallback, dismissal, installed and standalone states passed (mock).
+=== tests/arena134.test.cjs
+bot ludo finished 378
+bot gaple finished 22
+bot warna finished 39
+bot kapal finished 94
+bot kotak finished 24
+bot reversi finished 60
+bot catur finished 429
+V134 tests: daily boundary/duplicate, XP, directory/capacity/expiry, history, tournament and bot legal actions passed. Rules JSON structure only.
+=== tests/competition138.test.cjs
+V138: tiers, WIB boundaries, league scoring, purchase/duplicates/budget, replay privacy, authoritative TTT moves/win/draw, rules structure passed.
+=== tests/game132.test.cjs
+ludo finished 661 winner 0
+gaple finished 26 winner 1
+warna finished 29 winner 0
+kapal finished 19 winner 0
+kotak finished 24 winner -1
+reversi finished 60 winner 1
+catur finished 129 winner 0
+gambar finished 24 winner -1
+chess perft 20/400/8902
+Fool mate verified
+=== tests/premium140.test.cjs
+V140: profile entitlements, ticket validation, maintenance guard, update policy helper, actual Memory Match reconnect scheduling and HTML escape helpers passed; rule structure only.
+=== tests/room133.test.cjs
+21 unique prefixes, invalid/cross-game codes, legacy codes and atomic collision simulation passed.
+=== tests/stability135.test.cjs
+Local practice: 36 simulations (12 games × 3 levels) finished.
+Seven existing engine bots: legal action selection on all 3 levels.
+Maintenance tests: expiry, active-room safety, stale-session CAS, timer, transfer and rule structure passed.
+=== tests/stability139.test.cjs
+V139: 21 safe replay projections, dedup/storage limits, chat moderation, nested Firebase patch, prototype guard, rules structure passed.
+JS syntax checks: 86 failures: 0
+
+Cache assets: 45
+All JSON parsed
+
+LOG BROWSER SIMULASI
+=== tests/premium140.ui.py
+V140 mock browser: profile save, support submission, maintenance toggle, admin ticket reply and user status passed.
+exit=0
+=== tests/stability139.ui.py
+V139 mock UI: ranking, league, profile, shop, escaped global chat, clubs, replay, deletion request & admin workflow passed.
+exit=0
+=== tests/android137.ui.py
+Offline training UI: 21 selections, hard mode render, TTT action, home/close/reopen passed (inline browser).
+Settings, battery, sound, invite opt-out/dedup, back handler and help passed (mock).
+exit=0
+
+BELUM DIUJI / BATASAN:
+Firebase Emulator / Rules compiler, Auth aktif, Rules akses aktual antar akun, 21 game multiplayer dua HP, penandatanganan APK, deployment TWA, Service Worker aktual, Play Store review, benchmark kuota/RAM/baterai. Tidak ada pemasangan produksi. Anti-cheat server masih terbatas ranked Tic Tac Toe warisan backend opsional. Statistik dan receipt V139 masih berpotensi dimanipulasi oleh klien yang dapat membuat hasil room palsu; data email untuk lookup username masih terlihat sesuai aturan lama. Skor dan koin santai saja. Mode privat bukan privasi kriptografis. Penghapusan akun manual. Replay snapshot lokal, bukan seluruh aksi. UI responsif sebagian, belum desain ulang khusus 21 game. Tidak semua 22 permintaan tuntas. Tidak mengklaim siap produksi atau siap submit Play Store.

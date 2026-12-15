@@ -1,0 +1,19 @@
+XMS BINGO V142 — LAPORAN PENGUJIAN & BATASAN
+
+A. Implementasi
+- Dibangun dengan mengekstrak paket V141 asli. 21 kunci game dan 21 awalan kode room dipertahankan, lima tema, layout kartu bawah, indikator online tengah atas, logo dan ikon aplikasi identik. Tidak ada perubahan pada aturan permainan inti atau struktur database; perubahan fokus render, katalog, lobby, suara, animasi dan cache.
+- 21 sampul WebP + 21 ikon SVG + 88 SVG objek/kontrol = 130 aset. Termasuk 28 pasangan domino, 12 bidak catur, 6 sisi dadu. Semua aset orisinal secara prosedural; bukan hasil mengambil gambar web. Gaya 3D hanya ilustrasi bergradasi. Tebak Emoji tetap memiliki emoji pada petunjuk. Gambar tetap kanvas; UI puzzle memiliki ilustrasi dan kontrol.
+- Artwork diterapkan ke katalog, lobby dan renderer permainan, bukan hanya palet tema. Ludo mengikuti lintasan sederhana yang sudah digunakan V141; tidak mengganti mekanika.
+
+B. Pengujian dijalankan
+- 91 pemeriksaan sintaks JS (file dan script HTML): 0 gagal. Semua JSON terbaca. 180 jalur aset cache terdaftar dan ada. Sepuluh suite Node lulus (sembilan dari V141 + satu graphics142). Termasuk regresi game132, 36 simulasi bot tambahan, legalitas catur/perft, awalan room, dan pemeriksaan aset. Ini bukan pengujian end-to-end seluruh 21 pertandingan online.
+- Pengujian browser Chromium / Playwright menggunakan HTML, CSS dan JS dari paket; rute lokal diblokir (ERR_BLOCKED_BY_ADMINISTRATOR), sehingga gambar di-inline sebagai data URI dari byte file yang sama dan browser storage/database disimulasikan. Seluruh 21 mode latihan dirender, beberapa aksi permainan diuji, aset berhasil didekode, tidak ada pageerror dalam run yang lulus. Katalog 21 game dan pencarian Bingo/Catur lulus. 19 renderer room game papan lulus dengan room simulasi dan inisialisasi asli. Tidak ada pageerror pada run tersebut.
+- Setelah perbaikan minor terakhir (kontras katalog, tombol Main bergambar, refresh flag mode hemat), pengujian sintaks dan 10 suite Node lulus kembali. Rerun browser gabungan berhenti karena batas waktu setelah 14 game latihan; run terpisah katalog setelah perbaikan lulus pada lebar 320, 390, 768 px. Screenshot game yang tersisa berasal dari run browser sebelumnya yang lulus. Tidak menyatakan rerun final semua browser lengkap.
+- Screenshot: 21 PNG dari mode latihan sebenarnya (sebagian setelah aksi), dua screenshot katalog dari markup asli dengan login simulasi. Bukan screenshot APK fisik atau pertandingan Firebase. Beberapa papan panjang bisa memerlukan scroll.
+- Rules V142 sama persis dengan V141 (SHA-256 51726b6acc760e566066a4bbdd1eec0239377202539de3bbbefc19088786841a). Tidak ada rules baru yang harus dipasang untuk grafis. Validasi keamanan rules masih terbatas pada tes struktur, bukan emulator.
+
+C. Belum diuji / keterbatasan
+- Firebase Emulator, produksi, login sungguhan, dua akun/perangkat, 2 renderer Bingo online penuh, service worker aktual, cache mode pesawat, APK fisik, audio benar-benar terdengar pada HP dan kinerja animasi/kuota/baterai/RAM belum diverifikasi. Backend V141 opsional belum dideploy. Penghematan merupakan desain, bukan hasil benchmark. Cache awal bertambah sekitar 0,40 MB aset (180 jalur total). Aset dilayani oleh hosting statis, tidak dibaca dari database Firebase.
+- Tidak semua efek meliputi setiap aksi/variasi permainan; audio berupa Web Audio singkat (bukan efek rekaman khusus tiap peristiwa). Jingle/animasi kemenangan bergantung jalur hasil. Bingo 75 memperlihatkan garis terpenuhi sebagai indikasi lokal sebelum konfirmasi klaim resmi.
+- Anti-cheat server penuh, privasi data rahasia, dan keseluruhan persyaratan Play Store masih belum diselesaikan; merupakan batasan V141 yang tidak diubah oleh V142.
+- Tidak ada bukti pengujian produksi. Uji pada proyek Firebase percobaan sebelum migrasi.

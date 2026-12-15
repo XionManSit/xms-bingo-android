@@ -1,0 +1,58 @@
+XMS BINGO V145 — HYBRID APK EMBEDDED ASSETS EDITION
+Panduan kompilasi melalui HP Android / GitHub Actions
+15 Desember 2026
+
+STATUS: proyek sumber/bootstrap Capacitor, BELUM APK/AAB terkompilasi.
+Android SDK tidak tersedia di lingkungan pembuat; registry npm tidak dapat diakses (EAI_AGAIN).
+Workflow tersedia tetapi belum pernah dijalankan di GitHub. Kompilasi pertama adalah uji integrasi.
+
+A. PILIH PAKET YANG TEPAT
+- XMS-Bingo-V145-Android-Build.zip: paket ringkas untuk repository build Android, termasuk semua file web, konfigurasi, template Java dan workflow.
+- XMS-Bingo-V145-Web-Spark.zip: 57 file hosting, untuk GitHub Pages / APK TWA lama. Ini bukan sumber build Android lengkap.
+- XMS-Bingo-V145-Hybrid-Embedded-Assets.zip: arsip lengkap dengan kode V144 yang dipertahankan, sumber build, tests, aset lama dan functions opsional.
+- database.rules.V145.json: identik byte demi byte dengan rules V144. Tidak perlu mengganti jika sudah memakai rules tersebut. Tidak ada jalur database baru.
+
+B. CARA KOMPILE APK UJI (TANPA SIGNING KEY ASLI)
+1. Jangan hapus repository xmsbingonew, jangan hapus APK lama, dan jangan mengganti assetlinks.json.
+2. Ekstrak Android-Build.zip dengan ZArchiver. Buat repository BARU bernama xms-bingo-android (contoh: https://github.com/new). Gunakan repository publik bila ingin runner Linux standar gratis; source aplikasi memang sudah merupakan web publik. Jika memilih private, cek kuota Actions sebelum membangun. Jangan aktifkan runner berbayar atau Blaze.
+3. Pada root repository baru, unggah seluruh file biasa hasil ekstrak (termasuk 57 file web dan file build). Gunakan Chrome mode Situs desktop → Add file → Upload files → Commit changes. Jangan unggah ZIP saja. Tidak perlu mengunggah folder node_modules, www, android, keystore, atau file kunci lain.
+4. Khusus workflow: jika folder tersembunyi .github tidak dapat diunggah dari HP, pilih Add file → Create new file. Isi nama file PERSIS `.github/workflows/build-android.yml`. Buka `build-android.yml` dari ekstrak, salin seluruh ISI ke editor lalu Commit changes. File workflow di root saja tidak akan dijalankan. (Jika workflow sudah ada pada path tersebut, jangan buat ulang.)
+5. Buka tab Actions. Jika Actions dinonaktifkan, aktifkan Actions melalui Settings → Actions → General. Pilih workflow `Build XMS Bingo V145 Android` → Run workflow. Pilih branch main, version_code 14501 (atau angka lebih tinggi dari versionCode APK lama), signed_release tidak dicentang → Run workflow.
+6. Setelah run berhasil, buka run tersebut → Artifacts → XMS-Bingo-V145-Android. Unduh ZIP artifact dan ekstrak. File `XMS-Bingo-V145-debug.apk` dapat dipasang untuk uji. Artifact juga memuat SHA256SUMS.txt, signature.txt dan package.txt.
+7. APK uji memakai applicationId `io.github.xionmansit.twa.test` (nama XMS Bingo Uji) sehingga tidak menimpa APK TWA asli. Debug signature dibuat runner dan dapat berubah pada build berikutnya. APK ini bukan untuk Play Store atau distribusi luas.
+8. Uji mode pesawat sejak pertama membuka: Menu → Latihan offline → pilih 21 game. Tidak perlu login untuk latihan. Online memerlukan koneksi. Uji kualitas animasi Smart Auto dan mode Hemat; jangan menganggap FPS pasti 60 atau bebas lag.
+
+C. APK RILIS + AAB DENGAN PACKAGE ID ASLI (OPSIONAL SETELAH UJI)
+Gunakan signing.keystore ASLI dari PWABuilder dan data alias/password ASLI Anda. Jangan kirim kunci/password ke chat, jangan unggah ke repository publik, dan jangan memakai situs konversi Base64 online. Base64 bukan enkripsi.
+1. Simpan cadangan aman signing.keystore dan signing-key-info.txt. Jika kunci hilang, APK dengan ID yang sama tidak bisa dipasang sebagai update biasa. Jangan menghapus APK lama untuk menyiasati kesalahan tanda tangan sebelum mencadangkan data.
+2. Konversi signing.keystore ke Base64 di perangkat sendiri, contoh Termux: beri akses penyimpanan dengan `termux-setup-storage`, lalu jalankan `base64 -w 0 "$HOME/storage/downloads/signing.keystore" > "$HOME/storage/downloads/xms-keystore-base64.txt"`. Sesuaikan lokasi file jika berbeda. Simpan file Base64 hanya sementara dan hapus setelah digunakan.
+3. Pada repository build yang Anda kendalikan: Settings → Secrets and variables → Actions → New repository secret. Buat empat secret (nama persis):
+   XMS_KEYSTORE_BASE64 = isi teks Base64 dari keystore asli
+   XMS_STORE_PASSWORD = password penyimpanan keystore
+   XMS_KEY_ALIAS = alias key asli
+   XMS_KEY_PASSWORD = password key asli
+   Jangan memasukkan nilainya pada build-android.yml, issue, commit, screenshot publik atau file konfigurasi.
+4. Review workflow sebelum memberi akses rahasia; jalankan hanya dari branch tepercaya. Workflow manual, permissions contents: read, tidak menggunakan secret di job debug. GitHub Actions menyediakan fasilitas secret, tetapi akses admin repo dan workflow harus dikendalikan.
+5. Actions → Build XMS Bingo V145 Android → Run workflow. Isi version_code LEBIH BESAR dari versionCode aplikasi yang terpasang (default 14501 adalah usulan). Centang signed_release. Workflow membuat APK dan AAB release, menandatangani dengan keystore asli, memeriksa isi APK dan tanda tangan. Unduh artifacts setelah berhasil.
+6. Periksa signature.txt dan package.txt; package rilis harus `io.github.xionmansit.twa`, fingerprint harus sama dengan APK yang terpasang untuk update langsung. Perbedaan signature atau versionCode yang lebih rendah menyebabkan Android menolak update. APK rilis dapat diinstal langsung; AAB untuk Play Console. Jika pernah memakai Play App Signing, cek beda upload key vs app signing key sebelum update.
+7. Pendaftaran / login ulang mungkin diperlukan: APK Hybrid memakai origin WebView https://localhost, bukan penyimpanan Chrome TWA. Akun/room Firebase tidak dimigrasi atau dihapus; login dengan akun yang sama. Pengaturan dan replay lokal Chrome tidak otomatis pindah.
+
+D. KONFIGURASI FIREBASE SPARK
+- Database/struktur, proyek Firebase, API konfigurasi web, dan rules dipertahankan. Jangan deploy folder functions jika ingin tetap gratis. Tidak perlu mengganti rules V144.
+- Login Auth dan database REST tetap memakai internet. Firebase Auth SDK pada APK disalin dari npm saat build, bukan CDN pada runtime. Paket web tetap memakai CDN seperti V144.
+- Jika login gagal pada WebView, periksa Firebase Authentication, authorized domains (localhost bila dibutuhkan oleh alur Auth yang dipakai), pembatasan API key di Google Cloud, dan akses database. Jangan membuat rules publik atau menghapus batasan keamanan sembarangan. Uji dengan akun non-admin dahulu. OAuth redirect/push/background dan unduhan file native belum diverifikasi.
+- Animasi, bot, gambar permainan, efek audio sintetis dan logika bermain dibawa dalam APK. Gambar profil eksternal pemain, QR room dari layanan luar, login, chat, statistik, dan data online tetap perlu internet.
+- V145 tidak mengubah anti-cheat server. Firebase Spark tetap kompetisi santai dan terbatas kuota.
+
+E. CARA KERJA / PEMBARUAN
+Build menjalankan npm install (versi utama/paket langsung dipatok), `prepare-android.cjs` → www, `cap add android` dan `cap sync android`, kemudian konfigurasi Gradle, Java, ikon dan hardware acceleration. Folder android/ dan www/ DIHASILKAN SAAT BUILD; SDK dan Gradle tidak disertakan di ZIP. Tidak ada server.url remote dalam konfigurasi. Tidak diperlukan Service Worker untuk aset yang sudah tertanam, sehingga native tidak mendaftarkan cache web tersebut. Web Spark tetap menggunakan SW. Verifikasi build membandingkan hash file dalam APK dengan www.
+V145 Hybrid tidak mengikuti pembaruan website otomatis. Untuk V146 dan seterusnya, build APK baru dengan key yang sama dan versionCode lebih tinggi. Web Spark tetap bisa dipakai oleh browser/TWA lama.
+
+F. PLAY STORE
+Capacitor 8 (Node 22, JDK 21, Android SDK 36) dipilih sebagai basis; perangkat Android 7+ sesuai dukungan runtime. Uji fisik, App Bundle, signing, login, data safety, kebijakan privasi, penghapusan akun, moderasi UGC, dan target API terbaru sebelum rilis. Biaya Google Play / verifikasi developer mengikuti ketentuan terbaru. Workflow standar di repo publik gratis sesuai kebijakan GitHub; biaya internet dan layanan lain di luar kuota bukan bagian dari paket ini.
+
+G. REFERENSI RESMI
+https://capacitorjs.com/docs/v8/getting-started/environment-setup
+https://capacitorjs.com/docs/v8/android/setting-target-sdk
+https://firebase.google.com/docs/auth/faq-and-troubleshooting
+https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions

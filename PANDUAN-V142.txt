@@ -1,0 +1,30 @@
+XMS BINGO V142 — PREMIUM GAME GRAPHICS EDITION (KANDIDAT UJI)
+Dasar: XMS-Bingo-V141-Professional-Release-QA.zip. V141 asli tidak diubah.
+
+1. Pemasangan Firebase Spark + GitHub Pages
+- Gunakan XMS-Bingo-V142-Web-Spark.zip, ekstrak seluruhnya.
+- Cadangkan V141, data RTDB, dan rules aktif. Unggah file di lokasi hosting lama (repository xmsbingonew), termasuk folder assets142 beserta semua 130 file di dalamnya. Struktur direktori HARUS dipertahankan. Jangan meratakan file aset ke root.
+- Jika mengunggah lewat HP, pastikan folder assets142 benar-benar terbentuk di GitHub. Bila antarmuka unggah tidak mendukung folder, gunakan Git/GitHub Desktop atau pengelola repository yang mendukung struktur folder. Buka URL https://xionmansit.github.io/xmsbingonew/assets142/cover-catur.webp setelah deployment; jika 404, periksa folder, nama file, dan huruf kecil.
+- Rules V142 identik byte-for-byte dengan V141. Jika sudah menggunakan V141 tidak perlu menerbitkan ulang. Jika memakai rules lebih lama, uji kompatibilitas V141/V142 dahulu, jangan mengubah produksi tanpa cadangan.
+- Setelah deployment GitHub Pages berhasil, buka APK TWA, pilih Menu > Cek pembaruan, lalu perbarui saat tidak ada pertandingan aktif. V142 menggunakan cache xms-bingo-v142. Jangan menghapus data aplikasi sembarangan; tindakan tersebut menghapus preferensi lokal dan dapat mengeluarkan akun.
+- Package APK io.github.xionmansit.twa, manifest id dan scope, logo dan ikon aplikasi dipertahankan. Tidak perlu APK baru atau assetlinks.json baru untuk pembaruan web ini. Tidak ada APK hasil kompilasi baru dalam ZIP.
+
+2. Grafis baru
+- Katalog tab Game: 21 sampul WebP 480x270 dan ikon SVG, pencarian seluruh game termasuk Bingo.
+- Lobby 19 game papan serta halaman awal dua Bingo diberi artwork lokal; room papan menggunakan banner kompak saat bermain.
+- Papan/bidak/catur/domino/dadu/memori/kartu/kapal dan puzzle diberi SVG/tekstur grafis. Ilustrasi 3D adalah gaya 2D bergradasi, bukan mesin 3D. Ludo memakai lintasan varian V141; tidak mengubah aturan menjadi Ludo klasik. Tebak Emoji tetap menggunakan emoji pada petunjuk. Tebak Gambar tetap menggunakan kanvas.
+- Efek suara: nada Web Audio singkat per game untuk klik yang sah, dan jingle menang pada jalur hasil yang terhubung. Mengikuti pengaturan suara, hemat data, baterai; hanya setelah interaksi pengguna/browser mengizinkan audio. Bukan 21 rekaman suara terpisah. Animasi pendek pada perubahan bidak/dadu dan kemenangan; tidak berjalan terus-menerus. Mode hemat dan preferensi pengurangan gerak menonaktifkan efek baru.
+- 130 file aset lokal; tidak ada URL gambar Firebase atau unduhan gambar pihak ketiga. Sampul lazy loading; service worker menambahkan aset ke precache. Perlu satu pemuatan online sukses, cache lengkap; uji mode pesawat sesudahnya. Mode bot tidak memerlukan Firebase, tetapi cache aktual belum diuji di lingkungan ini.
+
+3. Paket lengkap
+Berisi kode V142, aset, rules, tes Node/browser, dokumen, generator seni SVG/WebP dalam tools/generate-art142.py dan backend opsional V141 dalam functions/. Folder functions tidak diperlukan Spark dan belum dideploy. Gunakan ZIP Web Spark untuk hosting, jangan unggah dokumen privat atau backup Firebase ke hosting publik. File screenshot terpisah agar paket web ringan.
+
+4. Checklist pengujian perangkat
+[ ] 21 gambar katalog tampil dan pencarian bekerja.
+[ ] Lima tema, kartu bawah, indikator online tengah atas, logo asli.
+[ ] Akun admin dan pemain; dua akun buat/gabung room berbeda game.
+[ ] Uji setidaknya satu ronde tiap game online dan bot, termasuk tombol kembali/reconnect.
+[ ] Matikan suara/hemat baterai; pastikan suara/animasi baru ikut berhenti.
+[ ] Setelah cache lengkap, aktifkan mode pesawat dan buka latihan offline.
+[ ] Periksa APK Android 7+ yang didukung paket Anda; uji layar sempit, tablet, dan update dari V141.
+V142 bukan rilis produksi terverifikasi. Anti-cheat, privasi dan keterbatasan rules V141 tetap berlaku. Lihat HASIL-UJI-V142.txt.

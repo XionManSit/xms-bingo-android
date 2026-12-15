@@ -1,0 +1,22 @@
+{
+  "name": "xms-bingo-v145",
+  "version": "1.45.0",
+  "private": true,
+  "scripts": {
+    "prepare:embedded": "node prepare-android.cjs",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:configure": "python3 configure-android.py"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.0.0",
+    "@capacitor/android": "8.0.0",
+    "firebase": "10.12.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

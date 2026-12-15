@@ -1,0 +1,9 @@
+V138 — HASIL UJI
+LULUS: 79 pemeriksaan sintaks sebelum penambahan file test baru; pemeriksaan akhir dilakukan lagi.
+LULUS: 5 suite regresi Node (game132, room133, arena134, stability135, android136); 21 prefix, 8 mesin baru, catur perft 20/400/8902, 36 simulasi bot ekstra, pemilihan langkah bot, maintenance.
+LULUS: competition138.test.cjs (7 tier, batas WIB, skor liga, transaksi pembelian, replay whitelist, TTT server legal/win/draw, struktur rules).
+LULUS: tests/android137.ui.py (21 pilihan game offline dan kontrol Android dengan mock).
+LULUS: tests/competition138.ui.py (ranking, liga, profil, pembelian, escape chat, klub, replay, permintaan hapus & admin) memakai mock database dan localStorage, bukan Firebase nyata.
+BLOCKER: navigasi Chromium ke origin uji diblokir lingkungan. UI diuji dengan set_content dan simulasi storage.
+BELUM DIUJI: Firebase Emulator/rules compiler, Cloud Functions deployment/Push, multiplayer produksi, cache offline aktual, APK fisik. Rules hanya diperiksa JSON/struktur; tidak menjamin akses benar di Firebase. Audit seluruh game online tidak selesai; regresi lokal dan beberapa perbaikan input dilakukan. Tidak ada benchmark perangkat RAM, baterai, atau kuota.
+Pemeriksaan akhir sintaks: 80 lulus.

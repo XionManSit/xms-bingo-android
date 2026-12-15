@@ -1,0 +1,33 @@
+XMS BINGO V144 — Smooth Animation & Native Performance Edition
+Kandidat uji web/TWA. Dasar: V143. Tidak mengandung APK native baru.
+
+PEMASANGAN HP (GitHub Pages + Firebase Spark)
+1. Cadangkan versi V143, data dan rules aktif. Uji di branch/proyek uji dahulu.
+2. Ekstrak XMS-Bingo-V144-Web-Spark.zip. Semua 56 file ada di tingkat root; tidak perlu membuat folder aset baru. Jangan upload ZIP mentah.
+3. Repository https://github.com/xionmansit/xmsbingonew : Add file > Upload files. Pilih semua 56 file, Commit changes. Pastikan index.html, sw.js, xms-motion144.js, xms-144.css dan xms-art143.js ikut diunggah. Folder assets142 lama boleh tetap ada.
+4. Setelah GitHub Pages berhasil deploy, buka APK XMS Bingo, Menu > Cek pembaruan. Jangan lakukan update saat masih ada pertandingan aktif. Pastikan badge V144.
+5. Menu > Kualitas animasi. Pilih Smart Auto, Hemat baterai, Seimbang, atau Ultra. Latihan offline juga menyediakan tombol Kualitas animasi sebelum masuk latihan. Mode ini tersimpan lokal di origin situs, bukan Firebase.
+6. Rules V144 identik byte-per-byte dengan V143. Jika sudah memakai rules V141/V142/V143 yang sama, tidak perlu publish ulang. Rules bukan jaminan anti-cheat menyeluruh.
+7. APK TWA io.github.xionmansit.twa dan assetlinks.json tidak perlu diubah. Paket ini tidak mengompilasi APK. Aset dipaketkan pada web dan dicache oleh browser Android, bukan ditanam secara fisik dalam APK.
+
+KUALITAS ANIMASI
+- Smart Auto: awal seimbang (atau hemat pada perangkat dengan deviceMemory <=2 jika tersedia). Sampel interval frame selama animasi; beralih hemat setelah dua sampel lambat, kembali seimbang setelah tiga sampel cepat. Ini bukan pengunci 30/60 FPS.
+- Hemat: maksimal 3 animasi aktif per dokumen, durasi dasar 150 ms, tanpa partikel.
+- Seimbang: maksimal 8, 280 ms, hingga 5 partikel per efek.
+- Ultra: maksimal 14, 420 ms, hingga 12 partikel per efek. Dadu mendapat tambahan 100 ms; delay maksimal 120 ms. Maksimal dua efek partikel overlay per dokumen.
+- Pengaturan aksesibilitas reduced motion mematikan efek baru. Pengaturan hemat data/baterai memprioritaskan mode hemat. Suara sintetis mengikuti setting suara lama; getaran tergantung browser, izin/aktivasi pengguna dan pengaturan perangkat.
+
+ARSITEKTUR
+Engine xms-motion144.js hanya membaca tampilan hasil game, mendeteksi perubahan dengan kunci stabil, menjalankan Web Animations API transform/opacity, dan menampilkan efek lokal. xms-144.css memuat gaya overlay. Tidak ada fetch, WebSocket, atau panggilan Firebase dalam engine baru. Tidak ada frame animasi dalam room. Protokol permainan dan polling V143 tetap berlaku; tidak ada klaim pengurangan kuota jaringan multiplayer di luar penghilangan pekerjaan animasi yang berulang.
+Aset grafis 2.5D V143 (141 WebP dalam xms-art143.js) dan logo asli tidak diganti. Service Worker V144 mendaftarkan 54 file inti termasuk kedua file animasi; setelah cache berhasil dibuat, efek tidak memerlukan unduhan aset per aksi. Cache dapat dihapus OS/browser.
+Efek bidak menggunakan perpindahan visual posisi sebelumnya ke posisi baru, bukan simulasi fisika/path tiap kotak. Animasi kartu dan dadu mengikuti hasil yang sudah ditetapkan mesin game. Angka Bingo langsung menampilkan nilai sah, bukan angka acak selama animasi. Efek partikel terbatas; efek suara disintesis lokal, bukan rekaman studio.
+
+UJI DI HP
+- Buka satu kali online hingga V144 aktif; buka latihan offline, aktifkan mode pesawat, tutup/buka halaman lagi dan coba beberapa game. Pastikan cache lengkap.
+- Uji dua akun dari dua perangkat: buat/join room, giliran, reconnect, kemenangan dan update aman.
+- Coba Ludo, Catur, Memory Match, Perang Kapal; periksa gambar, hasil sah, gerak, suara, getaran, tidak ada tombol tertutup.
+- Uji mode Hemat dan Auto pada HP asli; ukur FPS/CPU/RAM/baterai dan trafik Firebase. Jangan menyamakan hasil browser desktop dengan performa HP.
+- Bila bermasalah, jangan ubah Firebase Rules tanpa pengujian. Pulihkan semua file V143 secara konsisten dari cadangan, bukan hanya sw.js.
+
+BACKEND OPSIONAL
+ZIP lengkap berisi kode backend lama, pengujian dan aset sumber. Cloud Functions tidak diperlukan untuk animasi. Untuk Spark gunakan ZIP Web Spark; jangan unggah folder functions, tests, tools, atau database rules ke web publik. Tidak ada deployment Firebase/GitHub yang dilakukan dari sini.

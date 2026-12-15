@@ -1,0 +1,51 @@
+XMS BINGO V128 — PANDUAN KEAMANAN (WAJIB DIBACA)
+
+Status: perbaikan klien dan integritas transaksi, belum merupakan audit keamanan server.
+ZIP V127 tidak menyertakan Security Rules V126 yang digunakan, maupun folder functions
+meskipun dirujuk oleh firebase.json. Jangan menimpa aturan Firebase produksi dengan
+aturan yang belum diuji. firebase.json asli dipertahankan agar tidak mengubah konfigurasi
+proyek yang tidak tersedia. Jangan menjalankan firebase deploy dari paket ini.
+
+PERBAIKAN YANG DITERAPKAN
+- Permintaan database melalui shell menggunakan token Firebase saat tersedia; kesalahan
+  izin tidak memicu permintaan ulang anonim. Timeout 12 detik tanpa mengulang write biasa.
+- Panel admin memeriksa akun Firebase, klaim email terverifikasi, dan email admin yang
+  dikonfigurasi sebelum menampilkan data. Ini bukan pengganti aturan server.
+- Transaksi ETag/If-Match pada pembuatan room, gabung Multi/Papan, langkah Papan,
+  pemilihan angka Multi, timeout Multi, klaim Multi, SPIN dan reset Bingo 75, serta statistik.
+- Statistik mencatat bukti deduplikasi di /statistik/{username}/hasilTercatat, memakai
+  identitas room dan putaran. Statistik lama tidak dihapus; bukti baru berlaku mulai V128.
+- Aplikasi memeriksa room dan peserta sebelum mencatat hasil. Tidak menjamin anti-cheat.
+
+LANGKAH KEAMANAN SERVER SEBELUM PRODUKSI
+1. Ekspor backup RTDB dan Security Rules aktif di Firebase Console. Simpan secara privat.
+2. Buat proyek staging, salin struktur data yang sudah dianonimkan. Uji dengan dua akun
+   biasa, satu akun admin terverifikasi, moderator, dan pengguna anonim.
+3. Terapkan default-deny dan jangan memberi izin baca/tulis luas di root /config atau
+   /rooms*. Izin pada parent Firebase diwariskan dan tidak dapat dicabut pada child.
+4. Tetapkan admin dengan custom claim dari Admin SDK, atau email terverifikasi yang
+   cocok dengan konfigurasi admin yang tidak dapat diubah pemain. Batasi moderator
+   pada pemblokiran sementara, room, dan laporan sesuai kewenangan.
+5. Pisahkan publicProfiles (username, nama tampil, avatar aman) dari profil privat
+   (email, authUid, role, status akun). Migrasi login username perlu backend yang
+   tidak mengungkap email, atau ubah login menjadi email. Saat ini login username
+   lama dan fitur avatar masih membaca profil; risiko email terbaca BELUM tuntas.
+6. Batasi penulisan profil ke auth.uid pemilik; role, nonaktif dan moderator hanya
+   server/admin. Ikat room ke hostUid dan anggota ke auth.uid, bukan nama browser.
+   Verifikasi pengguna tidak diblokir. Validasi ukuran, tipe, rentang dan status data.
+7. Conditional PUT V128 membutuhkan izin tulis path room/statistik terkait dan ETag
+   read. Jangan membuka seluruh room bagi pemain semata-mata agar PUT berhasil.
+   Jika aturan V126 hanya mengizinkan child writes, migrasikan operasi ke Cloud
+   Functions callable dengan transaction Admin SDK, bukan melonggarkan rules.
+8. Untuk anti-cheat penuh, server harus membuat kartu/acak dadu/angka, menyimpan
+   jawaban Kuis, Suit, Tebak Kata dan Tebak Angka secara privat, memvalidasi seluruh
+   langkah 13 game, mengatur waktu, dan menulis hasil/statistik sekali per ronde.
+   Saat ini jawaban/hasil tertentu tetap ada di data yang dibaca klien.
+9. Statistik: setelah backend tersedia, tolak penulisan langsung klien dan gunakan
+   transaksi server atas hasil resmi. Tambahkan kebijakan retensi bukti deduplikasi.
+10. Uji rules via Emulator Suite/staging dan regresi semua game sebelum deploy.
+
+CATATAN: rules V126 yang sebenarnya tidak diketahui. Karena itu tidak disediakan
+file rules siap deploy yang berpotensi merusak akses, dan tidak ada klaim bahwa
+keamanan produksi sudah diperbaiki sepenuhnya. Kirim ekspor rules aktif + folder
+functions (jika ada) untuk tahap migrasi server berikutnya. Jangan kirim private key.

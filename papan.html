@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id" data-ui="papan"><head><script src="xms-platform145.js?v=145"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Game Papan - XMS Bingo</title>
+<meta name="xms-versi" content="142">
+<style>
+:root{--bg-page:radial-gradient(circle at 15% 0%,#1a0533 0%,#070124 45%,#02010a 100%);--text-main:#ffffff;--text-muted:#b8c6ff;--title-grad:linear-gradient(90deg,#00f0ff 0%,#ff2ea6 50%,#a3ff12 100%);--title-shadow:0 0 16px rgba(0,240,255,.75),0 0 34px rgba(255,46,166,.45);--card-bg:rgba(18,5,48,.88);--card-border:rgba(0,240,255,.45);--card-shadow:0 0 22px rgba(0,240,255,.22),0 0 48px rgba(255,46,166,.14),0 4px 14px rgba(0,0,0,.5);--tile-bg:#1c0640;--tile-border:rgba(0,240,255,.55);--tile-text:#ffffff;--linkbox-bg:#150838;--particle-opacity:.6;--accent:#00f0ff;--btn-sec-bg:#230a55;--btn-sec-text:#00f0ff;--btn-dis-bg:#2a2a3d;--btn-dis-text:#8a8aa5;--input-bg:#0e0233;--input-border:rgba(0,240,255,.5);--input-ro-bg:#180538;--modal-bg:#150838;--placeholder-color:#8b8bb5;--danger-text:#ff5470;--warn-text:#ffd166;--ok-text:#3dff88;--box-danger-bg:rgba(255,20,90,.14);--box-danger-border:rgba(255,20,90,.6);--box-warn-bg:rgba(255,209,102,.12);--box-warn-border:rgba(255,209,102,.55)}
+*{box-sizing:border-box}
+body{margin:0;padding:14px 12px 90px;font-family:Arial,Helvetica,sans-serif;background:var(--bg-page);background-attachment:fixed;color:var(--text-main);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-size:24px;margin:34px 0 4px;text-align:center}
+.small{font-size:13px;color:var(--text-muted)}
+.card{background:var(--card-bg);border:1px solid var(--card-border);box-shadow:var(--card-shadow);border-radius:16px;padding:14px;margin:12px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:10px;background:var(--accent);color:var(--on-accent,#001018)}
+.btn.sec{background:var(--btn-sec-bg);color:var(--btn-sec-text)}
+.btn.merah{background:#e11d48;color:#fff}
+.btn:disabled{background:var(--btn-dis-bg);color:var(--btn-dis-text);cursor:default}
+input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-border);background:var(--input-bg);color:var(--text-main);font-size:20px;text-align:center;letter-spacing:4px;font-weight:800}
+.kode{font-size:38px;font-weight:900;letter-spacing:6px;text-align:center;color:var(--accent);margin:4px 0}
+.pil{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.org{background:var(--tile-bg);border:2px solid var(--tile-border);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.org.giliran{border-color:#ffd166;box-shadow:0 0 12px rgba(255,209,102,.7)}
+.msg{background:var(--box-warn-bg);border:1px solid var(--box-warn-border);color:var(--warn-text);border-radius:12px;padding:10px;margin:10px 0;font-weight:700;text-align:center}
+.menang{background:var(--box-danger-bg);border-color:var(--box-danger-border);color:var(--text-main);font-size:19px}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:12px auto}
+.ttt button{aspect-ratio:1;font-size:56px;font-weight:900;border-radius:14px;border:2px solid var(--tile-border);background:var(--tile-bg);color:var(--tile-text);cursor:pointer;padding:0}
+.ttt button.x{color:#ff4d6d}.ttt button.o{color:#38bdf8}
+.ttt button.garis{background:#16a34a;color:#fff}
+.ular{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:10px auto;max-width:420px}
+.ular div{aspect-ratio:1;background:var(--tile-bg);border:1px solid var(--tile-border);border-radius:5px;font-size:9px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--tile-text);overflow:hidden}
+.ular div.tg{background:#14532d}.ular div.ul{background:#7f1d1d}
+.ular div i{font-style:normal;font-size:10px;position:absolute;bottom:0;right:1px;font-weight:900}
+.ular div .bk{display:flex;flex-wrap:wrap;justify-content:center;gap:0;font-size:12px;line-height:1}
+.dadu{font-size:64px;text-align:center;margin:6px 0}
+.rk{background:rgba(128,128,128,.25);border:0;border-radius:12px;padding:8px 12px;font-size:20px;cursor:pointer;margin:0;width:auto}
+.gomo{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;max-width:380px;margin:10px auto}
+.gomo button{aspect-ratio:1;padding:0;border-radius:4px;border:1px solid var(--tile-border);background:var(--tile-bg);font-size:15px;line-height:1;cursor:pointer;margin:0;width:auto}
+.gomo button.g{background:#ca8a04}
+.kk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:10px auto}
+.kk div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;border-radius:12px;background:var(--tile-bg);border:2px solid var(--tile-border)}
+.kk div.t{background:#16a34a;color:#fff;border-color:#22c55e}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:380px;margin:10px auto}
+.c4 button{padding:7px 0;font-size:18px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent,#001018);cursor:pointer}
+.c4 button:disabled{background:var(--btn-dis-bg);color:var(--btn-dis-text)}
+.c4 div{aspect-ratio:1;border-radius:50%;background:var(--tile-bg);border:2px solid var(--tile-border)}
+.c4 div.r{background:#ef4444}.c4 div.y{background:#facc15}.c4 div.g{box-shadow:0 0 0 3px #fff}
+.suit{display:flex;gap:8px;margin:10px 0}.suit button{flex:1;font-size:44px;padding:12px 0;border-radius:14px;border:2px solid var(--tile-border);background:var(--tile-bg);cursor:pointer}
+.suit button:disabled{opacity:.45}.suit button.pil{border-color:#ffd166;opacity:1}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:12px auto}
+.mem button{aspect-ratio:1;font-size:38px;border-radius:12px;border:2px solid var(--tile-border);background:var(--tile-bg);cursor:pointer;padding:0}
+.mem button.buka{background:#1e3a8a}.mem button.cocok{background:#14532d;opacity:.85}
+.skor{text-align:center;font-weight:800;margin:6px 0}
+.kuisO{display:block;width:100%;text-align:left;padding:13px;margin:7px 0;border-radius:12px;border:2px solid var(--tile-border);background:var(--tile-bg);color:var(--tile-text);font-size:16px;font-weight:700;cursor:pointer}
+.kuisO.pil{border-color:#ffd166}.kuisO.benar{background:#166534;color:#fff;border-color:#22c55e}.kuisO.salah{background:#991b1b;color:#fff;border-color:#ef4444}
+.kuisO:disabled{opacity:.9}
+.kt{display:flex;gap:4px;justify-content:center;margin:3px 0}.kt span{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border-radius:8px;color:#fff;background:#475569}
+.kt span.g{background:#16a34a}.kt span.y{background:#ca8a04}.kt.kecil span{width:18px;height:18px;font-size:0;border-radius:4px}
+.top{display:flex;gap:8px}.top .btn{margin-top:0}
+</style>
+<link rel="stylesheet" href="xms.css?v=145">
+<script src="xms-hemat.js?v=145"></script>
+<link rel="stylesheet" href="xms-modern.css?v=145">
+<link rel="stylesheet" href="xms-redesign.css?v=145">
+<link rel="stylesheet" href="xms-game132.css?v=145">
+<script src="xms-room133.js?v=145"></script>
+<link rel="stylesheet" href="xms-135.css?v=145"><link rel="stylesheet" href="xms-android137.css?v=145">
+<link rel="stylesheet" href="xms-140.css?v=145">
+<link rel="stylesheet" href="xms-141.css?v=145">
+<link rel="stylesheet" href="xms-142.css?v=145">
+<link rel="stylesheet" href="xms-143.css?v=145">
+<script src="xms-art143.js?v=145"></script>
+<script src="xms-142.js?v=145"></script>
+<script src="xms-motion144.js?v=145"></script>
+<link rel="stylesheet" href="xms-144.css?v=145">
+</head><body><div class="wrap">
+<h1>🎲 Game Papan</h1>
+<p class="small" style="text-align:center;margin:0">Main bareng teman lewat Kode Room</p>
+
+<div id="vMenu">
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">🎮 Mulai Bermain</b><button id="btnMulaiMain" onclick="toggleMulaiMain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;border:0;border-radius:10px;cursor:pointer">▲ Minimize</button></div>
+  <div id="isiMulaiMain" style="margin-top:10px">
+   <button class="btn" style="background:#15803d;color:#fff" onclick="bukaPopupBuat()">➕ Buat Room</button><p class="small" style="margin:6px 0 0">Tentukan angka room (maks 6 digit); awalan game otomatis, lalu bagikan ke teman. Kamu jadi Host.</p>
+   <button class="btn" style="background:#111;color:#fff;margin-top:12px" onclick="bukaPopupGabung()">🚪 Gabung Room</button><p class="small" style="margin:6px 0 0">Masukkan Kode Room dari temanmu.</p>
+  </div></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraMenu" onclick="toggleCara('btnCaraMenu','isiCaraMenu')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;border:0;border-radius:10px;cursor:pointer">▶️ Lihat</button></div>
+  <div id="isiCaraMenu" style="display:none;margin-top:8px"></div></div>
+ <div id="pesanMenu" class="msg" style="display:none"></div>
+</div>
+<div id="popBuat" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)tutupPopup()">
+ <div class="card" style="width:100%;max-width:420px;max-height:90vh;overflow:auto;margin:0"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">➕ Buat Room</b><button onclick="tutupPopup()" style="background:#111;color:#fff;border:0;border-radius:999px;width:34px;height:34px;cursor:pointer">✕</button></div>
+  <p class="small" style="margin:10px 0 4px"><b>👤 Nama Kamu</b></p><input id="namaBuat" readonly style="letter-spacing:0;font-size:17px">
+  <p class="small" style="margin:10px 0 4px"><b>🎲 Pilih Game</b></p><div id="pilihGame"></div>
+  <p class="small" style="margin:10px 0 4px"><b>🔢 Buat Kode Room</b> (<span id="awalanRoom">TT</span> + 3–6 angka. Kosongkan = otomatis)</p><input id="kodeBuat" inputmode="numeric" maxlength="6" placeholder="Kode Room" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+  <button class="btn" style="background:#15803d;color:#fff" onclick="buatRoom(gamePilih,document.getElementById('kodeBuat').value)">➕ Buat Room</button><button class="btn sec" onclick="tutupPopup()">Batal</button>
+  <div id="pesanBuat" class="msg" style="display:none"></div></div></div>
+<div id="popGabung" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)tutupPopup()">
+ <div class="card" style="width:100%;max-width:420px;margin:0"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">🚪 Gabung Room</b><button onclick="tutupPopup()" style="background:#111;color:#fff;border:0;border-radius:999px;width:34px;height:34px;cursor:pointer">✕</button></div>
+  <p class="small" style="margin:10px 0 4px"><b>🔑 Kode Room lengkap (huruf + angka)</b></p><input id="kodeGabung" onkeydown="if(event.key==='Enter')gabungRoom()" type="text" inputmode="text" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="Contoh: CT123456">
+  <button class="btn" style="background:#111;color:#fff" onclick="gabungRoom()">🚪 Gabung</button><button class="btn sec" onclick="tutupPopup()">Batal</button>
+  <div id="pesanGabung" class="msg" style="display:none"></div></div></div>
+
+<div id="vRoom" style="display:none">
+ <div class="card">
+  <div class="small" style="text-align:center" id="judulGame">-</div>
+  <div class="kode" id="kodeRoom">------</div>
+  <div class="small" style="text-align:center">Bagikan kode ini ke temanmu</div>
+  <div class="top" style="margin-top:8px"><button class="btn sec" onclick="salinKode()">📋 Salin</button><button class="btn" style="background:#25D366;color:#06281a" onclick="bagikanWA()">💬 WhatsApp</button></div>
+  <button class="btn sec" onclick="toggleQR()">📱 Tampilkan Kode QR</button><div id="boxQR" style="display:none;text-align:center;margin-top:8px"></div>
+ </div>
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraRoom" onclick="toggleCara('btnCaraRoom','isiCaraRoom')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;border:0;border-radius:10px;cursor:pointer">▶️ Lihat</button></div><div id="isiCaraRoom" style="display:none;margin-top:8px"></div></div>
+ <div class="card"><b>👥 Pemain</b><div class="pil" id="daftarPemain"></div>
+  <div id="areaTunggu"></div></div>
+ <div id="areaMain" style="display:none" class="card">
+  <div id="infoGiliran" class="msg">-</div>
+  <div id="papanTtt" class="ttt" style="display:none"></div>
+  <div id="areaKuis" style="display:none"><div class="small" style="text-align:center" id="kuisNo"></div><div class="dadu" style="font-size:20px;font-weight:800;margin:8px 0" id="kuisTanya"></div><div class="skor" id="kuisWaktu"></div><div id="kuisPilihan"></div><div id="kuisHasil" class="small" style="text-align:center;margin-top:6px"></div></div>
+  <div id="areaKata" style="display:none"><div class="small" style="text-align:center" id="kataInfo"></div><div id="kataSaya"></div><input id="inputKata" maxlength="5" autocapitalize="characters" placeholder="KATA" style="text-transform:uppercase;margin-top:8px"><button class="btn" id="btnKata" onclick="kirimKata()">🔤 Tebak</button><div id="kataLain" class="small" style="margin-top:10px;text-align:center"></div></div>
+  <div id="areaC4" style="display:none"><div id="papanC4" class="c4"></div></div>
+  <div id="areaGomo" style="display:none"><div id="papanGomo" class="gomo"></div></div>
+  <div id="areaKilat" style="display:none"><div class="dadu" id="kilatAngka">-</div><div class="small" id="kilatRiwayat" style="text-align:center;min-height:18px"></div><div class="small" id="kilatPola" style="text-align:center;margin-top:4px"></div><div id="kilatKartu" class="kk"></div><button class="btn" id="btnKilat" onclick="klaimKilat()">🎉 BINGO!</button><div id="kilatPesan" class="small" style="text-align:center"></div></div>
+  <div id="areaSuit" style="display:none"><div class="skor" id="skorSuit"></div><div class="small" style="text-align:center" id="logSuit"></div><div class="suit" id="tombolSuit"></div></div>
+  <div id="areaMem" style="display:none"><div id="papanMem" class="mem"></div></div>
+  <div id="areaTebak" style="display:none"><div class="dadu" style="font-size:34px" id="rentangTebak">-</div><input id="inputTebak" inputmode="numeric" maxlength="3" placeholder="?" style="letter-spacing:2px"><button class="btn" id="btnTebak" onclick="kirimTebak()">🔢 Tebak</button><div id="riwayatTebak" class="small" style="text-align:center;margin-top:8px"></div></div>
+  <div id="areaUlar" style="display:none">
+    <div class="dadu" id="dadu">🎲</div>
+    <button class="btn" id="btnDadu" onclick="lemparDadu()">🎲 Lempar Dadu</button>
+    <div id="logUlar" class="small" style="text-align:center;margin-top:8px;min-height:18px"></div>
+    <div id="papanUlar" class="ular"></div>
+    <div class="small" style="text-align:center">🟩 dasar tangga &nbsp; 🟥 kepala ular</div>
+  </div>
+  <div id="areaBaru" style="display:none"></div>
+  <div id="areaAkhir"></div>
+ </div>
+ <div class="card" style="padding:10px"><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button onclick="kirimReaksi('👏')" class="rk">👏</button><button onclick="kirimReaksi('😂')" class="rk">😂</button><button onclick="kirimReaksi('😮')" class="rk">😮</button><button onclick="kirimReaksi('🔥')" class="rk">🔥</button><button onclick="kirimReaksi('❤️')" class="rk">❤️</button><button onclick="bukaUndang()" style="background:#2563eb;color:#fff;border:0;border-radius:12px;padding:8px 12px;font-size:14px;cursor:pointer;margin:0;width:auto">👥 Undang Teman</button></div><div id="reaksiTampil" style="text-align:center;font-weight:800;min-height:26px;margin-top:6px"></div><div id="undangBox" class="small" style="display:none;margin-top:8px"></div></div>
+ <button class="btn merah" onclick="keluarRoom()">🚪 Keluar Room</button>
+ <div id="pesanRoom" class="msg" style="display:none"></div>
+</div>
+</div>
+
+<script src="xms-game132.js?v=145"></script>
+<script>
+var DB='https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app';
+var GAMES=[
+ {k:'ttt',n:'⭕ Tic Tac Toe',m:2,w:'',d:'2 pemain, bergantian. Tiga sejajar menang.'},
+ {k:'ular',n:'🐍 Ular Tangga',m:4,w:'#7c3aed',d:'2 sampai 4 pemain. Lempar dadu, naik tangga, hindari ular. Sampai kotak 100 menang.'},
+ {k:'c4',n:'🔴 Connect Four',m:2,w:'#ef4444',d:'2 pemain menjatuhkan bidak. Empat sejajar menang.'},
+ {k:'suit',n:'✊ Suit',m:2,w:'#0ea5e9',d:'Batu Gunting Kertas untuk 2 pemain. Yang pertama menang 2 ronde juara.'},
+ {k:'memory',n:'🧠 Memory Match',m:4,w:'#16a34a',d:'2 sampai 4 pemain. Buka kartu, cari pasangan emoji. Pasangan terbanyak menang.'},
+ {k:'tebak',n:'🔢 Tebak Angka',m:4,w:'#f59e0b',d:'2 sampai 4 pemain. Tebak angka rahasia 1 sampai 100 bergantian. Yang tepat menang.'},
+ {k:'kuis',n:'❓ Kuis Cepat',m:6,w:'#0891b2',d:'2 sampai 6 pemain. 10 soal pilihan ganda, 15 detik per soal. Benar dapat 1 poin, tercepat dapat bonus 1. Host jangan menutup layar.'},
+ {k:'kata',n:'🔤 Tebak Kata',m:4,w:'#be185d',d:'2 sampai 4 pemain. Tebak kata rahasia 5 huruf dalam 6 kali coba. Yang pertama benar menang.'},
+ {k:'gomo',n:'⚫ Gomoku',m:2,w:'#334155',d:'2 pemain di papan 11x11. Lima bidak sejajar menang.'},
+ {k:'kilat',n:'🎱 Bingo Kilat',m:6,w:'#16a34a',d:'2 sampai 6 pemain. Kartu kecil 3x3, angka keluar otomatis. Selesaikan pola, tekan BINGO.'},
+ {k:'emo',n:'😀 Tebak Emoji',m:6,w:'#d97706',d:'2 sampai 6 pemain. Tebak arti rangkaian emoji. 10 soal, 15 detik per soal.'}
+];
+Object.keys(XMS132.defs).forEach(function(k){var g=XMS132.defs[k];GAMES.push({k:k,n:g[0],m:g[1],w:'#6366f1',d:g[2]});});
+var KATA=["ANGIN", "ANGKA", "BEBEK", "BESAR", "BINGO", "BOTOL", "BUAYA", "BUKIT", "BULAN", "BUNGA", "CABAI", "CEPAT", "CINTA", "DANAU", "DAPUR", "DOMBA", "GAJAH", "GARPU", "GELAS", "HARGA", "HUJAN", "HUTAN", "JALAN", "JERUK", "JUARA", "KAKAK", "KAKEK", "KALAH", "KAMAR", "KAPAL", "KARTU", "KECIL", "KERJA", "KIRIM", "KOTAK", "KUNCI", "KURSI", "LAMPU", "LAWAN", "LEBAH", "MALAM", "MANIS", "MARAH", "MOBIL", "MOTOR", "MURID", "MUSIK", "NENEK", "PAHIT", "PANAS", "PAPAN", "PASAR", "PASIR", "PEDAS", "PERAK", "PETIR", "PINTU", "PISAU", "PULAU", "RUANG", "RUMAH", "SAYUR", "SEDIH", "SEMUT", "SIANG", "TAKUT", "TAMAN", "TANAH", "TELUR", "TEMAN", "TIKUS", "TOMAT", "UDANG"];
+var SOAL=[{"q": "Ibu kota Jawa Barat adalah...", "o": ["Bandung", "Semarang", "Surabaya", "Medan"], "a": 0}, {"q": "Berapa hasil 7 x 8?", "o": ["54", "56", "58", "64"], "a": 1}, {"q": "Planet yang paling dekat dengan Matahari adalah...", "o": ["Venus", "Mars", "Merkurius", "Bumi"], "a": 2}, {"q": "Hewan darat terbesar di dunia adalah...", "o": ["Badak", "Gajah", "Jerapah", "Kuda nil"], "a": 1}, {"q": "Indonesia merdeka pada tahun...", "o": ["1942", "1950", "1949", "1945"], "a": 3}, {"q": "Campuran warna merah dan putih menjadi...", "o": ["Jingga", "Merah muda", "Ungu", "Cokelat"], "a": 1}, {"q": "Alat musik bambu dari Jawa Barat adalah...", "o": ["Sasando", "Gamelan", "Angklung", "Tifa"], "a": 2}, {"q": "Gunung tertinggi di dunia adalah...", "o": ["Kilimanjaro", "Fuji", "Everest", "Semeru"], "a": 2}, {"q": "Berapa jumlah hari dalam seminggu?", "o": ["5", "6", "8", "7"], "a": 3}, {"q": "Mata uang negara Jepang adalah...", "o": ["Yen", "Won", "Yuan", "Ringgit"], "a": 0}, {"q": "Samudra terluas di dunia adalah...", "o": ["Atlantik", "Hindia", "Arktik", "Pasifik"], "a": 3}, {"q": "Rumus kimia H2O adalah...", "o": ["Garam", "Air", "Gula", "Udara"], "a": 1}, {"q": "Tari Kecak berasal dari daerah...", "o": ["Bali", "Papua", "Aceh", "Sumatera Utara"], "a": 0}, {"q": "Presiden pertama Republik Indonesia adalah...", "o": ["Soeharto", "Habibie", "Soekarno", "Gus Dur"], "a": 2}, {"q": "Bulan dengan hari paling sedikit adalah...", "o": ["Januari", "April", "Juni", "Februari"], "a": 3}, {"q": "Segitiga memiliki berapa sisi?", "o": ["3", "4", "5", "6"], "a": 0}, {"q": "Benua terluas di dunia adalah...", "o": ["Afrika", "Asia", "Eropa", "Amerika"], "a": 1}, {"q": "Makanan khas Sumatera Barat dari daging yang dimasak santan lama adalah...", "o": ["Gudeg", "Pempek", "Rendang", "Rawon"], "a": 2}, {"q": "Gas yang dilepas tumbuhan saat fotosintesis adalah...", "o": ["Oksigen", "Nitrogen", "Karbon dioksida", "Helium"], "a": 0}, {"q": "Bahasa resmi negara Brasil adalah...", "o": ["Spanyol", "Inggris", "Prancis", "Portugis"], "a": 3}, {"q": "Berapa menit dalam 2 jam?", "o": ["100", "110", "120", "150"], "a": 2}, {"q": "Satu tim sepak bola memiliki berapa pemain di lapangan?", "o": ["9", "10", "12", "11"], "a": 3}, {"q": "Benda langit yang mengelilingi Bumi adalah...", "o": ["Bulan", "Mars", "Bintang", "Komet"], "a": 0}, {"q": "Alat untuk mengukur suhu adalah...", "o": ["Barometer", "Termometer", "Speedometer", "Higrometer"], "a": 1}, {"q": "Pencipta lagu Indonesia Raya adalah...", "o": ["Ismail Marzuki", "Ibu Sud", "W.R. Supratman", "C. Simanjuntak"], "a": 2}];
+
+var SOALEMO=[{"q": "🌧️ + ☂️ = ?", "o": ["Hujan", "Panas", "Salju", "Gerhana"], "a": 0}, {"q": "🐝 + 🍯 = ?", "o": ["Susu", "Madu", "Kopi", "Teh"], "a": 1}, {"q": "🔥 + 🏔️ = ?", "o": ["Danau", "Pantai", "Gunung berapi", "Sawah"], "a": 2}, {"q": "🌙 + ⭐ + 😴 = ?", "o": ["Sarapan", "Olahraga", "Belanja", "Tidur malam"], "a": 3}, {"q": "🚗 + ⛽ = ?", "o": ["Isi bensin", "Cuci mobil", "Parkir", "Ganti ban"], "a": 0}, {"q": "⚽ + 🥅 = ?", "o": ["Basket", "Sepak bola", "Voli", "Tenis"], "a": 1}, {"q": "🍚 + 🍳 = ?", "o": ["Bubur", "Soto", "Nasi goreng", "Rendang"], "a": 2}, {"q": "✈️ + 🧳 = ?", "o": ["Memasak", "Belajar", "Menyapu", "Bepergian"], "a": 3}, {"q": "📚 + ✏️ + 🏫 = ?", "o": ["Belajar", "Tidur", "Menari", "Memancing"], "a": 0}, {"q": "🐟 + 🎣 = ?", "o": ["Berenang", "Memancing", "Berlari", "Menyanyi"], "a": 1}, {"q": "🇮🇩 + 🦅 = ?", "o": ["Harimau", "Komodo", "Garuda Pancasila", "Cenderawasih"], "a": 2}, {"q": "🎂 🕯️ 🎉 = ?", "o": ["Pernikahan", "Lebaran", "Natal", "Ulang tahun"], "a": 3}, {"q": "🌊 🏄 ☀️ = ?", "o": ["Pantai", "Gunung", "Kota", "Hutan"], "a": 0}, {"q": "📱 💬 ❤️ = ?", "o": ["Menggambar", "Chatting", "Memasak", "Berkebun"], "a": 1}, {"q": "🎬 🍿 🎟️ = ?", "o": ["Pasar", "Rumah sakit", "Bioskop", "Bandara"], "a": 2}, {"q": "☕ 📖 🌧️ = ?", "o": ["Lari pagi", "Naik gunung", "Berenang", "Santai di rumah"], "a": 3}, {"q": "🚌 🚏 👥 = ?", "o": ["Halte bus", "Stasiun kereta", "Pelabuhan", "Bandara"], "a": 0}, {"q": "🌾 👨‍🌾 🐃 = ?", "o": ["Nelayan", "Petani di sawah", "Pilot", "Dokter"], "a": 1}, {"q": "🏥 💉 👨‍⚕️ = ?", "o": ["Guru", "Koki", "Dokter", "Sopir"], "a": 2}, {"q": "🎤 🎶 🎸 = ?", "o": ["Lomba lari", "Pasar malam", "Rapat kantor", "Konser musik"], "a": 3}];
+function bankSoal(r){return (r&&r.game==='emo')?SOALEMO:SOAL;}
+var NAMA_GAME={},MAKS={};GAMES.forEach(function(g){NAMA_GAME[g.k]=g.n;MAKS[g.k]=g.m;});
+var EMO_MEM=['🍎','🍌','🍇','🍓','🍒','🍋','🥝','🍉'];
+var EMO_SUIT={b:'✊',k:'✋',g:'✌️'};
+var TANGGA={4:14,9:31,20:38,28:84,40:59,51:67,63:81,71:91};
+var ULAR={17:7,54:34,62:19,64:60,87:24,93:73,95:75,99:78};
+var WARNA=['🔴','🔵','🟢','🟡'];
+var kode=null,data=null,poll=null,sibuk=false,_read135=false,_errors135=0;
+function $(i){return document.getElementById(i);}
+function auth(){try{if(parent&&typeof parent.getAuthUser==='function')return parent.getAuthUser();}catch(e){}try{return JSON.parse(localStorage.getItem('xms_auth')||'null');}catch(e){return null;}}
+function saya(){var a=auth();return a&&a.username?a.username:null;}
+async function api(m,p,b){return parent.xmsApi(m,p,b);}
+var CARA={
+ gomo:'1️⃣ Tunggu 1 teman bergabung, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Bergantian ketuk kotak kosong untuk menaruh bidak ⚫ atau ⚪.<br>3️⃣ <b>Lima bidak sejajar</b> (mendatar, tegak, atau miring) menang.<br>4️⃣ Kalau papan penuh tanpa pemenang, hasilnya seri.',
+ kilat:'1️⃣ Tunggu 2 sampai 6 pemain, lalu Host pilih <b>pola</b> dan tekan <b>Mulai Game</b>.<br>2️⃣ Kamu dapat kartu 3x3. Angka keluar sendiri tiap beberapa detik dan <b>otomatis ditandai hijau</b>.<br>3️⃣ Kalau polamu lengkap (garis, empat sudut, atau kartu penuh), tekan <b>BINGO!</b> secepatnya.<br>4️⃣ Yang pertama menekan BINGO dengan pola benar menang.',
+ emo:'1️⃣ Tunggu 2 sampai 6 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Ada 10 soal. Tebak arti rangkaian emoji, waktunya 15 detik.<br>3️⃣ Jawaban benar dapat 1 poin, yang <b>tercepat</b> dapat bonus 1.<br>4️⃣ Poin tertinggi di akhir menang. Host jangan menutup layar selama game.',
+ ttt:'1️⃣ Tunggu 1 teman bergabung, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Bergantian ketuk kotak kosong untuk menaruh ❌ atau ⭕.<br>3️⃣ <b>Tiga tanda sejajar</b> (mendatar, tegak, atau miring) = menang 🏆.<br>4️⃣ Kalau semua kotak penuh tanpa pemenang = seri.',
+ ular:'1️⃣ Tunggu 2 sampai 4 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Bergantian <b>lempar dadu</b> 🎲 dan bidakmu maju.<br>3️⃣ Mendarat di dasar <b>tangga</b> (hijau) = naik. Mendarat di kepala <b>ular</b> (merah) = turun.<br>4️⃣ Harus mendarat <b>pas di kotak 100</b> untuk menang. Kalau kelebihan, bidak tetap di tempat.',
+ c4:'1️⃣ Tunggu 1 teman bergabung, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Bergantian tekan <b>⬇️</b> di atas kolom untuk menjatuhkan bidak.<br>3️⃣ <b>Empat bidak sejajar</b> (mendatar, tegak, atau miring) = menang 🏆.<br>4️⃣ Papan penuh tanpa pemenang = seri.',
+ suit:'1️⃣ Tunggu 1 teman bergabung, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Kalian memilih bersamaan: ✊ batu, ✋ kertas, atau ✌️ gunting.<br>3️⃣ Batu menang atas gunting, gunting atas kertas, kertas atas batu. Sama = seri, ronde diulang.<br>4️⃣ Yang <b>pertama menang 2 ronde</b> jadi juara 🏆.',
+ memory:'1️⃣ Tunggu 2 sampai 4 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Di gilirannya, buka <b>2 kartu</b>.<br>3️⃣ Kalau gambarnya sama = dapat 1 poin dan main lagi. Kalau beda = kartu menutup dan giliran pindah.<br>4️⃣ Setelah semua pasangan ketemu, <b>pasangan terbanyak</b> menang 🏆.',
+ tebak:'1️⃣ Tunggu 2 sampai 4 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Game menyimpan angka rahasia <b>1 sampai 100</b>.<br>3️⃣ Bergantian ketik tebakan. Game memberi petunjuk <b>lebih tinggi</b> atau <b>lebih rendah</b>, dan rentang angka makin sempit.<br>4️⃣ Yang menebak <b>tepat</b> menang 🏆.',
+ kuis:'1️⃣ Tunggu 2 sampai 6 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Ada <b>10 soal</b>, tiap soal <b>15 detik</b>. Pilih satu jawaban.<br>3️⃣ Jawaban benar = <b>1 poin</b>. Yang benar paling cepat dapat <b>bonus 1 poin</b>.<br>4️⃣ Skor tertinggi di akhir menang 🏆. Host jangan menutup layar selama kuis.',
+ kata:'1️⃣ Tunggu 2 sampai 4 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Tebak <b>kata rahasia 5 huruf</b>, maksimal 6 kali coba.<br>3️⃣ 🟩 hijau = huruf benar dan tepat posisi. 🟨 kuning = ada tapi salah posisi. Abu-abu = tidak ada.<br>4️⃣ Yang <b>pertama menebak benar</b> menang 🏆.'
+};
+Object.keys(XMS132.defs).forEach(function(k){CARA[k]=XMS132.defs[k][2];});
+var gamePilih='ttt';var GAME_OFF={};var GAME_TETAP='';
+async function muatGameOff(){try{var r=await api('GET','/config/pengaturan/gameOff.json');GAME_OFF=r||{};}catch(e){} try{var bt=await api('GET','/config/pengaturan/batas.json');if(bt&&bt.maxPapan){GAMES.forEach(function(g){if(g.m>2)MAKS[g.k]=Math.max(2,Math.min(g.m,Number(bt.maxPapan)));});}}catch(e){} try{var ada=GAMES.filter(function(g){return !GAME_OFF[g.k];});if(!GAME_TETAP&&ada.length&&GAME_OFF[gamePilih])gamePilih=ada[0].k;}catch(e){}}
+setTimeout(muatGameOff,800);
+function toggleCara(b,i){var w=$(i),t=$(b);if(!w)return;var buka=w.style.display==='none';w.style.display=buka?'block':'none';if(t)t.textContent=buka?'▼ Tutup':'▶️ Lihat';}
+function toggleMulaiMain(){var w=$('isiMulaiMain'),t=$('btnMulaiMain');var buka=w.style.display==='none';w.style.display=buka?'block':'none';t.textContent=buka?'▲ Minimize':'▶️ Buka';}
+function bukaPopupBuat(){ muatGameOff().then(function(){pilihGameBuat(gamePilih);}); var u=saya()||'';$('namaBuat').value=u;pesanM('');$('kodeBuat').value='';pilihGameBuat(gamePilih);$('popBuat').style.display='flex';}
+function bukaPopupGabung(){pesanM('');$('kodeGabung').value='';$('popGabung').style.display='flex';setTimeout(function(){try{$('kodeGabung').focus();}catch(e){}},100);}
+function tutupPopup(){$('popBuat').style.display='none';$('popGabung').style.display='none';}
+function pilihGameBuat(k){if(GAME_TETAP)k=GAME_TETAP;gamePilih=k; $('awalanRoom').textContent=XMSRoom.prefixes[k]||'';var h='';GAMES.forEach(function(g){if(GAME_OFF[g.k])return;var on=g.k===k;h+='<button onclick="pilihGameBuat(\''+g.k+'\')" style="display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border-radius:12px;border:2px solid '+(on?'#22c55e':'var(--tile-border)')+';background:'+(on?'rgba(34,197,94,.18)':'var(--tile-bg)')+';color:var(--text-main);cursor:pointer;font-size:15px"><b>'+g.n+'</b> <span class="small">('+(MAKS[g.k]>2?'2-'+MAKS[g.k]:'2')+' pemain)</span></button>';});$('pilihGame').innerHTML=h; $('pilihGame').querySelectorAll('button').forEach(function(b){var m=b.getAttribute('onclick').match(/pilihGameBuat\('([a-z0-9]+)'\)/);if(m){var im=document.createElement('img');im.src=window.XMS142?.asset('icon-'+m[1])||'assets142/icon-'+m[1]+'.svg';im.alt='';im.className='x142-choice-icon';b.prepend(im);}});}
+function pesanM(t){pesan('pesanMenu',t);pesan('pesanBuat',t);pesan('pesanGabung',t);}
+
+window.xmsPapanPilih=function(k){var ok=GAMES.some(function(g){return g.k===k;});GAME_TETAP=ok?k:'';if(ok)gamePilih=k;tataMenu();};
+function tataMenu(){var g=GAMES.filter(function(x){return x.k===GAME_TETAP;})[0];var jd=document.querySelector('h1');if(jd)jd.textContent=g?g.n:'🎲 Game Papan';var pg=$('pilihGame'),lab=pg&&pg.previousElementSibling;if(pg)pg.style.display=g?'none':'';if(lab)lab.style.display=g?'none':'';gambarMenu();if(g)window.XMS142?.lobby(g.k);else document.querySelector("#vMenu > .x142-banner")?.remove();}
+function gambarMenu(){
+  var h='';GAMES.forEach(function(g){if(GAME_TETAP&&g.k!==GAME_TETAP)return;h+='<p class="small" style="margin:8px 0 0"><b>'+g.n+'</b><br>'+CARA[g.k]+'</p>';});
+  $('isiCaraMenu').innerHTML=h;
+}
+function pesan(id,t){var e=$(id);if(!e)return;e.textContent=t||'';e.style.display=t?'block':'none';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pathRoom(){return '/rooms-papan/'+encodeURIComponent(kode)+'.json';}
+function acakKode(){return String(Math.floor(100000+Math.random()*900000));}
+
+async function buatRoom(game,kodePilih){
+ if(GAME_TETAP&&game!==GAME_TETAP){pesanM('Pilih game yang benar.');return;}
+ if(GAME_OFF[game]){pesanM('Game ini sedang dimatikan admin. Pilih game lain.');return;}
+  var u=saya(); if(!u){pesanM('Masuk dulu ya.');try{parent.switchView('landing');}catch(e){}return;}
+  pesanM('');
+  try{
+    var k=null,kp=String(kodePilih||'').trim();
+    if(kp){
+      if(!/^[0-9]{3,6}$/.test(kp)){pesanM('Kode Room 3 sampai 6 angka.');return;}
+      kp=XMSRoom.create(game,kp);
+      var ada0=await api('GET','/rooms-papan/'+kp+'.json');
+      if(ada0){pesanM('Kode Room '+kp+' sudah dipakai. Pakai kode lain.');return;}
+      k=kp;
+    }else{
+      for(var i=0;i<6;i++){var c=XMSRoom.create(game,acakKode());var ada=await api('GET','/rooms-papan/'+c+'.json');if(!ada){k=c;break;}}
+    }
+    if(!k){pesanM('Gagal membuat kode room. Coba lagi.');return;}
+    var p={};p[u]={t:Date.now()};
+    await parent.xmsBuatRoom('/rooms-papan/'+k+'.json',{game:game,host:u,hostUid:parent.xmsUid(),status:'tunggu',dibuat:Date.now(),pemain:p});
+    masukTampilan(k);
+  }catch(e){pesanM('Gagal membuat room: '+(e&&e.message||e));}
+}
+async function gabungRoom(kd){
+  var u=saya(); if(!u){pesanM('Masuk dulu ya.');try{parent.switchView('landing');}catch(e){}return;}
+  kd=XMSRoom.normalize(kd||$('kodeGabung').value);
+  if(!XMSRoom.board(kd)){pesanM('Masukkan kode game papan yang lengkap.');return;}
+  if(GAME_TETAP&&!XMSRoom.matches(kd,GAME_TETAP)){pesanM('Kode ini milik game lain. Pilih game yang sesuai.');return;}
+  pesanM('');
+  try{
+    var r=await api('GET','/rooms-papan/'+kd+'.json');
+    if(!r){pesanM('Room tidak ditemukan. Cek kodenya.');return;}
+    if(!MAKS[r.game]||!XMSRoom.matches(kd,r.game)||(GAME_TETAP&&r.game!==GAME_TETAP)){pesanM('Kode room tidak cocok dengan game ini.');return;}
+    var sudah=r.pemain&&r.pemain[u];
+    if(!sudah){
+      if(r.status!=='tunggu'){pesanM('Game di room ini sudah berjalan.');return;}
+      var n=r.pemain?Object.keys(r.pemain).length:0;
+      if(n>=MAKS[r.game]){pesanM('Room sudah penuh.');return;}
+      await parent.xmsTransaksi('/rooms-papan/'+kd+'.json',cur=>{if(!cur||cur.status!=='tunggu'||cur.game!==r.game||!XMSRoom.matches(kd,cur.game))throw new Error('Room berubah, ditutup atau dimulai.');if(cur.pemain&&cur.pemain[u])return; if(Object.keys(cur.pemain||{}).length>=MAKS[cur.game])throw new Error('Room penuh.');return parent.xmsGabungPatch(cur,{['pemain/'+u]:{t:Date.now()}});},true);
+    }
+    masukTampilan(kd);
+  }catch(e){pesanM('Gagal gabung: '+(e&&e.message||e));}
+}
+async function pulihkanRoom(k){
+  try{
+    var r=await api('GET','/rooms-papan/'+encodeURIComponent(k)+'.json');
+    var u=saya();
+    if(!r||!r.pemain||!r.pemain[u]){try{localStorage.removeItem('xms_last_papan');}catch(e){}return;}
+    masukTampilan(k);
+  }catch(e){}
+}
+function masukTampilan(k){
+  kode=k;data=null;
+  try{localStorage.setItem('xms_last_papan',k);}catch(e){}
+  tutupPopup();$('vMenu').style.display='none';$('vRoom').style.display='block';
+  $('kodeRoom').textContent=k;pesan('pesanRoom','');
+  jadwal(0);
+}
+function jadwal(ms){
+  if(poll)clearTimeout(poll);
+  poll=setTimeout(async function(){
+    if(!kode)return;
+    try{ if(!document.hidden&&navigator.onLine) await segarkan(); }catch(e){}
+    var st=data&&data.status,ms2=(st==='main')?1500:(st==='selesai'?4000:3000);
+    var hidden=parent.xmsViewAktif!=='papan'||document.hidden; if(kode)jadwal(Math.min(30000,ms2*(hemat()?2:1)*(hidden?4:1)*Math.pow(2,Math.min(_errors135,3))));
+  },ms);
+}
+async function segarkan(){
+  if(!kode||sibuk||_read135||!navigator.onLine)return;_read135=true;var _code135=kode;
+  try{
+    var r=await api('GET',pathRoom()); if(kode!==_code135||sibuk)return;_errors135=0;
+    if(!r){ var tadi=!!data; bersihkan(true); if(tadi)pesanM('Room sudah ditutup oleh Host.'); return; }
+    if(!r.pemain||!r.pemain[saya()]){ bersihkan(true); pesanM('Kamu sudah tidak ada di room ini.'); return; }
+    var changed=!parent.xmsSama(data,r);data=r;if(changed)gambar();else if(r.status==='selesai'&&r.pemenang)parent.xmsCatatHasil(r.game,r.pemenang,kode+':'+(r.putaran||0)+':'+(r.dibuat||0)); if(r.game==='suit')cekSuit(); if((r.game==='kuis'||r.game==='emo'))cekKuis(); if(r.game==='kilat')cekKilat(); if(r.game==='memory')jadwalPasangan140(r);
+  }catch(e){_errors135++;}finally{_read135=false;}
+}
+function bersihkan(kembali){
+  clearTimeout(_memTimer140);_memTimer140=null;_memKey140='';
+  if(poll){clearTimeout(poll);poll=null;}
+  kode=null;data=null;_reakBase=undefined;try{localStorage.removeItem('xms_last_papan');}catch(e){}
+  if(kembali){$('vRoom').style.display='none';$('vMenu').style.display='block';}
+}
+function urutanPemain(r){
+  if(r.urutan&&r.urutan.length)return r.urutan;
+  var p=r.pemain||{};return Object.keys(p).sort(function(a,b){return (p[a].t-p[b].t)||(a<b?-1:1);});
+}
+function gambar(){
+  var r=data,u=saya(),host=(r.host===u);
+  try{cekReaksi(r);}catch(e){}
+  $('judulGame').textContent=NAMA_GAME[r.game]||r.game;window.XMS142?.lobby(r.game,true,r.status!=='tunggu');
+  $('isiCaraRoom').innerHTML='<p class="small" style="margin:0">'+(CARA[r.game]||'')+'</p>';
+  var ur=urutanPemain(r);
+  var h='';
+  ur.forEach(function(n,i){
+    var tp=(r.game==='ttt')?(i===0?'❌ ':'⭕ '):((r.game==='c4')?(i===0?'🔴 ':'🟡 '):(r.game==='gomo')?(i===0?'⚫ ':'⚪ '):((r.game==='ular'||r.game==='memory'||r.game==='tebak')?WARNA[i]+' ':''));
+    var sk=(r.skor&&r.skor[n]!=null&&r.status!=='tunggu')?' ['+esc(r.skor[n])+']':'';
+    var lbl=tp+esc(n)+sk+(n===r.host?' 👑':'')+(n===u?' (kamu)':'');
+    h+='<span class="org'+(r.status==='main'&&r.giliran===n?' giliran':'')+'">'+lbl+'</span>';
+  });
+  $('daftarPemain').innerHTML=h;
+  var tunggu=$('areaTunggu'),main=$('areaMain');
+  if(r.status==='tunggu'){
+    main.style.display='none';
+    var n=ur.length,min=2;
+    if(host){
+      tunggu.innerHTML='<div class="small">Menunggu pemain... ('+n+'/'+MAKS[r.game]+')</div>'+(r.game==='kilat'?polaSelect():'')+'<button class="btn" '+(n<min?'disabled':'')+' onclick="mulai()">▶️ Mulai Game</button>';
+    }else{
+      tunggu.innerHTML='<div class="msg">⏳ Menunggu Host memulai game...</div>';
+    }
+    return;
+  }
+  tunggu.innerHTML='';main.style.display='block';
+  var info=$('infoGiliran');
+  var peta={ttt:'papanTtt',c4:'areaC4',suit:'areaSuit',memory:'areaMem',tebak:'areaTebak',ular:'areaUlar',kuis:'areaKuis',emo:'areaKuis',kata:'areaKata',gomo:'areaGomo',kilat:'areaKilat'};
+  Object.keys(XMS132.defs).forEach(function(k){peta[k]='areaBaru';});
+  var aktifArea=peta[r.game];Object.keys(peta).forEach(function(k){var e=$(peta[k]);if(e&&peta[k]!==aktifArea)e.style.display='none';});var ea=$(aktifArea);if(ea)ea.style.display=(r.game==='ttt')?'grid':'block';
+  var selesai=r.status==='selesai';window.XMS144?.context(main,kode+':'+r.game+':'+r.dibuat+':'+r.putaran);
+  if(selesai){
+    info.className='msg menang';
+    info.textContent=r.pemenang==='seri'?'🤝 Seri! Tidak ada pemenang.':(r.pemenang===u?'🎉 KAMU MENANG!':'🏆 '+r.pemenang+' menang!');
+  }else{
+    info.className='msg';
+    if(r.game==='suit')info.textContent='✊✋✌️ Ronde '+(r.ronde||1)+' - pilih sekarang!';
+    else if((r.game==='kuis'||r.game==='emo'))info.textContent='❓ Jawab secepat mungkin!';
+    else if(r.game==='kata')info.textContent='🔤 Tebak kata rahasia 5 huruf!';
+    else if(r.game==='kilat')info.textContent='🎱 Tekan BINGO kalau polamu lengkap!';
+    else info.textContent=r.giliran===u?'👉 Giliran kamu!':'⏳ Giliran '+r.giliran;
+  }
+  if(r.game==='ttt')gambarTtt(r,selesai);
+  else if(r.game==='ular')gambarUlar(r,selesai);
+  else if(r.game==='c4')gambarC4(r,selesai);
+  else if(r.game==='suit')gambarSuit(r,selesai);
+  else if(r.game==='memory')gambarMem(r,selesai);
+  else if(r.game==='tebak')gambarTebak(r,selesai);
+  else if((r.game==='kuis'||r.game==='emo'))gambarKuis(r,selesai);
+  else if(r.game==='kata')gambarKata(r,selesai);
+  else if(r.game==='gomo')gambarGomo(r,selesai);
+  else if(r.game==='kilat')gambarKilat(r,selesai);
+  else if(XMS132.defs[r.game]&&r.baru){XMS132.render($('areaBaru'),r.game,r.baru,r.urutan,u,kode+':'+r.putaran+':'+r.dibuat,selesai);if(!selesai&&r.game==='gambar'&&r.baru.phase==='guess')info.textContent=r.giliran===u?'Menunggu tebakan':'Tebak gambar!';}
+  var akhir='';
+  if(selesai){ try{ parent.xmsCatatHasil(r.game, r.pemenang, kode+':'+(r.putaran||0)+':'+(r.dibuat||0)); }catch(e){}akhir=host?'<button class="btn" onclick="mulai()">🔁 Main Lagi</button>':'<div class="small" style="text-align:center">Menunggu Host memulai ulang...</div>';}
+  else if(host&&r.giliran&&r.giliran!==u&&r.game!=='suit'&&!XMS132.defs[r.game]){akhir='<button class="btn sec" onclick="lewati()">⏭️ Lewati giliran '+esc(r.giliran)+' (kalau macet)</button>';}
+  if(selesai&&r.pemenang&&r.pemenang!=='seri'&&r.pemenang===u)akhir+='<button class="btn" style="background:#ec4899;color:#fff" onclick="bagikanKartu()">🖼️ Bagikan Kartu Kemenangan</button>';
+  $('areaAkhir').innerHTML=akhir;if(!XMS132.defs[r.game])window.XMS142?.decorate($('areaMain'),r.game,selesai&&r.pemenang===u);else window.XMS142?.setGame(r.game,$('areaMain'));
+}
+async function mulai(){
+  var r=data;if(!r||r.host!==saya()||sibuk||r.status==='main')return;
+  var ur=Object.keys(r.pemain||{}).sort(function(a,b){return (r.pemain[a].t-r.pemain[b].t)||(a<b?-1:1);});
+  if(ur.length<2)return;
+  if(ur.length>MAKS[r.game])ur=ur.slice(0,MAKS[r.game]);
+  var awal=ur[Math.floor(Math.random()*ur.length)];
+  var s={status:'main',urutan:ur,giliran:awal,pemenang:null,garis:null,log:'',dadu:0,putaran:(r.putaran||0)+1};
+  if(r.game==='ttt'){s.papan='---------';s.urutan=[awal].concat(ur.filter(function(x){return x!==awal;}));s.giliran=awal;}
+  else if(r.game==='ular'){var pos={};ur.forEach(function(n){pos[n]=1;});s.posisi=pos;}
+  else if(r.game==='c4'){s.papan=new Array(43).join('-');s.urutan=[awal].concat(ur.filter(function(x){return x!==awal;}));s.giliran=awal;}
+  else if(r.game==='suit'){var sk={};ur.forEach(function(n){sk[n]=0;});s.skor=sk;s.ronde=1;s.pilih=null;s.giliran=null;s.log='';}
+  else if(r.game==='memory'){var kt=EMO_MEM.concat(EMO_MEM);for(var q=kt.length-1;q>0;q--){var w=Math.floor(Math.random()*(q+1));var tmp=kt[q];kt[q]=kt[w];kt[w]=tmp;}
+    var sk2={};ur.forEach(function(n){sk2[n]=0;});s.kartu=kt;s.cocok=null;s.terbuka=null;s.tunda=null;s.skor=sk2;}
+  else if((r.game==='kuis'||r.game==='emo')){var idx=bankSoal(r).map(function(_,i){return i;});for(var a2=idx.length-1;a2>0;a2--){var b2=Math.floor(Math.random()*(a2+1));var t2=idx[a2];idx[a2]=idx[b2];idx[b2]=t2;}
+    var sk3={};ur.forEach(function(n){sk3[n]=0;});s.soal=idx.slice(0,10);s.no=0;s.fase='tanya';s.mulaiSoal=Date.now();s.tampilMulai=null;s.jawab=null;s.hasil=null;s.skor=sk3;s.giliran=null;}
+  else if(r.game==='gomo'){s.papan=new Array(122).join('-');s.urutan=[awal].concat(ur.filter(function(x){return x!==awal;}));s.giliran=awal;}
+  else if(r.game==='kilat'){var pool=[];for(var z=1;z<=25;z++)pool.push(z);acak(pool);var kk2={};ur.forEach(function(n){var c=[];for(var z2=1;z2<=25;z2++)c.push(z2);acak(c);kk2[n]=c.slice(0,9);});s.urut=pool;s.kartuK=kk2;s.n=0;s.tDraw=Date.now();s.pola=POLA_KILAT;s.giliran=null;}
+  else if(r.game==='kata'){s.kata=KATA[Math.floor(Math.random()*KATA.length)];s.tebakan=null;s.giliran=null;}
+  else if(r.game==='tebak'){s.rahasia=1+Math.floor(Math.random()*100);s.rendah=0;s.tinggi=101;s.riwayat=null;}
+  else if(XMS132.defs[r.game]){s.baru=XMS132.init(r.game,ur);s.giliran=ur[0];s.skor=null;}
+  await tulis(s);
+}
+window.xmsGame132Action=async function(a){var r=data,u=saya();if(!r||!kode||sibuk||r.status!=='main'||!XMS132.defs[r.game]||!r.baru)throw Error('Room belum siap.');var ur=r.urutan,i=ur.indexOf(u);if(i<0||!r.pemain||!r.pemain[u])throw Error('Bukan anggota room.');var ns=XMS132.move(r.game,r.baru,i,ur.length,a),s={baru:ns,giliran:ur[ns.turn]};if(ns.winner!==undefined){s.status='selesai';s.pemenang=ns.winner<0?'seri':ur[ns.winner];}await tulis(s);};
+async function tulis(s){
+  if(sibuk||!kode||!data)return;var expected=data;
+  sibuk=true;
+  try{await parent.xmsPatchRoom(pathRoom(),expected,s,['reaksi']);}catch(e){pesan('pesanRoom','Gagal mengirim: '+(e&&e.message||e));}
+  sibuk=false;await segarkan();
+}
+
+// ---- util baru
+function hemat(){try{return localStorage.getItem('xms_hemat_data')==='ON';}catch(e){return false;}}
+function acak(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+// ---- Gomoku
+function cariG5(p){var D=[[0,1],[1,0],[1,1],[1,-1]],N=11;for(var r=0;r<N;r++)for(var c=0;c<N;c++){var x=p[r*N+c];if(x==='-')continue;for(var d=0;d<4;d++){var ok=true,idx=[];for(var k=0;k<5;k++){var rr=r+D[d][0]*k,cc=c+D[d][1]*k;if(rr<0||rr>=N||cc<0||cc>=N||p[rr*N+cc]!==x){ok=false;break;}idx.push(rr*N+cc);}if(ok)return idx;}}return null;}
+function gambarGomo(r,selesai){var p=r.papan||new Array(122).join('-'),u=saya(),g=r.garis||[],h='';for(var i=0;i<121;i++){var x=p[i];h+='<button class="'+(g.indexOf(i)>=0?'g':'')+'" '+((!selesai&&r.giliran===u&&x==='-')?'':'disabled')+' onclick="langkahGomo('+i+')">'+(x==='R'?'⚫':(x==='Y'?'⚪':''))+'</button>';}$('papanGomo').innerHTML=h;}
+async function langkahGomo(i){if(!Number.isInteger(i)||i<0||i>=121)return;var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;var p=r.papan||new Array(122).join('-');if(p[i]!=='-')return;var ur=r.urutan,t=(ur[0]===u)?'R':'Y';p=p.substr(0,i)+t+p.substr(i+1);var g=cariG5(p),s={papan:p};if(g){s.status='selesai';s.pemenang=u;s.garis=g;}else if(p.indexOf('-')<0){s.status='selesai';s.pemenang='seri';}else s.giliran=(ur[0]===u)?ur[1]:ur[0];await tulis(s);}
+// ---- Bingo Kilat
+var POLA_KILAT='garis',_kilatProses=false;
+var POLA_NAMA={garis:'Satu garis (mendatar, tegak, atau miring)',sudut:'Empat sudut',penuh:'Kartu penuh'};
+var POLA_IDX={garis:[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],sudut:[[0,2,6,8]],penuh:[[0,1,2,3,4,5,6,7,8]]};
+function polaSelect(){var o='';Object.keys(POLA_NAMA).forEach(function(k){o+='<option value="'+k+'"'+(k===POLA_KILAT?' selected':'')+'>'+POLA_NAMA[k]+'</option>';});return '<div class="small" style="margin-top:8px"><b>Pola kemenangan:</b></div><select onchange="POLA_KILAT=this.value" style="width:100%;padding:10px;font-size:15px">'+o+'</select>';}
+function keluarKilat(r){return (r.urut||[]).slice(0,r.n||0);}
+function polaLengkap(kartu,keluar,pola){var set={};keluar.forEach(function(x){set[x]=1;});var tanda=kartu.map(function(x){return !!set[x];});return (POLA_IDX[pola]||POLA_IDX.garis).some(function(ix){return ix.every(function(i){return tanda[i];});});}
+function gambarKilat(r,selesai){var u=saya(),keluar=keluarKilat(r),kartu=(r.kartuK||{})[u]||[],set={};keluar.forEach(function(x){set[x]=1;});
+  $('kilatAngka').textContent=keluar.length?'🎱 '+keluar[keluar.length-1]:'Bersiap...';
+  $('kilatRiwayat').textContent=keluar.length>1?'Sebelumnya: '+keluar.slice(0,-1).reverse().slice(0,10).join(' • '):'';
+  $('kilatPola').textContent='Pola: '+(POLA_NAMA[r.pola]||'')+' • angka keluar: '+keluar.length+'/25';
+  $('kilatKartu').innerHTML=kartu.map(function(x){return '<div class="'+(set[x]?'t':'')+'">'+x+'</div>';}).join('');
+  $('btnKilat').disabled=!!selesai;if(selesai)$('kilatPesan').textContent='';}
+async function cekKilat(){var r=data,u=saya();if(_kilatProses||!r||r.game!=='kilat'||r.status!=='main'||r.host!==u)return;_kilatProses=true;
+  try{var n=Date.now(),jml=r.n||0;if(n-(r.tDraw||0)>=2800){if(jml>=25)await tulis({status:'selesai',pemenang:'seri'});else await tulis({n:jml+1,tDraw:n});}}catch(e){}
+  _kilatProses=false;}
+async function klaimKilat(){var r=data,u=saya();if(!r||r.status!=='main'||sibuk)return;var kartu=(r.kartuK||{})[u]||[];
+  if(!polaLengkap(kartu,keluarKilat(r),r.pola)){$('kilatPesan').textContent='Belum BINGO. Polamu belum lengkap.';return;}
+  var cur=await api('GET',pathRoom());if(!cur||cur.status!=='main')return;await tulis({status:'selesai',pemenang:u});}
+// ---- Reaksi & undang teman
+var _reakBase,_reakKirim=0,_reakHide=null;
+function cekReaksi(r){var x=r.reaksi;if(_reakBase===undefined){_reakBase=x?x.t:0;return;}if(x&&x.t!==_reakBase){_reakBase=x.t;var el=$('reaksiTampil');if(!el)return;el.textContent=x.e+' '+x.n;clearTimeout(_reakHide);_reakHide=setTimeout(function(){el.textContent='';},2500);}}
+async function kirimReaksi(e){if(!kode||Date.now()-_reakKirim<1500)return;_reakKirim=Date.now();try{await api('PATCH',pathRoom(),{reaksi:{n:saya(),e:e,t:Date.now()}});}catch(x){}}
+async function bukaUndang(){var b=$('undangBox');if(b.style.display==='block'){b.style.display='none';return;}b.style.display='block';b.textContent='Memuat teman...';
+  try{var t=await api('GET','/teman/'+encodeURIComponent(saya())+'.json')||{},ks=Object.keys(t);
+    if(!ks.length){b.innerHTML='Belum ada teman. Tambah teman lewat tombol 👥 Teman di Beranda.';return;}
+    b.innerHTML=ks.map(function(n){return '<div style="display:flex;gap:6px;align-items:center;padding:4px 0"><span style="flex:1">👤 '+esc(n)+'</span><button onclick="undangTeman(\''+esc(n)+'\')" style="background:#16a34a;color:#fff;border:0;border-radius:10px;padding:6px 10px;font-size:13px;margin:0;width:auto;cursor:pointer">Undang</button></div>';}).join('');
+  }catch(e){b.textContent='Gagal memuat.';}}
+async function undangTeman(n){try{await api('POST','/undangan/'+encodeURIComponent(n)+'.json',{dari:saya(),kode:kode,game:(data&&data.game)||'',waktu:parent.xmsServerNow()});pesan('pesanRoom','✅ Undangan terkirim ke '+n+'.');}catch(e){pesan('pesanRoom','Gagal mengirim undangan.');}}
+// ---- Tic Tac Toe
+var MENANG=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function cariMenang(p){for(var i=0;i<MENANG.length;i++){var a=MENANG[i];if(p[a[0]]!=='-'&&p[a[0]]===p[a[1]]&&p[a[1]]===p[a[2]])return a;}return null;}
+function gambarTtt(r,selesai){
+  var p=r.papan||'---------',u=saya(),g=r.garis||[];
+  var h='';
+  for(var i=0;i<9;i++){
+    var c=p[i];var cls=(c==='X'?'x':(c==='O'?'o':''))+(g.indexOf(i)>=0?' garis':'');
+    var bisa=!selesai&&c==='-'&&r.giliran===u;
+    h+='<button class="'+cls+'" '+(bisa?'':'disabled')+' onclick="langkahTtt('+i+')">'+(c==='X'?'❌':(c==='O'?'⭕':''))+'</button>';
+  }
+  $('papanTtt').innerHTML=h;
+}
+async function langkahTtt(i){
+  if(!Number.isInteger(i)||i<0||i>=9)return;
+  var r=data,u=saya();
+  if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;
+  var p=(r.papan||'---------');if(p[i]!=='-')return;
+  var ur=r.urutan,tanda=(ur[0]===u)?'X':'O';
+  p=p.substr(0,i)+tanda+p.substr(i+1);
+  var g=cariMenang(p),s={papan:p};
+  if(g){s.status='selesai';s.pemenang=u;s.garis=g;}
+  else if(p.indexOf('-')<0){s.status='selesai';s.pemenang='seri';}
+  else s.giliran=(ur[0]===u)?ur[1]:ur[0];
+  await tulis(s);
+}
+// ---- Ular Tangga
+function kotakKe(n){ // n 1..100 -> baris/kolom layar (atas ke bawah)
+  var b=Math.floor((n-1)/10),k=(n-1)%10;if(b%2===1)k=9-k;return {baris:9-b,kolom:k};
+}
+function gambarUlar(r,selesai){
+  var pos=r.posisi||{},ur=urutanPemain(r),u=saya();
+  var sel=[];for(var i=0;i<100;i++)sel.push('');
+  var peta={};for(var n=1;n<=100;n++){var q=kotakKe(n);peta[q.baris*10+q.kolom]=n;}
+  var h='';
+  for(var idx=0;idx<100;idx++){
+    var n=peta[idx];var cls=TANGGA[n]?'tg':(ULAR[n]?'ul':'');
+    var bidak='';ur.forEach(function(nm,j){if(pos[nm]===n)bidak+=WARNA[j];});
+    var tag=TANGGA[n]?'→'+TANGGA[n]:(ULAR[n]?'→'+ULAR[n]:'');
+    h+='<div class="'+cls+'">'+n+(tag?'<i>'+tag+'</i>':'')+'<span class="bk">'+bidak+'</span></div>';
+  }
+  $('papanUlar').innerHTML=h;
+  $('dadu').textContent=r.dadu?['','⚀','⚁','⚂','⚃','⚄','⚅'][r.dadu]:'🎲';
+  $('logUlar').textContent=r.log||'';
+  var b=$('btnDadu');b.disabled=selesai||r.giliran!==u;
+  b.textContent=selesai?'Game selesai':(r.giliran===u?'🎲 Lempar Dadu':'⏳ Menunggu '+r.giliran);
+}
+function geser(r,nama,dadu){
+  var pos=r.posisi||{};var awal=pos[nama]||1,n=awal+dadu,cat='';
+  if(n>100){n=awal;cat=' (butuh angka pas, tetap di '+awal+')';}
+  else{
+    if(TANGGA[n]){cat=' 🪜 naik ke '+TANGGA[n];n=TANGGA[n];}
+    else if(ULAR[n]){cat=' 🐍 turun ke '+ULAR[n];n=ULAR[n];}
+  }
+  return {n:n,cat:cat};
+}
+async function lemparDadu(){
+  var r=data,u=saya();
+  if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;
+  var d=1+Math.floor(Math.random()*6);
+  var g=geser(r,u,d);
+  var ur=r.urutan,s={dadu:d,log:u+' dapat '+d+g.cat};
+  var pos={};pos[u]=g.n;
+  s['posisi/'+u]=g.n;
+  if(g.n===100){s.status='selesai';s.pemenang=u;}
+  else s.giliran=ur[(ur.indexOf(u)+1)%ur.length];
+  await tulis(s);
+}
+async function lewati(){
+  var r=data;if(!r||r.host!==saya()||r.status!=='main')return;
+  var ur=r.urutan;
+  await tulis({giliran:ur[(ur.indexOf(r.giliran)+1)%ur.length],log:'Giliran '+r.giliran+' dilewati Host',terbuka:null,tunda:null});
+}
+// ---- Connect Four
+function cariC4(p){
+  var D=[[0,1],[1,0],[1,1],[1,-1]];
+  for(var r=0;r<6;r++)for(var c=0;c<7;c++){var x=p[r*7+c];if(x==='-')continue;
+    for(var d=0;d<4;d++){var dr=D[d][0],dc=D[d][1],ok=true,idx=[];
+      for(var k=0;k<4;k++){var rr=r+dr*k,cc=c+dc*k;if(rr<0||rr>5||cc<0||cc>6||p[rr*7+cc]!==x){ok=false;break;}idx.push(rr*7+cc);}
+      if(ok)return idx;}}
+  return null;
+}
+function gambarC4(r,selesai){
+  var p=r.papan||new Array(43).join('-'),u=saya(),g=r.garis||[],h='';
+  for(var c=0;c<7;c++){var penuh=p[c]!=='-';h+='<button '+((!selesai&&r.giliran===u&&!penuh)?'':'disabled')+' onclick="langkahC4('+c+')">⬇️</button>';}
+  for(var i=0;i<42;i++){var x=p[i];h+='<div class="'+(x==='R'?'r':(x==='Y'?'y':''))+(g.indexOf(i)>=0?' g':'')+'"></div>';}
+  $('papanC4').innerHTML=h;
+}
+async function langkahC4(c){
+  if(!Number.isInteger(c)||c<0||c>=7)return;
+  var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;
+  var p=r.papan||new Array(43).join('-'),baris=-1;
+  for(var k=5;k>=0;k--){if(p[k*7+c]==='-'){baris=k;break;}}
+  if(baris<0)return;
+  var ur=r.urutan,t=(ur[0]===u)?'R':'Y',i=baris*7+c;
+  p=p.substr(0,i)+t+p.substr(i+1);
+  var g=cariC4(p),s={papan:p};
+  if(g){s.status='selesai';s.pemenang=u;s.garis=g;}
+  else if(p.indexOf('-')<0){s.status='selesai';s.pemenang='seri';}
+  else s.giliran=(ur[0]===u)?ur[1]:ur[0];
+  await tulis(s);
+}
+// ---- Suit
+function gambarSuit(r,selesai){
+  var u=saya(),ur=urutanPemain(r),sk=r.skor||{},pl=r.pilih||{};
+  $('skorSuit').textContent=esc(ur[0])+' '+(sk[ur[0]]||0)+'  –  '+(sk[ur[1]]||0)+' '+esc(ur[1]);
+  $('logSuit').textContent=r.log||(pl[u]?'Menunggu lawan memilih...':'');
+  var sudah=!!pl[u],h='';
+  ['b','k','g'].forEach(function(c){h+='<button '+((selesai||sudah)?'disabled':'')+(pl[u]===c?' class="pil"':'')+' onclick="pilihSuit(\''+c+'\')">'+EMO_SUIT[c]+'</button>';});
+  $('tombolSuit').innerHTML=h;
+  if(sudah&&!selesai)$('logSuit').textContent='Kamu memilih '+EMO_SUIT[pl[u]]+'. Menunggu lawan...';
+}
+async function pilihSuit(c){
+  var r=data,u=saya();if(!r||r.status!=='main'||sibuk)return;
+  if(r.pilih&&r.pilih[u])return;
+  sibuk=true;
+  try{await api('PUT','/rooms-papan/'+encodeURIComponent(kode)+'/pilih/'+encodeURIComponent(u)+'.json',c);}catch(e){pesan('pesanRoom','Gagal mengirim: '+(e&&e.message||e));}
+  sibuk=false;await segarkan();
+}
+var _suitProses=false;
+async function cekSuit(){
+  var r=data,u=saya();
+  if(_suitProses||!r||r.game!=='suit'||r.status!=='main'||r.host!==u)return;
+  var ur=urutanPemain(r),pl=r.pilih||{};
+  if(!pl[ur[0]]||!pl[ur[1]])return;
+  _suitProses=true;
+  try{
+    var a=pl[ur[0]],b=pl[ur[1]],menang={b:'g',g:'k',k:'b'},sk=r.skor||{},s={pilih:null,ronde:(r.ronde||1)+1},hasil;
+    if(a===b)hasil='seri';else if(menang[a]===b)hasil=ur[0];else hasil=ur[1];
+    s.log='Ronde '+(r.ronde||1)+': '+ur[0]+' '+EMO_SUIT[a]+' vs '+EMO_SUIT[b]+' '+ur[1]+' → '+(hasil==='seri'?'seri':hasil+' menang');
+    if(hasil!=='seri'){var nilai=(sk[hasil]||0)+1;s['skor/'+hasil]=nilai;if(nilai>=2){s.status='selesai';s.pemenang=hasil;}}
+    await tulis(s);
+  }catch(e){}
+  _suitProses=false;
+}
+// ---- Memory Match
+function gambarMem(r,selesai){
+  var kt=r.kartu||[],tb=r.terbuka||[],cc=r.cocok||[],u=saya(),h='';
+  for(var i=0;i<kt.length;i++){
+    var cm=cc.indexOf(i)>=0,bk=tb.indexOf(i)>=0;
+    var bisa=!selesai&&r.giliran===u&&!r.tunda&&!cm&&!bk;
+    h+='<button class="'+(cm?'cocok':(bk?'buka':''))+'" '+(bisa?'':'disabled')+' onclick="bukaKartu('+i+')">'+((cm||bk)?esc(kt[i]):'❓')+'</button>';
+  }
+  $('papanMem').innerHTML=h;
+}
+async function bukaKartu(i){
+  var r=data,u=saya();if(!r||r.game!=='memory'||!Number.isInteger(i)||i<0||i>=(r.kartu||[]).length||r.status!=='main'||r.giliran!==u||r.tunda||sibuk)return;
+  var tb=(r.terbuka||[]).slice(),cc=r.cocok||[];
+  if(cc.indexOf(i)>=0||tb.indexOf(i)>=0||tb.length>=2)return;
+  tb.push(i);
+  if(tb.length===1){await tulis({terbuka:tb});return;}
+  await tulis({terbuka:tb,tunda:true});
+  jadwalPasangan140(data);
+}
+var _memTimer140=null,_memKey140='';
+function jadwalPasangan140(r){let pair=r?.terbuka||[];if(!kode||r?.game!=='memory'||r.status!=='main'||!r.tunda||r.giliran!==saya()||pair.length!==2){clearTimeout(_memTimer140);_memTimer140=null;_memKey140='';return;}let key=[kode,r.dibuat,r.putaran,pair.join(','),r.giliran].join('|');if(_memTimer140&&_memKey140===key)return;clearTimeout(_memTimer140);_memKey140=key;_memTimer140=setTimeout(()=>{_memTimer140=null;let cur=data;if(!cur||[kode,cur.dibuat,cur.putaran,(cur.terbuka||[]).join(','),cur.giliran].join('|')!==key)return;selesaiPasangan(pair[0],pair[1]);},1800);}
+async function selesaiPasangan(a,b){
+  var r=data,u=saya();if(!r||r.game!=='memory'||!r.terbuka||r.terbuka.length!==2||r.terbuka[0]!==a||r.terbuka[1]!==b||r.status!=='main'||r.giliran!==u||!r.tunda)return;
+  var kt=r.kartu||[],cc=(r.cocok||[]).slice(),ur=r.urutan,s={terbuka:null,tunda:null};
+  if(kt[a]===kt[b]){
+    cc.push(a);cc.push(b);s.cocok=cc;s['skor/'+u]=((r.skor&&r.skor[u])||0)+1;s.log=u+' menemukan pasangan '+kt[a];
+    if(cc.length>=kt.length){
+      var sk=JSON.parse(JSON.stringify(r.skor||{}));sk[u]=(sk[u]||0)+1;
+      var tinggi=-1,pm=[];ur.forEach(function(n){var v=sk[n]||0;if(v>tinggi){tinggi=v;pm=[n];}else if(v===tinggi)pm.push(n);});
+      s.status='selesai';s.pemenang=pm.length===1?pm[0]:'seri';
+    }
+  }else{s.giliran=ur[(ur.indexOf(u)+1)%ur.length];s.log='Tidak cocok';}
+  await tulis(s);
+}
+// ---- Tebak Angka
+function gambarTebak(r,selesai){
+  var u=saya(),rw=r.riwayat||[];
+  $('rentangTebak').textContent=selesai?('Angkanya '+r.rahasia+' 🎯'):('Antara '+((r.rendah||0)+1)+' dan '+((r.tinggi||101)-1));
+  var b=$('btnTebak'),inp=$('inputTebak');var bisa=!selesai&&r.giliran===u;
+  b.disabled=!bisa;inp.disabled=!bisa;b.textContent=bisa?'🔢 Tebak':(selesai?'Game selesai':'⏳ Menunggu '+r.giliran);
+  $('riwayatTebak').innerHTML=rw.slice().reverse().map(esc).join('<br>');
+}
+async function kirimTebak(){
+  var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;
+  var g=parseInt($('inputTebak').value,10);
+  if(isNaN(g)||g<=r.rendah||g>=r.tinggi){pesan('pesanRoom','Tebak angka di antara '+((r.rendah||0)+1)+' dan '+((r.tinggi||101)-1)+'.');return;}
+  pesan('pesanRoom','');
+  var ur=r.urutan,rw=(r.riwayat||[]).slice(),s={};
+  if(g===r.rahasia){rw.push(u+' menebak '+g+' → TEPAT! 🎯');s.status='selesai';s.pemenang=u;}
+  else if(g<r.rahasia){s.rendah=g;rw.push(u+' menebak '+g+' → lebih TINGGI ⬆️');s.giliran=ur[(ur.indexOf(u)+1)%ur.length];}
+  else{s.tinggi=g;rw.push(u+' menebak '+g+' → lebih RENDAH ⬇️');s.giliran=ur[(ur.indexOf(u)+1)%ur.length];}
+  s.riwayat=rw.slice(-8);$('inputTebak').value='';
+  await tulis(s);
+}
+// ---- Kuis Cepat
+var _tiba={},_kuisProses=false,_kuisKunci=null;
+function kunciSoal(r){return kode+':'+(r.putaran||0)+':'+(r.no||0);}
+function gambarKuis(r,selesai){
+  var u=saya(),no=r.no||0,q=bankSoal(r)[(r.soal||[])[no]],jw=r.jawab||{},sk=r.skor||{},ur=urutanPemain(r);
+  if(selesai){
+    $('kuisNo').textContent='Selesai';$('kuisTanya').textContent='Skor akhir';$('kuisWaktu').textContent='';$('kuisPilihan').innerHTML='';
+    $('kuisHasil').innerHTML=ur.slice().sort(function(a,b){return (sk[b]||0)-(sk[a]||0);}).map(function(n){return esc(n)+': <b>'+(sk[n]||0)+'</b> poin';}).join('<br>');return;
+  }
+  if(!q)return;
+  var kk=kunciSoal(r);if(!_tiba[kk])_tiba[kk]=Date.now();_kuisKunci=kk;
+  var tampil=r.fase==='tampil',h='';
+  $('kuisNo').textContent='Soal '+(no+1)+' dari '+(r.soal||[]).length;
+  $('kuisTanya').textContent=q.q;
+  q.o.forEach(function(t,i){var cls='';if(tampil){if(i===q.a)cls=' benar';else if(jw[u]&&jw[u].i===i)cls=' salah';}else if(jw[u]&&jw[u].i===i)cls=' pil';
+    h+='<button class="kuisO'+cls+'" '+((jw[u]||tampil)?'disabled':'')+' onclick="jawabKuis('+i+')">'+esc(t)+'</button>';});
+  $('kuisPilihan').innerHTML=h;
+  if(tampil){var hs=r.hasil||{};$('kuisHasil').innerHTML=ur.map(function(n){return esc(n)+': '+(hs[n]?'+'+hs[n]+' ✅':'0 ❌');}).join(' &nbsp; ');$('kuisWaktu').textContent='';}
+  else{$('kuisHasil').textContent=jw[u]?'Jawabanmu terkirim. Menunggu pemain lain...':'';}
+}
+setInterval(function(){try{
+  var r=data;if(document.hidden||parent.xmsViewAktif!=='papan'||!r||(r.game!=='kuis'&&r.game!=='emo')||r.status!=='main'||r.fase!=='tanya'||!_kuisKunci||!_tiba[_kuisKunci])return;
+  var s=Math.max(0,15-Math.floor((Date.now()-_tiba[_kuisKunci])/1000));$('kuisWaktu').textContent='⏱️ '+s+' detik';
+}catch(e){}},500);
+async function jawabKuis(i){
+  var r=data,u=saya();if(!r||r.status!=='main'||r.fase!=='tanya'||sibuk)return;
+  if(r.jawab&&r.jawab[u])return;
+  var d=Date.now()-(_tiba[kunciSoal(r)]||Date.now());if(d>15500)return;
+  sibuk=true;
+  try{await api('PUT','/rooms-papan/'+encodeURIComponent(kode)+'/jawab/'+encodeURIComponent(u)+'.json',{i:i,d:d});}catch(e){pesan('pesanRoom','Gagal mengirim: '+(e&&e.message||e));}
+  sibuk=false;await segarkan();
+}
+async function cekKuis(){
+  var r=data,u=saya();
+  if(_kuisProses||!r||(r.game!=='kuis'&&r.game!=='emo')||r.status!=='main'||r.host!==u)return;
+  _kuisProses=true;
+  try{
+    var n=Date.now(),ur=r.urutan||urutanPemain(r),jw=r.jawab||{},sk=r.skor||{};
+    if(r.fase==='tanya'){
+      var semua=ur.every(function(x){return jw[x];});
+      if(semua||n-(r.mulaiSoal||n)>16500){
+        var q=bankSoal(r)[r.soal[r.no||0]],benar=ur.filter(function(x){return jw[x]&&jw[x].i===q.a;});
+        var cepat=null;benar.forEach(function(x){if(cepat===null||jw[x].d<jw[cepat].d)cepat=x;});
+        var s={fase:'tampil',tampilMulai:n},hs={};
+        ur.forEach(function(x){var pt=benar.indexOf(x)>=0?(1+(x===cepat?1:0)):0;hs[x]=pt;if(pt)s['skor/'+x]=(sk[x]||0)+pt;});
+        s.hasil=hs;await tulis(s);
+      }
+    }else if(r.fase==='tampil'&&n-(r.tampilMulai||0)>3200){
+      if((r.no||0)+1>=r.soal.length){
+        var tinggi=-1,pm=[];ur.forEach(function(x){var v=sk[x]||0;if(v>tinggi){tinggi=v;pm=[x];}else if(v===tinggi)pm.push(x);});
+        await tulis({status:'selesai',pemenang:pm.length===1?pm[0]:'seri'});
+      }else{await tulis({no:(r.no||0)+1,fase:'tanya',mulaiSoal:n,jawab:null,hasil:null});}
+    }
+  }catch(e){}
+  _kuisProses=false;
+}
+// ---- Tebak Kata
+function polaKata(t,k){var p=['x','x','x','x','x'],sisa={},i;for(i=0;i<5;i++){if(t[i]===k[i])p[i]='g';else sisa[k[i]]=(sisa[k[i]]||0)+1;}
+  for(i=0;i<5;i++){if(p[i]!=='g'&&sisa[t[i]]>0){p[i]='y';sisa[t[i]]--;}}return p;}
+function barisKata(t,k,kecil){var p=polaKata(t,k),h='<div class="kt'+(kecil?' kecil':'')+'">';for(var i=0;i<5;i++)h+='<span class="'+p[i]+'">'+t[i]+'</span>';return h+'</div>';}
+function gambarKata(r,selesai){
+  var u=saya(),tb=r.tebakan||{},mine=tb[u]||[],ur=urutanPemain(r),k=r.kata||'-----';
+  var menang=mine.indexOf(k)>=0,habis=mine.length>=6;
+  var h='';mine.forEach(function(t){h+=barisKata(t,k,false);});
+  for(var i=mine.length;i<6;i++)h+='<div class="kt"><span></span><span></span><span></span><span></span><span></span></div>';
+  $('kataSaya').innerHTML=h;
+  $('kataInfo').innerHTML=selesai?('Kata rahasia: <b>'+esc(k)+'</b>'):('Percobaan '+Math.min(mine.length+1,6)+' dari 6. Hijau = tepat, kuning = salah posisi.');
+  var off=selesai||menang||habis;$('inputKata').disabled=off;$('btnKata').disabled=off;
+  $('kataLain').innerHTML=ur.filter(function(n){return n!==u;}).map(function(n){var a=tb[n]||[];return '<div style="margin-top:8px"><b>'+esc(n)+'</b> ('+a.length+'/6)'+a.map(function(t){return barisKata(t,k,true);}).join('')+'</div>';}).join('');
+}
+async function kirimKata(){
+  var r=data,u=saya();if(!r||r.status!=='main'||sibuk)return;
+  var t=($('inputKata').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(t.length!==5){pesan('pesanRoom','Tulis kata 5 huruf.');return;}
+  pesan('pesanRoom','');
+  var tb=r.tebakan||{},mine=(tb[u]||[]).slice();if(mine.length>=6||mine.indexOf(r.kata)>=0)return;
+  mine.push(t);var s={};s['tebakan/'+u]=mine;
+  if(t===r.kata){s.status='selesai';s.pemenang=u;}
+  else{var ur=r.urutan||urutanPemain(r);var semua=ur.every(function(x){return (x===u?mine.length:((tb[x]||[]).length))>=6;});if(semua){s.status='selesai';s.pemenang='seri';}}
+  $('inputKata').value='';await tulis(s);
+}
+// ---- QR dan kartu kemenangan
+function toggleQR(){
+  var b=$('boxQR');if(b.style.display==='block'){b.style.display='none';return;}
+  b.innerHTML='<img alt="Kode QR" width="220" height="220" style="background:#fff;padding:8px;border-radius:12px" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(linkUndang())+'"><div class="small">Pindai untuk bergabung ke room ini. Butuh internet.</div>';
+  b.style.display='block';
+}
+async function bagikanKartu(){
+  try{
+    var r=data,c=document.createElement('canvas');c.width=720;c.height=720;var x=c.getContext('2d');
+    var g=x.createLinearGradient(0,0,720,720);g.addColorStop(0,'#1e1b4b');g.addColorStop(1,'#be185d');x.fillStyle=g;x.fillRect(0,0,720,720);
+    x.textAlign='center';x.fillStyle='#fff';x.font='bold 120px sans-serif';x.fillText('🏆',360,200);
+    x.font='bold 64px sans-serif';x.fillText(saya()+' MENANG!',360,320);
+    x.font='bold 42px sans-serif';x.fillStyle='#fde68a';x.fillText(NAMA_GAME[r.game]||'',360,400);
+    x.font='32px sans-serif';x.fillStyle='#fff';x.fillText('Main bareng di XMS Bingo',360,560);
+    x.font='24px sans-serif';x.fillStyle='#c7d2fe';x.fillText('xionmansit.github.io/xmsbingonew',360,610);
+    var blob=await new Promise(function(ok){c.toBlob(ok,'image/png');});
+    var f=new File([blob],'kemenangan-xms-bingo.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'Aku menang di XMS Bingo!'});return;}
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kemenangan-xms-bingo.png';document.body.appendChild(a);a.click();setTimeout(function(){try{document.body.removeChild(a);URL.revokeObjectURL(a.href);}catch(e){}},1500);
+  }catch(e){pesan('pesanRoom','Kartu tidak bisa dibagikan: '+(e&&e.message||e));}
+}
+// ---- umum
+async function keluarRoom(){
+  if(!kode)return;
+  var r=data,u=saya(),k=kode;
+  try{
+    if(r&&r.host===u)await api('DELETE','/rooms-papan/'+k+'.json');
+    else if(r&&XMS132.defs[r.game]&&r.status==='main'){var ur=r.urutan||[],left=ur.filter(n=>n!==u);await parent.xmsTransaksi('/rooms-papan/'+k+'.json',cur=>{if(!cur||!cur.pemain||!cur.pemain[u])return;var patch={['pemain/'+u]:null};if(cur.status==='main'){patch.status='selesai';patch.pemenang=left.length===1?left[0]:'seri';patch.giliran=null;}return parent.xmsGabungPatch(cur,patch);},true);}
+    else await api('DELETE','/rooms-papan/'+k+'/pemain/'+encodeURIComponent(u)+'.json');
+  }catch(e){pesan('pesanRoom','Gagal keluar room: '+(e.message||e));return false;}
+  bersihkan(true);return true;
+}
+window.xmsCekKembaliRoom=async function(){
+  if(!kode)return true;
+  if(!confirm('Keluar dari room? '+(data&&data.host===saya()?'Room akan ditutup untuk semua pemain.':''))) return false;
+  return (await keluarRoom())!==false;
+};
+function linkUndang(){return XMS145.roomLink('papan',kode);}
+function salinKode(){try{navigator.clipboard.writeText(kode);pesan('pesanRoom','Kode '+kode+' disalin.');}catch(e){pesan('pesanRoom','Kode room: '+kode);}}
+function bagikanWA(){
+  var t='Ayo main '+(data?NAMA_GAME[data.game]:'game')+' bareng di XMS Bingo! Kode Room: '+kode+'\n'+linkUndang();
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+}
+window.xmsPapanGabung=function(k){$('kodeGabung').value=k;gabungRoom(k);};
+window.addEventListener('beforeunload',function(){});
+gambarMenu();
+(function(){var a=auth();if(!a||!a.username){try{parent.switchView('landing');}catch(e){}}
+ try{var k=localStorage.getItem('xms_last_papan');if(k&&a&&a.username)pulihkanRoom(k);}catch(e){}})();
+</script><script>window.xmsSambungUlang=function(){ try{ if(kode)segarkan(); }catch(e){} };</script>
+<script>window.xms134Room=function(){return kode&&data?{game:data.game,type:'rooms-papan',code:kode}:null;};window.xms134Create=async function(g){if(kode)throw Error('Keluar dari room aktif sebelum membuat room baru.');await muatGameOff();xmsPapanPilih(g);await buatRoom(g,'');if(!kode)throw Error('Room belum berhasil dibuat. Periksa pesan pada halaman game.');return {game:g,type:'rooms-papan',code:kode};};</script>
+<script>window.xms135State=()=>kode&&data?{type:'rooms-papan',code:kode,session:data.dibuat,status:data.status,turn:data.giliran,round:data.putaran||0}:null;</script><script src="xms-frame137.js?v=145"></script>
+</body></html>

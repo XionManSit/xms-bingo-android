@@ -1,0 +1,113 @@
+XMS BINGO V143 — LAPORAN AUDIT DAN PENGUJIAN
+Status: kandidat uji, bukan rilis produksi yang terverifikasi.
+
+Implementasi
+- Dibangun dari ZIP XMS-Bingo-V142-Premium-Game-Graphics.zip. Mesin game, database rules, backend opsional, lima tema, tata letak, kode room dan logo asli tidak diganti. Nama API XMS142 dipertahankan untuk kompatibilitas. Konfigurasi TWA io.github.xionmansit.twa tetap.
+- 141 gambar WebP: 21 cover 960×540, 21 ikon, 88 objek lama yang dirender ulang dengan relief/pencahayaan atau mesh prosedural, 4 pawn Ludo baru, 6 tekstur, 1 atlas enam sisi dadu. Ukuran biner gambar 1.041.190 byte, JS terenkode base64 lebih besar. Desain cover berupa perspektif papan dan objek compositing asli, bukan foto atau gambar web. Sebagian objek memanfaatkan bentuk vektor asli V142; tidak seluruh objek berupa mesh 3D. Generator Python dan sumber V142 ada dalam ZIP lengkap.
+- Perubahan objek berlaku pada jalur renderer lama yang juga digunakan mode latihan dan online. Material kayu, kain, laut, slate, kertas dan royal ditambahkan pada papan/panel. Ludo lintasan 52 kotak sekarang melingkar (mekanika tetap varian V142). Catur: memperbaiki regex variasi Unicode sehingga seluruh 32 bidak bergambar, memperbaiki kontras bidak/sel disabled dan mempertahankan kotak legal/terpilih. Kartu Bingo lokal meningkatkan kontras dan state marked/free. Katalog dan lobby diperbarui, struktur navigasi Beranda tetap.
+- Animasi pendek untuk perubahan bidak, flip kartu, atlas dadu, kilatan saat kena tembak dan kemenangan dengan piala/12 partikel. Tidak ada simulasi air fisik/animasi 3D real-time. Efek dipicu state/render tertentu; tidak setiap peristiwa tercakup. Suara disintesis Web Audio dengan filter dan lapisan nada berbeda per kategori game (bukan rekaman studio). Tidak ada audio yang diputar dari internet.
+- Satu JS pack aset dan CSS lokal; 52 cache paths (vs 180 V142). Tidak ada permintaan gambar ke Firebase. Web Spark: 54 file root. File lama assets142 hanya sumber/fallback di ZIP lengkap, tidak ada di Web Spark. Penyederhanaan jumlah file tidak berarti lebih hemat byte: ukuran awal dan memori decode harus diukur pada HP.
+
+Hasil pengujian aktual (run terakhir)
+JS syntax checks: 93 failures: 0
+
+Cache assets: 52
+All JSON parsed
+- 11 suite Node lulus, termasuk regresi mesin game, 21 awalan, perft catur, bot, pemeliharaan, keamanan/QA struktur dan aset pack. Seluruh rules JSON dapat diparse; bukan bukti rules lolos Firebase Emulator.
+- Chromium/Playwright: HTML, CSS dan JS asli paket di-inline untuk lingkungan uji. Storage dan Firebase disimulasikan, service worker diblokir dalam test harness. 21 mode latihan berhasil dirender dengan aset terdekode, aksi representatif diuji pada sebagian game. 19 renderer room papan online diuji dengan data simulasi, plus 2 fungsi render kartu Bingo 75 dan Multi. Katalog 21 game, pencarian Catur/Bingo, viewport 320/390/768 lulus. Tidak ada pageerror yang tercatat pada skenario akhir. 21 screenshot mode latihan dan 2 screenshot katalog disertakan terpisah. Sebagian papan/modal memerlukan scroll untuk kontrol lengkap.
+- Logo identik dengan V142; rules identik V142, SHA-256 51726b6acc760e566066a4bbdd1eec0239377202539de3bbbefc19088786841a.
+
+Keterbatasan yang belum selesai
+- Tidak mengklaim audit end-to-end semua mekanika 21 game. Tidak ada akses Firebase produksi/Emulator, pengujian autentikasi live, multiplayer antar-HP, APK fisik, benchmark RAM/kuota/baterai, suara terdengar di HP, maupun verifikasi service worker/cache mode pesawat aktual. Tes render online tidak membuktikan sinkronisasi jaringan atau anti-cheat.
+- Beranda disempurnakan pada kartu dan visual, bukan perombakan struktur navigasi. Tidak semua objek merupakan 3D realistis penuh; beberapa berupa relief ilustrasi. Efek tembakan/air berupa kilatan cincin, bukan simulasi partikel air. Dadu/flip/move menggunakan animasi singkat. Suara bukan rekaman profesional. Tidak ada jaminan bahwa semua variasi aksi menghasilkan efek.
+- Aset base64 menambah ukuran script dan dapat meningkatkan RAM antar-iframe; lazy decode dan sprite atlas mengurangi overhead visual tertentu, bukan bukti penghematan. Cache initial lebih besar; setelah cache siap, aset dirancang tersedia tanpa jaringan.
+- Backend opsional lama tidak dideploy, anti-cheat server dan privasi data tersembunyi belum menyeluruh, kesiapan Play Store belum disertifikasi. Uji pada proyek percobaan sebelum produksi.
+
+Log final browser:
+Bot UI + art bingo75 images 2
+Bot UI + art multi images 1
+Bot UI + art ttt images 2
+Bot UI + art ular images 21
+Bot UI + art c4 images 2
+Bot UI + art suit images 3
+Bot UI + art memory images 16
+Bot UI + art tebak images 2
+Bot UI + art kuis images 5
+Bot UI + art kata images 2
+Bot UI + art gomo images 2
+Bot UI + art kilat images 1
+Bot UI + art emo images 5
+Bot UI + art ludo images 10
+Bot UI + art gaple images 8
+Bot UI + art warna images 1
+Bot UI + art kapal images 10
+Bot UI + art kotak images 16
+Bot UI + art reversi images 4
+Bot UI + art catur images 33
+Bot UI + art gambar images 2
+21 catalogue cards, original art decoded, search Catur and Bingo passed.
+Catalogue grid passed 320/390/768 px.
+Online room renderer ttt passed
+Online room renderer ular passed
+Online room renderer c4 passed
+Online room renderer suit passed
+Online room renderer memory passed
+Online room renderer tebak passed
+Online room renderer kuis passed
+Online room renderer kata passed
+Online room renderer gomo passed
+Online room renderer kilat passed
+Online room renderer emo passed
+Online room renderer ludo passed
+Online room renderer gaple passed
+Online room renderer warna passed
+Online room renderer kapal passed
+Online room renderer kotak passed
+Online room renderer reversi passed
+Online room renderer catur passed
+Online room renderer gambar passed
+No page JS errors; 21 local and 19 online simulated renderers passed.
+Online Bingo card renderer bingo75 passed; page errors: []
+Online Bingo card renderer multi passed; page errors: []
+
+Log final Node:
+=== tests/android136.test.cjs
+Install prompt, fallback, dismissal, installed and standalone states passed (mock).
+=== tests/arena134.test.cjs
+bot ludo finished 312
+bot gaple finished 31
+bot warna finished 148
+bot kapal finished 89
+bot kotak finished 24
+bot reversi finished 60
+bot catur finished 430
+V134 tests: daily boundary/duplicate, XP, directory/capacity/expiry, history, tournament and bot legal actions passed. Rules JSON structure only.
+=== tests/competition138.test.cjs
+V138: tiers, WIB boundaries, league scoring, purchase/duplicates/budget, replay privacy, authoritative TTT moves/win/draw, rules structure passed.
+=== tests/game132.test.cjs
+ludo finished 614 winner 0
+gaple finished 24 winner 1
+warna finished 77 winner 4
+kapal finished 19 winner 0
+kotak finished 24 winner -1
+reversi finished 60 winner 1
+catur finished 598 winner -1
+gambar finished 24 winner -1
+chess perft 20/400/8902
+Fool mate verified
+=== tests/graphics142.test.cjs
+V142: 21 cover/icon pairs, 130 graphic files, 28 domino tiles, 12 chess pieces and V143 cache paths verified.
+=== tests/graphics143.test.cjs
+V143 packed 141 WebP, all 21 covers/icons, 28 domino, 12 chess, dice atlas, and 52 precache paths verified.
+=== tests/premium140.test.cjs
+V140: profile entitlements, ticket validation, maintenance guard, update policy helper, actual Memory Match reconnect scheduling and HTML escape helpers passed; rule structure only.
+=== tests/qa141.test.cjs
+V141: backup whitelist/restore, diagnostics redaction, path guard, rules structural checks passed.
+=== tests/room133.test.cjs
+21 unique prefixes, invalid/cross-game codes, legacy codes and atomic collision simulation passed.
+=== tests/stability135.test.cjs
+Local practice: 36 simulations (12 games × 3 levels) finished.
+Seven existing engine bots: legal action selection on all 3 levels.
+Maintenance tests: expiry, active-room safety, stale-session CAS, timer, transfer and rule structure passed.
+=== tests/stability139.test.cjs
+V139: 21 safe replay projections, dedup/storage limits, chat moderation, nested Firebase patch, prototype guard, rules structure passed.

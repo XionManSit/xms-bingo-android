@@ -1,0 +1,16 @@
+/* Shared pure competition helpers. No credentials, no network. */
+(function(root){'use strict';
+const tiers=[['Bronze',0],['Silver',500],['Gold',1000],['Platinum',2000],['Diamond',3500],['Master',5000],['Legend',7500]];
+const items={crown:{label:'Mahkota',icon:'👑',cost:100},dragon:{label:'Naga',icon:'🐉',cost:200},diamond:{label:'Berlian',icon:'💎',cost:300},rocket:{label:'Roket',icon:'🚀',cost:150}};
+const n=v=>Number.isFinite(Number(v))?Math.max(0,Math.floor(Number(v))):0;
+function stats(s){let played=n(s?.main),wins=Math.min(played,n(s?.menang)),draws=Math.min(played-wins,n(s?.seri138)),known=Math.min(played,n(s?.classified138));return {played,wins,draws,losses:Math.min(played-wins-draws,n(s?.kalah139)),unknown:played-known,rate:played?Math.round(100*wins/played):0,points:wins*30+(played-wins)*5};}
+function tier(p){return tiers.slice().reverse().find(t=>p>=t[1])?.[0]||'Bronze';}
+function periods(t){let local=new Date(t+25200000),day=Math.floor((t+25200000)/86400000),week=day-(local.getUTCDay()+6)%7;return {week:'w'+week,month:'m'+local.getUTCFullYear()+String(local.getUTCMonth()+1).padStart(2,'0'),weekStart:week*86400000-25200000,monthStart:Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),1)-25200000};}
+function season(rows,start,end){let a=Object.values(rows||{}).filter(x=>x&&Number.isFinite(x.time)&&x.time>=start&&x.time<=end&&['Menang','Kalah','Seri'].includes(x.result));return {played:a.length,wins:a.filter(x=>x.result==='Menang').length,draws:a.filter(x=>x.result==='Seri').length,points:a.reduce((p,x)=>p+(x.result==='Menang'?30:x.result==='Seri'?10:5),0)};}
+function spent(w){return Object.keys(items).reduce((a,k)=>a+(w?.[k]===true?items[k].cost:0),0);}
+function purchase(old,k,budget){if(!Object.hasOwn(items,k))throw Error('Item tidak tersedia.');let w={...(old||{})};if(w[k]===true)return undefined;if(spent(w)+items[k].cost>budget)throw Error('Koin belum cukup.');w[k]=true;return w;}
+function badges(s,w){return [['Pemula',s.played>=1],['Pemenang',s.wins>=1],['Veteran',s.played>=50],['Kolektor',spent(w)>=300],['Master',s.points>=5000]];}
+function frame(r){if(!r||!['ttt','c4','gomo'].includes(r.game)||!['main','selesai'].includes(r.status)||typeof r.papan!=='string')return null;let size={ttt:9,c4:42,gomo:121}[r.game];if(r.papan.length!==size||!/^[XOxo12ABabRrYy\-]+$/.test(r.papan))return null;return {board:r.papan,turn:String(r.giliran||'').slice(0,40),winner:String(r.pemenang||'').slice(0,40)};}
+function tttMove(r,uid,i){if(!r||r.status!=='playing'||r.turn!==uid||!Number.isInteger(i)||i<0||i>8||r.board[i]!=='-')throw Error('Langkah tidak sah');let char=uid===r.a?'X':uid===r.b?'O':null;if(!char)throw Error('Bukan peserta');let b=r.board.slice(0,i)+char+r.board.slice(i+1),win=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(l=>l.every(j=>b[j]===char));return {...r,board:b,turn:win||!b.includes('-')?'':uid===r.a?r.b:r.a,status:win||!b.includes('-')?'done':'playing',winner:win?uid:!b.includes('-')?'draw':''};}
+const out={tiers,items,stats,tier,periods,season,spent,purchase,badges,frame,tttMove};if(typeof module!=='undefined'&&module.exports)module.exports=out;else root.XMS138Core=out;
+})(typeof window==='undefined'?globalThis:window);

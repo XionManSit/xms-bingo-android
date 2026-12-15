@@ -1,0 +1,64 @@
+{
+  "name": "XMS Bingo",
+  "short_name": "XMS Bingo",
+  "description": "21 permainan online dengan grafis asli, latihan bot, kompetisi santai dan komunitas.",
+  "lang": "id",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/xmsbingonew/",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "screenshots": [
+    {
+      "src": "ss-1.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Beranda"
+    },
+    {
+      "src": "ss-2.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Katalog Game"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Latihan offline",
+      "short_name": "Latihan bot",
+      "url": "offline.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

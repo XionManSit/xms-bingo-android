@@ -1,0 +1,29 @@
+XMS BINGO V144 — LAPORAN AUDIT DAN PENGUJIAN
+Status: kandidat uji; belum terverifikasi produksi.
+Sumber: ZIP V143 Professional 3D Game Art, dengan Web Spark V143 sebagai manifest pemasangan.
+
+HASIL AKTUAL
+- 95 pemeriksaan sintaks JS/inline JS: 0 kegagalan; seluruh JSON dapat diurai.
+- 12 suite Node (11 regresi V143 + 1 engine V144): lulus. Termasuk 21 prefix room, 36 simulasi bot tambahan, mesin 8 game, legalitas catur 20/400/8902, dan pengujian maintenance/privasi lama. Bukan audit formal keamanan.
+- Chromium: 21/21 mode latihan lokal melakukan satu aksi representatif melalui UI dan memicu animasi; 0 permintaan HTTP tambahan terdeteksi pada jendela pengamatan aksi; tidak ada page error pada skenario tersebut.
+- Chromium: 19/19 renderer room papan dari HTML asli diuji dengan data room simulasi. Perubahan keadaan representatif memicu animasi; render ulang keadaan sama tidak menambah animasi. Untuk 8 game mesin baru menggunakan langkah mesin game; untuk game lama mengubah fixture state, bukan transaksi Firebase.
+- Bingo75 & Multiplayer: uji renderer kartu terlihat dengan perubahan tanda, bola bernilai sah, dedup, tanpa HTTP tambahan; 2/2 lulus. Bukan pengujian transaksi SPIN/claim online.
+- Empat pilihan mode diuji lewat dialog. Batas 3 animasi Hemat dan reduced-motion diuji. Logika Auto menggunakan sampel interval frame, tetapi switching Auto akibat beban perangkat belum divalidasi dengan pengukuran HP nyata.
+- 54 jalur precache: unik dan tersedia dalam paket web. Percobaan pengujian Service Worker HTTP lokal gagal: Chromium net::ERR_BLOCKED_BY_ADMINISTRATOR. Uji cache offline/mode pesawat belum lulus atau gagal secara fungsional; terblokir lingkungan.
+- Rules identik byte-per-byte dengan V143; struktur JSON valid. Tidak dilakukan Firebase Emulator, deployment, atau pengujian database produksi.
+- Logo dan xms-art143.js identik byte-per-byte dengan V143. 21 game/5 tema/satu layout/indikator online/konfigurasi TWA dipertahankan melalui kode dasar; belum diuji kombinasi semua fitur dan tema secara manual.
+
+PERUBAHAN
+xms-motion144.js: engine lokal, diff stabil, WAAPI, cap efek, partikel, feedback, pengaturan dan adaptasi frame.
+xms-144.css: efek lokal dan penonaktifan beberapa efek Bingo lama yang bertumpuk.
+xms-142.js: delegasi renderer grafis ke engine V144; nonaktifkan suara klik lama jika engine baru tersedia.
+xms-134.js: reset animasi saat memulai latihan baru.
+xms-game132.js: konteks sesi renderer dan tampilan hasil dadu Ludo aktual ketika giliran berpindah.
+papan.html: konteks room/putaran. bingo75.html/multi.html: hook hasil bola, kartu, sesi dan kemenangan; hilangkan animasi angka acak Bingo75 serta beberapa observer efek lama.
+xms-frame137.js: cegah getaran klik ganda. HTML, sw.js: integrasi file dan versi V144; konfigurasi usulan versi Android diperbarui tanpa mengubah package ID.
+
+BATASAN
+Tidak ada pengukuran FPS, GPU hardware, RAM, baterai, bandwidth Firebase aktual, getaran, audio Android, atau APK fisik. Transform dan opacity dirancang ramah compositor, tetapi GPU tidak dijamin. Sinkronisasi multiplayer tidak dirombak; yang dioptimalkan adalah sinkronisasi tampilan terhadap state yang diterima. Efek adalah transisi 2.5D/ilustrasi, bukan engine native/3D fisika; perpindahan bidak interpolasi visual, bukan langkah tiap kotak. Beberapa efek lama yang tidak terkait tetap dipertahankan. Efek kemenangan tidak diuji sampai akhir di semua game lewat browser; simulasi mesin lama mencakup kondisi akhir. Anti-cheat dan privasi permainan lama masih terbatas. Cache aktual belum diverifikasi. Tidak ada jaminan bebas lag atau semua fitur tanpa bug.
+
+LOG REPRODUKSI
+Di ZIP lengkap: tests/motion144.test.cjs, tests/motion144.ui.py, tests/motion144.online.py, tests/motion144.bingo.py, tests/cache144.ui.py, dan tests/logs144/*.log. Browser menggunakan inlining aset lokal dan database mock; skrip UI membutuhkan Python, BeautifulSoup dan Playwright/Chromium. Tes Node: jalankan tiap tests/*.test.cjs. Sintaks: python tests/syntax140.py. Skrip uji cache menggunakan HTTP localhost dan perlu akses browser lokal.
