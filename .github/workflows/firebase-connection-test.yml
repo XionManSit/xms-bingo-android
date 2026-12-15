@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Authenticate with Google Cloud
         id: auth
         uses: google-github-actions/auth@v3
@@ -19,6 +20,7 @@ jobs:
           workload_identity_provider: projects/787565614431/locations/global/workloadIdentityPools/xms-github-pool/providers/github-actions
           service_account: xms-firebase-deploy@gen-lang-client-0952182913.iam.gserviceaccount.com
           token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/firebase.database,https://www.googleapis.com/auth/userinfo.email
           create_credentials_file: false
           export_environment_variables: false
       - name: Confirm authentication
@@ -41,3 +43,32 @@ jobs:
           if not set(wanted).issubset(granted):
               raise SystemExit('Permission check incomplete')
           PY
+
+      - name: Read active Rules and compare with public source
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,hashlib,pathlib,urllib.request
+          def canonical(obj):
+              return json.dumps(obj,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()
+          req=urllib.request.Request('https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app/.settings/rules.json',headers={'Authorization':'Bearer '+os.environ['ACCESS_TOKEN']})
+          with urllib.request.urlopen(req,timeout=30) as response:
+              live=json.load(response)
+          local=json.loads(pathlib.Path('database.rules.json').read_text())
+          digest=hashlib.sha256(canonical(live)).hexdigest()
+          print('Active Rules SHA256: '+digest)
+          if canonical(live)!=canonical(local):
+              raise SystemExit('Active Rules differ from public source. Export privately from Firebase Console; no artifact uploaded.')
+          pathlib.Path('rules-backup').mkdir(exist_ok=True)
+          pathlib.Path('rules-backup/active.rules.json').write_bytes(canonical(live))
+          pathlib.Path('rules-backup/sha256.txt').write_text(digest+'\n')
+          print('Active Rules match already-public source. No player data accessed.')
+          PY
+      - name: Preserve matching Rules snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: firebase-rules-backup
+          path: rules-backup/
+          retention-days: 30
+          if-no-files-found: error
