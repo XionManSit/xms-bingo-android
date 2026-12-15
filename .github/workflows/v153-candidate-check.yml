@@ -1,0 +1,47 @@
+name: V153 candidate checks (no deployment)
+on:
+  push:
+    branches: [v153-admin-security-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/v153-admin-security-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check JavaScript and game room namespaces
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const files=JSON.parse(fs.readFileSync('web-files.json','utf8'));
+          let scripts=0;
+          for(const file of files){
+            assert.ok(fs.existsSync(file),'Missing '+file);
+            if(file.endsWith('.js')){new vm.Script(fs.readFileSync(file,'utf8'),{filename:file});scripts++;}
+            if(file.endsWith('.html')){
+              for(const m of fs.readFileSync(file,'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+                if(/\bsrc\s*=|application\/(?:ld\+)?json/i.test(m[1]))continue;
+                new vm.Script(m[2],{filename:file});scripts++;
+              }
+            }
+          }
+          const room=require('./xms-room133.js'),games=Object.keys(room.prefixes);
+          assert.equal(games.length,21);
+          assert.equal(new Set(games.map(g=>room.create(g,'123456'))).size,21);
+          for(const g of games)for(const h of games)assert.equal(room.valid(room.create(g,'123456'),h),g===h);
+          console.log('Syntax scripts:',scripts,'; room namespace checks:',21*21);
+          JS
+      - name: Audit Rules structure (not an emulator test)
+        run: python3 tools/firebase-rules-deploy.py audit database.rules.json
+      - name: Create tracked source ZIP
+        run: git archive --format=zip --output=/tmp/XMS-Bingo-V153-candidate.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XMS-Bingo-V153-candidate
+          path: /tmp/XMS-Bingo-V153-candidate.zip
+          retention-days: 30
