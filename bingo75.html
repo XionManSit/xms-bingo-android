@@ -539,41 +539,51 @@ if(btn) btn.textContent = sembunyi ? '▼ Sembunyikan' : '▲ Tampilkan';
 }
 async function renderDaftarPemainPlayer(pemainObj, pendingObj){
 window._pemainTerakhir = pemainObj || {}; window._pendingTerakhir = pendingObj || {};
-let users = await ambilProfilUsers();
-let dk = document.getElementById('daftarPemainPlayer'); if(!dk) return;
-let semua = Object.values(pemainObj || {}).filter(p => !p.kartuMilik);
-let totalPemain = semua.length;
-let list = semua.filter(p => p.nama === myName);
-list.sort((a,c) => String(a.nama||'').localeCompare(String(c.nama||''),'id',{sensitivity:'base'}));
-let jml = document.getElementById('jmlPemainPlayer'); if(jml) jml.textContent = totalPemain;
-if(!list.length){
-let lain = totalPemain;
-dk.innerHTML = (lain ? 'Ada ' + lain + ' pemain lain di Room ini. Profil mereka disembunyikan, hanya profilmu sendiri yang tampil.' : 'Belum ada pemain yang disetujui.');
-return;
+const profileName=myName;
+const profileUid=parent.xmsUid();
+const users=await ambilProfilUsers(profileName,profileUid);
+if(myName!==profileName||parent.xmsUid()!==profileUid)return;
+const dk=document.getElementById('daftarPemainPlayer');if(!dk)return;
+const semua=Object.values(pemainObj||{}).filter(p=>p&&!p.kartuMilik);
+const totalPemain=semua.length,list=semua.filter(p=>p.nama===profileName);
+const jml=document.getElementById('jmlPemainPlayer');if(jml)jml.textContent=totalPemain;
+dk.replaceChildren();
+if(!list.length){dk.textContent=totalPemain?'Ada '+totalPemain+' pemain lain di Room ini. Profil mereka disembunyikan, hanya profilmu sendiri yang tampil.':'Belum ada pemain yang disetujui.';return;}
+const now=serverNow();
+for(const p of list){
+ const row=document.createElement('div'),left=document.createElement('div'),avatar=document.createElement('span'),name=document.createElement('b'),badge=document.createElement('span'),status=document.createElement('span');
+ row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee;cursor:pointer';
+ left.style.cssText='display:flex;align-items:center;gap:8px';
+ avatar.style.cssText='display:inline-block;width:32px;height:32px;font-size:24px';
+ const prof=users[profileName]||{};
+ tampilkanAvatarPemain(avatar,prof.avatar);
+ name.style.fontSize='15px';name.textContent=prof.nama||p.nama||'-';
+ badge.style.cssText='background:#15803d;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800';badge.textContent='KAMU';
+ status.style.cssText='font-size:12px;font-weight:800';status.textContent=p.bingo?'🏆 BINGO!':p.lastSeen&&now-p.lastSeen<30000?'( 🟢 )':'( ⚪ )';
+ left.append(avatar,name,badge);row.append(left,status);row.addEventListener('click',()=>bukaProfilDariDaftar(profileName));dk.append(row);
 }
-let now = serverNow();
-dk.innerHTML = list.map(p => {
-let online = p.lastSeen && (now - p.lastSeen < 30000);
-let status = p.bingo ? '🏆 BINGO!' : (online ? '( 🟢 )' : '( ⚪ )');
-let kamu = (p.nama === myName) ? ' <span style="background:#15803d;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800">KAMU</span>' : '';
-let bingoBadge = p.bingo ? ' <span style="background:#fef08a;color:#a16207;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800">🏆 BINGO!</span>' : '';
-let prof = (users || {})[p.nama] || {};
-let tampil = prof.nama || p.nama || '-';
-let av = prof.avatar || '👤';
-let avHtml = (av && String(av).startsWith('http')) ? '<img src="' + String(av).replace(/"/g,'') + '" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #111" onerror="this.outerHTML=\'👤\'">' : '<span style="font-size:24px">' + av + '</span>';
-return '<div onclick="bukaProfilDariDaftar(\'' + (p.nama||'') + '\')" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee;cursor:pointer"><div style="display:flex;align-items:center;gap:8px">' + avHtml + '<b style="font-size:15px">' + tampil + '</b>' + kamu + '</div><span style="font-size:12px;font-weight:800">' + status + '</span>' + bingoBadge + '</div>';
-}).join('') + ((totalPemain - list.length) > 0 ? '<div class="small" style="margin-top:6px">👥 Ada ' + (totalPemain - list.length) + ' pemain lain di Room ini. Profil mereka disembunyikan.</div>' : '') + (pendingObj && Object.keys(pendingObj).length ? '<div class="small" style="margin-top:6px">⏳ Menunggu disetujui Host: ' + Object.keys(pendingObj).length + ' orang</div>' : '');
+function note(t){const el=document.createElement('div');el.className='small';el.style.marginTop='6px';el.textContent=t;dk.append(el);}
+if(totalPemain>list.length)note('👥 Ada '+(totalPemain-list.length)+' pemain lain di Room ini. Profil mereka disembunyikan.');
+if(pendingObj&&Object.keys(pendingObj).length)note('⏳ Menunggu disetujui Host: '+Object.keys(pendingObj).length+' orang');
 }
-let _profilUsersCache = null; let _profilUsersCacheWaktu = 0;
-async function ambilProfilUsers(){
-if(_profilUsersCache && (serverNow() - _profilUsersCacheWaktu < 30000)) return _profilUsersCache;
-try{ _profilUsersCache = await api('GET','/config/users.json') || {}; _profilUsersCacheWaktu = serverNow(); }catch(e){ _profilUsersCache = _profilUsersCache || {}; }
-return _profilUsersCache;
+let _profilUsersCache=null;
+async function ambilProfilUsers(nama,uid){
+ const out=Object.create(null);
+ if(!uid||typeof nama!=='string'||!nama||/[.#$\[\]\/]/.test(nama))return out;
+ const key=uid+'|'+nama,now=serverNow();
+ if(_profilUsersCache&&_profilUsersCache.key===key&&now-_profilUsersCache.time<30000){out[nama]=_profilUsersCache.profile;return out;}
+ _profilUsersCache=null;
+ try{const p=await api('GET','/config/users/'+encodeURIComponent(nama)+'.json')||{};if(parent.xmsUid()!==uid||myName!==nama)return out;
+ const profile={nama:typeof p.nama==='string'?p.nama.slice(0,80):nama,avatar:typeof p.avatar==='string'?p.avatar.slice(0,500):'👤'};
+ _profilUsersCache={key,time:now,profile};out[nama]=profile;}catch(e){}
+ return out;
 }
-function tampilkanAvatarPemain(el, avatar){
-if(!el) return;
-if(avatar && String(avatar).startsWith('http')){ el.innerHTML = '<img src="' + String(avatar).replace(/"/g,'') + '" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.textContent=\'👤\'">'; }
-else { el.textContent = avatar || '👤'; }
+function tampilkanAvatarPemain(el,avatar){
+ if(!el)return;
+ el.replaceChildren();
+ const val=typeof avatar==='string'?avatar:'👤';
+ try{const url=new URL(val);if(url.protocol==='https:'||url.protocol==='http:'){const img=document.createElement('img');img.src=url.href;img.alt='Avatar';img.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';img.referrerPolicy='no-referrer';img.onerror=()=>{el.textContent='👤';};el.append(img);return;}}catch(e){}
+ el.textContent=val.slice(0,16)||'👤';
 }
 function bukaProfilDariDaftar(nama){
 if(nama === myName){ try{ parent.xmsBukaProfil(); }catch(e){} return; }
