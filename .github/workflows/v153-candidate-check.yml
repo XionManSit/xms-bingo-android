@@ -38,6 +38,8 @@ jobs:
           JS
       - name: Game engine smoke checks (21 of 21)
         run: node tools/v153-game-smoke.cjs
+      - name: Test room transactions and session continuity
+        run: node tools/v153-transaction-test.cjs
       - name: Audit Rules structure (not an emulator test)
         run: python3 tools/firebase-rules-deploy.py audit database.rules.json
       - name: Install emulator test dependencies (isolated)
