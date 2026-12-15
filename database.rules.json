@@ -153,8 +153,8 @@
           }
         },
         "pengumuman": {
-          ".write": "(auth != null && root.child('rooms/' + $id).child('hostUid').exists())",
-          ".validate": "newData.child('teks').isString() && newData.child('teks').val().length <= 500 && newData.child('waktu').isNumber()"
+          ".write": "auth != null && newData.exists() && newData.child('oleh').isString() && ((root.child('config/users/' + newData.child('oleh').val() + '/authUid').val() == auth.uid || (!root.child('config/users/' + newData.child('oleh').val() + '/authUid').exists() && auth.token.email != null && root.child('config/users/' + newData.child('oleh').val() + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + newData.child('oleh').val() + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + newData.child('oleh').val() + '/authUid').exists() && auth.token.email != null && root.child('config/hosts/' + newData.child('oleh').val() + '/email').val() == auth.token.email))) && (root.child('rooms/' + $id + '/pemain/' + newData.child('oleh').val()).exists() || root.child('rooms/' + $id + '/pending/' + newData.child('oleh').val()).exists())",
+          ".validate": "newData.child('teks').isString() && newData.child('teks').val().length <= 500 && newData.child('waktu').isNumber() && (!newData.child('oleh').exists() || (newData.child('oleh').isString() && newData.child('oleh').val().length <= 40))"
         },
         ".validate": "((true) && ((data.exists() && $id.matches(/^[0-9]{1,6}$/)) || ($id.matches(/^BG[0-9]{1,6}$/)))) && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || root.child('config/pengaturan/pemeliharaan/aktif').val() != true || (data.exists() && newData.child('createdAt').val() == data.child('createdAt').val()))"
       }
