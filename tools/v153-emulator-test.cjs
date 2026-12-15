@@ -99,6 +99,21 @@ await assertSucceeds(get(ref(admin,'config/hosts')));
 // Preserve direct account access during legacy login migration.
 await assertSucceeds(get(ref(player,'config/users/alice')));
 await assertSucceeds(get(ref(anon,'config/users/alice/username')));
-console.log('68 emulator authorization checks passed; direct username-to-email mapping and full game anti-cheat remain out of scope.');
+// Bingo announcements must come from a participant, pending participant, host or admin.
+const bob=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
+await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),'rooms/BG654321'),{hostUid:'bob',createdAt:Date.now(),status:'tunggu',pemain:{alice:{nama:'alice'}}}));
+const announcement='rooms/BG654321/pengumuman';
+const msg={teks:'Kartu baru',waktu:Date.now(),oleh:'alice'};
+await assertFails(set(ref(anon,announcement),msg));
+await assertFails(set(ref(mod,announcement),msg));
+await assertFails(set(ref(mod,announcement),{...msg,oleh:'mod'}));
+await assertFails(set(ref(player,announcement),{teks:msg.teks,waktu:msg.waktu}));
+await assertSucceeds(set(ref(player,announcement),msg));
+await assertFails(remove(ref(player,announcement)));
+await assertSucceeds(set(ref(bob,announcement),{teks:'Host',waktu:Date.now()}));
+await assertSucceeds(remove(ref(bob,announcement)));
+await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),'rooms/BG654321/pending/mod'),{nama:'mod'}));
+await assertSucceeds(set(ref(mod,announcement),{...msg,oleh:'mod'}));
+console.log('77 emulator authorization checks passed; direct username-to-email mapping and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
