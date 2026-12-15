@@ -9,7 +9,7 @@ jobs:
   check:
     if: github.ref == 'refs/heads/v153-admin-security-candidate'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +38,20 @@ jobs:
           JS
       - name: Audit Rules structure (not an emulator test)
         run: python3 tools/firebase-rules-deploy.py audit database.rules.json
+      - name: Install emulator test dependencies (isolated)
+        run: |
+          mkdir -p /tmp/xms-test
+          cp tools/v153-emulator-test.cjs /tmp/xms-test/
+          cd /tmp/xms-test
+          npm init -y
+          npm install --no-audit --no-fund firebase@10.12.2 @firebase/rules-unit-testing@3.0.4 firebase-tools@13.35.1
+      - name: Test RTDB Rules in demo project only
+        run: |
+          mkdir -p /tmp/xms-test
+          cp database.rules.json /tmp/xms-test/
+          cd /tmp/xms-test
+          printf '%s' '{"database":{"rules":"database.rules.json"},"emulators":{"database":{"host":"127.0.0.1","port":9000},"ui":{"enabled":false}}}' > firebase.json
+          ./node_modules/.bin/firebase emulators:exec --only database --project demo-xms-v153 "node v153-emulator-test.cjs"
       - name: Create tracked source ZIP
         run: git archive --format=zip --output=/tmp/XMS-Bingo-V153-candidate.zip HEAD
       - uses: actions/upload-artifact@v4
