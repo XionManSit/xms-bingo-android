@@ -87,6 +87,18 @@ const legacyUnverified=env.authenticatedContext('legacy',{email:'legacy@example.
 await assertSucceeds(get(ref(legacy,'config/emailIndex/legacy_at_example,test')));
 await assertFails(get(ref(legacyUnverified,'config/emailIndex/legacy_at_example,test')));
 await assertFails(get(ref(player,'config/emailIndex/legacy_at_example,test')));
-console.log('58 emulator authorization checks passed; public username-to-email mapping and full game anti-cheat remain out of scope.');
+// Bulk account listings are reserved for verified administrators.
+await assertFails(get(ref(anon,'config/users')));
+await assertFails(get(ref(player,'config/users')));
+await assertFails(get(ref(mod,'config/users')));
+await assertFails(get(ref(unverified,'config/users')));
+await assertSucceeds(get(ref(admin,'config/users')));
+await assertFails(get(ref(anon,'config/hosts')));
+await assertFails(get(ref(player,'config/hosts')));
+await assertSucceeds(get(ref(admin,'config/hosts')));
+// Preserve direct account access during legacy login migration.
+await assertSucceeds(get(ref(player,'config/users/alice')));
+await assertSucceeds(get(ref(anon,'config/users/alice/username')));
+console.log('68 emulator authorization checks passed; direct username-to-email mapping and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
