@@ -43,5 +43,38 @@ const server=http.createServer((req,res)=>{
  await ctx.close();
  }
  console.log('PASS 126 offline board launches; screenshots of 21 games. Not multiplayer or full-match tests.');
+ // A separate context tests real service-worker installation and cached offline navigation.
+ // The host resolver blocks external hosts, so no production Firebase requests are made.
+ const pwa=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+ const page=await pwa.newPage();
+ await page.goto(base+'/offline.html');
+ await page.locator('#v134BotGame').waitFor();
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
+ const cacheState=await page.evaluate(async()=>{
+  const keys=await caches.keys(),cache=await caches.open('xms-bingo-v153');
+  const shell=await cache.match(new URL('index.html',location.href));
+  return {keys,version:shell?await shell.text():null,files:(await cache.keys()).map(x=>new URL(x.url).pathname)};
+ });
+ assert.ok(cacheState.keys.includes('xms-bingo-v153'));
+ assert.ok(cacheState.version?.includes("VERSI_SHELL = 'V153'"));
+ const expectedFiles=JSON.parse(fs.readFileSync('web-files.json','utf8')).filter(x=>!['robots.txt','sw.js'].includes(x));
+ for(const file of expectedFiles)assert.ok(cacheState.files.includes('/'+file),'Missing cached file '+file);
+ const manifest=await page.evaluate(async()=>await (await fetch('manifest.json')).json());
+ assert.equal(manifest.display,'standalone');
+ assert.equal(manifest.start_url,'index.html');
+ await pwa.setOffline(true);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('#v134BotGame').waitFor();
+ for(const g of games){
+  await page.locator('#v134BotGame').selectOption(g);
+  await page.locator('#v134BotStart').click();
+  await page.waitForFunction(()=>document.querySelector('#v134BotBoard')?.children.length>0);
+  assert.ok(await page.locator('#v134BotBoard').isVisible(),g+' actual offline');
+ }
+ await pwa.setOffline(false);
+ await pwa.close();
+ console.log('PASS V153 service worker cache, manifest and 21 actual offline game board launches (not APK/TWA).');
+
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
