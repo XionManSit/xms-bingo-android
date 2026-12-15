@@ -1,5 +1,8 @@
 name: Build XMS Bingo V150 Android
 on:
+  push:
+    branches: [main]
+    paths: ['.xms-release.json']
   workflow_dispatch:
     inputs:
       version_code:
@@ -20,11 +23,54 @@ concurrency:
   group: xms-bingo-android-build
   cancel-in-progress: false
 jobs:
+  config:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version_code: ${{ steps.release.outputs.version_code }}
+      signed: ${{ steps.release.outputs.signed }}
+      publish: ${{ steps.release.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit release request or manual inputs
+        id: release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL_CODE: ${{ inputs.version_code }}
+          MANUAL_SIGNED: ${{ inputs.signed_release }}
+          MANUAL_PUBLISH: ${{ inputs.publish_release }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          if os.environ['EVENT_NAME'] == 'push':
+              request = json.loads(Path('.xms-release.json').read_text())
+              version = json.loads(Path('package.json').read_text())['version']
+              assert request.get('versionName') == version, 'Release request/package version mismatch'
+              assert request.get('publish') is True, 'Explicit publish approval required'
+              assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version), 'Invalid versionName'
+              major, minor, patch = map(int, version.split('.'))
+              assert (major, minor, patch) > (1, 50, 0), 'Automatic release starts after V150'
+              code = request.get('versionCode')
+              assert type(code) is int and code == major*10000 + minor*100 + patch + 1, 'Unexpected release version code'
+              signed = publish = 'true'
+          else:
+              raw = os.environ['MANUAL_CODE']
+              assert re.fullmatch(r'[1-9][0-9]{0,9}', raw), 'Invalid manual version code'
+              code = int(raw)
+              signed = os.environ['MANUAL_SIGNED'].lower()
+              publish = os.environ['MANUAL_PUBLISH'].lower()
+              assert signed in ('true', 'false') and publish in ('true', 'false')
+          assert 15001 <= code <= 2100000000, 'Version code out of range'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print(f'version_code={code}', f'signed={signed}', f'publish={publish}', sep='\n', file=out)
+          PY
   android:
+    needs: config
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      XMS_VERSION_CODE: ${{ inputs.version_code }}
+      XMS_VERSION_CODE: ${{ needs.config.outputs.version_code }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,7 +109,7 @@ jobs:
           npx --no-install cap add android
           npx --no-install cap sync android
       - name: Configure and build debug APK (testing only)
-        if: ${{ !inputs.signed_release }}
+        if: ${{ needs.config.outputs.signed != 'true' }}
         run: |
           "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
           cd android
@@ -72,7 +118,7 @@ jobs:
           mkdir -p ../dist
           cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V150-debug.apk
       - name: Configure and build signed APK and AAB
-        if: ${{ inputs.signed_release }}
+        if: ${{ needs.config.outputs.signed == 'true' }}
         env:
           XMS_KEYSTORE_BASE64: ${{ secrets.XMS_KEYSTORE_BASE64 }}
           XMS_STORE_PASSWORD: ${{ secrets.XMS_STORE_PASSWORD }}
@@ -104,7 +150,7 @@ jobs:
           python3 verify-android.py "$APK"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK" > dist/signature.txt
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > dist/package.txt
-          if [[ "${{ inputs.signed_release }}" == "true" ]]; then
+          if [[ "${{ needs.config.outputs.signed }}" == "true" ]]; then
             grep -F "name='io.github.xionmansit.twa'" dist/package.txt
             grep -Fi "2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87" dist/signature.txt
           else
@@ -113,7 +159,7 @@ jobs:
           sha256sum dist/*.apk > dist/SHA256SUMS.txt
           if compgen -G 'dist/*.aab' >/dev/null; then sha256sum dist/*.aab >> dist/SHA256SUMS.txt; fi
       - name: Create verified update manifest
-        if: ${{ inputs.signed_release }}
+        if: ${{ needs.config.outputs.signed == 'true' }}
         run: python3 publish-update.py
       - uses: actions/upload-artifact@v4
         with:
@@ -122,8 +168,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   publish:
-    needs: android
-    if: ${{ inputs.signed_release && inputs.publish_release && github.ref == 'refs/heads/main' }}
+    needs: [config, android]
+    if: ${{ needs.config.outputs.signed == 'true' && needs.config.outputs.publish == 'true' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -131,7 +177,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      XMS_VERSION_CODE: ${{ inputs.version_code }}
+      XMS_VERSION_CODE: ${{ needs.config.outputs.version_code }}
     steps:
       - uses: actions/download-artifact@v4
         with:
