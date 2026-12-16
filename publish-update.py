@@ -3,12 +3,12 @@ import hashlib, json, os, re
 from pathlib import Path
 
 root=Path('dist')
-apk=root/'XMS-Bingo-V152-release.apk'
+apk=root/'XMS-Bingo-V153-release.apk'
 cert='2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87'
 pkg='io.github.xionmansit.twa'
 line=(root/'package.txt').read_text().splitlines()[0]
 m=re.search(r"name='([^']+)' versionCode='(\d+)' versionName='([^']+)'",line)
-assert m and m[1]==pkg and int(m[2])==int(os.environ['XMS_VERSION_CODE']) and m[3]=='1.52.0', 'APK identity mismatch'
+assert m and m[1]==pkg and int(m[2])==int(os.environ['XMS_VERSION_CODE']) and m[3]=='1.53.0', 'APK identity mismatch'
 sigs=re.findall(r'Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]+)',(root/'signature.txt').read_text())
 assert len(sigs)==1 and sigs[0].lower()==cert, 'Signer mismatch'
 size=apk.stat().st_size
