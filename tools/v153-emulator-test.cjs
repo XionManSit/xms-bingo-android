@@ -248,6 +248,9 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   await assertFails(set(ref(player,room),{...live3,baru:{...shot3,shots:[[0,2],[3]]}}));
   await assertFails(remove(ref(player,room+'/baru/shots/0')));
   await assertSucceeds(set(ref(player,room),live3));
+  // Restore the synthetic opening fixture for the independent full-match suite below.
+  // All three alternating moves above were authorized by the real emulator rules.
+  await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),room),started));
   console.log('PASS Battleship shot history: one new unique cell, own turn, no rewrite or deletion');
   console.log('PASS Battleship fleet bounds, unique cells, round freeze and deletion protection');
  }
