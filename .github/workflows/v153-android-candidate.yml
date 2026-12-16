@@ -224,14 +224,14 @@ jobs:
              for(let turn=0;turn<5;turn++){
               const before=await snapshot(), move=before.cells.find(c=>!c.disabled);
               assert.ok(move,'No legal player move before terminal state');
-              await evaluate('document.querySelector("#v134BotBoard button[data-i=\\"'+move.index+'\\"]").click()');
+              await evaluate('document.querySelectorAll("#v134BotBoard button[data-i]")['+move.index+'].click()');
               const after=await snapshot();
               assert.equal(after.cells[move.index].value,'X','Player move must persist');
               for(const c of before.cells){if(c.value==='X'||c.value==='O')assert.equal(after.cells[c.index].value,c.value,'Previously played cell changed');}
               const x=after.cells.filter(c=>c.value==='X').length,o=after.cells.filter(c=>c.value==='O').length;
               assert.ok(x===o||x===o+1,'Invalid turn balance');
               if(after.cells.every(c=>c.disabled)){
-               assert.match(after.info,/^(Seri|Kamu menang!|Bot menang\\.)$/);
+               assert.ok(['Seri','Kamu menang!','Bot menang.'].includes(after.info),'Unexpected terminal status: '+after.info);
                finished=true;break;
               }
               assert.equal(x,o,'Bot must respond before next player turn');
