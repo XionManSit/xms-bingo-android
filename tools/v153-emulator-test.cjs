@@ -121,21 +121,30 @@ const sourceRoot=process.env.GITHUB_WORKSPACE||require('node:path').resolve(__di
 const Engine=require(require('node:path').join(sourceRoot,'xms-game132.js'));global.XMS132=Engine;
 const BotActions=require(require('node:path').join(sourceRoot,'xms-134.js')), BotEngine=require(require('node:path').join(sourceRoot,'xms-bot135.js'));
 const modernGame=g=>Object.prototype.hasOwnProperty.call(Engine.defs,g);
-function engineFinalMove(game){
+let engineOnlineMoves=0;
+async function engineMatch(game,room,initial){
  const originalRandom=Math.random;let seed=153;
  Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  try{
-  let state=Engine.init(game,['alice','bob']);
+  let before=initial,state=Engine.restore(game,initial.baru,2);
   for(let i=0;i<12000;i++){
    let actor=state.turn,action;
-   if(game==='catur')action={type:'resign'};
+   if(game==='catur'){const moves=[[101,85],[20,52],[102,70],[3,71]];if(i>=moves.length)throw Error('Expected chess checkmate');action={type:'chess',f:moves[i][0],t:moves[i][1]};}
    else if(game==='gambar'){if(state.phase==='draw')action={type:'publish',strokes:[[[10,10],[20,20]]]};else{actor=1-state.turn;action={type:'guess',text:state.word};}}
    else{const opts=BotActions.botActions(game,state);if(!opts.length)throw Error('No legal move: '+game);action=BotEngine.chooseExisting(game,state,opts,'normal');}
    const next=Engine.move(game,state,actor,2,action);
-   if(next.winner!==undefined)return {state,next,actor};
-   state=next;
+   if(next.winner!==undefined)return {state,next,actor,before};
+   const patch={...before,baru:next,giliran:initial.urutan[next.turn]};
+   await assertSucceeds(set(ref(actor===0?player:bob,room),patch));engineOnlineMoves++;
+   before=patch;state=next;
+   if(i===0||i%25===24){
+    const nextUser=initial.urutan[next.turn],fresh=env.authenticatedContext(nextUser,{email:nextUser+'@example.test',email_verified:true}).database();
+    before=(await assertSucceeds(get(ref(fresh,room)))).val();
+    if(before.baru.step!==next.step||before.giliran!==patch.giliran)throw Error('Fresh-client state mismatch: '+game);
+    state=Engine.restore(game,before.baru,2);
+   }
   }
-  throw Error('Local match did not finish: '+game);
+  throw Error('Emulator match did not finish: '+game);
  }finally{Math.random=originalRandom;}
 }
 const boardPrefixes={ttt:'TT',ular:'UT',c4:'CF',suit:'SU',memory:'MM',tebak:'TA',kuis:'KC',kata:'TK',gomo:'GM',kilat:'BK',emo:'TE',ludo:'LD',gaple:'DG',warna:'KW',kapal:'PK',kotak:'SK',reversi:'RV',catur:'CT',gambar:'TG'};
@@ -244,10 +253,7 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  }else if(modernGame(game)){
   await assertFails(set(ref(player,room),{...active,status:'selesai',pemenang:'seri'}));
   await assertFails(set(ref(bob,room),{...active,giliran:'bob',baru:{...active.baru,turn:1}}));
-  const {state,next,actor}=engineFinalMove(game);
-  const before={...active,baru:state,giliran:active.urutan[state.turn]};
-  // Seed the locally played penultimate position to isolate the actual terminal transition.
-  await env.withSecurityRulesDisabled(async ctx=>set(ref(ctx.database(),room),before));
+  const {state,next,actor,before}=await engineMatch(game,room,active);
   const finished={...before,baru:next,giliran:active.urutan[next.turn],status:'selesai',pemenang:next.winner<0?'seri':active.urutan[next.winner]};
   const actorDb=actor===0?player:bob;
   const falseWinner=finished.pemenang==='alice'?'bob':'alice';
@@ -255,7 +261,7 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   await assertFails(set(ref(actorDb,room),{...finished,baru:{...next,step:state.step+2}}));
   if(game!=='gambar')await assertFails(set(ref(actor===0?bob:player,room),finished));
   await assertSucceeds(set(ref(actorDb,room),finished));
-  console.log('PASS engine terminal transition and result mapping: '+game);
+  console.log('PASS complete Firebase engine match and result mapping: '+game+' ('+next.step+' transitions; fresh-client reads verified)');
  }else{
   const finished={...active,status:'selesai',pemenang:'seri'};
   await assertSucceeds(set(ref(player,room),finished));
@@ -377,6 +383,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('767 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log('767 baseline emulator authorization checks passed; additional successful intermediate match writes: '+engineOnlineMoves+'; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
