@@ -13,6 +13,33 @@ assert.equal(covered.size,21);
 // Login identifier migration: preserve legacy username parsing and accept email without
 // treating an email address as a username when repairing a missing profile.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+// V153 luxury SVG resolver: use the production resolver, not a duplicate implementation.
+const artSource=fs.readFileSync(path.join(__dirname,'../xms-142.js'),'utf8');
+const artStart=artSource.indexOf('function make153(file)'),artEnd=artSource.indexOf('const valid=',artStart);
+assert.ok(artStart>=0&&artEnd>artStart);
+const localArt=vm.runInNewContext(artSource.slice(artStart,artEnd)+';({url,premium153Asset})',{root:{XMSArt143:{'cover-ludo':'data:image/webp;base64,TEST'}}});
+const artKeys=[];
+for(const color of ['w','b'])for(const piece of ['k','q','r','b','n','p'])artKeys.push('chess-'+piece+'-'+color);
+for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)artKeys.push('domino-'+i+'-'+j);
+for(let i=1;i<=6;i++)artKeys.push('dice-'+i);
+for(const color of ['red','blue','green','yellow','black','white'])artKeys.push('piece-'+color);
+for(const color of ['red','blue','green','yellow'])artKeys.push('pawn-'+color);
+artKeys.push('obj-x','obj-o','obj-ship','obj-hit');
+assert.equal(artKeys.length,60);
+const artValues=artKeys.map(key=>{
+ const uri=localArt.url(key);
+ assert.ok(uri.startsWith('data:image/svg+xml,'),key);
+ const svg=decodeURIComponent(uri.slice('data:image/svg+xml,'.length));
+ assert.ok(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')&&svg.endsWith('</svg>'),key);
+ assert.ok(!/undefined|NaN|<script|<foreignObject|(?:href|src)\s*=/i.test(svg),key);
+ assert.equal(localArt.url(key),uri,key+' cache');
+ return uri;
+});
+assert.equal(new Set(artValues).size,60);
+assert.equal(localArt.url('cover-ludo'),'data:image/webp;base64,TEST');
+assert.equal(localArt.premium153Asset('obj-apple'),null);
+console.log('PASS 60 distinct embedded premium SVG game sprites, stable cache and original WebP fallback (source test; browser rendering separately).');
+
 const landing=fs.readFileSync(path.join(__dirname,'../landing.html'),'utf8');
 const start=landing.indexOf('function xmsLoginIdentifier(raw){');
 const end=landing.indexOf('async function xmsCariEmailDariUsername(user){',start);
