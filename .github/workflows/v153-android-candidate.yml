@@ -549,10 +549,51 @@ jobs:
              assert.ok(!state.done&&state.signature===initial&&state.enabled>0,'Chess restart failed');
              console.log('PASS native WebView chess legal moves and restart: '+d+' ('+moves+' player moves; '+(natural?'natural terminal':'resignation')+')');
             }
+            // Reproduce Fool's Mate using actual UI clicks and the existing easy bot.
+            // Control only the random sample for reproducibility, never the game state.
+            const chessEngine=require('./xms-game132.js');
+            let expectedChess=chessEngine.init('catur',['A','B']);
+            function chessClick(f,t){
+             const board=document.querySelector('#v134BotBoard');
+             const at=i=>[...board.querySelectorAll('button[data-action]')].find(b=>{const a=JSON.parse(b.dataset.action);return a.type==='select'&&a.i===i;});
+             const source=at(f);if(!source||source.disabled)throw Error('Missing chess source '+f);
+             source.click();const target=at(t);
+             if(!target||target.disabled||target.style.background!=='rgb(134, 239, 172)')throw Error('Missing legal chess target '+t);
+             target.click();
+            }
+            function chessBoardMatches(expected){
+             const glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎','.':''};
+             const cells=[...document.querySelectorAll('#v134BotBoard button[data-action]')].filter(b=>JSON.parse(b.dataset.action).type==='select');
+             return cells.length===64&&cells.every(b=>b.textContent.trim()===glyph[expected[JSON.parse(b.dataset.action).i]]);
+            }
+            await invoke(startPractice,'catur','easy');
+            assert.ok(await invoke(chessBoardMatches,expectedChess.chess.b),'Initial native chess board mismatch');
+            await evaluate('window.__xmsQaOriginalRandom = Math.random');
+            try{
+             for(const [white,black] of [[[101,85],[20,52]],[[102,70],[3,71]]]){
+              expectedChess=chessEngine.move('catur',expectedChess,0,2,{type:'chess',f:white[0],t:white[1]});
+              const legal=chessEngine.chLegal(expectedChess.chess);
+              const index=legal.findIndex(m=>m.f===black[0]&&m.t===black[1]);
+              assert.ok(index>=0,'Expected bot move must be legal');
+              const sample=(index+.5)/legal.length;
+              await evaluate('Math.random = () => '+sample);
+              await invoke(chessClick,...white);
+              await until("(()=>{const t=document.querySelector('#v134BotInfo').textContent.trim();return ['Giliran kamu','Bot menang.'].includes(t)})()");
+              expectedChess=chessEngine.move('catur',expectedChess,1,2,{type:'chess',f:black[0],t:black[1]});
+              assert.ok(await invoke(chessBoardMatches,expectedChess.chess.b),'Native board differs from legal move sequence');
+             }
+            }finally{await evaluate('Math.random = window.__xmsQaOriginalRandom; delete window.__xmsQaOriginalRandom');}
+            const mate=await invoke(chessStep,'read');
+            assert.equal(expectedChess.winner,1,'Expected natural checkmate');
+            assert.ok(mate.done&&mate.info==='Bot menang.'&&mate.enabled===0,'Native checkmate must finish and lock controls');
+            assert.equal(dialogs.length,3,'Natural checkmate must not open resignation dialog');
+            await invoke(startPractice,'catur','easy');
+            assert.ok(await invoke(chessBoardMatches,chessEngine.init('catur',['A','B']).chess.b),'Native restart after checkmate failed');
+            console.log('PASS native WebView natural chess checkmate and restart (deterministic easy bot, real UI, no state injection)');
             assert.deepEqual(dialogErrors,[],'Unexpected native dialogs');
             assert.deepEqual(networkErrors,[],'Network interception errors');
             assert.deepEqual(errors,[],'WebView uncaught exceptions');
-            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 60 complete offline matches across 20 games and three chess move/resignation lifecycle tests (not full chess coverage, not signed release).');
+            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 60 complete offline matches across 20 games and three chess move/resignation lifecycle tests and one deterministic natural checkmate (not exhaustive chess coverage, not signed release).');
            }finally{ws.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           XMS_NATIVE_QA
@@ -561,7 +602,7 @@ jobs:
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
-          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 60 complete offline matches with restart across 20 games, three chess lifecycle tests and no fatal exception (not signed release or full chess match coverage).'
+          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 60 complete offline matches with restart across 20 games, three chess lifecycle tests, one deterministic natural checkmate and no fatal exception (not signed release or exhaustive chess coverage).'
       - uses: actions/upload-artifact@v5
         if: always()
         with:
