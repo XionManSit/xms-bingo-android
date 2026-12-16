@@ -204,7 +204,28 @@ async function xmsCatatHasil(game,pemenang,kunci){
   var id=[type,code,r.createdAt||r.dibuat||0,r.putaran||0].join('|');
   if(xmsUid()!==account139||getAuthUser()?.username!==u.username)return;
   var p='/statistik/'+encodeURIComponent(u.username)+'.json',menang=pemenang===u.username;
-  var saved=await xmsTransaksi(p,s=>{s=s||{};var receipts=s.hasilTercatat||{};if(receipts[id]||receipts[legacyId])return;receipts[id]=Date.now();var g=s.game||{},gg=g[game]||{};g[game]={m:(gg.m||0)+1,w:(gg.w||0)+(menang?1:0)};return Object.assign({},s,{main:(s.main||0)+1,menang:(s.menang||0)+(menang?1:0),terakhir:Date.now(),game:g,hasilTercatat:receipts,last139:{id:id,type:type,code:code,game:game,session:r.createdAt||r.dibuat||0,round:r.putaran||0,winner:pemenang},classified138:(s.classified138||0)+1,seri138:(s.seri138||0)+(pemenang==='seri'?1:0),kalah139:(s.kalah139||0)+(!menang&&pemenang!=='seri'?1:0)});},true);
+  // Atomic multi-location write: a permanent receipt and the counters commit together.
+  // Rules reject a stale snapshot or duplicate receipt; reread only on concurrent change.
+  var saved=false;
+  if(/[.#$\[\]\/]/.test(u.username))throw Error('Nama akun tidak sah.');
+  for(var attempt=0;attempt<5;attempt++){
+   if(xmsUid()!==account139||getAuthUser()?.username!==u.username)throw Error('Sesi berubah.');
+   var current=(await xmsRequest('GET',p)).data||{};
+   var previousMain=current.main||0;
+   var next=(s=>{s=s||{};var receipts=s.hasilTercatat||{};if(receipts[id]||receipts[legacyId])return;receipts[id]=Date.now();var g=s.game||{},gg=g[game]||{};g[game]={m:(gg.m||0)+1,w:(gg.w||0)+(menang?1:0)};return Object.assign({},s,{main:(s.main||0)+1,menang:(s.menang||0)+(menang?1:0),terakhir:Date.now(),game:g,hasilTercatat:receipts,last139:{id:id,type:type,code:code,game:game,session:r.createdAt||r.dibuat||0,round:r.putaran||0,winner:pemenang},classified138:(s.classified138||0)+1,seri138:(s.seri138||0)+(pemenang==='seri'?1:0),kalah139:(s.kalah139||0)+(!menang&&pemenang!=='seri'?1:0)});})(current);
+   if(next===undefined)break;
+   if(xmsUid()!==account139||getAuthUser()?.username!==u.username)throw Error('Sesi berubah.');
+   try{
+    await xmsRequest('PATCH','/.json',{['statistik/'+u.username]:next,['statistikReceipt/'+u.username+'/'+id]:next.hasilTercatat[id]});
+    saved=true;break;
+   }catch(e){
+    if(xmsUid()!==account139||getAuthUser()?.username!==u.username)throw Error('Sesi berubah.');
+    if(![401,403,412].includes(e.status)||attempt===4)throw e;
+    var latest=(await xmsRequest('GET',p)).data||{};
+    if(latest.hasilTercatat?.[id]||latest.hasilTercatat?.[legacyId])break;
+    if((latest.main||0)===previousMain)throw e;
+   }
+  }
   if(saved)try{xmsMisiCatat(game,menang);}catch(e){}
   if(window.XMS134){try{var hu=xmsUid();if(!hu||hu!==account139||getAuthUser()?.username!==u.username)throw Error('Sesi berubah.');await xmsTransaksi('/xms134/history/'+encodeURIComponent(hu)+'.json',old=>{old=old||{};if(old[id]||old[legacyId])return;old[id]={game:game,code:code,result:pemenang==='seri'?'Seri':menang?'Menang':'Kalah',time:xmsServerNow()};var ids=Object.keys(old).sort((a,b)=>old[b].time-old[a].time);ids.slice(50).forEach(k=>delete old[k]);return old;},true);}catch(e){console.warn('Riwayat belum tersimpan:',e.message);return;}}
   _statDone.add(lock);if(_statDone.size>200)_statDone.delete(_statDone.values().next().value);
