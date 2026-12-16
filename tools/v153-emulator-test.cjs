@@ -236,6 +236,9 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   await assertFails(set(ref(player,room),{...started,giliran:'bob',baru:{...shot,shots:[[0,1],[]]}}));
   await assertFails(set(ref(player,room),{...started,giliran:'bob',baru:{...shot,shots:[[],[0]]}}));
   await assertFails(set(ref(player,room),{...started,giliran:'bob',baru:{...shot,shots:[[49],[]]}}));
+  await assertFails(set(ref(player,room),{...started,giliran:'alice',baru:{...shot,turn:0}}));
+  await assertFails(set(ref(player,room),{...started,status:'selesai',pemenang:'alice',giliran:'alice',baru:{...shot,turn:0,winner:0}}));
+  await assertFails(set(ref(player,room),{...started,giliran:'bob',baru:{...shot,shots:[]}}));
   const live1={...started,giliran:'bob',baru:shot};
   await assertSucceeds(set(ref(player,room),live1));
   const shot2=Engine.move('kapal',shot,1,2,{type:'shot',i:1});
@@ -490,6 +493,13 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
    await assertFails(set(ref(actorDb,room),{...finished,pemenang:active.urutan[otherWinner],baru:{...next,winner:otherWinner}}));
    await assertFails(set(ref(actorDb,room),{...before,baru:{...next,winner:null},giliran:active.urutan[next.turn]}));
    console.log('PASS Dots and Boxes score-derived winner and mandatory match completion');
+  }
+  if(game==='kapal'){
+   // A genuine last shot must be terminal and award the shooter, never the opponent.
+   const other=1-actor;
+   await assertFails(set(ref(actorDb,room),{...finished,giliran:active.urutan[other],pemenang:active.urutan[other],baru:{...next,turn:other,winner:other}}));
+   await assertFails(set(ref(actorDb,room),{...before,giliran:active.urutan[other],baru:{...next,turn:other,winner:null}}));
+   console.log('PASS Battleship victory requires all enemy fleet cells and legal turn progression');
   }
   await assertSucceeds(set(ref(actorDb,room),finished));
   console.log('PASS complete Firebase engine match and result mapping: '+game+' ('+next.step+' transitions; fresh-client reads verified)');
