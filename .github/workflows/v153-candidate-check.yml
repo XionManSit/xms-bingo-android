@@ -47,7 +47,7 @@ jobs:
       - name: Install emulator test dependencies (isolated)
         run: |
           mkdir -p /tmp/xms-test
-          cp tools/v153-emulator-test.cjs /tmp/xms-test/
+          cp tools/v153-emulator-test.cjs tools/v153-migration-test.cjs landing.html index.html /tmp/xms-test/
           cd /tmp/xms-test
           npm init -y
           npm install --no-audit --no-fund firebase@10.12.2 @firebase/rules-unit-testing@3.0.4 firebase-tools@13.35.1
@@ -57,7 +57,7 @@ jobs:
           cp database.rules.json /tmp/xms-test/
           cd /tmp/xms-test
           printf '%s' '{"database":{"rules":"database.rules.json"},"emulators":{"database":{"host":"127.0.0.1","port":9000},"ui":{"enabled":false}}}' > firebase.json
-          ./node_modules/.bin/firebase emulators:exec --only database --project demo-xms-v153 "node v153-emulator-test.cjs"
+          ./node_modules/.bin/firebase emulators:exec --only database --project demo-xms-v153 "node v153-emulator-test.cjs && node v153-migration-test.cjs"
       - name: Create tracked source ZIP
         run: git archive --format=zip --output=/tmp/XMS-Bingo-V153-candidate.zip HEAD
       - name: Create Web Spark candidate ZIP
@@ -114,11 +114,26 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 2205a00bdece2251eb70c3250180d86ff7261a08
+          path: .qa-v152
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install Playwright in isolated directory
         run: |
           mkdir -p /tmp/xms-browser
           npm install --prefix /tmp/xms-browser --no-audit --no-fund playwright@1.51.1
           /tmp/xms-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test V152 to V153 embedded storage across browser restarts
+        run: |
+          npm install --no-audit --no-fund --no-package-lock
+          ln -s "$GITHUB_WORKSPACE/node_modules" .qa-v152/node_modules
+          node .qa-v152/prepare-android.cjs
+          node prepare-android.cjs
+          NODE_PATH=/tmp/xms-browser/node_modules node tools/v153-storage-test.cjs .qa-v152
       - name: Launch 21 offline games on phone and tablet
         run: NODE_PATH=/tmp/xms-browser/node_modules node tools/v153-browser-smoke.cjs
       - uses: actions/upload-artifact@v5

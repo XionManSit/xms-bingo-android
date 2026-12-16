@@ -179,7 +179,7 @@ jobs:
           python3 - <<'PY'
           import json, os, pathlib
           r = json.loads((pathlib.Path(os.environ['RUNNER_TEMP']) / 'xms-old-release.json').read_text())
-          assert not r['draft'] and not r['prerelease'], 'Baseline must be a published stable release'
+          assert r['tag_name'] == 'v15201' and not r['draft'] and not r['prerelease'], 'Baseline must be a published stable release'
           assets = [a for a in r['assets'] if a['name'].lower().endswith('.apk')]
           preferred = [a for a in assets if a['name'] == 'XMS-Bingo-update.apk']
           assets = preferred or assets
@@ -206,7 +206,18 @@ jobs:
           print('PASS published APK identity, monotonic version and signer')
           PY
           sha256sum "$OLD" | cut -d' ' -f1 > evidence/baseline-sha256.txt
-          sdkmanager --sdk_root="$ANDROID_HOME" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64'
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/upgrade-sdk-$attempt.txt"
+            if sdkmanager --sdk_root="$ANDROID_HOME" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$log"; then
+              test -x "$ANDROID_HOME/emulator/emulator"
+              test -f "$ANDROID_HOME/system-images/android-35/google_apis/x86_64/system.img"
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eqi 'Error on ZipFile|unknown archive|unexpected end|connection reset|timed out|checksum|HTTP (429|50[0234])' "$log"; then
+              exit 1
+            fi
+            sleep $((15 * attempt))
+          done
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           test -e /dev/kvm
           sudo chmod a+rw /dev/kvm
@@ -217,7 +228,7 @@ jobs:
           if [[ ! -f "$ANDROID_AVD_HOME/xms-upgrade.ini" && -f "$ANDROID_USER_HOME/avd/xms-upgrade.ini" ]]; then cp "$ANDROID_USER_HOME/avd/xms-upgrade.ini" "$ANDROID_AVD_HOME/xms-upgrade.ini"; fi
           if [[ ! -f "$ANDROID_AVD_HOME/xms-upgrade.ini" && -f "$HOME/.android/avd/xms-upgrade.ini" ]]; then cp "$HOME/.android/avd/xms-upgrade.ini" "$ANDROID_AVD_HOME/xms-upgrade.ini"; fi
           test -f "$ANDROID_AVD_HOME/xms-upgrade.ini"
-          emulator -avd xms-upgrade -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > "$RUNNER_TEMP/xms-upgrade-emulator.log" 2>&1 &
+          emulator -avd xms-upgrade -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -memory 3072 -no-snapshot > "$RUNNER_TEMP/xms-upgrade-emulator.log" 2>&1 &
           EMU_PID=$!
           trap 'kill "$EMU_PID" 2>/dev/null || true; rm -f "$OLD"' EXIT
           adb start-server
@@ -228,14 +239,25 @@ jobs:
             sleep 5
           done
           [[ "$booted" == true ]]
-          adb shell cmd connectivity airplane-mode enable
-          adb shell svc wifi disable
-          adb shell svc data disable
+          offline=false
+          for attempt in $(seq 1 30); do
+            if adb shell cmd connectivity airplane-mode enable && adb shell svc wifi disable && adb shell svc data disable; then
+              offline=true
+              break
+            fi
+            sleep 3
+          done
+          [[ "$offline" == true ]]
+          adb shell input keyevent 82
+          adb shell wm size 1080x2160
+          adb shell wm density 360
+          sleep 3
           [[ "$(adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]]
           PKG=io.github.xionmansit.twa
           adb install "$OLD" | tee evidence/baseline-install.txt
           grep -Fx Success evidence/baseline-install.txt
           adb shell dumpsys package "$PKG" > "$RUNNER_TEMP/xms-before-upgrade.txt"
+          python3 tools/v153-device-settings.py before | tee evidence/settings-before.txt
           adb install -r dist/XMS-Bingo-V153-release.apk | tee evidence/upgrade-install.txt
           grep -Fx Success evidence/upgrade-install.txt
           adb shell dumpsys package "$PKG" > "$RUNNER_TEMP/xms-after-upgrade.txt"
@@ -251,11 +273,11 @@ jobs:
               result.append(name + ': preserved')
           assert re.search(r'versionCode=(\d+)',new)[1] == os.environ['XMS_VERSION_CODE']
           result.append('versionCode: updated')
-          result.append('PASS in-place installation; package UID, first install time and data directory preserved. Not a proof of web storage or Firebase data migration.')
+          result.append('PASS in-place installation; package UID, first install time and data directory preserved. WebView sound is checked separately. No Firebase data migration test.')
           Path('evidence/upgrade-verification.txt').write_text('\n'.join(result)+'\n')
           print('\n'.join(result))
           PY
-          # No launch of the old TWA and no Firebase access; no candidate binary is published.
+          python3 tools/v153-device-settings.py after | tee evidence/settings-after.txt
       - name: Remove candidate binaries
         if: always()
         run: rm -rf dist

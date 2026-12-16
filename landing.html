@@ -123,7 +123,7 @@ button:disabled{opacity:.6}
 </style>
 <div id="modalLupa" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupPopupLupa()"><div style="width:100%;max-width:400px;max-height:92vh;overflow:auto;position:relative"><button onclick="tutupPopupLupa()" style="position:absolute;top:10px;right:10px;z-index:2;background:#111;color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer;font-weight:800">✕</button><div class="card" style="border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
 <b style="font-size:20px">🔑 Lupa Password</b>
-<p class="small" style="margin:6px 0">Isi Username, link reset password dikirim ke email yang terdaftar di akunmu.</p>
+<p class="small" style="margin:6px 0">Masukkan username atau email akun. Tautan reset akan dikirim ke email yang terdaftar.</p>
 <label for="lupaUser">Username atau email</label>
 <input id="lupaUser" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Username atau email akun" maxlength="254">
 <div id="msgLupa" style="display:none;border-radius:10px;padding:10px;margin:8px 0;font-weight:800;text-align:center;font-size:14px"></div>
@@ -684,7 +684,17 @@ verificationError.code='xms/legacy-email-unverified';throw verificationError;
 throw e;
 }
 }
-async function xmsMasukEmail(){ sembunyikanAlertAuth(); if(!xmsInitAuth()) return; var user = xmsLoginIdentifier(document.getElementById('masukUser').value); var pass = document.getElementById('masukPass').value || ''; if(!user || !pass){ xmsTampilPesanEmail('Isi username & password dulu.', false); return; } var btn = document.getElementById('btnMasukEmail'); btn.disabled = true; btn.textContent = '⏳ Mengecek...'; try{ var email = await xmsCariEmailDariUsername(user); if(!email){ xmsTampilPesanEmail('Username "' + user + '" belum terdaftar. Klik DAFTAR dulu.', false); return; } var cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
+async function xmsMasukEmail(){
+sembunyikanAlertAuth();
+if(!xmsInitAuth()) return;
+var inputPerbaiki = xmsLoginIdentifier(document.getElementById('masukUser').value);
+var pass = document.getElementById('masukPass').value || '';
+if(!inputPerbaiki || !pass){ xmsTampilPesanEmail('Isi username atau email dan password dulu.', false); return; }
+var btn = document.getElementById('btnMasukEmail'); btn.disabled = true; btn.textContent = '⏳ Mengecek...';
+try{
+var email = await xmsCariEmailDariUsername(inputPerbaiki);
+if(!email){ xmsTampilPesanEmail('Username belum ditemukan. Coba masuk dengan email akunmu.', false); return; }
+var cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
 var fu = cred.user;
 var admEmail = await xmsCekAdminEmail(email);
 if(admEmail && !fu.emailVerified){
@@ -706,52 +716,60 @@ _sambutanLanjutan = function(){ try{ parent.openAdminPanel(); }catch(e){} };
 tampilSambutan('admin', 'admin');
 return;
 }
-var idx = await xmsBacaProfilLogin153('/config/emailIndex/' + xmsEmailKey(email) + '.json',fu);
-var user = (idx && idx.username) ? idx.username : '';
-var uData = null, hData = null;
-if(user){
-uData = await xmsBacaProfilLogin153('/config/users/' + encodeURIComponent(user) + '.json',fu);
-hData = await xmsBacaProfilLogin153('/config/hosts/' + encodeURIComponent(user) + '.json',fu);
+var indexPath = '/config/emailIndex/' + xmsEmailKey(email) + '.json';
+var idx = await xmsBacaProfilLogin153(indexPath,fu);
+var user = idx && idx.username;
+if(idx && !user){await firebase.auth().signOut();xmsTampilPesanEmail('Tautan akun tidak lengkap. Hubungi admin.',false);return;}
+if(!user){
+ if(inputPerbaiki.includes('@')){await firebase.auth().signOut();xmsTampilPesanEmail('Profil belum terhubung. Masuk memakai username lama untuk pemulihan akun.',false);return;}
+ if(!/^[a-z0-9_]{3,20}$/.test(inputPerbaiki) || inputPerbaiki.startsWith('admin')){
+  await firebase.auth().signOut();xmsTampilPesanEmail('Periksa username lama akunmu.',false);return;
+ }
+ user = inputPerbaiki;
 }
-if(!user || (!uData && !hData)){
-var inputPerbaiki=xmsLoginIdentifier(document.getElementById('masukUser').value);
-if(inputPerbaiki.includes('@')){await firebase.auth().signOut();xmsTampilPesanEmail('Profil belum terhubung. Masuk memakai username lama untuk pemulihan akun.',false);return;}
-var userPerbaiki=inputPerbaiki;
-if(!userPerbaiki || userPerbaiki.length < 3){
-xmsTampilPesanEmail('Profil game tidak ketemu (pendaftaran dulu gagal kesimpen). Isi Username di Game, lalu klik MASUK lagi untuk perbaiki profil.', false);
-try{ await firebase.auth().signOut(); }catch(e){}
-return;
-}
-if(userPerbaiki === 'admin' || userPerbaiki.indexOf('admin') === 0){
-xmsTampilPesanEmail('Username itu tidak tersedia. Isi username lain.', false);
-try{ await firebase.auth().signOut(); }catch(e){}
-return;
-}
-var cekU = await apiReq('GET', '/config/users/' + encodeURIComponent(userPerbaiki) + '.json');
-var cekH = await apiReq('GET', '/config/hosts/' + encodeURIComponent(userPerbaiki) + '.json');
-if((cekU && cekU.email && String(cekU.email).toLowerCase() !== email) || (cekH && cekH.email && String(cekH.email).toLowerCase() !== email)){
-xmsTampilPesanEmail('Username "' + userPerbaiki + '" sudah dipakai email lain. Isi username lain.', false);
-try{ await firebase.auth().signOut(); }catch(e){}
-return;
-}
-if(!(await tanyaLanding('Profil game untuk email ini tidak ketemu (pendaftaran dulu gagal kesimpen). Perbaiki dengan username "' + userPerbaiki + '"?'))){
-try{ await firebase.auth().signOut(); }catch(e){}
-return;
-}
-var profilBaru = { username: userPerbaiki, email: email, authUid: fu.uid, emailVerified: !!fu.emailVerified, role: 'player', createdAt: serverNow(), lewatEmail: true, diperbaiki: true };
-if(cekU && !cekU.email){ profilBaru = Object.assign({}, cekU, profilBaru); }
-await apiReq('PUT', '/config/users/' + encodeURIComponent(userPerbaiki) + '.json', profilBaru);
-await apiReq('PUT', '/config/emailIndex/' + xmsEmailKey(email) + '.json', { username: userPerbaiki, uid: fu.uid });
-user = userPerbaiki; uData = profilBaru; hData = cekH;
-xmsTampilPesanEmail('Profil diperbaiki. Melanjutkan masuk...', true);
+var userPath = '/config/users/' + encodeURIComponent(user) + '.json';
+var uData = await xmsBacaProfilLogin153(userPath,fu);
+var hData = await xmsBacaProfilLogin153('/config/hosts/' + encodeURIComponent(user) + '.json',fu);
+if([uData,hData].some(data=>data && ((data.authUid && data.authUid!==fu.uid) ||
+   (data.email && String(data.email).trim().toLowerCase()!==email)))){
+ await firebase.auth().signOut();xmsTampilPesanEmail('Profil tidak cocok. Hubungi admin sebelum mencoba lagi.',false);return;
 }
 if((uData && uData.nonaktif) || (hData && hData.nonaktif)){ await firebase.auth().signOut(); xmsTampilPesanEmail('Akun ini dinonaktifkan Admin.', false); return; }
 var _blk = await xmsCekBlokir(user); if(_blk){ try{ await firebase.auth().signOut(); }catch(e){} xmsTampilPesanEmail(xmsTeksBlokir(_blk), false); return; }
-var role = (hData && hData.role) || (uData && uData.role) || 'player';
-if(uData && !uData.emailVerified && fu.emailVerified){
-uData.emailVerified = true; uData.email = email;
-await apiReq('PUT', '/config/users/' + encodeURIComponent(user) + '.json', uData);
+if(!uData && !hData){
+ // Never manufacture a replacement for an indexed account whose profile disappeared.
+ if(idx || !await tanyaLanding('Profil belum tersimpan. Buat profil pemain untuk username "' + user + '"?')){
+  await firebase.auth().signOut();if(idx)xmsTampilPesanEmail('Profil akun belum tersedia. Hubungi admin untuk memulihkan data lama.',false);return;
+ }
+ uData = {username:user,email:email,authUid:fu.uid,emailVerified:!!fu.emailVerified,role:'player',createdAt:serverNow(),lewatEmail:true,diperbaiki:true};
+ await parent.xmsTransaksi(userPath,old=>{
+  if(old)throw Error('Profil berubah. Silakan masuk ulang.');
+  return uData;
+ },false);
 }
+if(uData && fu.emailVerified && (!uData.authUid || !uData.emailVerified)){
+ // Merge with the latest record, including the original role and custom fields.
+ await parent.xmsTransaksi(userPath,old=>{
+  if(!old || old.nonaktif || (old.username && old.username!==user) ||
+     (old.authUid ? old.authUid!==fu.uid : old.email!==email)){
+   throw Error('Profil berubah. Silakan masuk ulang.');
+  }
+  uData = {...old,username:user,authUid:fu.uid,email:email,emailVerified:true};
+  if(old.authUid===fu.uid && old.emailVerified)return;
+  return uData;
+ },true);
+}
+if(!idx && uData){
+ // Repair only the missing link. A host-only profile must stay in config/hosts.
+ await parent.xmsTransaksi(indexPath,old=>{
+  if(old){
+   if(old.username!==user || old.uid!==fu.uid)throw Error('Tautan akun berubah. Silakan masuk ulang.');
+   return;
+  }
+  return {username:user,uid:fu.uid};
+ },true);
+}
+var role = (hData && hData.role) || (uData && uData.role) || 'player';
 var devId = getDeviceId();
 await apiReq('PUT', '/config/userAktif/' + encodeURIComponent(user) + '.json', { username: user, role: role, deviceId: devId, waktu: serverNow(), lewatEmail: true });
 var authObj = { username: user, role: role, email: email, lewatEmail: true, loginAt: serverNow() };
@@ -811,7 +829,7 @@ async function xmsLupaPasswordEmail(){
 if(!xmsInitAuth()) return;
 var uu=xmsLoginIdentifier(document.getElementById('lupaUser').value);
 var email = uu ? await xmsCariEmailDariUsername(uu) : '';
-if(!email){ xmsTampilPesanEmail('Isi username dulu di kolom Username.', false); return; }
+if(!email){ xmsTampilPesanEmail('Periksa username atau email akunmu.', false); return; }
 try{
 await firebase.auth().sendPasswordResetEmail(email);
 xmsTampilPesanEmail('Jika akun terdaftar, periksa inbox dan Spam untuk tautan reset password.',true);
