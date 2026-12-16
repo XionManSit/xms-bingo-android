@@ -122,12 +122,17 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  const room='rooms-papan/'+prefix+'246810';
  const now=Date.now();
  const waiting={game,host:'alice',hostUid:'alice',status:'tunggu',dibuat:now,v135:true,pemain:{alice:{t:now}}};
+ await assertFails(set(ref(player,room),{...waiting,pemain:{...waiting.pemain,bob:{t:now+1}}}));
  await assertSucceeds(set(ref(player,room),waiting));
+ await assertFails(set(ref(player,room+'/pemain/bob'),{t:now+1}));
  const joined={...waiting,pemain:{...waiting.pemain,bob:{t:now+1}}};
  await assertSucceeds(set(ref(bob,room),joined));
+ await assertFails(set(ref(bob,room+'/pemain/alice/t'),now+2));
+ await assertFails(set(ref(player,room+'/pemain/bob/t'),now+3));
  const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:{})};
  await assertFails(set(ref(bob,room),started));
  await assertSucceeds(set(ref(player,room),started));
+ await assertFails(set(ref(player,room+'/pemenang'),'alice'));
  const other=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
  const snapshot=await assertSucceeds(get(ref(other,room)));
  if(snapshot.val()?.status!=='main'||!snapshot.val()?.pemain?.bob)throw Error('Lobby state mismatch for '+game);
@@ -320,6 +325,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('520 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log('615 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
