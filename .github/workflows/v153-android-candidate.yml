@@ -162,29 +162,40 @@ jobs:
             sleep 5
           done
           [[ "$booted" == true ]] || { adb devices -l; echo 'Emulator boot timeout'; exit 1; }
-          # sys.boot_completed can precede registration of telephony services.
-          # Require the Android services and actual offline state before installing.
+          # Wait for binder services, then verify actual network isolation.
+          # Mobile-data settings can be subscription-specific on Android 35.
           offline=false
           for attempt in $(seq 1 30); do
             kill -0 "$EMU_PID" || { echo 'Emulator exited during service startup'; exit 1; }
-            if timeout 10 adb shell service check phone | grep -q 'found$' &&
-               timeout 10 adb shell service check connectivity | grep -q 'found$' &&
-               timeout 10 adb shell service check wifi | grep -q 'found$' &&
-               timeout 10 adb shell cmd connectivity airplane-mode enable &&
-               timeout 10 adb shell svc wifi disable &&
-               timeout 10 adb shell svc data disable &&
-               [[ "$(timeout 10 adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]] &&
-               [[ "$(timeout 10 adb shell settings get global wifi_on | tr -d '\r')" == 0 ]] &&
-               [[ "$(timeout 10 adb shell settings get global mobile_data | tr -d '\r')" == 0 ]]; then
-              offline=true
-              break
+            ready=true
+            for service in phone connectivity wifi; do
+              result="$(timeout 10 adb shell service check "$service" | tr -d '\r' || true)"
+              if [[ "$result" != "Service $service: found" ]]; then ready=false; fi
+              echo "Service readiness: $result"
+            done
+            if [[ "$ready" == true ]]; then
+              commands=true
+              timeout 10 adb shell cmd connectivity airplane-mode enable || commands=false
+              timeout 10 adb shell svc wifi disable || commands=false
+              timeout 10 adb shell svc data disable || commands=false
+              sleep 2
+              airplane="$(timeout 10 adb shell settings get global airplane_mode_on | tr -d '\r' || true)"
+              wifi="$(timeout 10 adb shell cmd wifi status | tr -d '\r' || true)"
+              mobile="$(timeout 10 adb shell settings get global mobile_data | tr -d '\r' || true)"
+              network="$(timeout 15 adb shell dumpsys connectivity | tr -d '\r' | grep -m1 'Active default network:' || true)"
+              echo "Offline preflight attempt $attempt: commands=$commands airplane=$airplane wifi=$wifi mobile_data=$mobile default=$network"
+              if [[ "$commands" == true && "$airplane" == 1 ]] &&
+                 grep -qi '^Wifi is disabled' <<< "$wifi" &&
+                 grep -Eq 'Active default network: (none|null)[[:space:]]*$' <<< "$network"; then
+                offline=true
+                break
+              fi
             fi
-            echo "Waiting for Android service readiness and network isolation (attempt $attempt)"
             sleep 3
           done
-          [[ "$offline" == true ]] || { adb shell service list; echo 'Offline isolation preflight failed'; exit 1; }
+          [[ "$offline" == true ]] || { adb shell dumpsys connectivity > dist/connectivity-failed.txt; echo 'Offline isolation preflight failed'; exit 1; }
           adb shell input keyevent 82
-          echo 'PASS Android system services ready; airplane mode enabled, Wi-Fi and mobile data disabled before installation.'
+          echo 'PASS Android services ready; airplane mode enabled, Wi-Fi disabled, data disable command successful and no active default network before APK installation.'
           adb install dist/XMS-Bingo-V153-debug.apk
           adb logcat -c
           adb shell am start -W -n io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity > dist/launch.txt
