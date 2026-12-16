@@ -56,6 +56,19 @@ await assertFails(set(ref(mod,'config/blokir/bob'),block));
 await assertFails(set(ref(player,'xms134/identity/alice'),'bob'));
 await assertSucceeds(set(ref(player,'xms134/identity/alice'),'alice'));
 await assertFails(set(ref(player,'xms134/identity/bob'),'alice'));
+// Global chat already sends a Firebase server timestamp. Reject client backdating
+// to prevent repeatedly bypassing the existing five-second update cooldown.
+const globalChat=ref(player,'xms138/chat/alice');
+const message={name:'alice',text:'QA global chat',time:{'.sv':'timestamp'}};
+await assertFails(set(globalChat,{...message,time:Date.now()-10000}));
+await assertFails(set(globalChat,{...message,time:Date.now()+10000}));
+await assertSucceeds(set(globalChat,message));
+await assertFails(set(globalChat,{...message,text:'Too soon'}));
+await assertFails(set(ref(player,'xms138/chat/bob'),{...message,name:'bob'}));
+await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),'xms138/chat/alice'),{name:'alice',text:'Old message',time:Date.now()-10000}));
+await assertSucceeds(set(globalChat,{...message,text:'After cooldown'}));
+await assertSucceeds(remove(globalChat));
+console.log('PASS global chat server timestamp, cooldown, account isolation and existing delete feature');
 const day=Math.floor((Date.now()+25200000)/86400000);
 await assertFails(set(ref(player,'xms134/daily/alice'),{day,count:100}));
 await assertFails(set(ref(player,'xms134/daily/alice'),{day:day+1,count:1}));
