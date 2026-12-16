@@ -1,5 +1,8 @@
 const fs=require('node:fs');
-const {initializeTestEnvironment,assertFails,assertSucceeds}=require('@firebase/rules-unit-testing');
+const {initializeTestEnvironment,assertFails:expectDenied,assertSucceeds:expectAllowed}=require('@firebase/rules-unit-testing');
+let allowedChecks=0,deniedChecks=0;
+async function assertFails(operation){const result=await expectDenied(operation);deniedChecks++;return result;}
+async function assertSucceeds(operation){const result=await expectAllowed(operation);allowedChecks++;return result;}
 const {ref,get,set,remove}=require('firebase/database');
 (async()=>{
 const env=await initializeTestEnvironment({projectId:'demo-xms-v153',database:{host:'127.0.0.1',port:9000,rules:fs.readFileSync('database.rules.json','utf8')}});
@@ -269,6 +272,28 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
    await assertSucceeds(set(ref(actor,room),next));cur=next;
   }
   console.log('PASS complete Firebase Connect Four match, gravity, single drop, immutable pieces and vertical victory');
+  const extraCases={"horizontal":{"moves":[4,1,0,0,3,0,0,0,4,3,4,4,4,4,3,3,1,6,0,1,5,3,2],"winner":"alice"},"diagonal-down-left":{"moves":[3,6,3,6,6,6,5,4,6,0,1,5,4,1,5,6,5,3,4],"winner":"alice"},"diagonal-down-right":{"moves":[3,5,0,3,0,0,4,5,6,4,4,1,3,1,1,3,0,1,5,5,3,2,2],"winner":"alice"},"draw":{"moves":[4,1,6,0,0,5,5,6,1,1,6,0,1,1,3,1,2,3,6,6,4,0,4,0,3,5,2,2,5,4,5,6,5,3,0,4,3,3,2,2,4,2],"winner":"seri"}};
+  for(const [caseName,{moves,winner}] of Object.entries(extraCases)){
+   const extraRoom='rooms-papan/CF'+String(246811+Object.keys(extraCases).indexOf(caseName)),now=Date.now();
+   const waiting={game:'c4',host:'alice',hostUid:'alice',status:'tunggu',dibuat:now,v135:true,pemain:{alice:{t:now}}};
+   await assertSucceeds(set(ref(player,extraRoom),waiting));
+   const joined={...waiting,pemain:{...waiting.pemain,bob:{t:now+1}}};
+   await assertSucceeds(set(ref(bob,extraRoom),joined));
+   let live={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,papan:'-'.repeat(42)};
+   await assertSucceeds(set(ref(player,extraRoom),live));
+   for(let i=0;i<moves.length;i++){
+    const mark=i%2?'Y':'R',actor=i%2?bob:player,who=i%2?'bob':'alice';
+    const next={...live,papan:drop(live,moves[i],mark),giliran:i%2?'alice':'bob'};
+    if(i===moves.length-1){
+     await assertFails(set(ref(actor,extraRoom),next));
+     next.status='selesai';next.pemenang=winner;next.giliran=who;
+     await assertFails(set(ref(actor,extraRoom),{...next,pemenang:winner==='seri'?who:'seri'}));
+    }
+    await assertSucceeds(set(ref(actor,extraRoom),next));live=next;
+   }
+   console.log('PASS complete Firebase Connect Four '+caseName+' ('+moves.length+' moves, winner '+winner+')');
+   await assertSucceeds(remove(ref(player,extraRoom)));
+  }
  }else if(game==='tebak'){
   await assertFails(set(ref(player,room+'/rahasia'),50));
   await assertFails(set(ref(player,room),{...active,status:'selesai',pemenang:'alice'}));
@@ -443,6 +468,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('812 baseline emulator authorization checks passed; additional successful intermediate match writes: '+engineOnlineMoves+'; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log(''+(allowedChecks+deniedChecks)+' emulator authorization checks passed ('+allowedChecks+' allowed, '+deniedChecks+' denied); includes '+engineOnlineMoves+' intermediate engine match writes; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
