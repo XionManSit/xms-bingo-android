@@ -454,6 +454,19 @@ await assertSucceeds(get(ref(aliceUnverified,'config/users/alice')));
 await assertSucceeds(get(ref(anon,'config/users/legacy/email')));
 await assertSucceeds(get(ref(anon,'config/hosts/legacyhost/email')));
 console.log('PASS legacy private profile verification, host mutation denial, bound UID compatibility and preserved username login lookup');
+// The verified-email migration guard also covers all legacy identity-based private paths.
+for(const [account,verified,unverified] of [['legacy',legacy,legacyUnverified],['legacyhost',legacyHost,legacyHostUnverified]]){
+ for(const base of ['pesanPribadi','teman','undangan','statistikReceipt']){
+  await assertSucceeds(get(ref(verified,base+'/'+account)));
+  await assertFails(get(ref(unverified,base+'/'+account)));
+ }
+}
+await assertFails(set(ref(legacyUnverified,'xms134/identity/legacy'),'legacy'));
+await assertSucceeds(set(ref(legacy,'xms134/identity/legacy'),'legacy'));
+await assertFails(set(ref(legacyHostUnverified,'xms134/identity/legacyhost-unverified'),'legacyhost'));
+await assertSucceeds(set(ref(legacyHost,'xms134/identity/legacyhost'),'legacyhost'));
+await assertSucceeds(set(ref(aliceUnverified,'xms134/identity/alice'),'alice'));
+console.log('PASS verified legacy identity and private data guards; bound UID remains compatible');
 // Multi: protect the finalized round and verify actual statistics receipt validation.
 const multiActive=(await get(ref(player,mp))).val();
 const receipt='rooms-multi|MP246810|'+ts+'|1';
