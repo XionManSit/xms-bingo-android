@@ -50,7 +50,25 @@ await assertFails(remove(ref(mod,'config/blokir/bob')));
 await assertSucceeds(set(ref(admin,'config/blokir/bob'),{...block,oleh:'admin'}));
 await assertFails(set(ref(mod,'config/blokir/bob'),block));
 await assertSucceeds(remove(ref(admin,'config/blokir/bob')));
+// Active moderator can handle complaints and private messages; regular players cannot.
+const complaint={teks:'QA complaint',dari:'alice',waktu:Date.now(),jenis:'saran'};
+await assertSucceeds(set(ref(player,'saran/mod-qa'),complaint));
+await assertFails(get(ref(player,'saran')));
+await assertSucceeds(get(ref(mod,'saran')));
+await assertSucceeds(set(ref(mod,'saran/mod-qa'),{...complaint,teks:'QA handled'}));
+await assertSucceeds(set(ref(mod,'pesanPribadi/alice/mod-qa'),{teks:'QA reply'}));
+await assertFails(set(ref(player,'pesanPribadi/alice/mod-qa'),{teks:'QA unauthorized'}));
 await assertSucceeds(set(ref(admin,'config/users/mod/nonaktif'),true));
+await assertFails(get(ref(mod,'saran')));
+await assertFails(set(ref(mod,'saran/mod-qa'),complaint));
+await assertFails(set(ref(mod,'pesanPribadi/alice/mod-qa'),{teks:'QA disabled mod'}));
+await assertSucceeds(get(ref(admin,'saran')));
+await assertSucceeds(set(ref(admin,'pesanPribadi/alice/mod-qa'),{teks:'QA admin reply'}));
+await assertSucceeds(set(ref(admin,'config/moderator/alice'),'bob'));
+await assertFails(get(ref(player,'saran')));
+await assertFails(set(ref(player,'pesanPribadi/bob/mod-qa'),{teks:'QA mismatched UID'}));
+await assertSucceeds(remove(ref(admin,'config/moderator/alice')));
+console.log('PASS active UID-bound moderator checks for complaints and private messages');
 await assertFails(set(ref(mod,'config/blokir/bob'),block));
 // Verify identity, daily reward and wallet ownership independently.
 await assertFails(set(ref(player,'xms134/identity/alice'),'bob'));
