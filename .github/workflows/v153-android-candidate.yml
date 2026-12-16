@@ -242,9 +242,81 @@ jobs:
              assert.ok(reset.cells.length===9&&reset.cells.every(c=>c.value==='·'&&!c.disabled),'Restart must clear completed match');
              console.log('PASS native WebView full Tic-Tac-Toe match and restart: '+d);
             }
+            // Play the real UI to completion using only visible controls and legal inputs.
+            // No direct writes to engine state or mocked game results.
+            function startPractice(g,d){
+             document.querySelector('#v134BotGame').value=g;
+             document.querySelector('#v135Difficulty').value=d;
+             document.querySelector('#v134BotStart').click();
+            }
+            function practiceStep(g,step,perform){
+             const board=document.querySelector('#v134BotBoard');
+             if(g==='suit'){
+              const buttons=[...board.querySelectorAll('button[data-i]')];
+              const info=document.querySelector('#v134BotInfo').textContent.trim();
+              if(buttons.length!==3)throw Error('Expected three suit controls');
+              const done=buttons.every(b=>b.disabled);
+              if(perform&&!done)buttons[step%3].click();
+              return {done,info,count:buttons.length,enabled:buttons.filter(b=>!b.disabled).length};
+             }
+             const status=board.querySelector('p[role="status"]')?.textContent.trim()||'';
+             const done=/^(Kamu menang!|Bot menang[.]|Seri[.])/.test(status);
+             const buttons=[...board.querySelectorAll('button[data-bot]')];
+             const enabled=buttons.filter(b=>!b.disabled).map(b=>({b,a:JSON.parse(decodeURIComponent(b.dataset.bot))}));
+             if(perform&&!done){
+              let next;
+              if(['bingo75','multi','kilat'].includes(g)){
+               next=enabled.find(x=>x.a.type==='mark')||enabled.find(x=>x.a.type==='call');
+              }else{
+               next=enabled[0];
+              }
+              if(!next)throw Error('No legal UI control for '+g+': '+status);
+              const input=board.querySelector('input');
+              if(g==='tebak'){
+               const lo=Number(input.min),hi=Number(input.max);
+               if(!Number.isInteger(lo)||!Number.isInteger(hi)||lo>hi)throw Error('Invalid guess bounds');
+               input.value=String(Math.floor((lo+hi)/2));
+              }
+              if(g==='kata'){
+               const guesses=['ANGIN','BUNGA','HUJAN','BULAN','PINTU','KAPAL'];
+               if(step>=guesses.length)throw Error('Word game exceeded six guesses');
+               input.value=guesses[step];
+              }
+              next.b.click();
+             }
+             return {done,info:status,count:buttons.length,enabled:enabled.length};
+            }
+            const invoke=(fn,...args)=>evaluate('('+fn.toString()+')(...'+JSON.stringify(args)+')');
+            const fullLimits={suit:100,c4:42,gomo:121,tebak:10,kuis:10,emo:10,kata:6,bingo75:102,multi:52,kilat:36};
+            for(const [g,limit] of Object.entries(fullLimits)){
+             for(const d of ['easy','normal','hard']){
+              await invoke(startPractice,g,d);
+              let state=await invoke(practiceStep,g,0,false);
+              assert.ok(!state.done&&state.enabled>0,g+' '+d+' must start with legal controls');
+              assert.ok(g==='suit'?state.info.startsWith('Kamu 0 — 0 Bot'):state.info.startsWith('Latihan lokal'),g+' invalid initial status');
+              let step=0;
+              for(;step<limit&&!state.done;step++){
+               await invoke(practiceStep,g,step,true);
+               state=await invoke(practiceStep,g,step,false);
+              }
+              assert.ok(state.done,g+' '+d+' did not terminate after '+step+' actions: '+state.info);
+              if(g==='suit'){
+               assert.match(state.info,/Kamu menang!|Bot menang[.]/);
+              }else{
+               assert.match(state.info,/^(Kamu menang!|Bot menang[.]|Seri[.])/);
+              }
+              assert.equal(state.enabled,0,g+' '+d+' terminal controls still enabled');
+              if(g==='kuis'||g==='emo')assert.equal(step,10,g+' must complete all ten questions');
+              await invoke(startPractice,g,d);
+              const reset=await invoke(practiceStep,g,0,false);
+              assert.ok(!reset.done&&reset.enabled>0,g+' '+d+' restart failed');
+              assert.ok(g==='suit'?reset.info.startsWith('Kamu 0 — 0 Bot'):reset.info.includes('Kamu 0 : 0 Bot'),g+' restart did not reset score');
+              console.log('PASS native WebView full match and restart: '+g+' '+d+' ('+step+' actions)');
+             }
+            }
             assert.deepEqual(networkErrors,[],'Network interception errors');
             assert.deepEqual(errors,[],'WebView uncaught exceptions');
-            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; full Tic-Tac-Toe matches on three difficulties (not full coverage, not signed release).');
+            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 33 complete offline matches across 11 games and three difficulties (not full coverage, not signed release).');
            }finally{ws.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           XMS_NATIVE_QA
@@ -253,7 +325,7 @@ jobs:
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
-          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, three complete Tic-Tac-Toe matches with restart and no fatal exception (not signed release or full match coverage).'
+          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 33 complete offline matches with restart across 11 games and no fatal exception (not signed release or full match coverage).'
       - uses: actions/upload-artifact@v5
         if: always()
         with:
