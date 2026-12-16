@@ -310,6 +310,10 @@ jobs:
             assert.equal(decoded.length,60);
             for(const d of decoded)assert.ok(d.local&&d.w>0&&d.h>0,'Packaged premium sprite cannot decode: '+JSON.stringify(d));
             console.log('PASS all 60 luxury SVG sprites decoded in native Android WebView with external network blocked.');
+            const bitmaps=await evaluate('(async()=>{const keys='+JSON.stringify(premiumKeys)+';return Promise.all(keys.map(async key=>{const im=new Image();im.src=window.XMSArt143[key];await im.decode();return {key,local:im.src.startsWith("data:image/webp;"),w:im.naturalWidth,h:im.naturalHeight};}));})()');
+            assert.equal(bitmaps.length,60);
+            for(const b of bitmaps)assert.ok(b.local&&b.w===256&&b.h===256,'Invalid packaged bitmap '+b.key);
+            console.log('PASS 60 offline V153 WebP images for Android boards.');
             fs.mkdirSync('dist/game-screenshots',{recursive:true});
             // Wait for the displayed images before checking geometry. A global
             // Promise.all(img.decode()) can stall the entire CDP request on
@@ -324,6 +328,7 @@ jobs:
               broken:keys(imgs.filter(im=>im.complete&&(!im.naturalWidth||!im.naturalHeight))),
               remote:keys(imgs.filter(im=>!im.src.startsWith('data:')&&!im.src.startsWith('https://localhost/'))),
               pieces:imgs.filter(im=>im.dataset.art143.startsWith('chess-')&&im.src.startsWith('data:image/webp;')&&im.naturalWidth===256&&im.naturalHeight===256).length,
+              vectors:keys(imgs.filter(im=>im.src.startsWith('data:image/svg+xml'))),
               width:board.clientWidth,scroll:board.scrollWidth
              };
             }
@@ -349,6 +354,7 @@ jobs:
                assert.equal(visuals.game,g,'Premium game style missing: '+g);
                assert.deepEqual(visuals.broken,[],g+' broken artwork');
                assert.deepEqual(visuals.remote,[],g+' remote artwork');
+               assert.deepEqual(visuals.vectors,[],g+' expected pre-rendered board artwork');
                if(g==='catur')assert.equal(visuals.pieces,32,'Missing starting chess pieces');
                assert.ok(visuals.width>0&&visuals.scroll<=visuals.width+2,g+' horizontal overflow '+JSON.stringify(visuals));
                console.log('CAPTURE board',g);
@@ -439,6 +445,7 @@ jobs:
             const fullLimits={suit:100,c4:42,gomo:121,tebak:10,kuis:10,emo:10,kata:6,bingo75:102,multi:52,kilat:36,ular:1000};
             for(const [g,limit] of Object.entries(fullLimits)){
              for(const d of ['easy','normal','hard']){
+              console.log('START match',g,d);
               await invoke(startPractice,g,d);
               let state=await invoke(practiceStep,g,0,false);
               assert.ok(!state.done&&state.enabled>0,g+' '+d+' must start with legal controls');

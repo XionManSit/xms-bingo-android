@@ -52,7 +52,7 @@ const premium153Cache=new Map();
 function premium153Asset(file){if(premium153Cache.has(file))return premium153Cache.get(file);const art=make153(file);if(!art)return null;const uri='data:image/svg+xml,'+encodeURIComponent(art);premium153Cache.set(file,uri);return uri;}
 const url=(file,ext='svg')=>premium153Asset(file)||root.XMSArt143?.[file]||'assets142/'+file+'.'+ext;
 const valid=g=>Object.prototype.hasOwnProperty.call(names,g);
-function image(file,label,cls='x142-token',ext='svg'){const e=doc.createElement('img');e.src=root.XMSChess153?.[file]||url(file,ext);e.dataset.art143=file;e.alt=label;e.className=cls;e.decoding='async';e.draggable=false;e.width=100;e.height=100;return e;}
+function image(file,label,cls='x142-token',ext='svg'){const e=doc.createElement('img');e.src=(root.XMS145?.embedded&&root.XMSArt143?.[file])||url(file,ext);e.dataset.art143=file;e.alt=label;e.className=cls;e.decoding='async';e.draggable=false;e.width=100;e.height=100;return e;}
 function token(el,key,label,flip=false){if(!el||!key||el.querySelector('.x142-token'))return;const t=el.textContent;const sr=doc.createElement('span');sr.className='x142-sr';sr.textContent=t;const img=image(key,'');if(flip)img.classList.add('x142-flip');img.addEventListener('error',()=>{if(img.isConnected){el.textContent=t;el.classList.remove('x142-object');}},{once:true});el.replaceChildren(img,sr);el.setAttribute('aria-label',label||alt[key]||t);el.classList.add('x142-object');}
 function control(el,k){if(!el||el.querySelector('.x142-control'))return;el.prepend(image(k,'','x142-control'));el.classList.add('x142-has-control');}
 function clean(t){return t.trim().replace(/[\uFE0E\uFE0F]/g,'');}
