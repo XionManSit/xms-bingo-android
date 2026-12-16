@@ -21,3 +21,52 @@ const parse=vm.runInNewContext(landing.slice(start,end)+';xmsLoginIdentifier');
 for(const [input,expected] of [[' Alice_123 ','alice_123'],['ALICE@example.test','alice@example.test'],['invalid@',''],['',''],['admin','admin']])assert.equal(parse(input),expected);
 assert.ok(landing.includes("if(inputPerbaiki.includes('@'))"),'Missing email profile repair guard');
 console.log('PASS login identifier migration (5 parser cases and profile repair guard; not full authentication flow)');
+
+// Exercise complete deterministic local matches, not only the first action.
+const card=Array.from({length:25},(_,i)=>i+1);
+assert.equal(B.bingoLines(card,card.slice(0,5)),1);
+assert.equal(B.bingoWin(card,card.slice(0,5),5),false);
+assert.equal(B.bingoWin(card,card.slice(0,24),5),true);
+let bm=B.start('multi','normal');bm.cards=[card,card];bm.called=card.slice();bm.marked=[card.slice(0,4),[]];
+bm=B.action(bm,{type:'mark',i:5});assert.equal(bm.winner,undefined);
+for(let i=6;i<=25&&bm.winner===undefined;i++)bm=B.action(bm,{type:'mark',i});
+assert.equal(bm.winner,0);assert.ok(B.bingoLines(card,bm.marked[0])>=5);
+console.log('PASS Bingo Multi five-line offline win threshold');
+const originalRandom=Math.random;
+let seed=153;
+Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+const completed=new Set(),validWinner=w=>assert.ok([-1,0,1].includes(w),'Invalid winner '+w);
+try{
+ for(const g of B.extra){
+  let s=B.start(g,'normal'),moves=0;
+  while(s.winner===undefined&&moves++<3000){
+   let a;
+   if(['bingo75','multi','kilat'].includes(g)){let m=s.called.find(n=>s.cards[0].includes(n)&&!s.marked[0].includes(n));a=m===undefined?{type:'call'}:{type:'mark',i:m};}
+   else if(g==='ular')a={type:'roll'};
+   else if(g==='c4')a={type:'place',i:Array.from({length:7},(_,i)=>i).find(i=>s.b[i]===-1)};
+   else if(g==='gomo')a={type:'place',i:s.b.indexOf(-1)};
+   else if(g==='memory'){if(s.open.length===2){s=B.memoryNext(s);continue;}let i=s.open.length?s.b.findIndex((v,i)=>v===s.b[s.open[0]]&&!s.open.includes(i)&&!s.taken.includes(i)):s.b.findIndex((v,i)=>!s.taken.includes(i));a={type:'flip',i};}
+   else if(g==='tebak')a={type:'guess',i:Math.floor((s.lo+s.hi)/2)};
+   else if(g==='kuis'||g==='emo')a={type:'answer',i:s.questions[s.round][2]};
+   else if(g==='kata')a={type:'word',text:s.word};
+   else if(g==='gambar')a=s.phase==='guess'?{type:'guess',text:s.word}:{type:'draw',strokes:[[[10,10],[20,20]]]};
+   s=B.action(s,a);
+  }
+  validWinner(s.winner);assert.throws(()=>B.action(s,initial[g]));completed.add(g);console.log('PASS complete local match: '+g+' ('+moves+' transitions)');
+ }
+ for(const g of Object.keys(E.defs).filter(g=>!['gambar','catur'].includes(g))){
+  let s=E.init(g,['A','B']),moves=0;
+  while(s.winner===undefined&&moves++<12000){const opts=P.botActions(g,s);assert.ok(opts.length,g);let a=B.chooseExisting(g,s,opts,'normal');s=E.move(g,s,s.turn,2,a);}
+  validWinner(s.winner);assert.throws(()=>E.move(g,s,s.turn,2,{type:'roll'}));completed.add(g);console.log('PASS complete local match: '+g+' ('+moves+' transitions)');
+ }
+ let chess=E.init('catur',['A','B']);
+ for(const [f,t] of [[101,85],[20,52],[102,70],[3,71]])chess=E.move('catur',chess,chess.turn,2,{type:'chess',f,t});
+ assert.equal(chess.winner,1);completed.add('catur');console.log('PASS complete local chess checkmate');
+ let board=Array(9).fill('');
+ while(!P.tttWin(board)){let i=board.indexOf('');board[i]='X';if(!P.tttWin(board))board[P.tttBest(board)]='O';}
+ assert.ok(['O','seri'].includes(P.tttWin(board)));completed.add('ttt');
+ let suit={you:0,bot:0};for(let i=0;i<100&&suit.you<2&&suit.bot<2;i++)suit=P.suitRound(suit,i%3,'normal');
+ assert.ok(suit.you===2||suit.bot===2);completed.add('suit');
+ assert.equal(completed.size,21);
+ console.log('PASS complete local match simulations 21/21 (deterministic engine paths; not browser multiplayer).');
+}finally{Math.random=originalRandom;}
