@@ -176,10 +176,23 @@ jobs:
           adb shell pidof io.github.xionmansit.twa.test
           adb shell dumpsys activity activities > dist/activities.txt
           grep -E 'mResumedActivity|topResumedActivity' dist/activities.txt | grep -F 'io.github.xionmansit.twa.test'
-          adb shell uiautomator dump /sdcard/xms-v153.xml
-          adb pull /sdcard/xms-v153.xml dist/ui.xml
-          grep -F 'android.webkit.WebView' dist/ui.xml
+          # Accessibility snapshots can lag the actual native WebView startup.
+          # Keep a bounded retry and retain diagnostic evidence even on failure.
+          webview_seen=false
+          for attempt in $(seq 1 12); do
+            if timeout 15 adb shell uiautomator dump /sdcard/xms-v153.xml && adb pull /sdcard/xms-v153.xml dist/ui.xml && grep -qF 'android.webkit.WebView' dist/ui.xml; then
+              webview_seen=true
+              break
+            fi
+            echo "Accessibility WebView not yet visible (attempt $attempt)"
+            sleep 3
+          done
           adb exec-out screencap -p > dist/first-launch.png
+          echo "Accessibility WebView visible: $webview_seen" | tee dist/accessibility-status.txt
+          # The CDP preflight below independently requires the actual packaged
+          # WebView target and validates the rendered controls. Do not equate a
+          # missing accessibility node with a crashed or missing WebView.
+
           # Test all boards in the actual installed debug WebView, not desktop Chromium.
           PID="$(adb shell pidof io.github.xionmansit.twa.test | tr -d '\r' | awk '{print $1}')"
           test -n "$PID"
@@ -192,9 +205,19 @@ jobs:
           const games=Object.keys(require('./xms-room133.js').prefixes);
           assert.equal(games.length,21);
           (async()=>{
-           const targets=await (await fetch('http://127.0.0.1:9222/json/list')).json();
-           const target=targets.find(t=>t.type==='page'&&t.url.startsWith('https://localhost/'));
-           assert.ok(target?.webSocketDebuggerUrl,'No packaged WebView target');
+           let target;
+           for(let attempt=0;attempt<30;attempt++){
+            try{
+             const response=await fetch('http://127.0.0.1:9222/json/list',{signal:AbortSignal.timeout(2000)});
+             if(response.ok){
+              const targets=await response.json();
+              target=targets.find(t=>t.type==='page'&&t.url.startsWith('https://localhost/')&&t.webSocketDebuggerUrl);
+              if(target)break;
+             }
+            }catch(e){if(attempt===29)console.error('Last WebView target probe:',e.message);}
+            await sleep(1000);
+           }
+           assert.ok(target?.webSocketDebuggerUrl,'No packaged WebView target after bounded readiness checks');
            const ws=new WebSocket(target.webSocketDebuggerUrl);
            await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('CDP open timeout')),15000);ws.addEventListener('open',()=>{clearTimeout(timer);resolve();},{once:true});ws.addEventListener('error',()=>{clearTimeout(timer);reject(Error('CDP connection failed'));},{once:true});});
            let id=0;const pending=new Map(),errors=[],blocked=[],networkErrors=[];
