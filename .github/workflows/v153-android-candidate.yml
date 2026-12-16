@@ -38,7 +38,9 @@ jobs:
           printf '%s\n' "$SDK/platform-tools" "$SDK/emulator" "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64'
       - name: Build isolated debug APK
+        shell: bash
         run: |
+          set -euo pipefail
           npm install --no-audit --no-fund
           python3 -m venv "$RUNNER_TEMP/xms-python"
           "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
@@ -48,7 +50,17 @@ jobs:
           "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          # Retry only transient Maven rate limiting, never a compiler or test failure.
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/xms-debug-build-$attempt.log"
+            if ./gradlew --no-daemon assembleDebug 2>&1 | tee "$log"; then
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then
+              exit 1
+            fi
+            sleep $((30 * attempt))
+          done
           mkdir -p ../dist
           cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V153-debug.apk
       - name: Verify APK contents and identity
