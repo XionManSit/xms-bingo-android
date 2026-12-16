@@ -117,6 +117,26 @@ await assertSucceeds(set(ref(mod,announcement),{...msg,oleh:'mod'}));
 // Real RTDB Emulator requests by two independent authenticated clients.
 // Exercise lobby lifecycle and authorization, not full match simulation.
 await assertSucceeds(set(ref(bob,'xms134/identity/bob'),'bob'));
+const Engine=require('../xms-game132.js');global.XMS132=Engine;
+const BotActions=require('../xms-134.js'), BotEngine=require('../xms-bot135.js');
+const modernGame=g=>Object.prototype.hasOwnProperty.call(Engine.defs,g);
+function engineFinalMove(game){
+ const originalRandom=Math.random;let seed=153;
+ Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ try{
+  let state=Engine.init(game,['alice','bob']);
+  for(let i=0;i<12000;i++){
+   let actor=state.turn,action;
+   if(game==='catur')action={type:'resign'};
+   else if(game==='gambar'){if(state.phase==='draw')action={type:'publish',strokes:[[[10,10],[20,20]]]};else{actor=1-state.turn;action={type:'guess',text:state.word};}}
+   else{const opts=BotActions.botActions(game,state);if(!opts.length)throw Error('No legal move: '+game);action=BotEngine.chooseExisting(game,state,opts,'normal');}
+   const next=Engine.move(game,state,actor,2,action);
+   if(next.winner!==undefined)return {state,next,actor};
+   state=next;
+  }
+  throw Error('Local match did not finish: '+game);
+ }finally{Math.random=originalRandom;}
+}
 const boardPrefixes={ttt:'TT',ular:'UT',c4:'CF',suit:'SU',memory:'MM',tebak:'TA',kuis:'KC',kata:'TK',gomo:'GM',kilat:'BK',emo:'TE',ludo:'LD',gaple:'DG',warna:'KW',kapal:'PK',kotak:'SK',reversi:'RV',catur:'CT',gambar:'TG'};
 for(const [game,prefix] of Object.entries(boardPrefixes)){
  const room='rooms-papan/'+prefix+'246810';
@@ -129,7 +149,11 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  await assertSucceeds(set(ref(bob,room),joined));
  await assertFails(set(ref(bob,room+'/pemain/alice/t'),now+2));
  await assertFails(set(ref(player,room+'/pemain/bob/t'),now+3));
- const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:{})};
+ const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:modernGame(game)?{baru:Engine.init(game,['alice','bob'])}:{})};
+ if(modernGame(game)){
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,step:2}}));
+  await assertFails(set(ref(player,room),{...started,giliran:'bob'}));
+ }
  await assertFails(set(ref(bob,room),started));
  await assertFails(set(ref(player,room),{...started,urutan:['alice','alice']}));
  await assertFails(set(ref(player,room),{...started,urutan:['alice','outsider']}));
@@ -216,6 +240,21 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
    await assertSucceeds(set(ref(i%2?bob:player,room),next));live=next;
   }
   console.log('PASS Tic Tac Toe genuine nine-move draw and illegal move rejection');
+ }else if(modernGame(game)){
+  await assertFails(set(ref(player,room),{...active,status:'selesai',pemenang:'seri'}));
+  await assertFails(set(ref(bob,room),{...active,giliran:'bob',baru:{...active.baru,turn:1}}));
+  const {state,next,actor}=engineFinalMove(game);
+  const before={...active,baru:state,giliran:active.urutan[state.turn]};
+  // Seed the locally played penultimate position to isolate the actual terminal transition.
+  await env.withSecurityRulesDisabled(async ctx=>set(ref(ctx.database(),room),before));
+  const finished={...before,baru:next,giliran:active.urutan[next.turn],status:'selesai',pemenang:next.winner<0?'seri':active.urutan[next.winner]};
+  const actorDb=actor===0?player:bob;
+  const falseWinner=finished.pemenang==='alice'?'bob':'alice';
+  await assertFails(set(ref(actorDb,room),{...finished,pemenang:falseWinner}));
+  await assertFails(set(ref(actorDb,room),{...finished,baru:{...next,step:state.step+2}}));
+  if(game!=='gambar')await assertFails(set(ref(actor===0?bob:player,room),finished));
+  await assertSucceeds(set(ref(actorDb,room),finished));
+  console.log('PASS engine terminal transition and result mapping: '+game);
  }else{
   const finished={...active,status:'selesai',pemenang:'seri'};
   await assertSucceeds(set(ref(player,room),finished));
@@ -336,6 +375,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('712 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log('767 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
