@@ -225,6 +225,8 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   await assertFails(set(ref(player,room),{...candidate,baru:{...move,edges:started.baru.edges}}));
   await assertFails(remove(ref(player,room+'/baru/edges/0')));
   await assertFails(remove(ref(player,room+'/baru/boxes')));
+  await assertFails(set(ref(player,room),{...candidate,giliran:'alice',baru:{...move,turn:0}}));
+  await assertFails(set(ref(player,room),{...candidate,status:'selesai',pemenang:'alice',baru:{...move,winner:0}}));
   console.log('PASS Dots and Boxes opening, edge ownership, box claim and deletion tamper denial');
  }
  if(game==='catur'){
@@ -440,6 +442,12 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   await assertFails(set(ref(actorDb,room),{...finished,pemenang:falseWinner}));
   await assertFails(set(ref(actorDb,room),{...finished,baru:{...next,step:state.step+2}}));
   if(game!=='gambar')await assertFails(set(ref(actor===0?bob:player,room),finished));
+  if(game==='kotak'){
+   const otherWinner=next.winner===0?1:0;
+   await assertFails(set(ref(actorDb,room),{...finished,pemenang:active.urutan[otherWinner],baru:{...next,winner:otherWinner}}));
+   await assertFails(set(ref(actorDb,room),{...before,baru:{...next,winner:null},giliran:active.urutan[next.turn]}));
+   console.log('PASS Dots and Boxes score-derived winner and mandatory match completion');
+  }
   await assertSucceeds(set(ref(actorDb,room),finished));
   console.log('PASS complete Firebase engine match and result mapping: '+game+' ('+next.step+' transitions; fresh-client reads verified)');
  }else{
