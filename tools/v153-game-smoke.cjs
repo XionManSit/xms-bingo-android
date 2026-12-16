@@ -10,6 +10,21 @@ for(const d of B.levels){for(let a=0;a<3;a++)for(let z=0;z<3;z++){const raw={you
 console.log('Coverage: '+covered.size+'/21 games with engine smoke tests.');
 assert.equal(covered.size,21);
 
+const lobbyNow=1700000000000;
+for(const [game,prefix] of Object.entries(R.prefixes)){
+ const type=game==='bingo75'?'rooms':game==='multi'?'rooms-multi':'rooms-papan';
+ const listing={game,type,code:prefix+'123456',session:lobbyNow-1000,updated:lobbyNow,hostUid:'host-a'};
+ assert.equal(P.sameDirectorySession(listing,{...listing,updated:lobbyNow-100},lobbyNow),true,game);
+ // Host transfer does not invalidate the same room session.
+ assert.equal(P.sameDirectorySession(listing,{...listing,hostUid:'host-b'},lobbyNow),true,game);
+ for(const changed of [{session:lobbyNow},{code:prefix+'654321'},{game:'unknown'},{type:'unknown'},{updated:lobbyNow-120000},{updated:lobbyNow+30001},{updated:'recent'},{session:undefined}]){
+  assert.equal(P.sameDirectorySession(listing,{...listing,...changed},lobbyNow),false,game+' '+JSON.stringify(changed));
+ }
+ assert.equal(P.sameDirectorySession(listing,null,lobbyNow),false,game);
+}
+console.log('PASS 21 game directory session guards: reused room code, expired listing, wrong game/type and valid host transfer');
+
+
 // Login identifier migration: preserve legacy username parsing and accept email without
 // treating an email address as a username when repairing a missing profile.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
