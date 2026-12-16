@@ -157,14 +157,21 @@ console.log('PASS Bingo 75 lobby, approval, fresh-client read and closed-room de
 const mp='rooms-multi/MP246810';
 const multiWaiting={kode:'MP246810',penarik:'alice',hostUid:'alice',createdAt:ts,status:'tunggu',putaran:1,v135:true,pemain:{alice:{nama:'alice',kartu:entry.kartu,ready:false,deviceId:'test-alice',lastSeen:ts}}};
 await assertFails(set(ref(bob,mp),multiWaiting));
+await assertFails(set(ref(player,mp),{...multiWaiting,riwayat:[1],angkaTerakhir:1}));
 await assertSucceeds(set(ref(player,mp),multiWaiting));
+await assertFails(set(ref(player,mp+'/riwayat'),[1]));
+await assertFails(set(ref(player,mp+'/angkaTerakhir'),1));
+await assertFails(set(ref(player,mp+'/giliran'),'alice'));
 const multiJoined={...multiWaiting,pemain:{...multiWaiting.pemain,bob:{...entry,ready:false,lastSeen:ts}}};
 await assertSucceeds(set(ref(bob,mp),multiJoined));
 await assertFails(set(ref(mod,mp),{...multiJoined,status:'main'}));
 await assertSucceeds(set(ref(player,mp+'/pemain/alice/ready'),true));
 await assertSucceeds(set(ref(bob,mp+'/pemain/bob/ready'),true));
 const ready=(await get(ref(player,mp))).val();
-await assertSucceeds(set(ref(bob,mp),{...ready,status:'main',giliran:'alice',giliranMulai:ts}));
+await assertFails(set(ref(bob,mp),{...ready,status:'main',giliran:'alice',giliranMulai:Date.now(),riwayat:[1],angkaTerakhir:1}));
+await assertFails(set(ref(bob,mp),{...ready,status:'main',giliran:'alice',giliranMulai:Date.now()-60000}));
+await assertFails(set(ref(bob,mp),{...ready,status:'main',giliran:'outsider',giliranMulai:Date.now()}));
+await assertSucceeds(set(ref(bob,mp),{...ready,status:'main',giliran:'alice',giliranMulai:Date.now()}));
 const mpFresh=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
 const mpSnap=await assertSucceeds(get(ref(mpFresh,mp)));
 if(mpSnap.val()?.status!=='main'||mpSnap.val()?.giliran!=='alice')throw Error('Multi lobby state mismatch');
@@ -280,6 +287,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('487 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log('494 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
