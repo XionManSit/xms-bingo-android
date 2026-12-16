@@ -31,6 +31,20 @@ jobs:
         shell: bash
         run: |
           [[ "$XMS_VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && [[ "$XMS_VERSION_CODE" -ge 15301 && "$XMS_VERSION_CODE" -le 2100000000 ]]
+      - name: Check release signing credentials before installing SDK
+        env:
+          XMS_KEYSTORE_BASE64: ${{ secrets.XMS_KEYSTORE_BASE64 }}
+          XMS_STORE_PASSWORD: ${{ secrets.XMS_STORE_PASSWORD }}
+          XMS_KEY_ALIAS: ${{ secrets.XMS_KEY_ALIAS }}
+          XMS_KEY_PASSWORD: ${{ secrets.XMS_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for var in XMS_KEYSTORE_BASE64 XMS_STORE_PASSWORD XMS_KEY_ALIAS XMS_KEY_PASSWORD; do
+            if [[ -z "${!var:-}" ]]; then echo "::error::Missing secret: $var"; missing=1; fi
+          done
+          test "$missing" -eq 0
       - name: Install SDK and build tools
         shell: bash
         run: |
@@ -100,6 +114,30 @@ jobs:
           python3 publish-update.py
           jarsigner -verify dist/XMS-Bingo-V153-release.aab > dist/aab-verification.txt
           grep -F 'jar verified.' dist/aab-verification.txt
+          # Verify the AAB signer matches the established APK release certificate.
+          LC_ALL=C keytool -printcert -jarfile dist/XMS-Bingo-V153-release.aab > dist/aab-certificate.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          apk = re.findall(r'Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]+)', Path('dist/signature.txt').read_text())
+          aab = re.findall(r'^\s*SHA256:\s*([0-9A-Fa-f:]+)\s*          mkdir -p evidence
+          cp dist/signature.txt dist/package.txt dist/aab-verification.txt dist/aab-certificate.txt evidence/
+          sha256sum dist/*.apk dist/*.aab > evidence/SHA256SUMS.txt
+          git rev-parse HEAD > evidence/V153-COMMIT.txt
+          echo 'PASS signed candidate identity, existing release certificate, APK contents and update metadata; binaries not published.'
+      - name: Remove candidate binaries
+        if: always()
+        run: rm -rf dist
+      - uses: actions/upload-artifact@v5
+        with:
+          name: V153-signing-verification-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14
+, Path('dist/aab-certificate.txt').read_text(), re.M)
+          assert len(apk) == 1 and aab and aab[0].replace(':', '').lower() == apk[0].lower(), 'AAB signer certificate mismatch'
+          print('PASS AAB certificate matches verified APK release signer')
+          PY
           mkdir -p evidence
           cp dist/signature.txt dist/package.txt dist/aab-verification.txt evidence/
           sha256sum dist/*.apk dist/*.aab > evidence/SHA256SUMS.txt
