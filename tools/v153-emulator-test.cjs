@@ -232,6 +232,22 @@ await assertFails(set(ref(bob,mp),{...multiReset,putaran:3}));
 await assertSucceeds(set(ref(bob,mp),multiReset));
 await assertFails(set(ref(player,mp+'/pemenang'),'alice'));
 console.log('PASS Multi finalized winner, round reset, statistics receipts, duplicate result and unaffordable wallet rejection');
-console.log('434 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+// Card permutations must be valid and cannot be changed by another player or after ready.
+const cardPath=mp+'/pemain/alice/kartu',permutation=entry.kartu.slice().reverse();
+await assertFails(set(ref(bob,cardPath),permutation));
+await assertFails(set(ref(player,cardPath),Array(25).fill(1)));
+await assertFails(set(ref(player,cardPath),permutation.slice(0,24)));
+await assertFails(set(ref(player,cardPath),[...permutation.slice(0,24),26]));
+await assertSucceeds(set(ref(player,cardPath),permutation));
+await assertSucceeds(set(ref(player,mp+'/pemain/alice/ready'),true));
+await assertFails(set(ref(player,cardPath),entry.kartu));
+await assertFails(remove(ref(player,cardPath)));
+await assertSucceeds(set(ref(bob,mp+'/pemain/bob/ready'),true));
+const readyAgain=(await get(ref(player,mp))).val();
+await assertSucceeds(set(ref(bob,mp),{...readyAgain,status:'main',giliran:'alice',giliranMulai:Date.now()}));
+await assertFails(set(ref(player,cardPath),entry.kartu));
+await assertFails(set(ref(bob,cardPath),entry.kartu));
+console.log('PASS Multi card permutation and readiness lock');
+console.log('446 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
