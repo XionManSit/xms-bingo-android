@@ -414,6 +414,12 @@ parent.clearAuthUser();
 renderTampilanUser(null);
 return;
 }
+if(xmsPerluVerifikasi153(window.firebase?.auth?.().currentUser,ud,hd)){
+parent.clearAuthUser();
+renderTampilanUser(null);
+tampilAlertAuth(xmsGalatVerifikasi153().message,false);
+return;
+}
 if((ud && ud.nonaktif) || (hd && hd.nonaktif)){
 parent.clearAuthUser();
 renderTampilanUser(null);
@@ -437,7 +443,7 @@ renderTampilanUser(u);
 renderTampilanUser(u);
 }
 }
-async function xmsPulihkanDariFirebase(){ try{ var u=null; try{ u=parent.getAuthUser(); }catch(e){} if(u && u.username) return; if(typeof firebase==='undefined' || !firebase.auth) return; var cu=firebase.auth().currentUser; if(!cu || !cu.email) return; try{ await cu.reload(); }catch(e){ return; }  var email=String(cu.email).trim().toLowerCase(); var adm=null; try{ adm=await xmsCekAdminEmail(email); }catch(e){} if(adm && !cu.emailVerified) return; if(adm){ var devIdAdm=getDeviceId(); try{ await apiReq('PUT','/config/userAktif/admin.json',{username:'admin',role:'admin',deviceId:devIdAdm,waktu:serverNow(),lewatEmail:true}); }catch(e){} try{ parent.setAuthUser({username:'admin',role:'admin',email:email,lewatEmail:true,loginAt:serverNow(),dipulihkan:true}); }catch(e){} pulihkanSesiLanding(); return; } var idx=null; try{ idx=await apiReq('GET','/config/emailIndex/'+xmsEmailKey(email)+'.json'); }catch(e){} var user=(idx && idx.username) ? String(idx.username).toLowerCase() : ''; if(!user) return; var ud=null, hd=null; try{ ud=await apiReq('GET','/config/users/'+encodeURIComponent(user)+'.json'); }catch(e){} try{ hd=await apiReq('GET','/config/hosts/'+encodeURIComponent(user)+'.json'); }catch(e){} if(!ud && !hd) return; if((ud && ud.nonaktif) || (hd && hd.nonaktif)) return; var role=(ud && ud.role) ? ud.role : (hd ? 'host' : 'player'); if(role==='host') role='player'; try{ parent.setAuthUser({username:user,role:role,email:email,lewatEmail:true,loginAt:serverNow(),dipulihkan:true}); }catch(e){} pulihkanSesiLanding(); }catch(e){} }
+async function xmsPulihkanDariFirebase(){ try{ var u=null; try{ u=parent.getAuthUser(); }catch(e){} if(u && u.username) return; if(typeof firebase==='undefined' || !firebase.auth) return; var cu=firebase.auth().currentUser; if(!cu || !cu.email) return; try{ await cu.reload(); }catch(e){ return; }  var email=String(cu.email).trim().toLowerCase(); var adm=null; try{ adm=await xmsCekAdminEmail(email); }catch(e){} if(adm && !cu.emailVerified) return; if(adm){ var devIdAdm=getDeviceId(); try{ await apiReq('PUT','/config/userAktif/admin.json',{username:'admin',role:'admin',deviceId:devIdAdm,waktu:serverNow(),lewatEmail:true}); }catch(e){} try{ parent.setAuthUser({username:'admin',role:'admin',email:email,lewatEmail:true,loginAt:serverNow(),dipulihkan:true}); }catch(e){} pulihkanSesiLanding(); return; } var idx=null; try{ idx=await apiReq('GET','/config/emailIndex/'+xmsEmailKey(email)+'.json'); }catch(e){} var user=(idx && idx.username) ? String(idx.username).toLowerCase() : ''; if(!user) return; var ud=null, hd=null; try{ ud=await apiReq('GET','/config/users/'+encodeURIComponent(user)+'.json'); }catch(e){} try{ hd=await apiReq('GET','/config/hosts/'+encodeURIComponent(user)+'.json'); }catch(e){} if(!ud && !hd) return; if(xmsPerluVerifikasi153(cu,ud,hd)) return; if((ud && ud.nonaktif) || (hd && hd.nonaktif)) return; var role=(ud && ud.role) ? ud.role : (hd ? 'host' : 'player'); if(role==='host') role='player'; try{ parent.setAuthUser({username:user,role:role,email:email,lewatEmail:true,loginAt:serverNow(),dipulihkan:true}); }catch(e){} pulihkanSesiLanding(); }catch(e){} }
 try{ if(typeof firebase!=='undefined' && firebase.auth) firebase.auth().onAuthStateChanged(function(){ xmsPulihkanDariFirebase(); }); }catch(e){}
 pulihkanSesiLanding();
 async function hitungOnlineLanding(){
@@ -675,14 +681,20 @@ if(u||h)return String(u||h).trim().toLowerCase();
 }catch(e){}
 return '';
 }
+// During rollout the old and new Rules may return different read results.
+// Only legacy records without an account UID need the extra verification step.
+function xmsPerluVerifikasi153(fu,ud,hd){
+ return !!fu && !fu.emailVerified && [ud,hd].some(profile=>profile && !profile.authUid);
+}
 async function xmsBacaProfilLogin153(path,fu){
 try{return await apiReq('GET',path);}catch(e){
-if(fu && !fu.emailVerified && (e.status===401 || e.status===403)){
-var verificationError=new Error('Verifikasi email diperlukan untuk akun lama. Gunakan Kirim Ulang Kode, cek inbox/Spam, lalu masuk kembali.');
-verificationError.code='xms/legacy-email-unverified';throw verificationError;
-}
+if(fu && !fu.emailVerified && (e.status===401 || e.status===403))throw xmsGalatVerifikasi153();
 throw e;
 }
+}
+function xmsGalatVerifikasi153(){
+var verificationError=new Error('Verifikasi email diperlukan untuk akun lama. Gunakan Kirim Ulang Kode, cek inbox/Spam, lalu masuk kembali.');
+verificationError.code='xms/legacy-email-unverified';return verificationError;
 }
 async function xmsMasukEmail(){
 sembunyikanAlertAuth();
@@ -730,6 +742,7 @@ if(!user){
 var userPath = '/config/users/' + encodeURIComponent(user) + '.json';
 var uData = await xmsBacaProfilLogin153(userPath,fu);
 var hData = await xmsBacaProfilLogin153('/config/hosts/' + encodeURIComponent(user) + '.json',fu);
+if(xmsPerluVerifikasi153(fu,uData,hData))throw xmsGalatVerifikasi153();
 if([uData,hData].some(data=>data && ((data.authUid && data.authUid!==fu.uid) ||
    (data.email && String(data.email).trim().toLowerCase()!==email)))){
  await firebase.auth().signOut();xmsTampilPesanEmail('Profil tidak cocok. Hubungi admin sebelum mencoba lagi.',false);return;

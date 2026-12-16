@@ -93,7 +93,7 @@ async function test(env, name, options = {}) {
       assert.deepEqual(actual.config.hosts,seed.config.hosts);
       assert.equal(actual.config.users,undefined);
     } else {
-      const expected = {...old,authUid:uid,emailVerified:true};
+      const expected = {...old,authUid:uid,emailVerified:user.emailVerified};
       if (options.concurrent) expected.nama='Edit baru';
       assert.deepEqual(actual.config.users,{[name]:expected});
       if (options.profile?.authUid && options.profile.emailVerified)
@@ -117,8 +117,9 @@ async function test(env, name, options = {}) {
     await test(env,'oldhost',{host:true,missingIndex:true});
     await test(env,'disabled',{missingIndex:true,profile:{nonaktif:true},stop:/dinonaktifkan/});
     await test(env,'unknown',{useEmail:true,missingIndex:true,stop:/username lama/});
+    await test(env,'bound',{boundIndex:true,verified:false,profile:{authUid:'test-bound',emailVerified:false}});
     await test(env,'pending',{verified:false,stop:/Verifikasi email/});
     await test(env,'removed',{empty:true,boundIndex:true,useEmail:true,stop:/Hubungi admin/});
-    console.log('PASS 9 login migration cases on demo RTDB. Auth, UI and ETag conflict simulated.');
+    console.log('PASS 10 login migration cases on demo RTDB. Auth, UI and ETag conflict simulated.');
   } finally { await env.cleanup(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
