@@ -99,3 +99,69 @@ html[data-v150-motion] :is(.v150-hero-art,.v150-comp-hero img,.v150-podium i,.v1
 @keyframes x151-reveal{from{transform:translateY(7px) scale(.96);opacity:.5}to{transform:none;opacity:1}}
 [data-game142] :is(.ng-grid,.v135grid,.ttt,.c4,.gomo,.mem,.ular,.ng-chain,.ng-dots){border-radius:12px;outline-color:#e4bc7288;box-shadow:0 4px 0 #07132755,inset 0 1px 0 #fff3!important}
 @media(prefers-reduced-motion:reduce){html .x142-banner .x142-cover,html .x142-banner::before,html .v150-hero-art,html .v150-comp-hero img,html .v150-podium i,html .v150-avatar{animation:none!important}}
+
+
+/* V153 Luxury Arena — visual layer only. Original offline WebP sprites remain
+   the live game objects; new ornamental SVGs are embedded, no remote assets.
+   No changes to game state, room identity, input bindings or hidden layouts. */
+:root{--v153-filigree:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22280%22%20viewBox%3D%220%200%20480%20280%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f2ce85%22%20opacity%3D%22.24%22%3E%3Cpath%20d%3D%22M8%2068V8h60M16%2047V16h31M412%208h60v60M433%2016h31v31M8%20212v60h60M16%20233v31h31M412%20272h60v-60M433%20264h31v-31%22%2F%3E%3Cpath%20d%3D%22M20%2080Q90%2020%20160%2016M460%2080Q390%2020%20320%2016M20%20200Q90%20260%20160%20264M460%20200Q390%20260%20320%20264%22%2F%3E%3Cpath%20d%3D%22M240%207l5%205-5%205-5-5zM240%20263l5%205-5%205-5-5z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff1bd%22%20opacity%3D%22.32%22%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22444%22%20cy%3D%2236%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%22244%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22444%22%20cy%3D%22244%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--v153-cardback:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22p%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M8%200L16%208%208%2016%200%208Z%22%20fill%3D%22none%22%20stroke%3D%22%23d6a35e%22%20stroke-opacity%3D%22.22%22%20stroke-width%3D%22.6%22%2F%3E%3C%2Fpattern%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2351226e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23190d35%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2298%22%20height%3D%22138%22%20rx%3D%2210%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23f4d68e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%2286%22%20height%3D%22126%22%20rx%3D%226%22%20fill%3D%22url(%23p)%22%20stroke%3D%22%23bc8b48%22%2F%3E%3Cpath%20d%3D%22M50%2042l8%2020%2020%208-20%208-8%2020-8-20-20-8%2020-8z%22%20fill%3D%22%23f4d68e%22%20stroke%3D%22%23fff2bc%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2270%22%20r%3D%227%22%20fill%3D%22%2329163c%22%2F%3E%3C%2Fsvg%3E");--v153-metal:linear-gradient(135deg,#fff4c7 0%,#d7a34e 24%,#80501d 52%,#f7d88b 78%,#c18b3d 100%);}
+[data-game142]{--v153-deep:#211335;--v153-light:#602b71;--v153-accent:#f4cd82}
+[data-game142=bingo75],[data-game142=multi],[data-game142=kilat]{--v153-deep:#30102d;--v153-light:#751b67;--v153-accent:#ffe2a0}
+[data-game142=ttt],[data-game142=c4],[data-game142=kapal]{--v153-deep:#06172d;--v153-light:#154c80;--v153-accent:#8edbff}
+[data-game142=ular],[data-game142=reversi]{--v153-deep:#09291f;--v153-light:#20684c;--v153-accent:#b7f0a2}
+[data-game142=catur],[data-game142=gomo]{--v153-deep:#211611;--v153-light:#6b4930;--v153-accent:#ffe0a5}
+[data-game142=gaple],[data-game142=warna]{--v153-deep:#330e1c;--v153-light:#792437;--v153-accent:#ffd6a0}
+[data-game142=ludo],[data-game142=kotak],[data-game142=memory]{--v153-deep:#201039;--v153-light:#63317f;--v153-accent:#eec9ff}
+[data-game142=suit],[data-game142=tebak],[data-game142=kuis],[data-game142=kata],[data-game142=emo],[data-game142=gambar]{--v153-deep:#201735;--v153-light:#554277;--v153-accent:#f4cf93}
+/* Scope dark arena surfaces to actual game containers, not account screens. */
+html[data-ui] :is(#v134BotBoard,#areaBaru,#areaMain)[data-game142]{box-sizing:border-box;max-width:100%;border:1px solid #c69b56!important;border-radius:18px!important;background:var(--v153-filigree) center/100% 100% no-repeat,radial-gradient(ellipse at 50% 0,var(--v153-light),var(--v153-deep) 76%)!important;color:#fff7e9!important;padding:10px!important;box-shadow:inset 0 0 0 2px #ffdc8a20,0 5px 0 #160d1f55!important}
+html[data-ui] #areaMain[data-game142] #areaBaru[data-game142]{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+:is(#v134BotBoard,#areaBaru,#areaMain)[data-game142] :is(.ng-head,.ng-note,.x142-stage){border-radius:12px}
+:is(#v134BotBoard,#areaBaru,#areaMain)[data-game142] .ng-head{padding:9px 12px;background:linear-gradient(135deg,#fff2,#060b1b55);border:1px solid #ffdda34a}
+:is(#v134BotBoard,#areaBaru,#areaMain)[data-game142] .ng-head>b{color:#ffdf9a!important;font-size:clamp(17px,4.7vw,24px);letter-spacing:.025em;text-shadow:0 2px 2px #0008}
+:is(#v134BotBoard,#areaBaru,#areaMain)[data-game142] .ng-note{color:#fff7e9!important}
+:is(#v134BotBoard,#areaBaru,#areaMain)[data-game142] .ng-note:has(.x142-die){background:#0003;border:1px solid #ffdd8e55;padding:6px 9px}
+html[data-ui] [data-game142] :is(.ng-grid,.v135grid,.v134board,.ttt,.c4,.gomo,.mem,.ular,.ng-chain,.ng-dots){box-sizing:border-box;border:2px solid #dbac60!important;outline:1px solid #fff0b55c;outline-offset:1px;box-shadow:0 4px 0 #090e2290,inset 0 1px 0 #fff8,inset 0 -2px 5px #0006!important}
+html[data-ui] [data-game142] :is(.ng-grid,.v135grid,.v134board,.ttt,.c4,.gomo,.mem,.ular) :is(button,.ng-cell){background-image:linear-gradient(145deg,#ffffff20,transparent 42%,#00000019)!important;box-shadow:inset 0 1px 0 #fff3,inset 0 -1px 0 #0003!important}
+html[data-ui] [data-game142] .ng-grid .x142-token{filter:drop-shadow(1px 2px 1px #0007)}
+html[data-ui] [data-game142] :is(.ng-btn,button[data-bot],button[data-i]):not(:disabled):not([style*="background"]):not(.ng-grid button):not(.v135grid button):not(.v134board button):not(.ttt button):not(.gomo button):not(.mem button):not(.ng-dots button):not(.suit button){background:linear-gradient(180deg,#fff0b6,#e3af4d 55%,#a76722)!important;color:#25170c!important;border:1px solid #fff0bc!important;box-shadow:inset 0 1px 0 #fff9,0 2px 0 #76471f!important;font-weight:800!important}
+html[data-ui] [data-game142] button:focus-visible{outline:2px solid #ffdf90!important;outline-offset:2px}
+html[data-ui] [data-game142=ttt] :is(.ttt,.v134board){background:radial-gradient(ellipse at top,#28588c,#09172f 76%)!important;border-color:#83d4ff!important}
+html[data-ui] [data-game142=ttt] :is(.ttt,.v134board) button{background-color:#112b4e!important;border-color:#6da9dc!important}
+[data-game142=ttt] img[data-art143=obj-x]{filter:drop-shadow(0 0 4px #30b9ff)}
+[data-game142=ttt] img[data-art143=obj-o]{filter:drop-shadow(0 0 4px #ffc349)}
+html[data-ui] [data-game142=c4] :is(.c4,.v135grid){background:linear-gradient(150deg,#2b83cb,#164b99 50%,#0b2855)!important;border-color:#78baff!important}
+html[data-ui] [data-game142=c4] :is(.c4 div,.v135grid span){box-shadow:inset 0 2px 5px #020b1dba!important}
+html[data-ui] [data-game142=catur] .ng-grid{border:3px solid #d7ad6c!important;border-radius:7px!important;box-shadow:inset 0 0 0 1px #ffe6b4,0 4px 0 #4c2e18!important}
+html[data-ui] [data-game142=catur] .ng-grid button{box-shadow:inset 0 1px 0 #fff2!important}
+html[data-ui] [data-game142=reversi] .ng-grid{background:linear-gradient(150deg,#2d7d55,#123b2d)!important;border-color:#d8bf76!important}
+html[data-ui] [data-game142=reversi] .ng-grid button:not(:disabled){outline:1px solid #a9f897;outline-offset:-3px}
+html[data-ui] [data-game142=gaple] .ng-chain{background:radial-gradient(ellipse,#842637,#3c1121),var(--x143-felt)!important;background-blend-mode:screen;border:3px solid #d4ab66!important;min-height:82px}
+html[data-ui] [data-game142=gaple] .ng-hand{background:linear-gradient(145deg,#512035,#260e22)!important;border-color:#d2ac70!important}
+html[data-ui] [data-game142=warna] .x142-card-face{border-color:#f5e4b9!important;box-shadow:inset 0 2px 0 #fff7,0 4px 0 #120c21!important}
+html[data-ui] [data-game142=kapal] .ng-grid{background:linear-gradient(135deg,#104d78,#071b3b),var(--x143-ocean)!important;background-blend-mode:screen;border-color:#70bfe7!important}
+html[data-ui] [data-game142=kapal] .ng-grid :is(button,.ng-cell){border-color:#74c6e680!important}
+html[data-ui] [data-game142=kotak] .ng-dots{background:radial-gradient(ellipse,#512b75,#150f31)!important}
+[data-game142=kotak] .ng-dots .ng-dot{filter:drop-shadow(0 0 2px #fff8)}
+html[data-ui] [data-game142=kotak] .ng-dots :is(.ng-box,.ng-btn:disabled){box-shadow:inset 0 1px 0 #fff3,0 0 4px #fff2!important}
+html[data-ui] [data-game142=memory] :is(.mem,.v135grid) button:has(img[data-art143=obj-back]){background:var(--v153-cardback) center/100% 100% no-repeat!important;border-color:#d6ad6b!important}
+[data-game142=memory] :is(.mem,.v135grid) button:has(img[data-art143=obj-back]) img{opacity:.18}
+html[data-ui] [data-game142=memory] :is(.mem,.v135grid) button:has(img[data-art143]:not([data-art143=obj-back])){background:linear-gradient(145deg,#fff4d6,#d7ab65)!important;border-color:#ffedb9!important}
+html[data-ui] [data-game142=ludo] .x143-ludo-track::before{border-color:#ffe4a3!important;text-shadow:0 2px 4px #000a!important}
+html[data-ui] [data-game142=ular] :is(.ular,.v135grid){border-color:#d6b568!important}
+html[data-ui] [data-game142] .x142-stage{background:var(--v153-filigree) center/100% 100% no-repeat,linear-gradient(130deg,var(--v153-light),var(--v153-deep))!important;border:1px solid #d8af68!important;color:#fff4d7!important}
+html[data-ui] [data-game142] .x142-stage-icon{border-color:#edc77f}
+html[data-ui] [data-game142] :is(#ngCanvas,#v135canvas){border-color:#dbb16a!important}
+html[data-ui] :is([data-game142=bingo75],[data-game142=multi],[data-game142=kilat]) .v135grid{background:radial-gradient(ellipse,#68306e,#25123f)!important}
+html[data-ui] [data-game142] .v135grid button.x143-marked,html[data-ui] [data-game142] .v135grid button.x143-free{box-shadow:inset 0 0 0 2px #fff0af,0 0 5px #f4bf5b80!important}
+html:is([data-ui=bingo75],[data-ui=multi]) .grid{background:radial-gradient(ellipse,#5f3069,#221430)!important;border:2px solid #d8ad64!important;box-shadow:inset 0 1px 0 #fff5!important}
+html:is([data-ui=bingo75],[data-ui=multi]) :is(#angkaTerakhir,#angkaPlayer){width:clamp(72px,24vw,112px);aspect-ratio:1;margin:6px auto;display:grid;place-items:center;background:radial-gradient(circle at 32% 23%,#fffbe3 0,#fce2a4 23%,#c98b2c 58%,#65370e 96%)!important;color:#231609!important;border:2px solid #ffeba9;border-radius:50%;box-shadow:inset 0 2px 4px #fff8,0 4px 0 #63371380;text-shadow:0 1px #fff4}
+html[data-ui=papan] #kilatAngka{border-radius:16px;background:linear-gradient(135deg,#3f2565,#211533);color:#ffdc95!important;border:1px solid #d5ac64}
+html[data-ui=landing] #areaLoggedIn .arena-game{border-color:#c49a55!important;box-shadow:0 4px 0 #54341522!important}
+html[data-ui=landing] #areaLoggedIn .arena-game-art{border:1px solid #dfb975!important;box-shadow:inset 0 0 0 1px #fff3!important}
+html[data-ui=landing] #areaLoggedIn .arena-game .btn{background:linear-gradient(180deg,#ffeab1,#d8a34c)!important;color:#2f2012!important;border:1px solid #f4d58f!important}
+.x142-banner:not(.compact){border:2px solid #d7ad68!important}
+.x142-banner .x142-caption{background:linear-gradient(105deg,#241431,#3c254b)!important}
+.x142-banner .x142-caption b{color:#ffe0a3!important}
+@media(max-width:360px){html[data-ui] :is(#v134BotBoard,#areaBaru,#areaMain)[data-game142]{padding:6px!important;border-radius:13px!important}}
+@media(prefers-reduced-motion:reduce){html[data-ui] [data-game142] *{scroll-behavior:auto!important}}
