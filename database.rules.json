@@ -509,9 +509,9 @@
       ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())"
     },
     "saran": {
-      ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && root.child('config/moderator/' + auth.uid).exists())",
+      ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && root.child('config/moderator/' + auth.uid).isString() && root.child('config/users/' + root.child('config/moderator/' + auth.uid).val() + '/authUid').val() == auth.uid && root.child('config/users/' + root.child('config/moderator/' + auth.uid).val() + '/nonaktif').val() != true)",
       "$id": {
-        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && root.child('config/moderator/' + auth.uid).exists()) || (auth != null && !data.exists() && newData.exists())",
+        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && root.child('config/moderator/' + auth.uid).isString() && root.child('config/users/' + root.child('config/moderator/' + auth.uid).val() + '/authUid').val() == auth.uid && root.child('config/users/' + root.child('config/moderator/' + auth.uid).val() + '/nonaktif').val() != true) || (auth != null && !data.exists() && newData.exists())",
         ".validate": "newData.hasChildren(['teks','dari','waktu','jenis']) && newData.child('teks').isString() && newData.child('teks').val().length <= 300 && newData.child('dari').isString() && newData.child('dari').val().length <= 40 && newData.child('jenis').isString()"
       }
     },
@@ -519,7 +519,7 @@
       ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
       "$u": {
         ".read": "(auth != null && ((root.child('config/users/' + $u + '/authUid').val() == auth.uid || (!root.child('config/users/' + $u + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/users/' + $u + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + $u + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + $u + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/hosts/' + $u + '/email').val() == auth.token.email)))) || (auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
-        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && root.child('config/moderator/' + auth.uid).exists())"
+        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && root.child('config/moderator/' + auth.uid).isString() && root.child('config/users/' + root.child('config/moderator/' + auth.uid).val() + '/authUid').val() == auth.uid && root.child('config/users/' + root.child('config/moderator/' + auth.uid).val() + '/nonaktif').val() != true)"
       }
     },
     "teman": {
