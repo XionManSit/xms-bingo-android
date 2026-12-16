@@ -203,10 +203,30 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   await assertFails(set(ref(player,room),{...started,baru:altered}));
  }
  if(game==='reversi')await assertFails(set(ref(player,room),{...started,baru:{...started.baru,b:'0'+started.baru.b.slice(1)}}));
+ if(game==='kotak'){
+  const edges=started.baru.edges.slice();edges[0]=0;
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,edges}}));
+ }
  await assertFails(set(ref(bob,room),started));
  await assertFails(set(ref(player,room),{...started,urutan:['alice','alice']}));
  await assertFails(set(ref(player,room),{...started,urutan:['alice','outsider']}));
  await assertSucceeds(set(ref(player,room),started));
+ if(game==='kotak'){
+  const edges=started.baru.edges.slice();edges[0]=0;
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,edges}}));
+  const move=Engine.move('kotak',started.baru,0,2,{type:'edge',i:0});
+  const candidate={...started,baru:move,giliran:'bob'};
+  const twoEdges=move.edges.slice();twoEdges[1]=0;
+  const falseOwner=move.edges.slice();falseOwner[0]=1;
+  const falseBoxes=move.boxes.slice();falseBoxes[0]=0;
+  await assertFails(set(ref(player,room),{...candidate,baru:{...move,edges:twoEdges}}));
+  await assertFails(set(ref(player,room),{...candidate,baru:{...move,edges:falseOwner}}));
+  await assertFails(set(ref(player,room),{...candidate,baru:{...move,boxes:falseBoxes}}));
+  await assertFails(set(ref(player,room),{...candidate,baru:{...move,edges:started.baru.edges}}));
+  await assertFails(remove(ref(player,room+'/baru/edges/0')));
+  await assertFails(remove(ref(player,room+'/baru/boxes')));
+  console.log('PASS Dots and Boxes opening, edge ownership, box claim and deletion tamper denial');
+ }
  if(game==='catur'){
   const altered={...started.baru,chess:{...started.baru.chess,b:started.baru.chess.b.replace('q','.')}};
   for(const db of [player,bob])await assertFails(set(ref(db,room),{...started,baru:altered}));
