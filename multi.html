@@ -222,9 +222,10 @@ function toggleCaraRoom(b,i){ var w=document.getElementById(i),t=document.getEle
 function toggleCaraMain(){ let w=document.getElementById('isiCaraMain'); let b=document.getElementById('btnCaraMain'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(b) b.textContent=buka?'▲ Sembunyikan':'▶️ Lihat'; } function toggleMulaiMain(){ let w=document.getElementById('isiMulaiMain'); let b=document.getElementById('btnMulaiMain'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(b) b.textContent=buka?'▲ Minimize':'▼ Tampilkan'; }
 function hurufBingo(n){ return n<=15?'B': n<=30?'I': n<=45?'N': n<=60?'G':'O'; }
 function labelBingo(n){ return ''+n; }
-function acakKartu(){ let pool=[]; for(let n=1;n<=25;n++) pool.push(n); pool.sort(()=>Math.random()-0.5); return pool.slice(0,25); }
+function acakKartu(){ let pool=Array.from({length:25},(_,i)=>i+1); for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];} return pool; }
+function kartuMultiValid(kartu){return Array.isArray(kartu)&&kartu.length===25&&new Set(kartu).size===25&&kartu.every(n=>Number.isInteger(n)&&n>=1&&n<=25);}
 function hitungGaris(kartu, riwayat){
-if(!kartu || !kartu.length) return 0;
+if(!kartuMultiValid(kartu)||!Array.isArray(riwayat)) return 0;
 let mk=kartu.map(v=>riwayat.includes(v));
 let lines=[];
 for(let r=0;r<5;r++) lines.push(mk.slice(r*5,r*5+5));
@@ -233,7 +234,7 @@ lines.push([0,6,12,18,24].map(i=>mk[i])); lines.push([4,8,12,16,20].map(i=>mk[i]
 return lines.filter(l=>l.every(Boolean)).length;
 }
 function garisBingo(kartu, riwayat){
-if(!kartu || !kartu.length) return null;
+if(!kartuMultiValid(kartu)||!Array.isArray(riwayat)) return null;
 let mk=kartu.map(v=>riwayat.includes(v));
 let garis=[];
 for(let r=0;r<5;r++) garis.push([0,1,2,3,4].map(c=>r*5+c));
