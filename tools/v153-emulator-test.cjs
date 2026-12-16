@@ -162,7 +162,7 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  await assertSucceeds(set(ref(bob,room),joined));
  await assertFails(set(ref(bob,room+'/pemain/alice/t'),now+2));
  await assertFails(set(ref(player,room+'/pemain/bob/t'),now+3));
- const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:game==='c4'?{papan:'-'.repeat(42)}:game==='suit'?{giliran:null,ronde:1,skor:{alice:0,bob:0}}:game==='tebak'?{rahasia:73,rendah:0,tinggi:101}:modernGame(game)?{baru:Engine.init(game,['alice','bob'])}:{})};
+ const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:game==='ular'?{dadu:0,posisi:{alice:1,bob:1}}:game==='c4'?{papan:'-'.repeat(42)}:game==='suit'?{giliran:null,ronde:1,skor:{alice:0,bob:0}}:game==='tebak'?{rahasia:73,rendah:0,tinggi:101}:modernGame(game)?{baru:Engine.init(game,['alice','bob'])}:{})};
  if(modernGame(game)){
   await assertFails(set(ref(player,room),{...started,baru:{...started.baru,step:2}}));
   await assertFails(set(ref(player,room),{...started,giliran:'bob'}));
@@ -253,6 +253,30 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
    await assertSucceeds(set(ref(i%2?bob:player,room),next));live=next;
   }
   console.log('PASS Tic Tac Toe genuine nine-move draw and illegal move rejection');
+ }else if(game==='ular'){
+  const jumps={"4":14,"9":31,"17":7,"20":38,"28":84,"40":59,"51":67,"54":34,"62":19,"63":81,"64":60,"71":91,"87":24,"93":73,"95":75,"99":78};
+  const shift=(p,d)=>p+d>100?p:jumps[p+d]||p+d;
+  const rolls=[3,3,2,3,6,6,6,6,6,3];
+  const first={...active,dadu:3,posisi:{alice:14,bob:1},giliran:'bob'};
+  await assertFails(set(ref(player,room),{...active,status:'selesai',pemenang:'alice'}));
+  await assertFails(set(ref(bob,room),first));
+  await assertFails(set(ref(player,room),{...first,dadu:7}));
+  await assertFails(set(ref(player,room),{...first,dadu:3.5}));
+  await assertFails(set(ref(player,room),{...first,posisi:{alice:4,bob:1}}));
+  await assertFails(set(ref(player,room),{...first,posisi:{alice:14,bob:2}}));
+  await assertFails(set(ref(player,room),{...first,posisi:{alice:100,bob:1},status:'selesai',pemenang:'alice',giliran:'alice'}));
+  let live=active;
+  for(const d of rolls){
+   const p=shift(live.posisi.alice,d);
+   const move={...live,dadu:d,posisi:{...live.posisi,alice:p},giliran:p===100?'alice':'bob'};
+   if(p===100){move.status='selesai';move.pemenang='alice';await assertFails(set(ref(player,room),{...move,pemenang:'bob'}));}
+   await assertSucceeds(set(ref(player,room),move));live=move;
+   if(p===100)break;
+   const bobMove={...live,dadu:1,posisi:{...live.posisi,bob:shift(live.posisi.bob,1)},giliran:'alice'};
+   await assertSucceeds(set(ref(bob,room),bobMove));live=bobMove;
+  }
+  if(live.posisi.alice!==100||live.status!=='selesai')throw Error('Expected genuine Ular Tangga win');
+  console.log('PASS complete Firebase Ular Tangga match, snake, ladder, exact finish, overshoot and forged dice/position denial');
  }else if(game==='c4'){
   const drop=(roomState,col,mark)=>{let p=roomState.papan,i=35+col;while(i>=0&&p[i]!=='-')i-=7;if(i<0)throw Error('Full column');return p.slice(0,i)+mark+p.slice(i+1);};
   const first={...active,papan:drop(active,0,'R'),giliran:'bob'};
