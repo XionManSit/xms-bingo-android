@@ -46,7 +46,29 @@ jobs:
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           printf '%s\n' "$SDK/platform-tools" "$SDK/emulator" "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
-          "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64'
+          mkdir -p dist
+          # Retry only interrupted/corrupt SDK downloads. Never bypass SDK
+          # installation or use an unverified alternate source.
+          for attempt in 1 2 3; do
+            log="dist/sdk-install-$attempt.txt"
+            if "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$log"; then
+              test -x "$SDK/emulator/emulator"
+              test -x "$SDK/platform-tools/adb"
+              test -f "$SDK/system-images/android-35/google_apis/x86_64/system.img"
+              test -f "$SDK/system-images/android-35/google_apis/x86_64/package.xml"
+              echo 'PASS Android SDK and emulator system image installed.'
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eqi 'Error on ZipFile|unknown archive|unexpected end|connection reset|timed out|checksum|HTTP (429|50[0234])' "$log"; then
+              exit 1
+            fi
+            echo "Retrying interrupted SDK package installation (attempt $attempt)"
+            # Remove temporary failed downloads only, not installed SDK packages.
+            if [[ -d "$SDK/.temp" ]]; then
+              find "$SDK/.temp" -mindepth 1 -maxdepth 1 -name 'PackageOperation*' -exec rm -rf -- {} +
+            fi
+            sleep $((15 * attempt))
+          done
       - name: Build isolated debug APK
         shell: bash
         run: |
