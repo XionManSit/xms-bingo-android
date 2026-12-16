@@ -394,6 +394,27 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  }
  console.log('PASS board round and finalized winner integrity: '+game);
 }
+// Use separate rooms so the original completed-match receipt fixtures remain intact.
+for(const game of ['ttt','c4','suit','tebak','ular']){
+ const room='rooms-papan/'+boardPrefixes[game]+'246811',now=Date.now();
+ const waiting={game,host:'alice',hostUid:'alice',status:'tunggu',dibuat:now,v135:true,pemain:{alice:{t:now}}};
+ await assertSucceeds(set(ref(player,room),waiting));
+ const joined={...waiting,pemain:{...waiting.pemain,bob:{t:now+1}}};
+ await assertSucceeds(set(ref(bob,room),joined));
+ const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:game==='c4'?{papan:'-'.repeat(42)}:game==='suit'?{giliran:null,ronde:1,skor:{alice:0,bob:0}}:game==='tebak'?{rahasia:73,rendah:0,tinggi:101}:{dadu:0,posisi:{alice:1,bob:1}})};
+ await assertSucceeds(set(ref(player,room),started));
+ const exit={...started,status:'selesai',pemenang:'alice',pemain:{alice:joined.pemain.alice}};
+ await assertFails(remove(ref(bob,room+'/pemain/bob')));
+ await assertFails(set(ref(player,room),exit));
+ await assertFails(set(ref(bob,room),{...exit,pemenang:'bob'}));
+ await assertFails(set(ref(bob,room),{...exit,pemain:joined.pemain}));
+ const altered=game==='ttt'?{papan:'X--------'}:game==='c4'?{papan:'-'.repeat(35)+'R'+'-'.repeat(6)}:game==='suit'?{skor:{alice:2,bob:0}}:game==='tebak'?{rahasia:1}:{posisi:{alice:100,bob:1}};
+ await assertFails(set(ref(bob,room),{...exit,...altered}));
+ await assertSucceeds(set(ref(bob,room),exit));
+ const finished=(await get(ref(player,room))).val();
+ if(finished.status!=='selesai'||finished.pemenang!=='alice'||finished.pemain.bob)throw Error('Self-forfeit state mismatch '+game);
+ console.log('PASS safe atomic self-forfeit, unchanged game state and forged departure denial: '+game);
+}
 await assertSucceeds(remove(ref(bob,'rooms-papan/TT246810/pemain/bob')));
 const chessRoom='rooms-papan/CT246810';
 const chessActive=(await get(ref(bob,chessRoom))).val();
