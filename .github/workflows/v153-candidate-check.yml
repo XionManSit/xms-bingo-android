@@ -72,12 +72,36 @@ jobs:
           with zipfile.ZipFile('/tmp/XMS-Bingo-V153-Web-Spark-candidate.zip') as z:
               assert z.testzip() is None
           PY
+      - name: Verify candidate archives against tracked source and record checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, zipfile
+          tracked = set(subprocess.check_output(['git','ls-files','-z']).decode().rstrip('\0').split('\0'))
+          web = json.loads(pathlib.Path('web-files.json').read_text())
+          assert len(web) == len(set(web)), 'Duplicate web manifest entries'
+          expected = set(web) | {'database.rules.json'}
+          for name, required in [('XMS-Bingo-V153-candidate.zip', tracked), ('XMS-Bingo-V153-Web-Spark-candidate.zip', expected)]:
+              p = pathlib.Path('/tmp') / name
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None, name
+                  entries = [i.filename for i in z.infolist() if not i.is_dir()]
+                  assert len(entries) == len(set(entries)), 'Duplicate archive entries'
+                  assert set(entries) == required, (name, sorted(required-set(entries)), sorted(set(entries)-required))
+                  for entry in entries:
+                      assert z.read(entry) == pathlib.Path(entry).read_bytes(), 'Content mismatch: '+entry
+              with open('/tmp/V153-SHA256SUMS.txt','a') as out:
+                  out.write(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+name+'\n')
+          print('PASS both candidate archives: exact file sets, CRC and byte equality')
+          PY
+          git rev-parse HEAD > /tmp/V153-COMMIT.txt
       - uses: actions/upload-artifact@v5
         with:
           name: XMS-Bingo-V153-candidate
           path: |
             /tmp/XMS-Bingo-V153-candidate.zip
             /tmp/XMS-Bingo-V153-Web-Spark-candidate.zip
+            /tmp/V153-SHA256SUMS.txt
+            /tmp/V153-COMMIT.txt
           retention-days: 30
 
   browser:
