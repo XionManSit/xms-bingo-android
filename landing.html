@@ -675,6 +675,15 @@ if(u||h)return String(u||h).trim().toLowerCase();
 }catch(e){}
 return '';
 }
+async function xmsBacaProfilLogin153(path,fu){
+try{return await apiReq('GET',path);}catch(e){
+if(fu && !fu.emailVerified && (e.status===401 || e.status===403)){
+var verificationError=new Error('Verifikasi email diperlukan untuk akun lama. Gunakan Kirim Ulang Kode, cek inbox/Spam, lalu masuk kembali.');
+verificationError.code='xms/legacy-email-unverified';throw verificationError;
+}
+throw e;
+}
+}
 async function xmsMasukEmail(){ sembunyikanAlertAuth(); if(!xmsInitAuth()) return; var user = xmsLoginIdentifier(document.getElementById('masukUser').value); var pass = document.getElementById('masukPass').value || ''; if(!user || !pass){ xmsTampilPesanEmail('Isi username & password dulu.', false); return; } var btn = document.getElementById('btnMasukEmail'); btn.disabled = true; btn.textContent = '⏳ Mengecek...'; try{ var email = await xmsCariEmailDariUsername(user); if(!email){ xmsTampilPesanEmail('Username "' + user + '" belum terdaftar. Klik DAFTAR dulu.', false); return; } var cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
 var fu = cred.user;
 var admEmail = await xmsCekAdminEmail(email);
@@ -697,12 +706,12 @@ _sambutanLanjutan = function(){ try{ parent.openAdminPanel(); }catch(e){} };
 tampilSambutan('admin', 'admin');
 return;
 }
-var idx = await apiReq('GET', '/config/emailIndex/' + xmsEmailKey(email) + '.json');
+var idx = await xmsBacaProfilLogin153('/config/emailIndex/' + xmsEmailKey(email) + '.json',fu);
 var user = (idx && idx.username) ? idx.username : '';
 var uData = null, hData = null;
 if(user){
-uData = await apiReq('GET', '/config/users/' + encodeURIComponent(user) + '.json');
-hData = await apiReq('GET', '/config/hosts/' + encodeURIComponent(user) + '.json');
+uData = await xmsBacaProfilLogin153('/config/users/' + encodeURIComponent(user) + '.json',fu);
+hData = await xmsBacaProfilLogin153('/config/hosts/' + encodeURIComponent(user) + '.json',fu);
 }
 if(!user || (!uData && !hData)){
 var inputPerbaiki=xmsLoginIdentifier(document.getElementById('masukUser').value);
@@ -751,7 +760,7 @@ parent.setAuthUser(authObj);
 document.getElementById('masukPass').value = '';
 renderTampilanUser(authObj);
 tampilSambutan(user, role);
-}catch(e){ xmsTampilPesanEmail(xmsPesanErrorAuth(e), false);
+}catch(e){ if(e && e.code==='xms/legacy-email-unverified'){try{await firebase.auth().signOut();}catch(_){} xmsTampilPesanEmail(e.message,false);}else{xmsTampilPesanEmail(xmsPesanErrorAuth(e), false);}
 }finally{ btn.disabled = false; btn.textContent = '📧 MASUK'; }
 }
 var _xmsDaftarTerakhir = null;
