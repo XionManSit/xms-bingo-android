@@ -131,6 +131,8 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  await assertFails(set(ref(player,room+'/pemain/bob/t'),now+3));
  const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:{})};
  await assertFails(set(ref(bob,room),started));
+ await assertFails(set(ref(player,room),{...started,urutan:['alice','alice']}));
+ await assertFails(set(ref(player,room),{...started,urutan:['alice','outsider']}));
  await assertSucceeds(set(ref(player,room),started));
  await assertFails(set(ref(player,room+'/pemenang'),'alice'));
  const other=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
@@ -194,6 +196,9 @@ console.log('PASS Multi lobby, readiness, start, fresh-client read and host iden
 for(const [game,prefix] of Object.entries(boardPrefixes)){
  const room='rooms-papan/'+prefix+'246810';
  const active=(await get(ref(player,room))).val();
+ await assertFails(remove(ref(bob,room+'/pemain/alice')));
+ await assertFails(remove(ref(player,room+'/pemain/bob')));
+ await assertFails(set(ref(bob,room+'/urutan'),['bob','alice']));
  await assertFails(set(ref(bob,room+'/putaran'),2));
  await assertFails(set(ref(player,room+'/putaran'),2));
  await assertFails(set(ref(bob,room+'/status'),'tunggu'));
@@ -233,6 +238,12 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  }
  console.log('PASS board round and finalized winner integrity: '+game);
 }
+await assertSucceeds(remove(ref(bob,'rooms-papan/TT246810/pemain/bob')));
+const chessRoom='rooms-papan/CT246810';
+const chessActive=(await get(ref(bob,chessRoom))).val();
+const chessExit={...chessActive,status:'selesai',pemenang:'alice',pemain:{alice:chessActive.pemain.alice}};
+delete chessExit.giliran;
+await assertSucceeds(set(ref(bob,chessRoom),chessExit));
 await assertFails(set(ref(player,'rooms-papan/TT987654'),{game:'ttt',host:'alice',hostUid:'alice',status:'selesai',pemenang:'alice',dibuat:Date.now(),pemain:{alice:{t:Date.now()}}}));
 // Full profile records are private; public display fields stay available.
 await env.withSecurityRulesDisabled(async c=>{
@@ -325,6 +336,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('615 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log('712 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
