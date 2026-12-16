@@ -562,7 +562,22 @@
         ".read": "(auth != null && ((root.child('config/users/' + $u + '/authUid').val() == auth.uid || (!root.child('config/users/' + $u + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/users/' + $u + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + $u + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + $u + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/hosts/' + $u + '/email').val() == auth.token.email)))) || (auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
         "$id": {
           ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || ((auth != null && ((root.child('config/users/' + $u + '/authUid').val() == auth.uid || (!root.child('config/users/' + $u + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/users/' + $u + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + $u + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + $u + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/hosts/' + $u + '/email').val() == auth.token.email)))) && data.exists() && !newData.exists()) || (auth != null && !data.exists() && newData.exists() && newData.child('dari').isString() && (auth != null && ((root.child('config/users/' + newData.child('dari').val() + '/authUid').val() == auth.uid || (!root.child('config/users/' + newData.child('dari').val() + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/users/' + newData.child('dari').val() + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + newData.child('dari').val() + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + newData.child('dari').val() + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/hosts/' + newData.child('dari').val() + '/email').val() == auth.token.email)))))",
-          ".validate": "newData.hasChildren(['dari','kode','waktu']) && newData.child('dari').isString() && newData.child('dari').val().length <= 40 && newData.child('kode').isString() && newData.child('kode').val().length <= 8"
+          ".validate": "newData.hasChildren(['dari','kode','waktu']) && newData.child('dari').isString() && newData.child('dari').val().length <= 40 && newData.child('kode').isString() && newData.child('kode').val().length <= 8 && newData.child('dari').val().length > 0 && newData.child('kode').val().matches(/^((BG|MP|TT|UT|CF|SU|MM|TA|KC|TK|GM|BK|TE|LD|DG|KW|PK|SK|RV|CT|TG)?[0-9]{1,6})$/) && newData.child('waktu').isNumber() && newData.child('waktu').val() >= 0 && newData.child('waktu').val() <= now + 30000 && (!newData.child('game').exists() || (newData.child('game').isString() && (newData.child('game').val() == '' || newData.child('game').val().matches(/^(bingo75|multi|ttt|ular|c4|suit|memory|tebak|kuis|kata|gomo|kilat|emo|ludo|gaple|warna|kapal|kotak|reversi|catur|gambar)$/))))",
+          "dari": {
+            ".validate": true
+          },
+          "kode": {
+            ".validate": true
+          },
+          "waktu": {
+            ".validate": true
+          },
+          "game": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       }
     },

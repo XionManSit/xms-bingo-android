@@ -599,6 +599,27 @@ await assertFails(set(ref(legacyHostUnverified,'xms134/identity/legacyhost-unver
 await assertSucceeds(set(ref(legacyHost,'xms134/identity/legacyhost'),'legacyhost'));
 await assertSucceeds(set(ref(aliceUnverified,'xms134/identity/alice'),'alice'));
 console.log('PASS verified legacy identity and private data guards; bound UID remains compatible');
+
+ // Room invitation payload hardening: legitimate modern and legacy clients remain supported.
+ const invPath='undangan/bob/qa-invite-v153';
+ const invBase={dari:'alice',kode:'TT123456',game:'ttt',waktu:Date.now()};
+ await assertSucceeds(set(ref(player,invPath),invBase));
+ await assertSucceeds(get(ref(bob,invPath)));
+ await assertFails(get(ref(anon,invPath)));
+ await assertFails(get(ref(player,invPath)));
+ await assertSucceeds(remove(ref(bob,invPath)));
+ for(const bad of [{kode:"A'B"},{kode:'ZZ123'},{kode:'TT1234567'},{kode:'TT'},{waktu:'123'},{waktu:-1},{waktu:Date.now()+3600000},{game:'unknown'},{game:123},{extra:'unexpected'},{dari:'bob'}]){
+  await assertFails(set(ref(player,invPath),{...invBase,...bad}));
+ }
+ await assertSucceeds(set(ref(player,invPath),{dari:'alice',kode:'12345',waktu:Date.now()}));
+ await assertSucceeds(remove(ref(bob,invPath)));
+ await assertSucceeds(set(ref(player,invPath),{dari:'alice',kode:'DG12345',game:'',waktu:Date.now()}));
+ await assertSucceeds(remove(ref(bob,invPath)));
+ console.log('PASS invitation schema, sender binding, recipient privacy, malformed room and timestamp denial, legacy compatibility');
+ const landingSource=fs.readFileSync('landing.html','utf8');
+ if(/onclick="xmsTerimaUndangan/.test(landingSource)||!landingSource.includes("data-xms-invite-key")||!landingSource.includes("xmsTerimaUndangan(button.dataset.xmsInviteKey,button.dataset.xmsInviteCode)"))throw Error('Unsafe invitation handler regression');
+ console.log('PASS invitation HTML uses escaped attributes and event listeners, not inline data-derived JavaScript');
+
 // Multi: protect the finalized round and verify actual statistics receipt validation.
 const multiActive=(await get(ref(player,mp))).val();
 const receipt='rooms-multi|MP246810|'+ts+'|1';
