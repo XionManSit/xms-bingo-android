@@ -443,6 +443,17 @@ await assertFails(get(ref(bob,'config/hosts/legacyhost')));
 await assertSucceeds(get(ref(bob,'config/hosts/legacyhost/nama')));
 await assertSucceeds(get(ref(legacy,'config/users/legacy')));
 await assertFails(get(ref(bob,'config/users/legacy')));
+// An email string without verified ownership is insufficient for legacy private data.
+const legacyHostUnverified=env.authenticatedContext('legacyhost-unverified',{email:'legacyhost@example.test',email_verified:false}).database();
+const aliceUnverified=env.authenticatedContext('alice',{email:'alice@example.test',email_verified:false}).database();
+await assertFails(get(ref(legacyUnverified,'config/users/legacy')));
+await assertFails(get(ref(legacyHostUnverified,'config/hosts/legacyhost')));
+await assertFails(set(ref(legacyHostUnverified,'config/hosts/legacyhost/nama'),'Forged host'));
+await assertSucceeds(set(ref(legacyHost,'config/hosts/legacyhost/nama'),'Verified host'));
+await assertSucceeds(get(ref(aliceUnverified,'config/users/alice')));
+await assertSucceeds(get(ref(anon,'config/users/legacy/email')));
+await assertSucceeds(get(ref(anon,'config/hosts/legacyhost/email')));
+console.log('PASS legacy private profile verification, host mutation denial, bound UID compatibility and preserved username login lookup');
 // Multi: protect the finalized round and verify actual statistics receipt validation.
 const multiActive=(await get(ref(player,mp))).val();
 const receipt='rooms-multi|MP246810|'+ts+'|1';
