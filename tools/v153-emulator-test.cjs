@@ -217,7 +217,19 @@ const result={main:1,menang:1,terakhir:Date.now(),game:{multi:{m:1,w:1}},hasilTe
 await assertFails(set(ref(player,'statistik/alice'),result));
 await assertFails(set(ref(bob,mp+'/putaran'),2));
 await assertFails(set(ref(player,mp+'/status'),'tunggu'));
-await assertSucceeds(set(ref(player,mp+'/pemenang'),'alice'));
+await assertFails(set(ref(player,mp+'/pemenang'),'alice'));
+let live=multiActive;
+for(let n=1;n<=25;n++){
+ const next={...live,angkaTerakhir:n,riwayat:Array.from({length:n},(_,i)=>i+1),giliran:n%2?'bob':'alice',giliranMulai:Date.now()};
+ await assertSucceeds(set(ref(n%2?player:bob,mp),next));live=next;
+}
+const proof=Object.fromEntries(Array.from({length:5},(_,i)=>['L'+i,Array.from({length:5},(_,k)=>String(i*5+k))]));
+await assertFails(set(ref(bob,mp),{...live,pemenang:'alice',buktiBingo:proof}));
+const four={...proof};delete four.L4;
+await assertFails(set(ref(player,mp),{...live,pemenang:'alice',buktiBingo:four}));
+await assertFails(set(ref(player,mp),{...live,pemenang:'alice',buktiBingo:{...proof,L4:['0','1','2','3','4']}}));
+await assertSucceeds(set(ref(player,mp),{...live,pemenang:'alice',buktiBingo:proof}));
+console.log('PASS Multi 25 real alternating draws, verified five-line winner and forged proof denial');
 await assertFails(set(ref(bob,mp+'/pemenang'),'bob'));
 await assertFails(remove(ref(player,mp+'/pemenang')));
 await assertFails(set(ref(bob,'statistik/alice'),result));
@@ -268,6 +280,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('458 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log('487 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
