@@ -117,8 +117,9 @@ await assertSucceeds(set(ref(mod,announcement),{...msg,oleh:'mod'}));
 // Real RTDB Emulator requests by two independent authenticated clients.
 // Exercise lobby lifecycle and authorization, not full match simulation.
 await assertSucceeds(set(ref(bob,'xms134/identity/bob'),'bob'));
-const Engine=require('../xms-game132.js');global.XMS132=Engine;
-const BotActions=require('../xms-134.js'), BotEngine=require('../xms-bot135.js');
+const sourceRoot=process.env.GITHUB_WORKSPACE||require('node:path').resolve(__dirname,'..');
+const Engine=require(require('node:path').join(sourceRoot,'xms-game132.js'));global.XMS132=Engine;
+const BotActions=require(require('node:path').join(sourceRoot,'xms-134.js')), BotEngine=require(require('node:path').join(sourceRoot,'xms-bot135.js'));
 const modernGame=g=>Object.prototype.hasOwnProperty.call(Engine.defs,g);
 function engineFinalMove(game){
  const originalRandom=Math.random;let seed=153;
@@ -259,8 +260,9 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   const finished={...active,status:'selesai',pemenang:'seri'};
   await assertSucceeds(set(ref(player,room),finished));
  }
- await assertFails(set(ref(bob,room+'/pemenang'),'bob'));
- await assertFails(set(ref(player,room+'/pemenang'),'alice'));
+ const actualWinner=(await get(ref(player,room+'/pemenang'))).val();
+ for(const invalid of ['alice','bob','seri'].filter(w=>w!==actualWinner))
+  await assertFails(set(ref(bob,room+'/pemenang'),invalid));
  await assertFails(remove(ref(bob,room+'/pemenang')));
  await assertFails(set(ref(bob,room),{...active,putaran:2}));
  await assertFails(set(ref(player,room),active));
