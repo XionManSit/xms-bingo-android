@@ -323,7 +323,7 @@ jobs:
               loading:keys(imgs.filter(im=>!im.complete)),
               broken:keys(imgs.filter(im=>im.complete&&(!im.naturalWidth||!im.naturalHeight))),
               remote:keys(imgs.filter(im=>!im.src.startsWith('data:')&&!im.src.startsWith('https://localhost/'))),
-              pieces:imgs.filter(im=>im.dataset.art143.startsWith('chess-')).length,
+              pieces:imgs.filter(im=>im.dataset.art143.startsWith('chess-')&&im.src.startsWith('data:image/webp;')&&im.naturalWidth===256&&im.naturalHeight===256).length,
               width:board.clientWidth,scroll:board.scrollWidth
              };
             }
@@ -333,6 +333,7 @@ jobs:
               const args=JSON.stringify([g,d]);
               const result=await evaluate('(()=>{const [g,d]='+args+';const game=document.querySelector("#v134BotGame"),level=document.querySelector("#v135Difficulty"),board=document.querySelector("#v134BotBoard");game.value=g;game.dispatchEvent(new Event("change",{bubbles:true}));level.value=d;level.dispatchEvent(new Event("change",{bubbles:true}));board.replaceChildren();document.querySelector("#v134BotStart").click();return {game:game.value,level:level.value,children:board.children.length,visible:board.getBoundingClientRect().width>0&&board.getBoundingClientRect().height>0};})()');
               assert.equal(result.game,g);assert.equal(result.level,d);assert.ok(result.children>0&&result.visible,g+' '+d+' board not rendered');
+              console.log('PAINT board',g,d);
               // Give WebView a paint opportunity before replacing this board.
               await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
               if(d==='normal'){

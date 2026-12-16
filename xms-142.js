@@ -3,7 +3,11 @@
 const names={bingo75:'Bingo 75',multi:'Bingo Multiplayer',ttt:'Tic Tac Toe',ular:'Ular Tangga',c4:'Connect Four',suit:'Suit',memory:'Memory Match',tebak:'Tebak Angka',kuis:'Kuis Cepat',kata:'Tebak Kata',gomo:'Gomoku',kilat:'Bingo Kilat',emo:'Tebak Emoji',ludo:'Ludo',gaple:'Domino Gaple',warna:'Kartu Warna',kapal:'Perang Kapal',kotak:'Sambung Kotak',reversi:'Reversi',catur:'Catur',gambar:'Tebak Gambar'};
 const glyphs={'❌':'obj-x','X':'obj-x','⭕':'obj-o','O':'obj-o','✊':'obj-rock','Batu':'obj-rock','✋':'obj-paper','Kertas':'obj-paper','✌':'obj-scissors','Gunting':'obj-scissors','⚫':'piece-black','⚪':'piece-white','🔴':'piece-red','🔵':'piece-blue','🟢':'piece-green','🟡':'piece-yellow','💥':'obj-hit','■':'obj-ship','🍎':'obj-apple','🍌':'obj-banana','🍇':'obj-grape','🍓':'obj-berry','🍒':'obj-cherry','🍋':'obj-lemon','🥝':'obj-kiwi','🍉':'obj-melon','🌙':'obj-moon','🎈':'obj-balloon','🚗':'obj-car','🐱':'obj-cat','⭐':'obj-star','★':'obj-star','🌻':'obj-flower','✓':'obj-check','❓':'obj-back','?':'obj-back','🎲':'dice-6','⚀':'dice-1','⚁':'dice-2','⚂':'dice-3','⚃':'dice-4','⚄':'dice-5','⚅':'dice-6','♔':'chess-k-w','♕':'chess-q-w','♖':'chess-r-w','♗':'chess-b-w','♘':'chess-n-w','♙':'chess-p-w','♚':'chess-k-b','♛':'chess-q-b','♜':'chess-r-b','♝':'chess-b-b','♞':'chess-n-b','♟':'chess-p-b'};
 const alt={'chess-k-w':'Raja putih','chess-q-w':'Ratu putih','chess-r-w':'Benteng putih','chess-b-w':'Gajah putih','chess-n-w':'Kuda putih','chess-p-w':'Pion putih','chess-k-b':'Raja hitam','chess-q-b':'Ratu hitam','chess-r-b':'Benteng hitam','chess-b-b':'Gajah hitam','chess-n-b':'Kuda hitam','chess-p-b':'Pion hitam','obj-x':'Silang','obj-o':'Lingkaran','obj-rock':'Batu','obj-paper':'Kertas','obj-scissors':'Gunting','obj-ship':'Kapal','obj-hit':'Kena tembak','obj-back':'Kartu tertutup','obj-check':'Cocok','obj-star':'Bintang','piece-black':'Bidak hitam','piece-white':'Bidak putih','piece-red':'Bidak merah','piece-blue':'Bidak biru','piece-green':'Bidak hijau','piece-yellow':'Bidak kuning'};
-const doc=root.document; if(!doc)return;
+const doc=root.document;
+if(!doc){
+ if(typeof module!=='undefined'&&module.exports)module.exports={make153};
+ return;
+}
 /* V153 handcrafted premium vector sprites. No network, no runtime game state. */
 function make153(file){
  const svg=(defs,body)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>'+defs+'</defs>'+body+'</svg>';
@@ -48,7 +52,7 @@ const premium153Cache=new Map();
 function premium153Asset(file){if(premium153Cache.has(file))return premium153Cache.get(file);const art=make153(file);if(!art)return null;const uri='data:image/svg+xml,'+encodeURIComponent(art);premium153Cache.set(file,uri);return uri;}
 const url=(file,ext='svg')=>premium153Asset(file)||root.XMSArt143?.[file]||'assets142/'+file+'.'+ext;
 const valid=g=>Object.prototype.hasOwnProperty.call(names,g);
-function image(file,label,cls='x142-token',ext='svg'){const e=doc.createElement('img');e.src=url(file,ext);e.dataset.art143=file;e.alt=label;e.className=cls;e.decoding='async';e.draggable=false;e.width=100;e.height=100;return e;}
+function image(file,label,cls='x142-token',ext='svg'){const e=doc.createElement('img');e.src=root.XMSChess153?.[file]||url(file,ext);e.dataset.art143=file;e.alt=label;e.className=cls;e.decoding='async';e.draggable=false;e.width=100;e.height=100;return e;}
 function token(el,key,label,flip=false){if(!el||!key||el.querySelector('.x142-token'))return;const t=el.textContent;const sr=doc.createElement('span');sr.className='x142-sr';sr.textContent=t;const img=image(key,'');if(flip)img.classList.add('x142-flip');img.addEventListener('error',()=>{if(img.isConnected){el.textContent=t;el.classList.remove('x142-object');}},{once:true});el.replaceChildren(img,sr);el.setAttribute('aria-label',label||alt[key]||t);el.classList.add('x142-object');}
 function control(el,k){if(!el||el.querySelector('.x142-control'))return;el.prepend(image(k,'','x142-control'));el.classList.add('x142-has-control');}
 function clean(t){return t.trim().replace(/[\uFE0E\uFE0F]/g,'');}

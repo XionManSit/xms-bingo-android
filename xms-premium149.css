@@ -165,3 +165,5 @@ html[data-ui=landing] #areaLoggedIn .arena-game .btn{background:linear-gradient(
 .x142-banner .x142-caption b{color:#ffe0a3!important}
 @media(max-width:360px){html[data-ui] :is(#v134BotBoard,#areaBaru,#areaMain)[data-game142]{padding:6px!important;border-radius:13px!important}}
 @media(prefers-reduced-motion:reduce){html[data-ui] [data-game142] *{scroll-behavior:auto!important}}
+/* The V153 chess artwork already includes a shadow. Avoid a second filter per piece. */
+html[data-ui] [data-game142=catur] .ng-grid .x142-token{filter:none}
