@@ -280,13 +280,32 @@ jobs:
             assert.deepEqual(networkErrors,[],'Network interception errors');
             console.log('PASS OS airplane mode and WebView external request denial; navigator.onLine='+await evaluate('navigator.onLine'));
             assert.equal(await evaluate('window.XMS145?.embedded'),true);
+            // Check the real packaged resolver in Android WebView while external network is denied.
+            const premiumKeys=[];
+            for(const c of ['w','b'])for(const k of ['k','q','r','b','n','p'])premiumKeys.push('chess-'+k+'-'+c);
+            for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)premiumKeys.push('domino-'+i+'-'+j);
+            for(let i=1;i<=6;i++)premiumKeys.push('dice-'+i);
+            for(const c of ['red','blue','green','yellow','black','white'])premiumKeys.push('piece-'+c);
+            for(const c of ['red','blue','green','yellow'])premiumKeys.push('pawn-'+c);
+            premiumKeys.push('obj-x','obj-o','obj-ship','obj-hit');
+            const decoded=await evaluate('(async()=>{const keys='+JSON.stringify(premiumKeys)+';return Promise.all(keys.map(async key=>{const im=new Image();const uri=window.XMS142.asset(key);im.src=uri;try{await im.decode();return {key,local:uri.startsWith("data:image/svg+xml,"),w:im.naturalWidth,h:im.naturalHeight};}catch(e){return {key,error:String(e)};}}));})()');
+            assert.equal(decoded.length,60);
+            for(const d of decoded)assert.ok(d.local&&d.w>0&&d.h>0,'Packaged premium sprite cannot decode: '+JSON.stringify(d));
+            console.log('PASS all 60 luxury SVG sprites decoded in native Android WebView with external network blocked.');
             fs.mkdirSync('dist/game-screenshots',{recursive:true});
             for(const g of games){
              for(const d of ['easy','normal','hard']){
               const args=JSON.stringify([g,d]);
               const result=await evaluate('(()=>{const [g,d]='+args+';const game=document.querySelector("#v134BotGame"),level=document.querySelector("#v135Difficulty"),board=document.querySelector("#v134BotBoard");game.value=g;game.dispatchEvent(new Event("change",{bubbles:true}));level.value=d;level.dispatchEvent(new Event("change",{bubbles:true}));board.replaceChildren();document.querySelector("#v134BotStart").click();return {game:game.value,level:level.value,children:board.children.length,visible:board.getBoundingClientRect().width>0&&board.getBoundingClientRect().height>0};})()');
               assert.equal(result.game,g);assert.equal(result.level,d);assert.ok(result.children>0&&result.visible,g+' '+d+' board not rendered');
-              if(d==='normal'){await sleep(150);fs.writeFileSync('dist/game-screenshots/'+g+'.png',execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:12*1024*1024}));}
+              if(d==='normal'){
+               const visuals=await evaluate('(async()=>{const board=document.querySelector("#v134BotBoard");const imgs=[...board.querySelectorAll("img[data-art143]")];await Promise.all(imgs.map(im=>im.decode().catch(()=>{})));return {game:board.dataset.game142,broken:imgs.filter(im=>!im.naturalWidth||!im.naturalHeight).map(im=>im.dataset.art143),remote:imgs.filter(im=>!im.src.startsWith("data:")&&!im.src.startsWith("https://localhost/")).map(im=>im.src),width:board.clientWidth,scroll:board.scrollWidth};})()');
+               assert.equal(visuals.game,g,'Premium game style missing: '+g);
+               assert.deepEqual(visuals.broken,[],g+' broken artwork');
+               assert.deepEqual(visuals.remote,[],g+' remote artwork');
+               assert.ok(visuals.scroll<=visuals.width+2,g+' horizontal overflow '+JSON.stringify(visuals));
+               await sleep(150);fs.writeFileSync('dist/game-screenshots/'+g+'.png',execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:12*1024*1024}));
+              }
              }
              console.log('PASS native WebView offline board launch: '+g+' (three difficulties)');
             }
