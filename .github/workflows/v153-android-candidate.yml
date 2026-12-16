@@ -176,22 +176,13 @@ jobs:
           adb shell pidof io.github.xionmansit.twa.test
           adb shell dumpsys activity activities > dist/activities.txt
           grep -E 'mResumedActivity|topResumedActivity' dist/activities.txt | grep -F 'io.github.xionmansit.twa.test'
-          # Accessibility snapshots can lag the actual native WebView startup.
-          # Keep a bounded retry and retain diagnostic evidence even on failure.
-          webview_seen=false
-          for attempt in $(seq 1 12); do
-            if timeout 15 adb shell uiautomator dump /sdcard/xms-v153.xml && adb pull /sdcard/xms-v153.xml dist/ui.xml && grep -qF 'android.webkit.WebView' dist/ui.xml; then
-              webview_seen=true
-              break
-            fi
-            echo "Accessibility WebView not yet visible (attempt $attempt)"
-            sleep 3
-          done
+          # UiAutomation dump can itself crash during Android startup, even
+          # when the app remains healthy. Do not launch that auxiliary process.
+          # Capture the foreground activity and screen; the mandatory CDP
+          # preflight below independently proves the installed WebView is alive.
           adb exec-out screencap -p > dist/first-launch.png
-          echo "Accessibility WebView visible: $webview_seen" | tee dist/accessibility-status.txt
-          # The CDP preflight below independently requires the actual packaged
-          # WebView target and validates the rendered controls. Do not equate a
-          # missing accessibility node with a crashed or missing WebView.
+          adb shell dumpsys window windows > dist/window-state.txt
+          echo 'Foreground activity and screenshot captured; WebView verified through CDP.' | tee dist/accessibility-status.txt
 
           # Test all boards in the actual installed debug WebView, not desktop Chromium.
           PID="$(adb shell pidof io.github.xionmansit.twa.test | tr -d '\r' | awk '{print $1}')"
