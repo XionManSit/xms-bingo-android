@@ -248,6 +248,26 @@ await assertSucceeds(set(ref(bob,mp),{...readyAgain,status:'main',giliran:'alice
 await assertFails(set(ref(player,cardPath),entry.kartu));
 await assertFails(set(ref(bob,cardPath),entry.kartu));
 console.log('PASS Multi card permutation and readiness lock');
-console.log('446 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+
+// Multi: actual number selection must obey turn, timer and append-only history.
+const beforeDraw=(await get(ref(player,mp))).val();
+const firstDraw={...beforeDraw,angkaTerakhir:1,riwayat:[1],giliran:'bob',giliranMulai:Date.now()};
+await assertFails(set(ref(bob,mp),firstDraw));
+await assertFails(set(ref(player,mp),{...firstDraw,riwayat:[1,1]}));
+await assertFails(set(ref(player,mp),{...firstDraw,riwayat:[2]}));
+await assertFails(set(ref(player,mp),{...firstDraw,angkaTerakhir:26,riwayat:[26]}));
+await assertFails(set(ref(player,mp+'/giliranMulai'),Date.now()-60000));
+await assertSucceeds(set(ref(player,mp),firstDraw));
+const secondDraw={...firstDraw,angkaTerakhir:2,riwayat:[1,2],giliran:'alice',giliranMulai:Date.now()};
+await assertFails(set(ref(player,mp),secondDraw));
+await assertFails(set(ref(bob,mp),{...secondDraw,riwayat:[2,1]}));
+await assertFails(set(ref(bob,mp),{...secondDraw,angkaTerakhir:1,riwayat:[1,1]}));
+await assertSucceeds(set(ref(bob,mp),secondDraw));
+await assertFails(remove(ref(player,mp+'/riwayat/0')));
+await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMulai'),Date.now()-16000));
+const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
+await assertSucceeds(set(ref(bob,mp),expiredDraw));
+console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
+console.log('458 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
