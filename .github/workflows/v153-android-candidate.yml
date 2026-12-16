@@ -211,9 +211,40 @@ jobs:
              }
              console.log('PASS native WebView offline board launch: '+g+' (three difficulties)');
             }
+            // Exercise the actual rendered controls through a complete Tic-Tac-Toe
+            // match on every difficulty, rather than counting board launches as play.
+            for(const d of ['easy','normal','hard']){
+             const level=JSON.stringify(d);
+             await evaluate('(()=>{document.querySelector("#v134BotGame").value="ttt";document.querySelector("#v135Difficulty").value='+level+';document.querySelector("#v134BotStart").click();})()');
+             const snapshot=()=>evaluate('(()=>({cells:[...document.querySelectorAll("#v134BotBoard button[data-i]")].map(b=>({value:b.textContent.trim(),disabled:b.disabled,index:Number(b.dataset.i)})),info:document.querySelector("#v134BotInfo").textContent.trim()}))()');
+             const initial=await snapshot();
+             assert.equal(initial.cells.length,9);
+             assert.ok(initial.cells.every(c=>c.value==='·'&&!c.disabled),'Fresh board must be empty');
+             let finished=false;
+             for(let turn=0;turn<5;turn++){
+              const before=await snapshot(), move=before.cells.find(c=>!c.disabled);
+              assert.ok(move,'No legal player move before terminal state');
+              await evaluate('document.querySelector("#v134BotBoard button[data-i=\\"'+move.index+'\\"]").click()');
+              const after=await snapshot();
+              assert.equal(after.cells[move.index].value,'X','Player move must persist');
+              for(const c of before.cells){if(c.value==='X'||c.value==='O')assert.equal(after.cells[c.index].value,c.value,'Previously played cell changed');}
+              const x=after.cells.filter(c=>c.value==='X').length,o=after.cells.filter(c=>c.value==='O').length;
+              assert.ok(x===o||x===o+1,'Invalid turn balance');
+              if(after.cells.every(c=>c.disabled)){
+               assert.match(after.info,/^(Seri|Kamu menang!|Bot menang\\.)$/);
+               finished=true;break;
+              }
+              assert.equal(x,o,'Bot must respond before next player turn');
+             }
+             assert.ok(finished,'Tic-Tac-Toe must terminate within five player moves');
+             await evaluate('document.querySelector("#v134BotStart").click()');
+             const reset=await snapshot();
+             assert.ok(reset.cells.length===9&&reset.cells.every(c=>c.value==='·'&&!c.disabled),'Restart must clear completed match');
+             console.log('PASS native WebView full Tic-Tac-Toe match and restart: '+d);
+            }
             assert.deepEqual(networkErrors,[],'Network interception errors');
             assert.deepEqual(errors,[],'WebView uncaught exceptions');
-            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots (not full matches, not signed release).');
+            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; full Tic-Tac-Toe matches on three difficulties (not full coverage, not signed release).');
            }finally{ws.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           XMS_NATIVE_QA
@@ -222,7 +253,7 @@ jobs:
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
-          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches and no fatal exception (not signed release or full matches).'
+          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, three complete Tic-Tac-Toe matches with restart and no fatal exception (not signed release or full match coverage).'
       - uses: actions/upload-artifact@v5
         if: always()
         with:
