@@ -3,7 +3,7 @@ const {initializeTestEnvironment,assertFails:expectDenied,assertSucceeds:expectA
 let allowedChecks=0,deniedChecks=0;
 async function assertFails(operation){const result=await expectDenied(operation);deniedChecks++;return result;}
 async function assertSucceeds(operation){const result=await expectAllowed(operation);allowedChecks++;return result;}
-const {ref,get,set,remove}=require('firebase/database');
+const {ref,get,set,remove,update}=require('firebase/database');
 (async()=>{
 const env=await initializeTestEnvironment({projectId:'demo-xms-v153',database:{host:'127.0.0.1',port:9000,rules:fs.readFileSync('database.rules.json','utf8')}});
 try{
@@ -426,7 +426,8 @@ await assertFails(get(ref(bob,'config/users/legacy')));
 const multiActive=(await get(ref(player,mp))).val();
 const receipt='rooms-multi|MP246810|'+ts+'|1';
 const result={main:1,menang:1,terakhir:Date.now(),game:{multi:{m:1,w:1}},hasilTercatat:{[receipt]:Date.now()},last139:{id:receipt,type:'rooms-multi',code:'MP246810',game:'multi',session:ts,round:1,winner:'alice'},classified138:1,seri138:0,kalah139:0};
-await assertFails(set(ref(player,'statistik/alice'),result));
+const writeMatch=(db,stats)=>update(ref(db),{'statistik/alice':stats,['statistikReceipt/alice/'+stats.last139.id]:stats.hasilTercatat[stats.last139.id]});
+await assertFails(writeMatch(player,result));
 await assertFails(set(ref(bob,mp+'/putaran'),2));
 await assertFails(set(ref(player,mp+'/status'),'tunggu'));
 await assertFails(set(ref(player,mp+'/pemenang'),'alice'));
@@ -444,10 +445,28 @@ await assertSucceeds(set(ref(player,mp),{...live,pemenang:'alice',buktiBingo:pro
 console.log('PASS Multi 25 real alternating draws, verified five-line winner and forged proof denial');
 await assertFails(set(ref(bob,mp+'/pemenang'),'bob'));
 await assertFails(remove(ref(player,mp+'/pemenang')));
-await assertFails(set(ref(bob,'statistik/alice'),result));
-await assertFails(set(ref(player,'statistik/alice'),{...result,main:100,menang:100}));
-await assertFails(set(ref(player,'statistik/alice'),{...result,last139:{...result.last139,round:2}}));
-await assertSucceeds(set(ref(player,'statistik/alice'),result));
+await assertFails(writeMatch(bob,result));
+await assertFails(writeMatch(player,{...result,main:100,menang:100}));
+await assertFails(writeMatch(player,{...result,last139:{...result.last139,round:2}}));
+await assertFails(set(ref(player,'statistik/alice'),result));
+await assertFails(set(ref(player,'statistikReceipt/alice/'+receipt),result.hasilTercatat[receipt]));
+await assertSucceeds(writeMatch(player,result));
+await assertFails(remove(ref(player,'statistikReceipt/alice/'+receipt)));
+await assertFails(set(ref(player,'statistikReceipt/alice/'+receipt),1));
+await assertFails(get(ref(bob,'statistikReceipt/alice/'+receipt)));
+await assertSucceeds(get(ref(player,'statistikReceipt/alice/'+receipt)));
+const finishedTtt=(await get(ref(player,'rooms-papan/TT246810'))).val();
+const tttReceipt=['rooms-papan','TT246810',finishedTtt.dibuat,finishedTtt.putaran].join('|');
+const secondResult={...result,main:2,menang:2,classified138:2,game:{multi:{m:1,w:1},ttt:{m:1,w:1}},hasilTercatat:{...result.hasilTercatat,[tttReceipt]:Date.now()},last139:{id:tttReceipt,type:'rooms-papan',code:'TT246810',game:'ttt',session:finishedTtt.dibuat,round:finishedTtt.putaran,winner:finishedTtt.pemenang}};
+await assertFails(writeMatch(player,{...secondResult,game:{ttt:{m:1,w:1}}}));
+await assertSucceeds(writeMatch(player,secondResult));
+// Simulate loss of an older legacy mirror entry, not deletion of the independent ledger.
+await env.withSecurityRulesDisabled(async c=>remove(ref(c.database(),'statistik/alice/hasilTercatat/'+receipt)));
+const replay={...secondResult,main:3,menang:3,classified138:3,game:{...secondResult.game,multi:{m:2,w:2}},hasilTercatat:{...secondResult.hasilTercatat},last139:result.last139};
+await assertFails(writeMatch(player,replay));
+await assertFails(set(ref(player,'statistik/alice'),replay));
+await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),'statistik/alice/hasilTercatat/'+receipt),result.hasilTercatat[receipt]));
+console.log('PASS atomic match ledger, receipt immutability, historical replay denial and preserved per-game counters');
 await assertFails(set(ref(player,'statistik/alice'),{...result,main:2,menang:2,classified138:2,game:{multi:{m:2,w:2}}}));
 await assertFails(set(ref(player,'xms138/wallet/alice'),{crown:true}));
 const multiReset={...multiActive,status:'tunggu',putaran:2,pemain:Object.fromEntries(Object.entries(multiActive.pemain).map(([k,v])=>[k,{...v,ready:false}]))};
