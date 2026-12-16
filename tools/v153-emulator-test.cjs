@@ -198,10 +198,30 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   await assertFails(set(ref(player,room),{...started,baru:{...started.baru,step:2}}));
   await assertFails(set(ref(player,room),{...started,giliran:'bob'}));
  }
+ if(game==='catur'){
+  const altered={...started.baru,chess:{...started.baru.chess,b:started.baru.chess.b.replace('q','.')}};
+  await assertFails(set(ref(player,room),{...started,baru:altered}));
+ }
+ if(game==='reversi')await assertFails(set(ref(player,room),{...started,baru:{...started.baru,b:'0'+started.baru.b.slice(1)}}));
  await assertFails(set(ref(bob,room),started));
  await assertFails(set(ref(player,room),{...started,urutan:['alice','alice']}));
  await assertFails(set(ref(player,room),{...started,urutan:['alice','outsider']}));
  await assertSucceeds(set(ref(player,room),started));
+ if(game==='catur'){
+  const altered={...started.baru,chess:{...started.baru.chess,b:started.baru.chess.b.replace('q','.')}};
+  for(const db of [player,bob])await assertFails(set(ref(db,room),{...started,baru:altered}));
+  await assertFails(set(ref(player,room+'/baru/chess/castle'),0));
+  await assertFails(set(ref(player,room+'/baru/chess/half'),-1));
+  await assertFails(remove(ref(player,room+'/baru/chess/b')));
+  console.log('PASS chess opening and same-step scalar board integrity');
+ }
+ if(game==='reversi'){
+  const altered={...started,baru:{...started.baru,b:'0'+started.baru.b.slice(1)}};
+  for(const db of [player,bob])await assertFails(set(ref(db,room),altered));
+  await assertFails(set(ref(player,room+'/baru/b'),'x'.repeat(64)));
+  await assertFails(remove(ref(player,room+'/baru/b')));
+  console.log('PASS Reversi opening and same-step board integrity');
+ }
  await assertFails(set(ref(player,room+'/pemenang'),'alice'));
  const other=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
  const snapshot=await assertSucceeds(get(ref(other,room)));
