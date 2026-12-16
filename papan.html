@@ -369,7 +369,7 @@ async function mulai(){
   else if(r.game==='gomo'){s.papan=new Array(122).join('-');s.urutan=[awal].concat(ur.filter(function(x){return x!==awal;}));s.giliran=awal;}
   else if(r.game==='kilat'){var pool=[];for(var z=1;z<=25;z++)pool.push(z);acak(pool);var kk2={};ur.forEach(function(n){var c=[];for(var z2=1;z2<=25;z2++)c.push(z2);acak(c);kk2[n]=c.slice(0,9);});s.urut=pool;s.kartuK=kk2;s.n=0;s.tDraw=Date.now();s.pola=POLA_KILAT;s.giliran=null;}
   else if(r.game==='kata'){s.kata=KATA[Math.floor(Math.random()*KATA.length)];s.tebakan=null;s.giliran=null;}
-  else if(r.game==='tebak'){s.rahasia=1+Math.floor(Math.random()*100);s.rendah=0;s.tinggi=101;s.riwayat=null;}
+  else if(r.game==='tebak'){s.rahasia=1+Math.floor(Math.random()*100);s.rendah=0;s.tinggi=101;s.riwayat=null;s.tebakTerakhir=null;}
   else if(XMS132.defs[r.game]){s.baru=XMS132.init(r.game,ur);s.giliran=ur[0];s.skor=null;}
   await tulis(s);
 }
@@ -599,7 +599,7 @@ async function kirimTebak(){
   var g=parseInt($('inputTebak').value,10);
   if(isNaN(g)||g<=r.rendah||g>=r.tinggi){pesan('pesanRoom','Tebak angka di antara '+((r.rendah||0)+1)+' dan '+((r.tinggi||101)-1)+'.');return;}
   pesan('pesanRoom','');
-  var ur=r.urutan,rw=(r.riwayat||[]).slice(),s={};
+  var ur=r.urutan,rw=(r.riwayat||[]).slice(),s={tebakTerakhir:g};
   if(g===r.rahasia){rw.push(u+' menebak '+g+' → TEPAT! 🎯');s.status='selesai';s.pemenang=u;}
   else if(g<r.rahasia){s.rendah=g;rw.push(u+' menebak '+g+' → lebih TINGGI ⬆️');s.giliran=ur[(ur.indexOf(u)+1)%ur.length];}
   else{s.tinggi=g;rw.push(u+' menebak '+g+' → lebih RENDAH ⬇️');s.giliran=ur[(ur.indexOf(u)+1)%ur.length];}
