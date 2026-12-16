@@ -45,6 +45,16 @@ jobs:
             if [[ -z "${!var:-}" ]]; then echo "::error::Missing secret: $var"; missing=1; fi
           done
           test "$missing" -eq 0
+      - name: Restore existing Gradle dependency cache
+        id: gradle-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: xms-v153-debug-gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package.json', 'package-lock.json') }}-maven-v1
+          restore-keys: |
+            xms-v153-debug-gradle-${{ runner.os }}-${{ runner.arch }}-
       - name: Install SDK and build tools
         shell: bash
         run: |
@@ -89,14 +99,38 @@ jobs:
           "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
           cd android
           chmod +x gradlew
-          # Retry a transient repository rate limit, not an actual compiler/signing error.
+          # Prefer cached dependencies; never cache the keystore or generated signing files.
+          if [[ "${{ steps.gradle-cache.outputs.cache-matched-key }}" != '' ]]; then
+            if ./gradlew --offline --no-daemon assembleRelease bundleRelease 2>&1 | tee "$RUNNER_TEMP/xms-signing-offline.log"; then
+              mkdir -p ../dist
+              cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V153-release.apk
+              cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V153-release.aab
+              exit 0
+            fi
+            if ! grep -Eqi 'No cached version|not available for offline mode|not available in offline mode|not cached|no cached resource' "$RUNNER_TEMP/xms-signing-offline.log"; then exit 1; fi
+          fi
+          # Retry only Maven rate limiting and switch to the alternate HTTPS Central endpoint.
           for attempt in 1 2 3; do
             log="$RUNNER_TEMP/xms-signing-build-$attempt.log"
-            if ./gradlew --no-daemon assembleRelease bundleRelease 2>&1 | tee "$log"; then
-              break
-            fi
-            if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then
-              exit 1
+            if ./gradlew --no-daemon assembleRelease bundleRelease 2>&1 | tee "$log"; then break; fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then exit 1; fi
+            if [[ "$attempt" == 1 ]] && grep -Fq 'repo.maven.apache.org/maven2/' "$log"; then
+              python3 - <<'PY'
+          from pathlib import Path
+          import re
+          changed = 0
+          for root in (Path('.'), Path('../node_modules/@capacitor/android')):
+              for file in root.rglob('*'):
+                  if file.name not in ('build.gradle', 'settings.gradle', 'build.gradle.kts', 'settings.gradle.kts') or 'build' in file.parts or '.gradle' in file.parts:
+                      continue
+                  source = file.read_text()
+                  out = re.sub(r'\bmavenCentral\s*\(\s*\)', 'maven { url = uri("https://repo1.maven.org/maven2/") }', source)
+                  if out != source:
+                      file.write_text(out)
+                      changed += 1
+          assert changed > 0, 'No generated Maven Central declarations found'
+          print('Switched generated Maven Central declarations:', changed)
+          PY
             fi
             sleep $((30 * attempt))
           done
@@ -173,8 +207,10 @@ jobs:
           test -e /dev/kvm
           sudo chmod a+rw /dev/kvm
           export ANDROID_AVD_HOME="$RUNNER_TEMP/xms-upgrade-avds"
-          mkdir -p "$ANDROID_AVD_HOME"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/xms-upgrade-user"
+          mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
           printf 'no\n' | avdmanager create avd --force --name xms-upgrade --path "$ANDROID_AVD_HOME/xms-upgrade.avd" --package 'system-images;android-35;google_apis;x86_64'
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-upgrade.ini" && -f "$ANDROID_USER_HOME/avd/xms-upgrade.ini" ]]; then cp "$ANDROID_USER_HOME/avd/xms-upgrade.ini" "$ANDROID_AVD_HOME/xms-upgrade.ini"; fi
           if [[ ! -f "$ANDROID_AVD_HOME/xms-upgrade.ini" && -f "$HOME/.android/avd/xms-upgrade.ini" ]]; then cp "$HOME/.android/avd/xms-upgrade.ini" "$ANDROID_AVD_HOME/xms-upgrade.ini"; fi
           test -f "$ANDROID_AVD_HOME/xms-upgrade.ini"
           emulator -avd xms-upgrade -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > "$RUNNER_TEMP/xms-upgrade-emulator.log" 2>&1 &
