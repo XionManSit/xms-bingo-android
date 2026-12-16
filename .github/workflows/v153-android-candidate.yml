@@ -47,6 +47,8 @@ jobs:
           npm run prepare:embedded
           npx --no-install cap add android
           npx --no-install cap sync android
+          # Enable CDP exclusively in this isolated debug build's generated config.
+          node -e 'const fs=require("node:fs"),p="android/app/src/main/assets/capacitor.config.json",c=JSON.parse(fs.readFileSync(p));c.android.webContentsDebuggingEnabled=true;fs.writeFileSync(p,JSON.stringify(c));'
           "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
           cd android
           chmod +x gradlew
@@ -124,9 +126,55 @@ jobs:
           adb pull /sdcard/xms-v153.xml dist/ui.xml
           grep -F 'android.webkit.WebView' dist/ui.xml
           adb exec-out screencap -p > dist/first-launch.png
+          # Test all boards in the actual installed debug WebView, not desktop Chromium.
+          PID="$(adb shell pidof io.github.xionmansit.twa.test | tr -d '\r' | awk '{print $1}')"
+          test -n "$PID"
+          adb forward tcp:9222 "localabstract:webview_devtools_remote_$PID"
+          cat > "$GITHUB_WORKSPACE/.v153-native-qa.cjs" <<'XMS_NATIVE_QA'
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const {execFileSync}=require('node:child_process');
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const games=Object.keys(require('./xms-room133.js').prefixes);
+          assert.equal(games.length,21);
+          (async()=>{
+           const targets=await (await fetch('http://127.0.0.1:9222/json/list')).json();
+           const target=targets.find(t=>t.type==='page'&&t.url.startsWith('https://localhost/'));
+           assert.ok(target?.webSocketDebuggerUrl,'No packaged WebView target');
+           const ws=new WebSocket(target.webSocketDebuggerUrl);
+           await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('CDP open timeout')),15000);ws.addEventListener('open',()=>{clearTimeout(timer);resolve();},{once:true});ws.addEventListener('error',()=>{clearTimeout(timer);reject(Error('CDP connection failed'));},{once:true});});
+           let id=0;const pending=new Map(),errors=[];
+           ws.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text+': '+(m.params.exceptionDetails.exception?.description||''));const cb=pending.get(m.id);if(cb){pending.delete(m.id);clearTimeout(cb.timer);m.error?cb.reject(Error(JSON.stringify(m.error))):cb.resolve(m.result);}});
+           function call(method,params={}){return new Promise((resolve,reject)=>{const n=++id,timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},20000);pending.set(n,{resolve,reject,timer});ws.send(JSON.stringify({id:n,method,params}));});}
+           async function evaluate(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
+           async function until(expression){for(let i=0;i<120;i++){try{if(await evaluate(expression))return;}catch(e){if(!/context|navigation/i.test(e.message))throw e;}await sleep(250);}throw Error('WebView condition timeout: '+expression);}
+           try{
+            await call('Page.enable');await call('Runtime.enable');
+            await call('Page.navigate',{url:'https://localhost/offline.html'});
+            await until("location.pathname==='/offline.html' && !!document.querySelector('#v134BotGame') && document.querySelector('#v134BotGame').options.length===21");
+            assert.equal(await evaluate('navigator.onLine'),false,'Emulator must remain offline');
+            assert.equal(await evaluate('window.XMS145?.embedded'),true);
+            fs.mkdirSync('dist/game-screenshots',{recursive:true});
+            for(const g of games){
+             for(const d of ['easy','normal','hard']){
+              const args=JSON.stringify([g,d]);
+              const result=await evaluate('(()=>{const [g,d]='+args+';const game=document.querySelector("#v134BotGame"),level=document.querySelector("#v135Difficulty"),board=document.querySelector("#v134BotBoard");game.value=g;game.dispatchEvent(new Event("change",{bubbles:true}));level.value=d;level.dispatchEvent(new Event("change",{bubbles:true}));board.replaceChildren();document.querySelector("#v134BotStart").click();return {game:game.value,level:level.value,children:board.children.length,visible:board.getBoundingClientRect().width>0&&board.getBoundingClientRect().height>0};})()');
+              assert.equal(result.game,g);assert.equal(result.level,d);assert.ok(result.children>0&&result.visible,g+' '+d+' board not rendered');
+              if(d==='normal'){await sleep(150);fs.writeFileSync('dist/game-screenshots/'+g+'.png',execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:12*1024*1024}));}
+             }
+             console.log('PASS native WebView offline board launch: '+g+' (three difficulties)');
+            }
+            assert.deepEqual(errors,[],'WebView uncaught exceptions');
+            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots (not full matches, not signed release).');
+           }finally{ws.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          XMS_NATIVE_QA
+          node .v153-native-qa.cjs | tee dist/native-game-qa.txt
+          rm -f .v153-native-qa.cjs
+          adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
-          echo 'PASS debug APK installation, offline native launch, foreground WebView and no fatal exception (not signed release or all-game device tests).'
+          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches and no fatal exception (not signed release or full matches).'
       - uses: actions/upload-artifact@v5
         if: always()
         with:
