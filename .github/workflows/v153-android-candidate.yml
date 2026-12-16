@@ -390,7 +390,7 @@ jobs:
              }
              return {info,done,enabled:enabled.length,count:buttons.length};
             }
-            const boardLimits={gaple:60,warna:300,kapal:49,kotak:24,reversi:60};
+            const boardLimits={gaple:60,warna:300,kapal:49,kotak:24,reversi:60,ludo:1000};
             for(const [g,limit] of Object.entries(boardLimits)){
              for(const d of ['easy','normal','hard']){
               await invoke(startPractice,g,d);
@@ -410,9 +410,126 @@ jobs:
               console.log('PASS native WebView full match and restart: '+g+' '+d+' ('+moves+' actions)');
              }
             }
+            // Picture game: exercise actual canvas pointer input and all three rounds.
+            function pictureStep(action){
+             const board=document.querySelector('#v134BotBoard');
+             const info=board.querySelector('p[role="status"]').textContent.trim();
+             const done=/^(Kamu menang!|Bot menang[.]|Seri[.])/.test(info);
+             const buttons=[...board.querySelectorAll('button[data-bot]')].filter(b=>!b.disabled);
+             const find=type=>buttons.find(b=>JSON.parse(decodeURIComponent(b.dataset.bot)).type===type);
+             if(action==='guess'){
+              if(!find('guess'))throw Error('Missing guess control');
+              board.querySelector('input').value='rumah';
+              find('guess').click();
+             }
+             if(action==='draw'){
+              if(!find('draw'))throw Error('Missing draw control');
+              const canvas=board.querySelector('canvas');
+              canvas.scrollIntoView({block:'center',inline:'center'});
+              const r=canvas.getBoundingClientRect(),left=Math.max(0,r.left),right=Math.min(innerWidth,r.right),top=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom);
+              if(right-left<30||bottom-top<30)throw Error('Canvas is not visible');
+              return {x1:left+(right-left)*.25,y1:top+(bottom-top)*.35,x2:left+(right-left)*.7,y2:top+(bottom-top)*.65};
+             }
+             if(action==='submit'){
+              const cv=board.querySelector('canvas'),data=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+              if(!data.some((v,i)=>i%4!==3&&v<100))throw Error('Actual canvas stroke missing');
+              if(!find('draw'))throw Error('Missing submit drawing control');
+              find('draw').click();
+             }
+             return {done,info,guess:!!find('guess'),draw:!!find('draw'),enabled:buttons.length};
+            }
+            for(const d of ['easy','normal','hard']){
+             await invoke(startPractice,'gambar',d);
+             let state=await invoke(pictureStep,'read');
+             assert.ok(!state.done&&state.guess&&state.info.includes('Kamu 0 : 0 Bot'));
+             for(let round=0;round<3;round++){
+              await invoke(pictureStep,'guess');
+              const p=await invoke(pictureStep,'draw');
+              await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:p.x1,y:p.y1});
+              await call('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x1,y:p.y1,button:'left',buttons:1,clickCount:1});
+              await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:p.x2,y:p.y2,button:'left',buttons:1});
+              await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x2,y:p.y2,button:'left',buttons:0,clickCount:1});
+              await invoke(pictureStep,'submit');
+              state=await invoke(pictureStep,'read');
+              assert.equal(state.done,round===2,'Picture game must finish on round three');
+             }
+             assert.equal(state.enabled,0,'Picture terminal controls still active');
+             await invoke(startPractice,'gambar',d);
+             state=await invoke(pictureStep,'read');
+             assert.ok(!state.done&&state.guess&&state.info.includes('Kamu 0 : 0 Bot'),'Picture restart failed');
+             console.log('PASS native WebView full match and restart: gambar '+d+' (three drawn rounds)');
+            }
+            // Chess: validate real piece selection, legal highlighted destinations,
+            // opponent turns and terminal/restart. A resignation is reported separately
+            // from a natural checkmate or draw, not as a complete competitive match.
+            function chessStep(perform){
+             const board=document.querySelector('#v134BotBoard');
+             const info=document.querySelector('#v134BotInfo').textContent.trim();
+             const done=['Seri','Kamu menang!','Bot menang.'].includes(info);
+             const buttons=()=>[...board.querySelectorAll('button[data-action]')];
+             const action=b=>JSON.parse(b.dataset.action);
+             const enabled=buttons().filter(b=>!b.disabled);
+             const signature=buttons().filter(b=>action(b).type==='select').map(b=>b.textContent.trim()).join('|');
+             if(perform==='move'){
+              if(done||info!=='Giliran kamu')throw Error('Invalid chess turn');
+              const sources=enabled.filter(b=>action(b).type==='select').map(b=>action(b).i);
+              for(const i of sources){
+               const source=buttons().find(b=>action(b).type==='select'&&action(b).i===i);
+               if(!source||source.disabled)continue;
+               const pawn=source.textContent.trim()==='♙';
+               source.click();
+               const target=buttons().find(b=>!b.disabled&&action(b).type==='select'&&b.style.background==='rgb(134, 239, 172)'&&(!pawn||action(b).i>=8));
+               if(target){target.click();return {signature};}
+              }
+              throw Error('No legal non-promotion chess destination found');
+             }
+             if(perform==='resign'){
+              const b=enabled.find(b=>action(b).type==='resign');
+              if(!b||done)throw Error('Missing chess resignation control');
+              b.click();
+             }
+             return {info,done,enabled:enabled.length,signature};
+            }
+            const dialogErrors=[],dialogs=[];
+            ws.addEventListener('message',event=>{
+             const m=JSON.parse(event.data);
+             if(m.method!=='Page.javascriptDialogOpening')return;
+             const expected=m.params.type==='confirm'&&m.params.message==='Menyerah dari permainan?';
+             dialogs.push(m.params.type);
+             if(!expected)dialogErrors.push(m.params.message);
+             call('Page.handleJavaScriptDialog',{accept:expected}).catch(e=>dialogErrors.push(e.message));
+            });
+            for(const d of ['easy','normal','hard']){
+             await invoke(startPractice,'catur',d);
+             let state=await invoke(chessStep,'read'),moves=0;
+             const initial=state.signature;
+             assert.ok(!state.done&&state.enabled>0&&state.info==='Giliran kamu');
+             for(;moves<8&&!state.done;moves++){
+              const before=state.signature;
+              await invoke(chessStep,'move');
+              await until("(()=>{const t=document.querySelector('#v134BotInfo').textContent.trim();return ['Giliran kamu','Seri','Kamu menang!','Bot menang.'].includes(t)})()");
+              state=await invoke(chessStep,'read');
+              assert.notEqual(state.signature,before,'Chess move did not change the board');
+             }
+             assert.ok(moves>0,'Chess never played a legal move');
+             let natural=state.done;
+             if(!natural){
+              const count=dialogs.length;
+              await invoke(chessStep,'resign');
+              await until("document.querySelector('#v134BotInfo').textContent.trim()==='Bot menang.'");
+              state=await invoke(chessStep,'read');
+              assert.equal(dialogs.length,count+1,'Chess resignation confirmation missing');
+             }
+             assert.ok(state.done&&state.enabled===0,'Chess terminal controls still active');
+             await invoke(startPractice,'catur',d);
+             state=await invoke(chessStep,'read');
+             assert.ok(!state.done&&state.signature===initial&&state.enabled>0,'Chess restart failed');
+             console.log('PASS native WebView chess legal moves and restart: '+d+' ('+moves+' player moves; '+(natural?'natural terminal':'resignation')+')');
+            }
+            assert.deepEqual(dialogErrors,[],'Unexpected native dialogs');
             assert.deepEqual(networkErrors,[],'Network interception errors');
             assert.deepEqual(errors,[],'WebView uncaught exceptions');
-            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 54 complete offline matches across 18 games and three difficulties (not full coverage, not signed release).');
+            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 60 complete offline matches across 20 games and three chess move/resignation lifecycle tests (not full chess coverage, not signed release).');
            }finally{ws.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           XMS_NATIVE_QA
@@ -421,7 +538,7 @@ jobs:
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
-          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 54 complete offline matches with restart across 18 games and no fatal exception (not signed release or full match coverage).'
+          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 60 complete offline matches with restart across 20 games, three chess lifecycle tests and no fatal exception (not signed release or full chess match coverage).'
       - uses: actions/upload-artifact@v5
         if: always()
         with:
