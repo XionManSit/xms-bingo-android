@@ -1,0 +1,106 @@
+name: V153 signed candidate verification (no publication)
+on:
+  push:
+    branches: [v153-admin-security-candidate]
+    paths: ['.github/workflows/v153-signing-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v153-signing-check
+  cancel-in-progress: false
+jobs:
+  verify-signing:
+    if: github.ref == 'refs/heads/v153-admin-security-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      XMS_VERSION_CODE: '15301'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate version code
+        shell: bash
+        run: |
+          [[ "$XMS_VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && [[ "$XMS_VERSION_CODE" -ge 15301 && "$XMS_VERSION_CODE" -le 2100000000 ]]
+      - name: Install SDK and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$SDKMANAGER" ]]; then
+            SDKMANAGER=$(find "$SDK/cmdline-tools" -type f -name sdkmanager -print -quit)
+          fi
+          if [[ -z "$SDKMANAGER" || ! -x "$SDKMANAGER" ]]; then
+            echo 'Android sdkmanager not found'; exit 1
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          dirname "$SDKMANAGER" >> "$GITHUB_PATH"
+          "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Install dependencies and prepare embedded web assets
+        run: |
+          npm install --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/xms-python"
+          "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
+          npm run prepare:embedded
+          npx --no-install cap add android
+          npx --no-install cap sync android
+      - name: Configure and build signed APK and AAB
+        env:
+          XMS_KEYSTORE_BASE64: ${{ secrets.XMS_KEYSTORE_BASE64 }}
+          XMS_STORE_PASSWORD: ${{ secrets.XMS_STORE_PASSWORD }}
+          XMS_KEY_ALIAS: ${{ secrets.XMS_KEY_ALIAS }}
+          XMS_KEY_PASSWORD: ${{ secrets.XMS_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for var in XMS_KEYSTORE_BASE64 XMS_STORE_PASSWORD XMS_KEY_ALIAS XMS_KEY_PASSWORD; do
+            if [[ -z "${!var:-}" ]]; then echo "Missing secret: $var"; exit 1; fi
+          done
+          umask 077
+          export XMS_KEYSTORE="$RUNNER_TEMP/xms-release.keystore"
+          trap 'rm -f "$XMS_KEYSTORE"' EXIT
+          printf '%s' "$XMS_KEYSTORE_BASE64" | base64 --decode > "$XMS_KEYSTORE"
+          unset XMS_KEYSTORE_BASE64
+          "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease bundleRelease
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V153-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V153-release.aab
+      - name: Verify candidate identity, assets, certificate and update metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=dist/XMS-Bingo-V153-release.apk
+          python3 verify-android.py "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK" > dist/signature.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > dist/package.txt
+          python3 publish-update.py
+          jarsigner -verify dist/XMS-Bingo-V153-release.aab > dist/aab-verification.txt
+          grep -F 'jar verified.' dist/aab-verification.txt
+          mkdir -p evidence
+          cp dist/signature.txt dist/package.txt dist/aab-verification.txt evidence/
+          sha256sum dist/*.apk dist/*.aab > evidence/SHA256SUMS.txt
+          git rev-parse HEAD > evidence/V153-COMMIT.txt
+          echo 'PASS signed candidate identity, existing release certificate, APK contents and update metadata; binaries not published.'
+      - name: Remove candidate binaries
+        if: always()
+        run: rm -rf dist
+      - uses: actions/upload-artifact@v5
+        with:
+          name: V153-signing-verification-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14
