@@ -159,7 +159,7 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  await assertSucceeds(set(ref(bob,room),joined));
  await assertFails(set(ref(bob,room+'/pemain/alice/t'),now+2));
  await assertFails(set(ref(player,room+'/pemain/bob/t'),now+3));
- const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:game==='suit'?{giliran:null,ronde:1,skor:{alice:0,bob:0}}:game==='tebak'?{rahasia:73,rendah:0,tinggi:101}:modernGame(game)?{baru:Engine.init(game,['alice','bob'])}:{})};
+ const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:game==='c4'?{papan:'-'.repeat(42)}:game==='suit'?{giliran:null,ronde:1,skor:{alice:0,bob:0}}:game==='tebak'?{rahasia:73,rendah:0,tinggi:101}:modernGame(game)?{baru:Engine.init(game,['alice','bob'])}:{})};
  if(modernGame(game)){
   await assertFails(set(ref(player,room),{...started,baru:{...started.baru,step:2}}));
   await assertFails(set(ref(player,room),{...started,giliran:'bob'}));
@@ -250,6 +250,25 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
    await assertSucceeds(set(ref(i%2?bob:player,room),next));live=next;
   }
   console.log('PASS Tic Tac Toe genuine nine-move draw and illegal move rejection');
+ }else if(game==='c4'){
+  const drop=(roomState,col,mark)=>{let p=roomState.papan,i=35+col;while(i>=0&&p[i]!=='-')i-=7;if(i<0)throw Error('Full column');return p.slice(0,i)+mark+p.slice(i+1);};
+  const first={...active,papan:drop(active,0,'R'),giliran:'bob'};
+  await assertFails(set(ref(player,room),{...active,status:'selesai',pemenang:'alice'}));
+  await assertFails(set(ref(bob,room),first));
+  await assertFails(set(ref(player,room),{...first,papan:'R'+'-'.repeat(41)}));
+  await assertFails(set(ref(player,room),{...first,papan:drop(active,0,'Y')}));
+  await assertFails(set(ref(player,room),{...first,papan:drop(first,1,'R')}));
+  await assertFails(set(ref(player,room),{...first,status:'selesai',pemenang:'alice'}));
+  await assertSucceeds(set(ref(player,room),first));
+  let cur=first;
+  for(let i=1;i<7;i++){
+   const who=i%2?'bob':'alice',mark=i%2?'Y':'R',actor=i%2?bob:player;
+   const next={...cur,papan:drop(cur,i%2?1:0,mark),giliran:i%2?'alice':'bob'};
+   if(i===1)await assertFails(set(ref(actor,room),{...next,papan:next.papan.slice(0,35)+'Y'+next.papan.slice(36)}));
+   if(i===6){await assertFails(set(ref(actor,room),next));next.status='selesai';next.pemenang=who;next.giliran=who;}
+   await assertSucceeds(set(ref(actor,room),next));cur=next;
+  }
+  console.log('PASS complete Firebase Connect Four match, gravity, single drop, immutable pieces and vertical victory');
  }else if(game==='tebak'){
   await assertFails(set(ref(player,room+'/rahasia'),50));
   await assertFails(set(ref(player,room),{...active,status:'selesai',pemenang:'alice'}));
@@ -424,6 +443,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('797 baseline emulator authorization checks passed; additional successful intermediate match writes: '+engineOnlineMoves+'; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log('812 baseline emulator authorization checks passed; additional successful intermediate match writes: '+engineOnlineMoves+'; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
