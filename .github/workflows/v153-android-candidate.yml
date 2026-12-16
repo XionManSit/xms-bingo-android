@@ -376,9 +376,43 @@ jobs:
              assert.ok(!reset.done&&reset.cards.length===16&&reset.cards.every(c=>!c.disabled&&c.v==='?'),'Memory restart failed');
              console.log('PASS native WebView full match and restart: memory '+d+' ('+pairs+' pairs)');
             }
+            // Existing board games use a delayed bot response. Wait for the actual
+            // player's turn and choose a legal enabled control, never alter engine state.
+            function boardPracticeStep(perform){
+             const board=document.querySelector('#v134BotBoard');
+             const info=document.querySelector('#v134BotInfo').textContent.trim();
+             const done=['Seri','Kamu menang!','Bot menang.'].includes(info);
+             const buttons=[...board.querySelectorAll('button[data-action]')];
+             const enabled=buttons.filter(b=>!b.disabled);
+             if(perform){
+              if(done||info!=='Giliran kamu'||!enabled.length)throw Error('Invalid board practice turn: '+info);
+              enabled[0].click();
+             }
+             return {info,done,enabled:enabled.length,count:buttons.length};
+            }
+            const boardLimits={gaple:60,warna:300,kapal:49,kotak:24,reversi:60};
+            for(const [g,limit] of Object.entries(boardLimits)){
+             for(const d of ['easy','normal','hard']){
+              await invoke(startPractice,g,d);
+              let state=await invoke(boardPracticeStep,false),moves=0;
+              assert.ok(!state.done&&state.enabled>0&&state.info==='Giliran kamu',g+' invalid initial board');
+              while(!state.done&&moves<limit){
+               await invoke(boardPracticeStep,true);
+               moves++;
+               await until("(()=>{const t=document.querySelector('#v134BotInfo').textContent.trim();return ['Giliran kamu','Seri','Kamu menang!','Bot menang.'].includes(t)})()");
+               state=await invoke(boardPracticeStep,false);
+              }
+              assert.ok(state.done,g+' '+d+' did not terminate after '+moves+' actions: '+state.info);
+              assert.equal(state.enabled,0,g+' terminal actions still enabled');
+              await invoke(startPractice,g,d);
+              const reset=await invoke(boardPracticeStep,false);
+              assert.ok(!reset.done&&reset.enabled>0&&reset.info==='Giliran kamu',g+' restart failed');
+              console.log('PASS native WebView full match and restart: '+g+' '+d+' ('+moves+' actions)');
+             }
+            }
             assert.deepEqual(networkErrors,[],'Network interception errors');
             assert.deepEqual(errors,[],'WebView uncaught exceptions');
-            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 39 complete offline matches across 13 games and three difficulties (not full coverage, not signed release).');
+            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 54 complete offline matches across 18 games and three difficulties (not full coverage, not signed release).');
            }finally{ws.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           XMS_NATIVE_QA
@@ -387,7 +421,7 @@ jobs:
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
-          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 39 complete offline matches with restart across 13 games and no fatal exception (not signed release or full match coverage).'
+          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 54 complete offline matches with restart across 18 games and no fatal exception (not signed release or full match coverage).'
       - uses: actions/upload-artifact@v5
         if: always()
         with:
