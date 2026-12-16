@@ -22,6 +22,25 @@ for(const [input,expected] of [[' Alice_123 ','alice_123'],['ALICE@example.test'
 assert.ok(landing.includes("if(inputPerbaiki.includes('@'))"),'Missing email profile repair guard');
 console.log('PASS login identifier migration (5 parser cases and profile repair guard; not full authentication flow)');
 
+(async()=>{
+ const a=landing.indexOf('async function xmsBacaProfilLogin153('),b=landing.indexOf('async function xmsMasukEmail(){',a);
+ assert.ok(a>=0&&b>a);
+ let failure=null,calls=[];
+ const read=vm.runInNewContext(landing.slice(a,b)+';xmsBacaProfilLogin153',{apiReq:async(method,p)=>{calls.push([method,p]);if(failure)throw failure;return {username:'legacy'};}});
+ const p='/config/emailIndex/test.json';
+ assert.equal((await read(p,{emailVerified:false})).username,'legacy');
+ for(const status of [401,403]){
+  failure=Object.assign(new Error('denied'),{status});
+  await assert.rejects(read(p,{emailVerified:false}),e=>e.code==='xms/legacy-email-unverified');
+  await assert.rejects(read(p,{emailVerified:true}),e=>e===failure);
+ }
+ failure=Object.assign(new Error('network'),{status:503});
+ await assert.rejects(read(p,{emailVerified:false}),e=>e===failure);
+ assert.equal(calls.length,6);
+ assert.ok(calls.every(([m,path])=>m==='GET'&&path===p));
+ console.log('PASS legacy login verification guidance (6 helper cases; not end-to-end authentication)');
+})().catch(e=>{console.error(e);process.exitCode=1;});
+
 // Exercise complete deterministic local matches, not only the first action.
 const card=Array.from({length:25},(_,i)=>i+1);
 assert.equal(B.bingoLines(card,card.slice(0,5)),1);
