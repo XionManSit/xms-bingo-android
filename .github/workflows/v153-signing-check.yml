@@ -2,7 +2,7 @@ name: V153 signed candidate verification (no publication)
 on:
   push:
     branches: [v153-admin-security-candidate]
-    paths: ['.github/workflows/v153-signing-check.yml']
+    paths: ['.github/workflows/v153-signing-check.yml', 'tools/v153-final-gate.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -75,7 +75,17 @@ jobs:
           "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease bundleRelease
+          # Retry a transient repository rate limit, not an actual compiler/signing error.
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/xms-signing-build-$attempt.log"
+            if ./gradlew --no-daemon assembleRelease bundleRelease 2>&1 | tee "$log"; then
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then
+              exit 1
+            fi
+            sleep $((30 * attempt))
+          done
           mkdir -p ../dist
           cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V153-release.apk
           cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V153-release.aab
