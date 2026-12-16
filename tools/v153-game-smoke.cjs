@@ -41,6 +41,14 @@ assert.equal(localArt.premium153Asset('obj-apple'),null);
 console.log('PASS 60 distinct embedded premium SVG game sprites, stable cache and original WebP fallback (source test; browser rendering separately).');
 
 const landing=fs.readFileSync(path.join(__dirname,'../landing.html'),'utf8');
+// Source security tests run here, where the repository HTML is available.
+// The database emulator intentionally contains only rules and isolated fixtures.
+assert.ok(!/onclick="xmsTerimaUndangan/.test(landing),'Unsafe inline invitation handler');
+assert.ok(landing.includes("data-xms-invite-key")&&landing.includes("data-xms-invite-code"));
+assert.ok(landing.includes("xmsTerimaUndangan(button.dataset.xmsInviteKey,button.dataset.xmsInviteCode)"));
+assert.ok(landing.includes("esc2(k)")&&landing.includes("esc2(x.kode)"));
+console.log('PASS invitation HTML uses escaped attributes and event listeners, not inline data-derived JavaScript');
+
 const start=landing.indexOf('function xmsLoginIdentifier(raw){');
 const end=landing.indexOf('async function xmsCariEmailDariUsername(user){',start);
 assert.ok(start>=0&&end>start,'Login identifier helper missing');

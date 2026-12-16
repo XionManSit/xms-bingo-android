@@ -616,9 +616,6 @@ console.log('PASS verified legacy identity and private data guards; bound UID re
  await assertSucceeds(set(ref(player,invPath),{dari:'alice',kode:'DG12345',game:'',waktu:Date.now()}));
  await assertSucceeds(remove(ref(bob,invPath)));
  console.log('PASS invitation schema, sender binding, recipient privacy, malformed room and timestamp denial, legacy compatibility');
- const landingSource=fs.readFileSync('landing.html','utf8');
- if(/onclick="xmsTerimaUndangan/.test(landingSource)||!landingSource.includes("data-xms-invite-key")||!landingSource.includes("xmsTerimaUndangan(button.dataset.xmsInviteKey,button.dataset.xmsInviteCode)"))throw Error('Unsafe invitation handler regression');
- console.log('PASS invitation HTML uses escaped attributes and event listeners, not inline data-derived JavaScript');
 
 // Multi: protect the finalized round and verify actual statistics receipt validation.
 const multiActive=(await get(ref(player,mp))).val();
