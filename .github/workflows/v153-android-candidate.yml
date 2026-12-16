@@ -26,6 +26,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Restore Gradle dependency cache
+        id: gradle-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: xms-v153-debug-gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package.json', 'package-lock.json') }}-maven-v1
       - name: Install Android tools and emulator
         shell: bash
         run: |
@@ -61,10 +69,41 @@ jobs:
             if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then
               exit 1
             fi
+            if [[ "$attempt" == 1 ]] && grep -Fq 'repo.maven.apache.org/maven2/' "$log"; then
+              # repo1.maven.org is the alternate HTTPS endpoint of Maven Central.
+              # Change only generated Gradle repository declarations, not dependency coordinates.
+              python3 - <<'PY'
+          from pathlib import Path
+          import re
+          roots = [Path('.'), Path('../node_modules/@capacitor/android')]
+          changed = 0
+          for root in roots:
+              for file in root.rglob('*'):
+                  if file.name not in ('build.gradle', 'settings.gradle', 'build.gradle.kts', 'settings.gradle.kts'):
+                      continue
+                  if 'build' in file.parts or '.gradle' in file.parts:
+                      continue
+                  source = file.read_text()
+                  out = re.sub(r'\bmavenCentral\s*\(\s*\)', 'maven { url = uri("https://repo1.maven.org/maven2/") }', source)
+                  if out != source:
+                      file.write_text(out)
+                      changed += 1
+          assert changed > 0, 'No generated Maven Central declarations found'
+          print('Switched generated Maven Central declarations:', changed)
+          PY
+            fi
             sleep $((30 * attempt))
           done
           mkdir -p ../dist
           cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V153-debug.apk
+      - name: Save Gradle dependencies after successful debug build
+        if: steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: xms-v153-debug-gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package.json', 'package-lock.json') }}-maven-v1
       - name: Verify APK contents and identity
         run: |
           set -euo pipefail
