@@ -120,26 +120,12 @@ jobs:
           import re
           from pathlib import Path
           apk = re.findall(r'Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]+)', Path('dist/signature.txt').read_text())
-          aab = re.findall(r'^\s*SHA256:\s*([0-9A-Fa-f:]+)\s*          mkdir -p evidence
-          cp dist/signature.txt dist/package.txt dist/aab-verification.txt dist/aab-certificate.txt evidence/
-          sha256sum dist/*.apk dist/*.aab > evidence/SHA256SUMS.txt
-          git rev-parse HEAD > evidence/V153-COMMIT.txt
-          echo 'PASS signed candidate identity, existing release certificate, APK contents and update metadata; binaries not published.'
-      - name: Remove candidate binaries
-        if: always()
-        run: rm -rf dist
-      - uses: actions/upload-artifact@v5
-        with:
-          name: V153-signing-verification-evidence
-          path: evidence/
-          if-no-files-found: error
-          retention-days: 14
-, Path('dist/aab-certificate.txt').read_text(), re.M)
+          aab = re.findall(r'^\s*SHA256:\s*([0-9A-Fa-f:]+)\s*$', Path('dist/aab-certificate.txt').read_text(), re.M)
           assert len(apk) == 1 and aab and aab[0].replace(':', '').lower() == apk[0].lower(), 'AAB signer certificate mismatch'
           print('PASS AAB certificate matches verified APK release signer')
           PY
           mkdir -p evidence
-          cp dist/signature.txt dist/package.txt dist/aab-verification.txt evidence/
+          cp dist/signature.txt dist/package.txt dist/aab-verification.txt dist/aab-certificate.txt evidence/
           sha256sum dist/*.apk dist/*.aab > evidence/SHA256SUMS.txt
           git rev-parse HEAD > evidence/V153-COMMIT.txt
           echo 'PASS signed candidate identity, existing release certificate, APK contents and update metadata; binaries not published.'
