@@ -125,7 +125,7 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  await assertSucceeds(set(ref(player,room),waiting));
  const joined={...waiting,pemain:{...waiting.pemain,bob:{t:now+1}}};
  await assertSucceeds(set(ref(bob,room),joined));
- const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1};
+ const started={...joined,status:'main',giliran:'alice',urutan:['alice','bob'],putaran:1,...(game==='ttt'?{papan:'---------'}:{})};
  await assertFails(set(ref(bob,room),started));
  await assertSucceeds(set(ref(player,room),started));
  const other=env.authenticatedContext('bob',{email:'bob@example.test',email_verified:true}).database();
@@ -185,14 +185,40 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
  await assertFails(set(ref(bob,room+'/putaran'),2));
  await assertFails(set(ref(player,room+'/putaran'),2));
  await assertFails(set(ref(bob,room+'/status'),'tunggu'));
- const finished={...active,status:'selesai',pemenang:'seri'};
- await assertSucceeds(set(ref(player,room),finished));
+ if(game==='ttt'){
+  await assertFails(set(ref(player,room),{...active,status:'selesai',pemenang:'seri'}));
+  await assertFails(set(ref(bob,room),{...active,papan:'O--------',giliran:'alice'}));
+  await assertFails(set(ref(player,room),{...active,papan:'XX-------',giliran:'bob'}));
+  await assertFails(set(ref(player,room),{...active,papan:'O--------',giliran:'bob'}));
+  await assertFails(set(ref(player,room),{...active,papan:'X--------',giliran:'bob',status:'selesai',pemenang:'alice'}));
+  let live=active;
+  const moves=[0,1,2,4,3,5,7,6,8];
+  for(let i=0;i<moves.length;i++){
+   const mark=i%2?'O':'X',cell=moves[i],last=i===moves.length-1;
+   const next={...live,papan:live.papan.slice(0,cell)+mark+live.papan.slice(cell+1),...(last?{status:'selesai',pemenang:'seri'}:{giliran:i%2?'alice':'bob'})};
+   await assertSucceeds(set(ref(i%2?bob:player,room),next));live=next;
+  }
+  console.log('PASS Tic Tac Toe genuine nine-move draw and illegal move rejection');
+ }else{
+  const finished={...active,status:'selesai',pemenang:'seri'};
+  await assertSucceeds(set(ref(player,room),finished));
+ }
  await assertFails(set(ref(bob,room+'/pemenang'),'bob'));
  await assertFails(set(ref(player,room+'/pemenang'),'alice'));
  await assertFails(remove(ref(bob,room+'/pemenang')));
  await assertFails(set(ref(bob,room),{...active,putaran:2}));
  await assertFails(set(ref(player,room),active));
  await assertSucceeds(set(ref(player,room),{...active,putaran:2}));
+ if(game==='ttt'){
+  let live=(await get(ref(player,room))).val();
+  for(const [i,cell] of [0,3,1,4,2].entries()){
+   const mark=i%2?'O':'X';
+   const next={...live,papan:live.papan.slice(0,cell)+mark+live.papan.slice(cell+1),...(i===4?{status:'selesai',pemenang:'alice',garis:[0,1,2]}:{giliran:i%2?'alice':'bob'})};
+   if(i===2)await assertFails(set(ref(player,room),{...next,status:'selesai',pemenang:'alice'}));
+   await assertSucceeds(set(ref(i%2?bob:player,room),next));live=next;
+  }
+  console.log('PASS Tic Tac Toe five-move genuine victory');
+ }
  console.log('PASS board round and finalized winner integrity: '+game);
 }
 await assertFails(set(ref(player,'rooms-papan/TT987654'),{game:'ttt',host:'alice',hostUid:'alice',status:'selesai',pemenang:'alice',dibuat:Date.now(),pemain:{alice:{t:Date.now()}}}));
@@ -287,6 +313,6 @@ await env.withSecurityRulesDisabled(async c=>set(ref(c.database(),mp+'/giliranMu
 const expiredDraw={...(await get(ref(bob,mp))).val(),angkaTerakhir:3,riwayat:[1,2,3],giliran:'bob',giliranMulai:Date.now()};
 await assertSucceeds(set(ref(bob,mp),expiredDraw));
 console.log('PASS Multi turn authorization, timer integrity, append-only draws and automatic timeout');
-console.log('494 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
+console.log('513 emulator authorization checks passed; lobby coverage 21/21; board lifecycle coverage 19/19; legacy public email lookup and full game anti-cheat remain out of scope.');
 }finally{await env.cleanup()}
 })().catch(e=>{console.error(e);process.exitCode=1});
