@@ -233,6 +233,11 @@ for(let c=0;c<5;c++) lines.push([0,1,2,3,4].map(r=>mk[r*5+c]));
 lines.push([0,6,12,18,24].map(i=>mk[i])); lines.push([4,8,12,16,20].map(i=>mk[i]));
 return lines.filter(l=>l.every(Boolean)).length;
 }
+function buktiBingoMulti(kartu,riwayat){
+if(!kartuMultiValid(kartu)||!Array.isArray(riwayat))return null;
+const lines=Array.from({length:5},(_,r)=>Array.from({length:5},(_,c)=>r*5+c)).concat(Array.from({length:5},(_,c)=>Array.from({length:5},(_,r)=>r*5+c)),[[0,6,12,18,24],[4,8,12,16,20]]);
+const proof={};for(let i=0;i<lines.length;i++){let at=lines[i].map(c=>riwayat.indexOf(kartu[c]));if(at.every(n=>n>=0&&n<25)){proof['L'+i]=at.map(String);if(Object.keys(proof).length===5)return proof;}}return null;
+}
 function garisBingo(kartu, riwayat){
 if(!kartuMultiValid(kartu)||!Array.isArray(riwayat)) return null;
 let mk=kartu.map(v=>riwayat.includes(v));
@@ -436,7 +441,7 @@ let st=document.getElementById('statusTunggu');
 if(st) st.textContent = (statusGame==='tunggu' ? (jml<2 ? '⏳ Menunggu 1 pemain lagi... (butuh 2 pemain untuk mulai)' : '⏳ Tunggu semua pencet Ready...') : (data.pemenang ? '🏆 Sudah ada pemenang!' : (data.giliran===myName ? '🎯 Giliran kamu! Pilih 1 angka di kartumu.' : '⏳ Giliran '+data.giliran+'...')));
 if(statusGame==='main' && !data.pemenang && !lastBingoSent && hitungGaris(myCard, riwayat)>=5){
 lastBingoSent=true;
-try{await parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{if(!cur||cur.status!=='main'||cur.pemenang||!cur.pemain||!cur.pemain[myName]||hitungGaris(cur.pemain[myName].kartu||[],cur.riwayat||[])<5)return;return parent.xmsGabungPatch(cur,{pemenang:myName});},true);}catch(e){lastBingoSent=false;throw e;}
+try{await parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{if(!cur||cur.status!=='main'||cur.pemenang||!cur.pemain||!cur.pemain[myName]||hitungGaris(cur.pemain[myName].kartu||[],cur.riwayat||[])<5)return;let proof=buktiBingoMulti(cur.pemain[myName].kartu,cur.riwayat);if(!proof)return;return parent.xmsGabungPatch(cur,{pemenang:myName,buktiBingo:proof});},true);}catch(e){lastBingoSent=false;throw e;}
 }
 let bp=document.getElementById('bannerPemenang');
 if(data.pemenang){
@@ -479,7 +484,7 @@ await prosesDataMulti(data);
 }catch(e){}finally{_read135=false;}
 }
 async function mainLagi(){
- if(!roomId)return;try{await parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{if(!cur||!cur.pemenang||!cur.pemain||!cur.pemain[myName])return;var patch={status:'tunggu',angkaTerakhir:null,riwayat:[],pemenang:null,giliran:null,giliranMulai:null,putaran:(cur.putaran||0)+1};Object.keys(cur.pemain).forEach(n=>patch['pemain/'+n+'/ready']=false);return parent.xmsGabungPatch(cur,patch);},true);lastBingoSent=false;window._popupBingoUdah=false;tutupPopupBingo();}catch(e){popupInfo('Gagal mulai ulang: '+e.message);}
+ if(!roomId)return;try{await parent.xmsTransaksi('/rooms-multi/'+roomId+'.json',cur=>{if(!cur||!cur.pemenang||!cur.pemain||!cur.pemain[myName])return;var patch={status:'tunggu',angkaTerakhir:null,riwayat:[],pemenang:null,buktiBingo:null,giliran:null,giliranMulai:null,putaran:(cur.putaran||0)+1};Object.keys(cur.pemain).forEach(n=>patch['pemain/'+n+'/ready']=false);return parent.xmsGabungPatch(cur,patch);},true);lastBingoSent=false;window._popupBingoUdah=false;tutupPopupBingo();}catch(e){popupInfo('Gagal mulai ulang: '+e.message);}
 }
 
 async function keluarRoom(diam){
