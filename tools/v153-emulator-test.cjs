@@ -207,10 +207,29 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   const edges=started.baru.edges.slice();edges[0]=0;
   await assertFails(set(ref(player,room),{...started,baru:{...started.baru,edges}}));
  }
+ if(game==='kapal'){
+  const duplicate=started.baru.fleet.map(a=>a.slice());duplicate[0][1]=duplicate[0][0];
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,fleet:duplicate}}));
+  const outside=started.baru.fleet.map(a=>a.slice());outside[1][0]=49;
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,fleet:outside}}));
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,shots:[[1],[]]}}));
+ }
  await assertFails(set(ref(bob,room),started));
  await assertFails(set(ref(player,room),{...started,urutan:['alice','alice']}));
  await assertFails(set(ref(player,room),{...started,urutan:['alice','outsider']}));
  await assertSucceeds(set(ref(player,room),started));
+ if(game==='kapal'){
+  const fleet=started.baru.fleet.map(a=>a.slice());
+  fleet[0][0]=Array.from({length:49},(_,i)=>i).find(i=>!fleet[0].includes(i));
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,fleet}}));
+  await assertFails(set(ref(bob,room),{...started,baru:{...started.baru,fleet}}));
+  const shot=Engine.move('kapal',started.baru,0,2,{type:'shot',i:0});
+  await assertFails(set(ref(player,room),{...started,giliran:'bob',baru:{...shot,fleet}}));
+  await assertFails(remove(ref(player,room+'/baru/fleet/0/0')));
+  await assertFails(remove(ref(player,room+'/baru/fleet')));
+  await assertFails(set(ref(player,room+'/baru/fleet/0/10'),1));
+  console.log('PASS Battleship fleet bounds, unique cells, round freeze and deletion protection');
+ }
  if(game==='kotak'){
   const edges=started.baru.edges.slice();edges[0]=0;
   await assertFails(set(ref(player,room),{...started,baru:{...started.baru,edges}}));
