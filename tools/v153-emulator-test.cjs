@@ -228,6 +228,27 @@ for(const [game,prefix] of Object.entries(boardPrefixes)){
   await assertFails(remove(ref(player,room+'/baru/fleet/0/0')));
   await assertFails(remove(ref(player,room+'/baru/fleet')));
   await assertFails(set(ref(player,room+'/baru/fleet/0/10'),1));
+  const malformed=started.baru.fleet.map(a=>a.slice());
+  [malformed[0][0],malformed[0][1]]=[malformed[0][1],malformed[0][0]];
+  // Swapping two cells of a straight ship preserves uniqueness but breaks its geometry.
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,fleet:malformed}}));
+  await assertFails(set(ref(player,room),{...started,baru:{...started.baru,shots:[[0],[]]}}));
+  await assertFails(set(ref(player,room),{...started,giliran:'bob',baru:{...shot,shots:[[0,1],[]]}}));
+  await assertFails(set(ref(player,room),{...started,giliran:'bob',baru:{...shot,shots:[[],[0]]}}));
+  await assertFails(set(ref(player,room),{...started,giliran:'bob',baru:{...shot,shots:[[49],[]]}}));
+  const live1={...started,giliran:'bob',baru:shot};
+  await assertSucceeds(set(ref(player,room),live1));
+  const shot2=Engine.move('kapal',shot,1,2,{type:'shot',i:1});
+  const live2={...live1,giliran:'alice',baru:shot2};
+  await assertSucceeds(set(ref(bob,room),live2));
+  const shot3=Engine.move('kapal',shot2,0,2,{type:'shot',i:2});
+  const live3={...live2,giliran:'bob',baru:shot3};
+  await assertFails(set(ref(player,room),{...live3,baru:{...shot3,shots:[[0,0],[1]]}}));
+  await assertFails(set(ref(player,room),{...live3,baru:{...shot3,shots:[[3,2],[1]]}}));
+  await assertFails(set(ref(player,room),{...live3,baru:{...shot3,shots:[[0,2],[3]]}}));
+  await assertFails(remove(ref(player,room+'/baru/shots/0')));
+  await assertSucceeds(set(ref(player,room),live3));
+  console.log('PASS Battleship shot history: one new unique cell, own turn, no rewrite or deletion');
   console.log('PASS Battleship fleet bounds, unique cells, round freeze and deletion protection');
  }
  if(game==='kotak'){
