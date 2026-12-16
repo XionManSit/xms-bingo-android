@@ -28,6 +28,26 @@ const server=http.createServer((req,res)=>{
  await page.goto(base+'/offline.html');
  await page.locator('#v134BotGame').waitFor();
  assert.equal(await page.locator('#v134BotGame option').count(),21);
+ // Decode production artwork in a real browser with non-local requests denied.
+ const decoded=await page.evaluate(async()=>{
+  const keys=[];
+  for(const c of ['w','b'])for(const p of ['k','q','r','b','n','p'])keys.push('chess-'+p+'-'+c);
+  for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)keys.push('domino-'+i+'-'+j);
+  for(let i=1;i<=6;i++)keys.push('dice-'+i);
+  for(const c of ['red','blue','green','yellow','black','white'])keys.push('piece-'+c);
+  for(const c of ['red','blue','green','yellow'])keys.push('pawn-'+c);
+  keys.push('obj-x','obj-o','obj-ship','obj-hit');
+  return Promise.all(keys.map(async key=>{
+   const image=new Image(),uri=window.XMS142.asset(key);
+   image.src=uri;
+   try{await image.decode();return {key,local:uri.startsWith('data:image/svg+xml,'),width:image.naturalWidth,height:image.naturalHeight};}
+   catch(e){return {key,error:String(e)};}
+  }));
+ });
+ assert.equal(decoded.length,60);
+ for(const asset of decoded)assert.ok(asset.local&&asset.width>0&&asset.height>0,device+' invalid sprite '+JSON.stringify(asset));
+ console.log('PASS 60 embedded premium SVG decodes: '+device);
+
  for(const g of games){
   await page.locator('#v134BotGame').selectOption(g);
   for(const d of ['easy','normal','hard']){
@@ -35,14 +55,27 @@ const server=http.createServer((req,res)=>{
    await page.locator('#v134BotStart').click();
    await page.waitForFunction(()=>document.querySelector('#v134BotBoard')?.children.length>0);
    assert.ok(await page.locator('#v134BotBoard').isVisible(),device+' '+g+' '+d);
-   if(device==='phone'&&d==='normal')await page.screenshot({path:'qa-screenshots/'+g+'.png'});
+   if(d==='normal'){
+    await page.waitForFunction(game=>document.querySelector('#v134BotBoard')?.dataset.game142===game,g);
+    const visuals=await page.locator('#v134BotBoard').evaluate(async board=>{
+     const imgs=[...board.querySelectorAll('img[data-art143]')];
+     await Promise.all(imgs.map(im=>im.decode().catch(()=>{})));
+     return {broken:imgs.filter(im=>!im.naturalWidth||!im.naturalHeight).map(im=>im.dataset.art143),
+      remote:imgs.filter(im=>!im.src.startsWith('data:')&&new URL(im.src).origin!==location.origin).map(im=>im.src),
+      width:board.clientWidth,scroll:board.scrollWidth};
+    });
+    assert.deepEqual(visuals.broken,[],device+' '+g+' broken artwork');
+    assert.deepEqual(visuals.remote,[],device+' '+g+' remote artwork');
+    assert.ok(visuals.width>0&&visuals.scroll<=visuals.width+2,device+' '+g+' horizontal board overflow '+JSON.stringify(visuals));
+    if(device==='phone')await page.screenshot({path:'qa-screenshots/'+g+'.png'});
+   }
   }
   console.log('PASS offline board launch: '+device+' '+g+' (three levels)');
  }
  assert.deepEqual(errors,[],device+' browser runtime errors');
  await ctx.close();
  }
- console.log('PASS 126 offline board launches; screenshots of 21 games. Not multiplayer or full-match tests.');
+ console.log('PASS 126 offline board launches; screenshots of 21 games; 42 normal-difficulty board artwork and width checks. Not multiplayer or full-match tests.');
  // A separate context tests real service-worker installation and cached offline navigation.
  // The host resolver blocks external hosts, so no production Firebase requests are made.
  const pwa=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
