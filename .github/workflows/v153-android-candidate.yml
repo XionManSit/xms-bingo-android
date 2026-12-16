@@ -302,7 +302,7 @@ jobs:
              return {done,info:status,count:buttons.length,enabled:enabled.length};
             }
             const invoke=(fn,...args)=>evaluate('('+fn.toString()+')(...'+JSON.stringify(args)+')');
-            const fullLimits={suit:100,c4:42,gomo:121,tebak:10,kuis:10,emo:10,kata:6,bingo75:102,multi:52,kilat:36};
+            const fullLimits={suit:100,c4:42,gomo:121,tebak:10,kuis:10,emo:10,kata:6,bingo75:102,multi:52,kilat:36,ular:1000};
             for(const [g,limit] of Object.entries(fullLimits)){
              for(const d of ['easy','normal','hard']){
               await invoke(startPractice,g,d);
@@ -329,9 +329,56 @@ jobs:
               console.log('PASS native WebView full match and restart: '+g+' '+d+' ('+step+' actions)');
              }
             }
+            // Memory: learn only from cards exposed by actual clicks. Wait for the
+            // game's normal asynchronous bot turn before selecting another pair.
+            function memoryView(index){
+             const board=document.querySelector('#v134BotBoard');
+             const buttons=[...board.querySelectorAll('button[data-bot]')];
+             if(index!==null){
+              const b=buttons.find(b=>JSON.parse(decodeURIComponent(b.dataset.bot)).i===index);
+              if(!b||b.disabled)throw Error('Memory card unavailable: '+index);
+              b.click();
+             }
+             const info=board.querySelector('p[role="status"]').textContent.trim();
+             return {info,done:/^(Kamu menang!|Bot menang[.]|Seri[.])/.test(info),cards:[...board.querySelectorAll('button[data-bot]')].map(b=>({i:JSON.parse(decodeURIComponent(b.dataset.bot)).i,v:b.textContent.trim(),disabled:b.disabled}))};
+            }
+            for(const d of ['easy','normal','hard']){
+             await invoke(startPractice,'memory',d);
+             const known=new Map();
+             let state=await invoke(memoryView,null),pairs=0;
+             assert.equal(state.cards.length,16);
+             assert.ok(state.cards.every(c=>!c.disabled&&c.v==='?'));
+             while(!state.done&&pairs<80){
+              const free=state.cards.filter(c=>!c.disabled);
+              assert.ok(free.length>=2,'Memory has fewer than two available cards');
+              const match=free.find(c=>known.has(c.i)&&free.some(j=>j.i!==c.i&&known.get(j.i)===known.get(c.i)));
+              const first=match||free.find(c=>!known.has(c.i))||free[0];
+              state=await invoke(memoryView,first.i);
+              const revealed=state.cards.find(c=>c.i===first.i);
+              assert.ok(revealed.disabled&&revealed.v!=='?','First card did not reveal');
+              known.set(first.i,revealed.v);
+              const choices=state.cards.filter(c=>!c.disabled);
+              const second=choices.find(c=>known.get(c.i)===revealed.v)||choices.find(c=>!known.has(c.i))||choices[0];
+              assert.ok(second,'Missing second memory card');
+              state=await invoke(memoryView,second.i);
+              const other=state.cards.find(c=>c.i===second.i);
+              if(other.v!=='?'&&other.v!=='✓')known.set(second.i,other.v);
+              pairs++;
+              if(!state.done){
+               await until("(()=>{const b=document.querySelector('#v134BotBoard');return /^(Kamu menang!|Bot menang[.]|Seri[.])/.test(b.querySelector('p[role=status]').textContent.trim())||[...b.querySelectorAll('button[data-bot]')].some(x=>!x.disabled)})()");
+               state=await invoke(memoryView,null);
+              }
+             }
+             assert.ok(state.done,'Memory did not finish: '+d);
+             assert.ok(state.cards.every(c=>c.disabled),'Memory terminal controls still active');
+             await invoke(startPractice,'memory',d);
+             const reset=await invoke(memoryView,null);
+             assert.ok(!reset.done&&reset.cards.length===16&&reset.cards.every(c=>!c.disabled&&c.v==='?'),'Memory restart failed');
+             console.log('PASS native WebView full match and restart: memory '+d+' ('+pairs+' pairs)');
+            }
             assert.deepEqual(networkErrors,[],'Network interception errors');
             assert.deepEqual(errors,[],'WebView uncaught exceptions');
-            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 33 complete offline matches across 11 games and three difficulties (not full coverage, not signed release).');
+            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 39 complete offline matches across 13 games and three difficulties (not full coverage, not signed release).');
            }finally{ws.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           XMS_NATIVE_QA
@@ -340,7 +387,7 @@ jobs:
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
-          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 33 complete offline matches with restart across 11 games and no fatal exception (not signed release or full match coverage).'
+          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 39 complete offline matches with restart across 13 games and no fatal exception (not signed release or full match coverage).'
       - uses: actions/upload-artifact@v5
         if: always()
         with:
