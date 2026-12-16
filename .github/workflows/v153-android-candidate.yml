@@ -2,6 +2,7 @@ name: V153 Android candidate (build only, no deployment)
 on:
   push:
     branches: [v153-admin-security-candidate]
+    paths-ignore: ['tools/v153-final-gate.json']
   workflow_dispatch:
 permissions:
   contents: read
