@@ -76,6 +76,43 @@ const server=http.createServer((req,res)=>{
  await ctx.close();
  }
  console.log('PASS 126 offline board launches; screenshots of 21 games; 42 normal-difficulty board artwork and width checks. Not multiplayer or full-match tests.');
+ // Cover the small Android viewport separately. A width of 100% plus the
+ // canvas border used to exceed the available space below 375 CSS pixels.
+ const small=await browser.newContext({viewport:{width:320,height:640},serviceWorkers:'block'});
+ await small.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+ const compact=await small.newPage();
+ await compact.goto(base+'/offline.html');
+ for(const g of ['reversi','catur','gambar']){
+  await compact.locator('#v134BotGame').selectOption(g);
+  await compact.locator('#v135Difficulty').selectOption('normal');
+  await compact.locator('#v134BotStart').click();
+  await compact.locator('#v134BotBoard[data-game142="'+g+'"]').waitFor();
+  if(g==='catur')assert.equal(await compact.locator('#v134BotBoard img[data-art143^="chess-"]').count(),32);
+ }
+ for(const width of [320,340,350,360,375,390,412,800]){
+  await compact.setViewportSize({width,height:640});
+  const sizes=await compact.locator('#v135canvas').evaluate(canvas=>{
+   const b=canvas.closest('#v134BotBoard');
+   return {available:b.clientWidth,used:b.scrollWidth,canvas:canvas.getBoundingClientRect().width};
+  });
+  assert.ok(sizes.canvas>0&&sizes.canvas<=sizes.available&&sizes.used<=sizes.available,
+   'Tebak Gambar overflow at '+width+'px: '+JSON.stringify(sizes));
+ }
+ await compact.goto(base+'/index.html');
+ const expected='V'+JSON.parse(fs.readFileSync('package.json','utf8')).version.split('.').slice(0,2).join('');
+ assert.equal(await compact.evaluate(()=>window.VERSI_SHELL),expected);
+ for(const [module,method,selector] of [
+  ['XMS134','dashboard','#xms134Modal header b'],
+  ['XMS138','home','#xms138Dialog header h2'],
+  ['XMS141','diagnostics','#xms141Dialog header h2']
+ ]){
+  await compact.evaluate(([m,f])=>window[m][f](),[module,method]);
+  assert.ok((await compact.locator(selector).innerText()).endsWith('· '+expected),module+' version');
+  if(module==='XMS141')assert.equal(JSON.parse(await compact.locator('#xms141Dialog pre').innerText()).version,expected);
+  await compact.evaluate(m=>window[m].close(),module);
+ }
+ await small.close();
+ console.log('PASS narrow Reversi/Chess/Drawing, canvas fit at eight widths, menu and diagnostic versions.');
  // A separate context tests real service-worker installation and cached offline navigation.
  // The host resolver blocks external hosts, so no production Firebase requests are made.
  const pwa=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});

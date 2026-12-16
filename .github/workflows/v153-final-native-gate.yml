@@ -179,9 +179,22 @@ jobs:
           test -f "$ANDROID_AVD_HOME/xms-v153.avd/config.ini"
           emulator -list-avds | tee dist/avd-list.txt
           grep -Fx xms-v153 dist/avd-list.txt
-          emulator -avd xms-v153 -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > dist/emulator.log 2>&1 &
+          # Avoid the legacy indirect graphics path on headless Linux. Keep the
+          # guest on GLES for this WebView run, with enough RAM for all boards.
+          emulator -avd xms-v153 -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -memory 3072 -no-snapshot > dist/emulator.log 2>&1 &
           EMU_PID=$!
-          trap 'kill "$EMU_PID" 2>/dev/null || true; tail -80 dist/emulator.log || true' EXIT
+          finish_emulator() {
+            result=$?
+            if [[ "$result" != 0 ]]; then
+              timeout 10 adb logcat -d -t 600 -v threadtime AndroidRuntime:E chromium:W WebViewFactory:I ActivityManager:W libc:F '*:S' > dist/android-failure.txt || true
+              timeout 10 adb shell dumpsys meminfo io.github.xionmansit.twa.test > dist/app-memory.txt || true
+              timeout 10 adb exec-out screencap -p > dist/last-screen.png || true
+            fi
+            kill "$EMU_PID" 2>/dev/null || true
+            tail -80 dist/emulator.log || true
+            exit "$result"
+          }
+          trap finish_emulator EXIT
           booted=false
           for attempt in $(seq 1 90); do
             kill -0 "$EMU_PID" || { echo 'Emulator exited before boot'; exit 1; }
@@ -298,18 +311,50 @@ jobs:
             for(const d of decoded)assert.ok(d.local&&d.w>0&&d.h>0,'Packaged premium sprite cannot decode: '+JSON.stringify(d));
             console.log('PASS all 60 luxury SVG sprites decoded in native Android WebView with external network blocked.');
             fs.mkdirSync('dist/game-screenshots',{recursive:true});
+            // Wait for the displayed images before checking geometry. A global
+            // Promise.all(img.decode()) can stall the entire CDP request on
+            // Android when the preceding board has just been detached.
+            function readBoard(){
+             const board=document.querySelector('#v134BotBoard');
+             const imgs=[...board.querySelectorAll('img[data-art143]')];
+             const keys=xs=>xs.map(im=>im.dataset.art143);
+             return {
+              game:board.dataset.game142,
+              loading:keys(imgs.filter(im=>!im.complete)),
+              broken:keys(imgs.filter(im=>im.complete&&(!im.naturalWidth||!im.naturalHeight))),
+              remote:keys(imgs.filter(im=>!im.src.startsWith('data:')&&!im.src.startsWith('https://localhost/'))),
+              pieces:imgs.filter(im=>im.dataset.art143.startsWith('chess-')).length,
+              width:board.clientWidth,scroll:board.scrollWidth
+             };
+            }
             for(const g of games){
              for(const d of ['easy','normal','hard']){
+              console.log('START board',g,d);
               const args=JSON.stringify([g,d]);
               const result=await evaluate('(()=>{const [g,d]='+args+';const game=document.querySelector("#v134BotGame"),level=document.querySelector("#v135Difficulty"),board=document.querySelector("#v134BotBoard");game.value=g;game.dispatchEvent(new Event("change",{bubbles:true}));level.value=d;level.dispatchEvent(new Event("change",{bubbles:true}));board.replaceChildren();document.querySelector("#v134BotStart").click();return {game:game.value,level:level.value,children:board.children.length,visible:board.getBoundingClientRect().width>0&&board.getBoundingClientRect().height>0};})()');
               assert.equal(result.game,g);assert.equal(result.level,d);assert.ok(result.children>0&&result.visible,g+' '+d+' board not rendered');
+              // Give WebView a paint opportunity before replacing this board.
+              await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
               if(d==='normal'){
-               const visuals=await evaluate('(async()=>{const board=document.querySelector("#v134BotBoard");const imgs=[...board.querySelectorAll("img[data-art143]")];await Promise.all(imgs.map(im=>im.decode().catch(()=>{})));return {game:board.dataset.game142,broken:imgs.filter(im=>!im.naturalWidth||!im.naturalHeight).map(im=>im.dataset.art143),remote:imgs.filter(im=>!im.src.startsWith("data:")&&!im.src.startsWith("https://localhost/")).map(im=>im.src),width:board.clientWidth,scroll:board.scrollWidth};})()');
+               console.log('CHECK artwork',g);
+               const deadline=Date.now()+15000;
+               let visuals;
+               do{
+                visuals=await evaluate('('+readBoard.toString()+')()');
+                if(!visuals.loading.length)break;
+                await sleep(100);
+               }while(Date.now()<deadline);
+               assert.deepEqual(visuals.loading,[],g+' artwork load timed out');
                assert.equal(visuals.game,g,'Premium game style missing: '+g);
                assert.deepEqual(visuals.broken,[],g+' broken artwork');
                assert.deepEqual(visuals.remote,[],g+' remote artwork');
-               assert.ok(visuals.scroll<=visuals.width+2,g+' horizontal overflow '+JSON.stringify(visuals));
-               await sleep(150);fs.writeFileSync('dist/game-screenshots/'+g+'.png',execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:12*1024*1024}));
+               if(g==='catur')assert.equal(visuals.pieces,32,'Missing starting chess pieces');
+               assert.ok(visuals.width>0&&visuals.scroll<=visuals.width+2,g+' horizontal overflow '+JSON.stringify(visuals));
+               console.log('CAPTURE board',g);
+               await sleep(150);
+               const png=execFileSync('adb',['exec-out','screencap','-p'],{timeout:15000,maxBuffer:12*1024*1024});
+               assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a',g+' invalid screenshot');
+               fs.writeFileSync('dist/game-screenshots/'+g+'.png',png);
               }
              }
              console.log('PASS native WebView offline board launch: '+g+' (three difficulties)');
@@ -663,7 +708,7 @@ jobs:
            }finally{ws.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           XMS_NATIVE_QA
-          node .v153-native-qa.cjs | tee dist/native-game-qa.txt
+          node .v153-native-qa.cjs 2>&1 | tee dist/native-game-qa.txt
           rm -f .v153-native-qa.cjs
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
