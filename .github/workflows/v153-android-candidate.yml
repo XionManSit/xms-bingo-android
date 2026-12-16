@@ -553,6 +553,7 @@ jobs:
             // Control only the random sample for reproducibility, never the game state.
             const chessEngine=require('./xms-game132.js');
             let expectedChess=chessEngine.init('catur',['A','B']);
+            const dialogsBeforeMate=dialogs.length;
             function chessClick(f,t){
              const board=document.querySelector('#v134BotBoard');
              const at=i=>[...board.querySelectorAll('button[data-action]')].find(b=>{const a=JSON.parse(b.dataset.action);return a.type==='select'&&a.i===i;});
@@ -586,7 +587,7 @@ jobs:
             const mate=await invoke(chessStep,'read');
             assert.equal(expectedChess.winner,1,'Expected natural checkmate');
             assert.ok(mate.done&&mate.info==='Bot menang.'&&mate.enabled===0,'Native checkmate must finish and lock controls');
-            assert.equal(dialogs.length,3,'Natural checkmate must not open resignation dialog');
+            assert.equal(dialogs.length,dialogsBeforeMate,'Natural checkmate must not open resignation dialog');
             await invoke(startPractice,'catur','easy');
             assert.ok(await invoke(chessBoardMatches,chessEngine.init('catur',['A','B']).chess.b),'Native restart after checkmate failed');
             console.log('PASS native WebView natural chess checkmate and restart (deterministic easy bot, real UI, no state injection)');
