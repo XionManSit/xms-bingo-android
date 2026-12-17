@@ -1,3 +1,5 @@
-# Langkah berikutnya
+# Tindak lanjut setelah tahap 02
 
-Tahap 2. Hubungkan lima tab di landing dengan shell dan Back. Audit tombol dari DOM. Perbarui penanda kandidat menjadi publish false dan uji tab pada ponsel.
+Tahap 3–10. Hubungkan profil, chat, teman dan kontrol admin ke tab baru, lalu implementasikan ledger.
+
+Lihat git log -1 untuk SHA checkpoint dan V155-PROGRESS.md untuk batas yang tersisa. Jangan mengubah main atau Firebase produksi.

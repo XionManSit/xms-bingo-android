@@ -1,0 +1,43 @@
+// Network-isolated fixtures. Use the application, with no production connections.
+const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
+const {chromium}=require('playwright'),root=path.resolve(__dirname,'..');
+const out=path.resolve(process.argv[2]||'qa-v155'),base='https://localhost/';
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.XMS_CHROMIUM_PATH||undefined,args:['--host-resolver-rules=MAP * ~NOTFOUND']});
+ try{
+  const ctx=await b.newContext({serviceWorkers:'block',locale:'id-ID',reducedMotion:'reduce'});
+  const files=new Set(require('../web-files.json'));
+  await ctx.route('**/*',r=>{
+   const url=new URL(r.request().url()),file=url.pathname.slice(1);
+   return url.origin+'/'===base&&files.has(file)?r.fulfill({path:path.join(root,file)}):r.abort();
+  });
+  const p=await ctx.newPage(),errors=[];
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message.slice(0,150))});p.on('dialog',d=>d.dismiss());
+  p.setDefaultTimeout(4600);
+  const shot=async name=>{await p.waitForTimeout(110);await p.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});};
+  for(const width of [320,390,800]){
+   await p.setViewportSize({width,height:width===800?1024:844});await p.goto(base+'landing.html');
+   await p.evaluate(()=>{
+    window.xmsUid=()=> 'u155';window.getAuthUser=()=>({username:'Nara'});
+    window.xmsApi=async(m,path)=>path==='/statistik.json'?{Ayu:{main:14,menang:9}}:null;
+    renderTampilanUser({username:'Nara'});
+   });
+   const tabs=p.locator('.arena-nav button');
+   assert.deepEqual(await tabs.evaluateAll(items=>items.map(x=>x.dataset.tab)),['home','games','chat','rank','profile']);
+   for(const k of ['games','chat','rank','profile','home']){
+    const nav=p.locator('.arena-nav [data-tab='+k+']');
+    await nav.click();assert.equal(await nav.getAttribute('aria-current'),'page');
+    assert.equal(await p.locator('.arena-nav [aria-current]').count(),1);
+    assert.equal(await p.locator('.u-screen').isVisible(),!['home','games'].includes(k));
+    if(width!==320)await shot(k+'-'+width);
+    const layout=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
+    assert.ok(layout[0]<=layout[1]+2,k+' overflow '+layout);
+   }
+   await p.evaluate(()=>renderTampilanUser(null));assert.equal(await tabs.first().isVisible(),false);
+   console.log('PASS',width,'five tabs, logout, width');
+  }
+  // ADDITIONAL CHECKS
+  assert.deepEqual(errors,[]);
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

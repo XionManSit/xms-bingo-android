@@ -4,3 +4,14 @@ Gunakan git log -1 --format=%H untuk SHA checkpoint aktif. Setiap catatan menyeb
 
 ## 1 · Audit selesai
 Commit terakhir V154 86bcf9b13c2b548025a0868a98b3cc2f65aca43d cocok dengan tag dan main jarak jauh. Tidak ada checkpoint V155 sebelumnya. Tujuh berkas baru mencakup AGENTS.md, V155-SPEC/AUDIT/PROGRESS/NEXT/TEST-REPORT/RELEASE-CHECKLIST.md. Audit menemukan duplikasi, empat tab dan penanda lama. Uji dasar 21/21. Tahap 2–10 belum selesai. Hambatan rilis mencakup persetujuan, pengujian, klasifikasi dan Rules baru yang tidak akan diterapkan di produksi.
+
+## 02 · Navigasi dan komponen bersama
+Commit sebelumnya 2191f84. Lima tab, dialog, navigasi kembali, pengaman ketuk ganda, safe area dan penghapusan pintasan berulang. Kandidat 15501 publish false.
+
+Uji. tools/v155-ui.cjs pada Chromium tanpa akses luar lulus pada lebar 320, 390 dan 800. Lima tab aktif bergantian dan tersembunyi setelah keluar.
+
+Temuan dan batas. Chat dan profil masih membuka fitur lama. Tombol Android belum diuji.
+
+Belum selesai. Tahap 3–10. Hubungkan profil, chat, teman dan kontrol admin ke tab baru, lalu implementasikan ledger.
+
+Berkas tahap ini — .xms-release.json,404.html,V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,admin.html,bingo75.html,configure-android.py,index.html,landing.html,multi.html,offline.html,package.json,papan.html,sw.js,tentang.html,tools/v155-files.cjs,tools/v155-ui.cjs,web-files.json,xms-134.js,xms-138.js,xms-140.js,xms-141-core.js,xms-141.js,xms-155.css,xms-155.js,xms-android137.js,xms-premium149.js
