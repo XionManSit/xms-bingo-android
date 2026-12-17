@@ -1,0 +1,152 @@
+name: V153 candidate checks (no deployment)
+on:
+  push:
+    branches: [v153-admin-security-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/v153-admin-security-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check JavaScript and game room namespaces
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const files=JSON.parse(fs.readFileSync('web-files.json','utf8'));
+          let scripts=0;
+          for(const file of files){
+            assert.ok(fs.existsSync(file),'Missing '+file);
+            if(file.endsWith('.js')){new vm.Script(fs.readFileSync(file,'utf8'),{filename:file});scripts++;}
+            if(file.endsWith('.html')){
+              for(const m of fs.readFileSync(file,'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+                if(/\bsrc\s*=|application\/(?:ld\+)?json/i.test(m[1]))continue;
+                new vm.Script(m[2],{filename:file});scripts++;
+              }
+            }
+          }
+          const room=require('./xms-room133.js'),games=Object.keys(room.prefixes);
+          assert.equal(games.length,21);
+          assert.equal(new Set(games.map(g=>room.create(g,'123456'))).size,21);
+          for(const g of games)for(const h of games)assert.equal(room.valid(room.create(g,'123456'),h),g===h);
+          console.log('Syntax scripts:',scripts,'; room namespace checks:',21*21);
+          JS
+      - name: Game engine smoke checks (21 of 21)
+        run: node tools/v153-game-smoke.cjs
+      - name: Test room transactions and session continuity
+        run: node tools/v153-transaction-test.cjs
+      - name: Test presence and reconnect session isolation
+        run: node tools/v153-presence-test.cjs
+      - name: Audit Rules structure (not an emulator test)
+        run: python3 tools/firebase-rules-deploy.py audit database.rules.json
+      - uses: actions/checkout@v5
+        with:
+          ref: 2205a00bdece2251eb70c3250180d86ff7261a08
+          path: .qa-v152
+          persist-credentials: false
+      - name: Install emulator test dependencies (isolated)
+        run: |
+          mkdir -p /tmp/xms-test
+          cp tools/v153-emulator-test.cjs tools/v153-migration-test.cjs landing.html index.html /tmp/xms-test/
+          cd /tmp/xms-test
+          npm init -y
+          npm install --no-audit --no-fund firebase@10.12.2 @firebase/rules-unit-testing@3.0.4 firebase-tools@13.35.1
+      - name: Test RTDB Rules in demo project only
+        run: |
+          mkdir -p /tmp/xms-test
+          cp database.rules.json /tmp/xms-test/
+          mkdir -p /tmp/xms-test/v152
+          cp .qa-v152/database.rules.json landing.html index.html /tmp/xms-test/v152/
+          cd /tmp/xms-test
+          printf '%s' '{"database":{"rules":"database.rules.json"},"emulators":{"database":{"host":"127.0.0.1","port":9000},"ui":{"enabled":false}}}' > firebase.json
+          ./node_modules/.bin/firebase emulators:exec --only database --project demo-xms-v153 "node v153-emulator-test.cjs && echo V153 && node v153-migration-test.cjs && cd v152 && echo V152 && node ../v153-migration-test.cjs"
+      - name: Create tracked source ZIP
+        run: git archive --format=zip --output=/tmp/XMS-Bingo-V153-candidate.zip HEAD
+      - name: Create Web Spark candidate ZIP
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, zipfile
+          files=json.loads(pathlib.Path('web-files.json').read_text())
+          with zipfile.ZipFile('/tmp/XMS-Bingo-V153-Web-Spark-candidate.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for name in files:
+                  p=pathlib.Path(name)
+                  assert p.is_file() and not p.is_absolute() and '..' not in p.parts
+                  z.write(p,name)
+              z.write('database.rules.json')
+          with zipfile.ZipFile('/tmp/XMS-Bingo-V153-Web-Spark-candidate.zip') as z:
+              assert z.testzip() is None
+          PY
+      - name: Verify candidate archives against tracked source and record checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, zipfile
+          tracked = set(subprocess.check_output(['git','ls-files','-z']).decode().rstrip('\0').split('\0'))
+          web = json.loads(pathlib.Path('web-files.json').read_text())
+          assert len(web) == len(set(web)), 'Duplicate web manifest entries'
+          expected = set(web) | {'database.rules.json'}
+          for name, required in [('XMS-Bingo-V153-candidate.zip', tracked), ('XMS-Bingo-V153-Web-Spark-candidate.zip', expected)]:
+              p = pathlib.Path('/tmp') / name
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None, name
+                  entries = [i.filename for i in z.infolist() if not i.is_dir()]
+                  assert len(entries) == len(set(entries)), 'Duplicate archive entries'
+                  assert set(entries) == required, (name, sorted(required-set(entries)), sorted(set(entries)-required))
+                  for entry in entries:
+                      assert z.read(entry) == pathlib.Path(entry).read_bytes(), 'Content mismatch: '+entry
+              with open('/tmp/V153-SHA256SUMS.txt','a') as out:
+                  out.write(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+name+'\n')
+          print('PASS both candidate archives: exact file sets, CRC and byte equality')
+          PY
+          git rev-parse HEAD > /tmp/V153-COMMIT.txt
+      - uses: actions/upload-artifact@v5
+        with:
+          name: XMS-Bingo-V153-candidate
+          path: |
+            /tmp/XMS-Bingo-V153-candidate.zip
+            /tmp/XMS-Bingo-V153-Web-Spark-candidate.zip
+            /tmp/V153-SHA256SUMS.txt
+            /tmp/V153-COMMIT.txt
+          retention-days: 30
+
+  browser:
+    if: github.ref == 'refs/heads/v153-admin-security-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 2205a00bdece2251eb70c3250180d86ff7261a08
+          path: .qa-v152
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright in isolated directory
+        run: |
+          mkdir -p /tmp/xms-browser
+          npm install --prefix /tmp/xms-browser --no-audit --no-fund playwright@1.51.1
+          /tmp/xms-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test V152 to V153 embedded storage across browser restarts
+        run: |
+          npm install --no-audit --no-fund --no-package-lock
+          ln -s "$GITHUB_WORKSPACE/node_modules" .qa-v152/node_modules
+          node .qa-v152/prepare-android.cjs
+          node prepare-android.cjs
+          NODE_PATH=/tmp/xms-browser/node_modules node tools/v153-storage-test.cjs .qa-v152
+      - name: Launch 21 offline games on phone and tablet
+        run: NODE_PATH=/tmp/xms-browser/node_modules node tools/v153-browser-smoke.cjs
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: V153-offline-game-screenshots
+          path: qa-screenshots/*.png
+          if-no-files-found: warn
+          retention-days: 30

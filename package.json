@@ -1,6 +1,6 @@
 {
-  "name": "xms-bingo-v152",
-  "version": "1.52.0",
+  "name": "xms-bingo-v153",
+  "version": "1.53.0",
   "private": true,
   "scripts": {
     "prepare:embedded": "node prepare-android.cjs",
@@ -14,7 +14,8 @@
     "firebase": "10.12.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.0.0"
+    "@capacitor/cli": "8.0.0",
+    "sharp": "0.35.5"
   },
   "engines": {
     "node": ">=22"

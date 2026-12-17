@@ -1,0 +1,161 @@
+name: V153 Android candidate (build only, no deployment)
+on:
+  push:
+    branches: [v153-admin-security-candidate]
+    paths-ignore: ['tools/v153-final-gate.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v153-android-candidate
+  cancel-in-progress: true
+jobs:
+  android:
+    if: github.ref == 'refs/heads/v153-admin-security-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      XMS_VERSION_CODE: '15301'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Restore Gradle dependency cache
+        id: gradle-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: xms-v153-debug-gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package.json', 'package-lock.json') }}-maven-v1
+          restore-keys: |
+            xms-v153-debug-gradle-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install Android build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          printf '%s\n' "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          mkdir -p dist
+          # Retry only interrupted/corrupt SDK downloads. Never bypass SDK
+          # installation or use an unverified alternate source.
+          for attempt in 1 2 3; do
+            log="dist/sdk-install-$attempt.txt"
+            if "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;36.0.0' 2>&1 | tee "$log"; then
+              test -x "$SDK/build-tools/36.0.0/apksigner"
+              test -x "$SDK/build-tools/36.0.0/aapt"
+              test -f "$SDK/platforms/android-36/android.jar"
+              echo 'PASS Android SDK build tools installed.'
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eqi 'Error on ZipFile|unknown archive|unexpected end|connection reset|timed out|checksum|HTTP (429|50[0234])' "$log"; then
+              exit 1
+            fi
+            echo "Retrying interrupted SDK package installation (attempt $attempt)"
+            # Remove temporary failed downloads only, not installed SDK packages.
+            if [[ -d "$SDK/.temp" ]]; then
+              find "$SDK/.temp" -mindepth 1 -maxdepth 1 -name 'PackageOperation*' -exec rm -rf -- {} +
+            fi
+            sleep $((15 * attempt))
+          done
+      - name: Build isolated debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/xms-python"
+          "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
+          npm run prepare:embedded
+          npx --no-install cap add android
+          npx --no-install cap sync android
+          "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
+          cd android
+          chmod +x gradlew
+          # A restored cache may already contain every required dependency. Prefer
+          # the normal repository metadata and avoid network calls if possible.
+          if [[ "${{ steps.gradle-cache.outputs.cache-matched-key }}" != '' ]]; then
+            if ./gradlew --offline --no-daemon assembleDebug 2>&1 | tee "$RUNNER_TEMP/xms-debug-offline.log"; then
+              mkdir -p ../dist
+              cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V153-debug.apk
+              exit 0
+            fi
+            # Only fall back online when Gradle explicitly reports a missing cache entry.
+            if ! grep -Eqi 'No cached version|not available for offline mode|not available in offline mode|not cached|no cached resource' "$RUNNER_TEMP/xms-debug-offline.log"; then
+              exit 1
+            fi
+          fi
+          # Retry only transient Maven rate limiting, never a compiler or test failure.
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/xms-debug-build-$attempt.log"
+            if ./gradlew --no-daemon assembleDebug 2>&1 | tee "$log"; then
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then
+              exit 1
+            fi
+            if [[ "$attempt" == 1 ]] && grep -Fq 'repo.maven.apache.org/maven2/' "$log"; then
+              # repo1.maven.org is the alternate HTTPS endpoint of Maven Central.
+              # Change only generated Gradle repository declarations, not dependency coordinates.
+              python3 - <<'PY'
+          from pathlib import Path
+          import re
+          roots = [Path('.'), Path('../node_modules/@capacitor/android')]
+          changed = 0
+          for root in roots:
+              for file in root.rglob('*'):
+                  if file.name not in ('build.gradle', 'settings.gradle', 'build.gradle.kts', 'settings.gradle.kts'):
+                      continue
+                  if 'build' in file.parts or '.gradle' in file.parts:
+                      continue
+                  source = file.read_text()
+                  out = re.sub(r'\bmavenCentral\s*\(\s*\)', 'maven { url = uri("https://repo1.maven.org/maven2/") }', source)
+                  if out != source:
+                      file.write_text(out)
+                      changed += 1
+          assert changed > 0, 'No generated Maven Central declarations found'
+          print('Switched generated Maven Central declarations:', changed)
+          PY
+            fi
+            sleep $((30 * attempt))
+          done
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V153-debug.apk
+      - name: Save Gradle dependencies after successful debug build
+        if: steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
+      - name: Verify APK contents and identity
+        run: |
+          set -euo pipefail
+          APK=dist/XMS-Bingo-V153-debug.apk
+          python3 verify-android.py "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK" > dist/signature.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > dist/package.txt
+          grep -F "name='io.github.xionmansit.twa.test' versionCode='15301' versionName='1.53.0'" dist/package.txt
+          sha256sum "$APK" > dist/SHA256SUMS.txt
+          git rev-parse HEAD > dist/V153-COMMIT.txt
+      - name: Record Android test scope
+        run: |
+          printf '%s\n' 'PASS static debug APK build, package identity, packaged assets and APK signature.' 'Native installation and gameplay tests not run: Android Emulator disabled at owner request.' > dist/android-test-scope.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: XMS-Bingo-V153-Android-candidate
+          path: dist/
+          if-no-files-found: warn
+          retention-days: 14

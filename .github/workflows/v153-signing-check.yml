@@ -1,0 +1,215 @@
+name: V153 signed candidate verification (no publication)
+on:
+  push:
+    branches: [v153-admin-security-candidate]
+    paths: ['.github/workflows/v153-signing-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v153-signing-check
+  cancel-in-progress: false
+jobs:
+  verify-signing:
+    if: github.ref == 'refs/heads/v153-admin-security-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      XMS_VERSION_CODE: '15301'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate version code
+        shell: bash
+        run: |
+          [[ "$XMS_VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && [[ "$XMS_VERSION_CODE" -ge 15301 && "$XMS_VERSION_CODE" -le 2100000000 ]]
+      - name: Check release signing credentials before installing SDK
+        env:
+          XMS_KEYSTORE_BASE64: ${{ secrets.XMS_KEYSTORE_BASE64 }}
+          XMS_STORE_PASSWORD: ${{ secrets.XMS_STORE_PASSWORD }}
+          XMS_KEY_ALIAS: ${{ secrets.XMS_KEY_ALIAS }}
+          XMS_KEY_PASSWORD: ${{ secrets.XMS_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for var in XMS_KEYSTORE_BASE64 XMS_STORE_PASSWORD XMS_KEY_ALIAS XMS_KEY_PASSWORD; do
+            if [[ -z "${!var:-}" ]]; then echo "::error::Missing secret: $var"; missing=1; fi
+          done
+          test "$missing" -eq 0
+      - name: Restore existing Gradle dependency cache
+        id: gradle-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: xms-v153-debug-gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package.json', 'package-lock.json') }}-maven-v1
+          restore-keys: |
+            xms-v153-debug-gradle-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install SDK and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$SDKMANAGER" ]]; then
+            SDKMANAGER=$(find "$SDK/cmdline-tools" -type f -name sdkmanager -print -quit)
+          fi
+          if [[ -z "$SDKMANAGER" || ! -x "$SDKMANAGER" ]]; then
+            echo 'Android sdkmanager not found'; exit 1
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          dirname "$SDKMANAGER" >> "$GITHUB_PATH"
+          "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Install dependencies and prepare embedded web assets
+        run: |
+          npm install --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/xms-python"
+          "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
+          npm run prepare:embedded
+          npx --no-install cap add android
+          npx --no-install cap sync android
+      - name: Configure and build signed APK and AAB
+        env:
+          XMS_KEYSTORE_BASE64: ${{ secrets.XMS_KEYSTORE_BASE64 }}
+          XMS_STORE_PASSWORD: ${{ secrets.XMS_STORE_PASSWORD }}
+          XMS_KEY_ALIAS: ${{ secrets.XMS_KEY_ALIAS }}
+          XMS_KEY_PASSWORD: ${{ secrets.XMS_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for var in XMS_KEYSTORE_BASE64 XMS_STORE_PASSWORD XMS_KEY_ALIAS XMS_KEY_PASSWORD; do
+            if [[ -z "${!var:-}" ]]; then echo "Missing secret: $var"; exit 1; fi
+          done
+          umask 077
+          export XMS_KEYSTORE="$RUNNER_TEMP/xms-release.keystore"
+          trap 'rm -f "$XMS_KEYSTORE"' EXIT
+          printf '%s' "$XMS_KEYSTORE_BASE64" | base64 --decode > "$XMS_KEYSTORE"
+          unset XMS_KEYSTORE_BASE64
+          "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
+          cd android
+          chmod +x gradlew
+          # Prefer cached dependencies; never cache the keystore or generated signing files.
+          if [[ "${{ steps.gradle-cache.outputs.cache-matched-key }}" != '' ]]; then
+            if ./gradlew --offline --no-daemon assembleRelease bundleRelease 2>&1 | tee "$RUNNER_TEMP/xms-signing-offline.log"; then
+              mkdir -p ../dist
+              cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V153-release.apk
+              cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V153-release.aab
+              exit 0
+            fi
+            if ! grep -Eqi 'No cached version|not available for offline mode|not available in offline mode|not cached|no cached resource' "$RUNNER_TEMP/xms-signing-offline.log"; then exit 1; fi
+          fi
+          # Retry only Maven rate limiting and switch to the alternate HTTPS Central endpoint.
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/xms-signing-build-$attempt.log"
+            if ./gradlew --no-daemon assembleRelease bundleRelease 2>&1 | tee "$log"; then break; fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then exit 1; fi
+            if [[ "$attempt" == 1 ]] && grep -Fq 'repo.maven.apache.org/maven2/' "$log"; then
+              python3 - <<'PY'
+          from pathlib import Path
+          import re
+          changed = 0
+          for root in (Path('.'), Path('../node_modules/@capacitor/android')):
+              for file in root.rglob('*'):
+                  if file.name not in ('build.gradle', 'settings.gradle', 'build.gradle.kts', 'settings.gradle.kts') or 'build' in file.parts or '.gradle' in file.parts:
+                      continue
+                  source = file.read_text()
+                  out = re.sub(r'\bmavenCentral\s*\(\s*\)', 'maven { url = uri("https://repo1.maven.org/maven2/") }', source)
+                  if out != source:
+                      file.write_text(out)
+                      changed += 1
+          assert changed > 0, 'No generated Maven Central declarations found'
+          print('Switched generated Maven Central declarations:', changed)
+          PY
+            fi
+            sleep $((30 * attempt))
+          done
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V153-release.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../dist/XMS-Bingo-V153-release.aab
+      - name: Verify candidate identity, assets, certificate and update metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=dist/XMS-Bingo-V153-release.apk
+          python3 verify-android.py "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK" > dist/signature.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > dist/package.txt
+          python3 publish-update.py
+          jarsigner -verify dist/XMS-Bingo-V153-release.aab > dist/aab-verification.txt
+          grep -F 'jar verified.' dist/aab-verification.txt
+          # Verify the AAB signer matches the established APK release certificate.
+          LC_ALL=C keytool -printcert -jarfile dist/XMS-Bingo-V153-release.aab > dist/aab-certificate.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          apk = re.findall(r'Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]+)', Path('dist/signature.txt').read_text())
+          aab = re.findall(r'^\s*SHA256:\s*([0-9A-Fa-f:]+)\s*$', Path('dist/aab-certificate.txt').read_text(), re.M)
+          assert len(apk) == 1 and aab and aab[0].replace(':', '').lower() == apk[0].lower(), 'AAB signer certificate mismatch'
+          print('PASS AAB certificate matches verified APK release signer')
+          PY
+          mkdir -p evidence
+          cp dist/signature.txt dist/package.txt dist/aab-verification.txt dist/aab-certificate.txt evidence/
+          sha256sum dist/*.apk dist/*.aab > evidence/SHA256SUMS.txt
+          git rev-parse HEAD > evidence/V153-COMMIT.txt
+          echo 'PASS signed candidate identity, existing release certificate, APK contents and update metadata; binaries not published.'
+      - name: Verify static upgrade compatibility with published APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Read the actual official release; do not create or modify releases.
+          gh api "repos/$GH_REPO/releases/latest" > "$RUNNER_TEMP/xms-old-release.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          r = json.loads((pathlib.Path(os.environ['RUNNER_TEMP']) / 'xms-old-release.json').read_text())
+          assert not r['draft'] and not r['prerelease'], 'Baseline must be a published stable release'
+          assets = [a for a in r['assets'] if a['name'].lower().endswith('.apk')]
+          preferred = [a for a in assets if a['name'] == 'XMS-Bingo-update.apk']
+          assets = preferred or assets
+          assert len(assets) == 1, 'Published release APK missing or ambiguous'
+          assert 0 < assets[0]['size'] <= 100 * 1024 * 1024, 'Invalid published APK size'
+          (pathlib.Path(os.environ['RUNNER_TEMP']) / 'xms-old-asset-id').write_text(str(int(assets[0]['id'])))
+          (pathlib.Path('evidence') / 'baseline-release.txt').write_text(r['tag_name'] + '\n' + assets[0]['name'] + '\n')
+          PY
+          OLD="$RUNNER_TEMP/xms-old.apk"
+          gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$(cat "$RUNNER_TEMP/xms-old-asset-id")" > "$OLD"
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$OLD" > evidence/baseline-signature.txt
+          "$TOOLS/aapt" dump badging "$OLD" > evidence/baseline-package.txt
+          python3 - <<'PY'
+          import re, os
+          from pathlib import Path
+          pattern = r"name='([^']+)' versionCode='(\d+)' versionName='([^']+)'"; sig = r'Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]+)'
+          old = re.search(pattern, Path('evidence/baseline-package.txt').read_text().splitlines()[0])
+          new = re.search(pattern, Path('dist/package.txt').read_text().splitlines()[0])
+          assert old and new and old[1] == new[1] == 'io.github.xionmansit.twa', 'Upgrade package mismatch'
+          assert int(old[2]) < int(new[2]) == int(os.environ['XMS_VERSION_CODE']), 'Candidate version must exceed actual published APK'
+          a = re.findall(sig, Path('evidence/baseline-signature.txt').read_text()); b = re.findall(sig, Path('dist/signature.txt').read_text())
+          assert len(a) == len(b) == 1 and a[0].lower() == b[0].lower(), 'Actual release signer mismatch'
+          print('PASS published APK identity, monotonic version and signer')
+          PY
+          sha256sum "$OLD" | cut -d' ' -f1 > evidence/baseline-sha256.txt
+          rm -f "$OLD"
+          printf '%s\n' 'PASS static upgrade compatibility: published APK package, increasing versionCode and signer.' 'In-place installation and data retention not tested on this commit: Android Emulator disabled at owner request.' > evidence/upgrade-verification.txt
+      - name: Remove candidate binaries
+        if: always()
+        run: rm -rf dist
+      - uses: actions/upload-artifact@v5
+        with:
+          name: V153-signing-verification-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14

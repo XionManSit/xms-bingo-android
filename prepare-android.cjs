@@ -5,5 +5,25 @@ fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 for(const f of files){let s=path.join(base,f),d=path.join(out,f);if(!fs.statSync(s).isFile())throw Error(f);fs.copyFileSync(s,d);}
 for(const f of files.filter(f=>f.endsWith('.html'))){const d=path.join(out,f);let html=fs.readFileSync(d,'utf8');html=html.replace(/<script src="xms-platform145\.js\?v=145"><\/script>/, '<script>window.__XMS_EMBEDDED_145__=true;</script><script src="xms-platform145.js?v=145"></script>');if(!html.includes('__XMS_EMBEDDED_145__'))throw Error('Marker gagal '+f);html=html.replace(/,\s*viewport-fit=cover/g,'');html=html.replace(/<link\b[^>]*href=["']https:\/\/fonts\.googleapis\.com[^"']*["'][^>]*>/gi,'');html=html.replace(/https:\/\/www\.gstatic\.com\/firebasejs\/10\.12\.2\/(firebase-(?:app|auth)-compat\.js)/g,'$1');fs.writeFileSync(d,html);}
 for(const f of ['firebase-app-compat.js','firebase-auth-compat.js']){const s=path.join(base,'node_modules','firebase',f);if(!fs.existsSync(s))throw Error('SDK lokal belum ada. Jalankan npm install: '+f);fs.copyFileSync(s,path.join(out,f));}
-// Service Worker not needed for embedded app; do not create an extra persistent cache of packaged art.
-console.log('Embedded www: '+fs.readdirSync(out).length+' files. Local Firebase SDK included.');
+// Android redraws entire boards on each move. Package one lossless bitmap
+// per design so WebView can reuse it for every matching piece, tile or die.
+async function packArtwork(){
+ const sharp=require('sharp');
+ const {make153}=require('./xms-142.js');
+ require('./xms-art143.js');
+ const art={...globalThis.XMSArt143};
+ const generated=new Set();
+ for(const key of Object.keys(art)){
+  const svg=make153(key);
+  if(!svg)continue;
+  const {data,info}=await sharp(Buffer.from(svg),{density:216})
+   .resize(256,256).webp({lossless:true}).toBuffer({resolveWithObject:true});
+  if(info.width!==256||info.height!==256||info.channels!==4)throw Error('Invalid bitmap '+key);
+  art[key]='data:image/webp;base64,'+data.toString('base64');
+  generated.add(art[key]);
+ }
+ if(generated.size!==60)throw Error('Expected 60 distinct V153 bitmaps, got '+generated.size);
+ fs.writeFileSync(path.join(out,'xms-art143.js'),'window.XMSArt143=Object.freeze('+JSON.stringify(art)+');\n');
+}
+packArtwork().then(()=>console.log('Embedded www: '+fs.readdirSync(out).length+' files. Local Firebase SDK and 60 V153 bitmaps included.'))
+ .catch(error=>{console.error(error);process.exitCode=1;});
