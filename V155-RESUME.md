@@ -55,3 +55,8 @@ Berikutnya Uji perangkat dan statistik latensi setara.
 SHA sebelumnya dbe4838214326319d12b125b94cc91a79289598b. Tambahkan evaluasi garis, blokir dan pencarian worker untuk Connect Four dan Gomoku. Beri ruang untuk kontrol shell di portrait. Perbaiki pengujian prompt Android. Catat soak lokal pertama.
 Berkas tools/v155-extreme.cjs tools/v155-games.cjs xms-134.js xms-bot135.js xms-extreme155.js xms-155.css tools/v155-native-orientation.cjs .github/workflows/v155-revision-debug.yml V155-PERFORMANCE.md evidence/v155-soak-30m.jsonl. Smoke mesin 21/21, posisi menang dan blokir dua judul, 21 lobi dan 18 start AI di Chromium lulus. Ulang uji AI kali ini Catur belum selesai setelah 72 langkah, Reversi dan Sambung Kotak menang. Soak Node 1800 s selesai dengan kenaikan RSS. Bukti visual Android kedua gagal karena prompt.
 Berikutnya Verifikasi ulang screenshot job ketiga, profil memori dan audit kekuatan AI.
+
+## V155 R25–27: koreksi hadiah Wild dan audit regresi sintetis
+SHA sebelumnya 4af886fb57f68f332a5d94e819830007fee67103. Perbaiki pembayaran Wild sebelum Scatter. Pisahkan laporan keamanan, upgrade dan performa historis. Tambahkan data heap.
+Berkas functions/slots.js tools/v155-slot-math.cjs tools/v155-heap.cjs evidence/v155-heap.jsonl evidence/v155-slot-math.json V155-AUDIT.md V155-PERFORMANCE.md V155-SECURITY.md V155-UPGRADE.md. node tools/v155-slot-math.cjs 3125 kombinasi lulus. Uji gabungan Auth RTDB Firestore lulus lagi. v153-emulator-test.cjs lulus 1682 pemeriksaan, 967 izin, 715 penolakan, 516 penulisan langkah, 21 lobi dan 19 siklus papan. Lima suite Chromium terbaru lulus.
+Berikutnya Verifikasi bukti native 4af886f. Tahan tahap 10.

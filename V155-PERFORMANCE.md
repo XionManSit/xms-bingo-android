@@ -1,5 +1,7 @@
 # V155 · Pengukuran performa
 
+## Arsip 09g · sebelum master revisi
+
 Pengujian `tools/v155-shell.cjs` pada Chromium 156.0.8078.79 headless, konten tertanam, viewport 844 × 390, mode Standar. Pengujian memutar satu kolom delapan kali di masing-masing lima papan. Sampel selama 7,265 detik, jeda antarketukan 155 ms.
 
 | Metrik | Jumlah | Median | P95 |
@@ -40,3 +42,8 @@ Satu spin sukses pada jalur normal tanpa retry menggunakan satu POST klien, tran
 
 ## R26 · Soak Node terisolasi
 tools/v155-soak.cjs 30 pada fac5e35 (algoritma Reversi dan penilaian simbol). Durasi proses terukur 1.800 detik. Dari 1.797 langkah, 29 ronde Reversi selesai dan 179.700 susunan simbol sintetis diperiksa. RSS rata-rata 67.075.191 byte, puncak 115.216.384 byte. Rata-rata kumulatif meningkat dari 45.918.276 byte pada menit pertama. Waktu pencarian maksimum 107 ms pada anggaran 30 ms. CPU proses 50,72 detik user dan 1,03 detik system. Kode keluar 0. Data di evidence/v155-soak-30m.jsonl. Belum dapat menyimpulkan kebocoran atau stabilitas. Profil heap dan RSS terpisah diperlukan. Tidak menjalankan Android, rendering, audio atau jaringan dalam sampel ini. Durasi 1, 3 dan 24 jam belum diuji.
+
+## Pengulangan 4af886f
+Chromium, mode dan interval sama dengan sampel revisi di atas. Pengujian berbarengan dengan eksekusi emulator di mesin yang sama. Dalam 15.892 ms tercatat 40 spin, 778 interval frame, median 16,7 ms dan P95 33,4 ms. Median dan P95 waktu atlas 54,7 dan 72,7 ms. Dispatch 2,9 dan 44,2 ms. Tidak ada dialog game atau canvas tersisa. Variasi ini tidak cukup untuk menyatakan 60 FPS stabil.
+
+node --expose-gc tools/v155-heap.cjs pada revisi 4af886f menjalankan 6 batch × 120 langkah. Heap Node setelah GC dari 5.294.912 ke 5.364.104 byte. RSS dari 61.358.080 ke 78.880.768 byte. Pengujian singkat 19,3 detik ini memisahkan heap JS dari memori proses, belum menyingkirkan risiko kebocoran. Lihat evidence/v155-heap.jsonl. GC paksa hanya di skrip uji.

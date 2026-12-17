@@ -1,4 +1,18 @@
-# V155 · Laporan keamanan kandidat
+# Keamanan kandidat V155
+
+## Status revisi · belum siap produksi
+
+| Batas kepercayaan | Perlindungan yang diuji | Yang masih terbuka |
+|---|---|---|
+| WebView | Penolakan tamu, penghentian layar saat sinyal putus, callback UID, menu AI tanpa Bingo | Kedaluwarsa di tengah pertandingan, pencabutan dan pemulihan room saat pergantian jaringan |
+| Firebase Auth | Auth Emulator dan handler HTTP asli di Express loopback, token invalid dan akun disabled ditolak | Validasi App Check, klasifikasi error layanan, pembatasan sebelum verifikasi token, perlindungan lookup email lama |
+| Slot | Admin SDK verifikasi token dengan revocation check, admin dari konfigurasi RTDB, cek profil dan blokir, rate limit per UID | Audit akses operator cloud, rotasi identitas admin, penolakan saat konfigurasi berubah bersamaan |
+| Firestore | Klien langsung ditolak. Grant, return dan spin menulis jurnal, saldo dan ID dalam satu transaksi. Permintaan tertunda direkonsiliasi atau ditandai batal secara atomik. | Pengujian perangkat ganda, sesi web lintas tab, pengisian storage lokal, laporan anomali dan pemulihan penuh |
+| RTDB | Regresi Rules pada data sintetis tanpa perubahan Rules produksi. Poin lama terpisah dari saldo Firestore. | Validasi seluruh hasil yang memengaruhi ranking di backend tepercaya. Aturan lama belum membuktikan semua langkah legal. |
+
+Koin hanya simulasi. Hak admin tidak memberi akses untuk menentukan simbol, peluang atau hadiah. Setiap perubahan kendali slot memiliki catatan terpisah. Kode baru tidak di-deploy. Tinjau Rules dan indeks eksisting, izin service account, lokasi Firestore, batas tagihan dan kebijakan distribusi sebelum meminta izin perubahan produksi. Tidak ada telemetri eksternal baru. Diagnostik JS hanya menulis kategori dan lokasi sumber yang disaring, maksimal 12 catatan lokal dan jeda 15 detik per halaman.
+
+## Arsip sebelum master revisi
 
 **Lingkup** Pemeriksaan kode V155, pengujian lokal pada Firebase Realtime Database Emulator dan data sintetis. Rules kandidat memiliki SHA-256 `f9ed1dcc05fea271c7a1035ea14cfc1fbd42a0977d244e4f1652b336c5d2777b`. Belum diterapkan ke produksi.
 

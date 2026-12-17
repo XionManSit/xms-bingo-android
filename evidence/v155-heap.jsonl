@@ -1,0 +1,6 @@
+{"batch":1,"elapsedMs":3210,"maxMs":34,"before":14552528,"after":5294912,"rss":61358080}
+{"batch":2,"elapsedMs":6366,"maxMs":32,"before":8263776,"after":5332240,"rss":61538304}
+{"batch":3,"elapsedMs":9569,"maxMs":30,"before":18671760,"after":5345312,"rss":78077952}
+{"batch":4,"elapsedMs":12809,"maxMs":33,"before":13449256,"after":5354752,"rss":78876672}
+{"batch":5,"elapsedMs":16068,"maxMs":40,"before":20808432,"after":5355368,"rss":78880768}
+{"batch":6,"elapsedMs":19324,"maxMs":78,"before":15663720,"after":5364104,"rss":78880768}

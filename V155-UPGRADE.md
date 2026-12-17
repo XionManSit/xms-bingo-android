@@ -1,4 +1,10 @@
-# Bukti pembaruan Android V154 ke V155
+# Upgrade Android V154 ke kandidat revisi
+
+Pengujian upgrade harus diulang. Debug memakai suffix .test sehingga tidak mengukur penggantian instalasi V154. Konfigurasi rilis tetap io.github.xionmansit.twa, 1.55.0, 15501. tools/v155-verify-update.py memeriksa identitas dan sidik jari historis. Jangan menjalankan alur rilis lama dengan prasyarat puzzle offline.
+
+Saat gerbang lain lulus, gunakan instalasi V154 dengan profil sintetis, sesi dan preferensi tersimpan. Rekam UID, saldo/urutan ledger poin, statistik, jumlah riwayat dan pengaturan. Verifikasi kedua sertifikat terlebih dahulu. Pasang kandidat dengan pembaruan di tempat tanpa uninstall atau clear data. Periksa paket, versi, akun, preferensi, ledger lama, saldo slot awal nol atau sesuai server, dan transaksi tertunda. Ulangi pembukaan serta cek SHA-256 APK dan aset. Tahan publikasi sampai seluruh bukti valid.
+
+## Arsip sebelum master revisi
 
 [Pengujian upgrade](https://github.com/XionManSit/xms-bingo-android/actions/runs/50084838893/job/154414939588) lulus pada Android Emulator API 35, x86_64. APK berasal dari [commit c413f83](https://github.com/XionManSit/xms-bingo-android/commit/c413f837e488c4b747b478dbdce73560a4d51ebd). [Uji ulang tampilan dan arcade](https://github.com/XionManSit/xms-bingo-android/actions/runs/50084838893/job/154414940402) memeriksa 26 papan pada APK debug terpisah. Artefak fb05c50 dan 8027b55 sudah diganti karena masalah ukuran simbol pada WebView. Jangan gunakan artefak lama.
 

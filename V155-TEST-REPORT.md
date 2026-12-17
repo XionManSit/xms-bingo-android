@@ -1,5 +1,6 @@
 # Bukti uji V155
 
+- node tools/v155-slot-math.cjs 3125 kombinasi lulus. Uji gabungan Auth RTDB Firestore lulus lagi. v153-emulator-test.cjs lulus 1682 pemeriksaan, 967 izin, 715 penolakan, 516 penulisan langkah, 21 lobi dan 19 siklus papan. Lima suite Chromium terbaru lulus.
 - Smoke mesin 21/21, posisi menang dan blokir dua judul, 21 lobi dan 18 start AI di Chromium lulus. Ulang uji AI kali ini Catur belum selesai setelah 72 langkah, Reversi dan Sambung Kotak menang. Soak Node 1800 s selesai dengan kenaikan RSS. Bukti visual Android kedua gagal karena prompt.
 - Chromium tools/v155-online.cjs lulus pemeriksaan redaksi, throttling, deep link dan reconnect. prepare:embedded memuat 99 berkas. Belum mengukur crash native atau upload laporan.
 - Gabungan emulator lulus termasuk 23 permintaan HTTP, penolakan pemain untuk kontrol admin, penegakan jeda dan replay kontrol. Chromium tools/v155-admin-controls.cjs lulus konfirmasi alokasi tiruan, 55 handler lama, 19 tombol game dan 7 pembatalan.

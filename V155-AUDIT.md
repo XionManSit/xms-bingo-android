@@ -34,3 +34,6 @@ Jalankan dari root dengan CLI Firebase tersedia di PATH. Skrip HTTP mengikat Exp
     firebase emulators:exec --project demo-xms-v155 --only auth,firestore,database "node tools/v155-slots.cjs && env -u HTTP_PROXY -u http_proxy timeout 60 node tools/v155-emulator.cjs && env -u HTTP_PROXY -u http_proxy timeout 80 node tools/v155-http.cjs"
 
 Kosongkan variabel proxy hanya untuk koneksi loopback emulator. Seluruh uji tidak memerlukan produksi.
+
+## R27 · aturan Wild
+Enumerasi 3.125 kombinasi satu payline menemukan bahwa Scatter setelah tiga atau empat Wild menghilangkan hadiah untuk rangkaian Wild sebelumnya. Perbaikan menghentikan garis tepat pada Scatter dan tetap membayar rangkaian yang sah. Perhitungan independen tools/v155-slot-math.cjs dengan bobot 5/34/30/26/5 menghasilkan peluang garis menang 13,1735%, peluang minimal tiga Scatter dari 15 petak 3,6200% dan minimal empat Scatter 0,5467%. Nilai harapan total 8,9658 koin per 10 koin jika semua putaran gratis turunannya dipakai, tanpa batas saldo dan tanpa perubahan aturan. Hanya simulasi, tanpa nilai ekonomi. Ini hasil teoretis, tidak menguji distribusi acak layanan produksi.

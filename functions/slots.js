@@ -16,8 +16,9 @@ function draw(){
 function score(symbols){
  let prize=0,lines=[];
  for(let i=0;i<3;i++){
-  const row=symbols.slice(i*5,i*5+5),target=row.find(x=>x!==0)??0;
-  if(target===4)continue;
+  const row=symbols.slice(i*5,i*5+5),first=row.find(x=>x!==0);
+  // A scatter ends the line but a leading run of Wild still pays.
+  const target=first===4?0:(first??0);
   let n=0;
   while(n<5&&(row[n]===target||row[n]===0))n++;
   if(n>=3){lines.push(i);prize+=[0,0,0,10,25,60][n];}
