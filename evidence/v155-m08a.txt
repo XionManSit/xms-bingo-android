@@ -1,0 +1,56 @@
+PASS synthetic board and marked row bingo75 [25,6,true]
+PASS synthetic board and marked row multi [25,5,true]
+PASS synthetic board and marked row kilat [9,4,true]
+{"batch":1,"elapsedMs":3224,"maxMs":31,"before":8685440,"after":5366968,"rss":61685760}
+{"batch":2,"elapsedMs":6508,"maxMs":33,"before":7592160,"after":5383576,"rss":61100032}
+{"batch":3,"elapsedMs":9765,"maxMs":32,"before":13768640,"after":5412968,"rss":78987264}
+{"batch":4,"elapsedMs":13397,"maxMs":63,"before":19664728,"after":5424768,"rss":80478208}
+{"batch":5,"elapsedMs":16619,"maxMs":48,"before":18706560,"after":5420272,"rss":80592896}
+{"batch":6,"elapsedMs":19940,"maxMs":39,"before":7286392,"after":5412880,"rss":80564224}
+PASS card to lobby bingo75
+PASS card to lobby multi
+PASS card to lobby ttt
+PASS card to lobby ular
+PASS card to lobby c4
+PASS card to lobby suit
+PASS card to lobby memory
+PASS card to lobby tebak
+PASS card to lobby kuis
+PASS card to lobby kata
+PASS card to lobby gomo
+PASS card to lobby kilat
+PASS card to lobby emo
+PASS card to lobby ludo
+PASS card to lobby gaple
+PASS card to lobby warna
+PASS card to lobby kapal
+PASS card to lobby kotak
+PASS card to lobby reversi
+PASS card to lobby catur
+PASS card to lobby gambar
+https://github.com/XionManSit/xms-bingo-android/actions/runs/50142437913/job/154618069455
+PASS Android SDK and emulator system image installed.
+APK verified: all 106 embedded web files, hash equality, no remote server URL.
+PASS Android services ready; airplane mode enabled, Wi-Fi disabled, data disable command successful and no active default network before APK installation.
+PASS guest denial inside isolated WebView
+PASS XmsNative.slotMode true { width: 640, height: 320, ratio: 1 } screenshot 640 320
+PASS XmsNative.slotMode false { width: 320, height: 592, ratio: 1 } screenshot 320 640
+PASS offline practice dragon 15
+PASS offline practice pharaoh 20
+PASS offline practice golden 25
+PASS offline practice double 24
+PASS offline practice mega 30
+PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.
+PASS admin read control 0 Ringkasan statistik · sampel maksimal 100 akun
+PASS admin read control 1 Room · maksimum 100 per kategori
+PASS admin read control 2 Detail pemain
+PASS admin read control 3 50 aktivitas admin terbaru
+PASS admin read control 4 Cadangan pengaturan aplikasi
+PASS admin read control 5 Estimasi jumlah entri
+PASS shortcut 6 Laporan pemain
+PASS shortcut 7 Tiket bantuan
+PASS shortcut 8 Turnamen
+PASS shortcut 9 Kompetisi & komunitas
+PASS shortcut 10 Penghapusan akun
+PASS shortcut 11 Diagnostik
+PASS security and moderation

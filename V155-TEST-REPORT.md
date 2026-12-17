@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M08a · Verifikasi Android 50 item dan simpan revisi dunia Scatter
+
+HIJAU 106 file tertanam, rotasi, latihan offline 5 game, layar sintetis 5 slot, 21 lobi, tiga papan Bingo, pengukuran heap 72.000 susunan, 21 kartu. Uji pintasan semula salah menghitung dan melewatkan dialog custom, setelah koreksi lulus 5 tab dan 12 pintasan admin, keamanan dan moderasi. Lihat evidence/v155-m08a.txt. KUNING uji upgrade dan sesi lama. Bukti M08 belum mencakup dunia Scatter.
+
 ## M08 · Uji Private Beta Android 50 item dengan pengukuran WebView
 
 HIJAU sintaks tiga workflow, skrip native dan sertifikat pengiriman. KUNING sampai bukti Actions tersedia. Belum ada hasil pemasangan kandidat 50 item. Debug .test terpisah dari uji upgrade V154.

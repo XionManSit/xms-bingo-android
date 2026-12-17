@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M08a · Verifikasi Android 50 item dan simpan revisi dunia Scatter
+
+Basis 31a17e737173e2c42bc82335a45db9557a9c780e. Sebelum implementasi dunia bonus. Private Beta 31a17e7 lulus https://github.com/XionManSit/xms-bingo-android/actions/runs/50142437913 dengan CMS terenkripsi. Simpan permintaan Exclusive Scatter dalam SPEC.
+
+Berkas V155-SPEC.md, tools/v155-heap.cjs, tools/v155-navigation.cjs, evidence/v155-m08a.txt, tools/v155-bingo.cjs. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU 106 file tertanam, rotasi, latihan offline 5 game, layar sintetis 5 slot, 21 lobi, tiga papan Bingo, pengukuran heap 72.000 susunan, 21 kartu. Uji pintasan semula salah menghitung dan melewatkan dialog custom, setelah koreksi lulus 5 tab dan 12 pintasan admin, keamanan dan moderasi. Lihat evidence/v155-m08a.txt.
+
+Kendala. KUNING uji upgrade dan sesi lama. Bukti M08 belum mencakup dunia Scatter.
+
+Berikutnya. Implementasi dan uji lima dunia, status, audio, konsistensi, pemulihan dan Android ulang hanya setelah perubahan aplikasi.
+
 ## M08 · Uji Private Beta Android 50 item dengan pengukuran WebView
 
 Basis dff0c49dcef95c5c65e277e4a60b4698b511fbc7. Penanda build untuk dff0c49 di branch kandidat. Pemeriksaan sertifikat, package, pemasangan, isolasi jaringan, rotasi, kelima papan dan tangkapan layar mendahului enkripsi APK uji. Rekam memori dan frame Android.

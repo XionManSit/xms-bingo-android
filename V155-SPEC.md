@@ -1,6 +1,21 @@
 # XMS Bingo V155 · Ultimate Luxury Gaming & Admin Control Center Edition
 
 Arahan terbaru pemilik menggantikan ketentuan yang bertentangan pada arsip berikut. 1.55.0 (15501), paket io.github.xionmansit.twa, beta .test. Hanya v155-ultimate-luxury-candidate. Basis 3dd82c2 dan perubahan terpilih fc54912. Tanpa perubahan main, Private Beta, produksi, data nyata, publikasi atau biaya. Selalu perbarui RESUME, PROGRESS, NEXT dan bukti tes. Baca SHA dengan git log -1. Tahap 10 ditahan.
+## Revisi pemilik · Exclusive Scatter Bonus World Edition
+
+Sesudah verifikasi tahap 50 item, lanjutkan dari kandidat terkini. Tambahkan lima lingkungan bonus 3D yang berbeda dari lima utama, dengan bingkai, cahaya, suara dan transisi masing-masing. Tetap 25 item biasa, 15 Special, 5 Wild, 5 Scatter. Sediakan 15 presentasi Big, Mega dan Super Win khas lima permainan. Tanpa perubahan dimensi papan, jumlah garis, peluang, hadiah atau saldo.
+
+| Game | Dunia bonus dan elemen | Gerbang dan bingkai | Audio |
+|---|---|---|---|
+| Dragon | Istana Naga Kerajaan, pilar emas, lampion merah, naga raksasa, giok | Gerbang istana naga, naga emas | Gong dan genderang oriental |
+| Pharaoh | Ruang Rahasia Piramida, patung Firaun, hieroglif, pilar, harta Mesir | Pintu batu, kerajaan Mesir | Perkusi Mesir |
+| Golden | Istana Harta Karun, ruangan kerajaan, emas, berlian, permata | Pintu ruang harta, tatahan permata | Orkestra kerajaan |
+| Double Fortune | Taman Keberuntungan, pohon emas, lampion, taman festival | Gerbang taman, ornamen festival | Lonceng dan melodi oriental |
+| Mega Fortune | Dimensi Galaksi, nebula, planet, bintang, istana kosmik | Portal galaksi, bingkai futuristik | Synthesizer luar angkasa |
+
+Validasi kombinasi pada garis aktif sebelum animasi Scatter. Buka gerbang, tampilkan status dan aturan, jalankan putaran gratis sah dan tampilkan hasil asli. Kembali ke dunia utama sesudah sisa bonus habis. Sediakan lewati animasi, pengaturan suara serta pemulihan sesi saat aplikasi tertutup atau jaringan terputus. Dilarang menampilkan kemenangan palsu. Koin simulasi tidak bernilai uang.
+
+Gunakan WebP, SVG dan audio lokal, tanpa aset di Firebase. Optimalkan RAM, CPU, baterai dan APK. Dukung portrait, landscape dan perangkat rendah. Uji lima transisi, latar, audio, pemulihan, hasil, performa dan Android. Simpan checkpoint, perbaiki kegagalan, uji ulang yang terdampak, commit, push dan laporan bertahap. Spark Rp0, tanpa merge main, deploy produksi atau rilis resmi.
 
 1. Pertahankan hasil sah R01–27, 21 permainan dan semua tambahan. Audit bot, Extreme, Catur, animasi, room, reconnect, sesi, skor/EXP/ranking, Rules, App Check, tombol, worker, heap, RSS dan energi. Target 60 FPS jika didukung. Soak 1, 3, 24 jam bertahap sesuai sumber daya.
 2. XMS Ultimate Luxury Slot Edition. Simulasi gratis tanpa nilai uang, jual beli, transfer atau pencairan. Kontrol manual, latihan offline tanpa saldo akun, riwayat, aturan, peluang dan tabel hadiah, musik, efek, getaran terpisah, layar penuh, lewati animasi, keluar, pemulihan dan idempotensi. Pertahankan matematika Wild dan Scatter yang teruji. Tanpa manipulasi, efek menyesatkan, kemenangan palsu atau autoplay tanpa batas. Normal, Big, Mega, Super, Scatter dan Bonus hanya untuk hasil sah.

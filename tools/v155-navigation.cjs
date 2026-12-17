@@ -18,10 +18,12 @@ fs.mkdirSync(out,{recursive:true});
   await p.goto(origin+'index.html');
   await p.locator('#splash').waitFor({state:'hidden',timeout:12500});
   const landing=p.frames().find(f=>f.url().includes('landing.html'));assert(landing);
+  await landing.evaluate(()=>{firebase.auth=()=>({currentUser:{uid:'u-test',email:'nara@example.invalid'}});});
   await p.evaluate(()=>{
    Object.assign(window,{getAuthUser:()=>({username:'Nara'}),xmsUid:()=> 'u-test',writes:[],
     xmsApi:async(m,key,data)=>{
      if(m!=='GET'){writes.push([m,key]);return;}
+     if(key.includes('/emailIndex/'))return {username:'Nara',uid:'u-test'};
      if(key.startsWith('/statistik/'))return {main:12,menang:9};
      if(key.startsWith('/xms138/chat.json'))return {a:{time:Date.now(),name:'Aria',text:'Ayo coba tantangan baru!'}};
      if(key.startsWith('/xms155/balances/'))return {balance:15};
@@ -32,8 +34,9 @@ fs.mkdirSync(out,{recursive:true});
   const games=Object.keys(require('../xms-room133.js').prefixes);
   const tab=k=>landing.locator('.arena-nav button[data-tab='+k+']').click();
   await p.evaluate(()=>localStorage.setItem('xms_auth',JSON.stringify({username:'Nara'})));
+  assert(await p.evaluate(()=>XMSOnline.changed()));
   await tab('games');
-  for(const g of games){
+  for(const g of process.argv.includes("--admin-only")?[]:games){
    const dest=['bingo75','multi'].includes(g)?g:'papan';
    const card=landing.locator('.arena-game[data-game='+g+'] button');await card.click();
    await p.locator('#frame-'+dest+'.aktif').waitFor();
@@ -47,19 +50,32 @@ fs.mkdirSync(out,{recursive:true});
    await landing.evaluate(()=>arenaTab('games'));
    console.log('PASS card to lobby',g);
   }
-  await p.evaluate(()=>{
-   window.getAuthUser=()=>({username:'AdminDemo',role:'admin'});
+  await landing.evaluate(()=>{firebase.auth=()=>({currentUser:{uid:'qaAdmin',email:'admin@example.invalid'}});});
+  await p.evaluate(async()=>{
+   window.getAuthUser=()=>({username:'admin',role:'admin'});
    window._xmsAdminVerified=true;
    window.xmsAdminTerverifikasi=async()=>true;
-   window.xmsUid=()=> 'qaAdmin';switchView('admin');
+   window.xmsUid=()=> 'qaAdmin';await XMSOnline.changed();switchView('admin');
   });
   const a=p.frameLocator('#frame-admin');
   await a.locator('#x153Actions').waitFor();
+  const nav=a.locator('.arena-admin-nav button');
+  assert.deepEqual(await nav.evaluateAll(items=>items.map(e=>e.dataset.adminTab)),['ringkas','akun','koin','game','lain']);
+  // Six distinct dashboard actions are independent of the five navigation tabs.
+  const actions=a.locator('#x153Actions button');
+  assert.equal(await actions.count(),12);
   for(let i=0;i<6;i++){
    await a.locator('#x153Actions button').nth(i).click();
    const h=a.locator('#x153Results h3');await h.waitFor();await h.scrollIntoViewIfNeeded();
    const txt=await h.innerText();console.log('PASS admin read control',i,txt);await shot('Admin-'+i);
   }
+  for(let i=6;i<12;i++){
+   await actions.nth(i).click();
+   const panel=p.locator('dialog[open],div[role=dialog]:visible').last();
+   await panel.waitFor();await shot('Pintasan-'+i);console.log('PASS shortcut',i,await actions.nth(i).textContent());
+   await p.evaluate(()=>XMS137.back());await p.waitForTimeout(260);await panel.waitFor({state:'hidden'});
+  }
+  await nav.last().click();
   await a.locator('#u-control').getByText('Keamanan',{exact:true}).click();
   await a.locator('#u-control .u-state').waitFor();await shot('Admin-keamanan');
   await a.locator('#u-control').getByText('Moderasi chat',{exact:true}).click();
