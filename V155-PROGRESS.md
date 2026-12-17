@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M14 · R06 R14 R18 R22 Batasi efek dan ukur performa saat putaran
+
+Kualitas adaptif berdasarkan waktu frame dan empat indikator Android. Batasi ranking, canvas, jumlah animasi dan listener. Tambahkan sampel WebView tanpa rotasi, uji worker, 18 papan AI dan putus sambung Android terisolasi.
+
+HIJAU Chromium shell, 40 putaran, 40 ketukan kedua ditolak, audit 5 slot serta 5 bonus dan 15 presentasi. Sepuluh duel dua sisi melawan Hard selesai menang, semua aksi legal termasuk Catur pada 29 dan 62 ply. KUNING hasil Android, perangkat dan soak.
+
 ## M13 · R06 R24 R29 Strategi tanpa informasi tersembunyi dan bukti upgrade
 
 Pindahkan empat strategi dan Tic Tac Toe ke worker. Batasi informasi, riwayat langkah dan pembatalan. Simpan bukti M11, tanpa memakai APK tersebut sebagai versi akhir.

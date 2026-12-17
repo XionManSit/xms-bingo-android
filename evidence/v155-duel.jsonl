@@ -1,0 +1,10 @@
+{"g":"c4","side":0,"outcome":"win","plies":13,"legal":true,"searches":7,"p95Ms":91,"maxMs":91,"maxDepth":5}
+{"g":"c4","side":1,"outcome":"win","plies":34,"legal":true,"searches":17,"p95Ms":103,"maxMs":103,"maxDepth":8}
+{"g":"gomo","side":0,"outcome":"win","plies":9,"legal":true,"searches":5,"p95Ms":90,"maxMs":90,"maxDepth":1}
+{"g":"gomo","side":1,"outcome":"win","plies":10,"legal":true,"searches":5,"p95Ms":91,"maxMs":91,"maxDepth":1}
+{"g":"kotak","side":0,"outcome":"win","plies":24,"legal":true,"searches":16,"p95Ms":98,"maxMs":98,"maxDepth":8}
+{"g":"kotak","side":1,"outcome":"win","plies":24,"legal":true,"searches":14,"p95Ms":91,"maxMs":91,"maxDepth":10}
+{"g":"reversi","side":0,"outcome":"win","plies":60,"legal":true,"searches":32,"p95Ms":90,"maxMs":90,"maxDepth":7}
+{"g":"reversi","side":1,"outcome":"win","plies":59,"legal":true,"searches":32,"p95Ms":97,"maxMs":100,"maxDepth":8}
+{"g":"catur","side":0,"outcome":"win","plies":29,"legal":true,"searches":15,"p95Ms":230,"maxMs":230,"maxDepth":3}
+{"g":"catur","side":1,"outcome":"win","plies":62,"legal":true,"searches":31,"p95Ms":230,"maxMs":231,"maxDepth":3}

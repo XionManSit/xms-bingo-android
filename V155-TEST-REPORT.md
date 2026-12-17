@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M14 · R06 R14 R18 R22 Batasi efek dan ukur performa saat putaran
+
+HIJAU Chromium shell, 40 putaran, 40 ketukan kedua ditolak, audit 5 slot serta 5 bonus dan 15 presentasi. Sepuluh duel dua sisi melawan Hard selesai menang, semua aksi legal termasuk Catur pada 29 dan 62 ply. KUNING hasil Android, perangkat dan soak.
+
 ## M13 · R06 R24 R29 Strategi tanpa informasi tersembunyi dan bukti upgrade
 
 HIJAU 320 pertandingan strategi baru melawan bot Hard, 569 jalur Tic Tac Toe, 21 simulasi mesin, 21 lobi, 18 start AI dan empat keputusan worker di Chromium. APK signed M11 berhasil upgrade di AVD dan mempertahankan suara, sertifikat dan UID paket. KUNING migrasi Firebase serta laga Catur melampaui 72 ply. Lihat V155-AI.md dan V155-UPGRADE.md.

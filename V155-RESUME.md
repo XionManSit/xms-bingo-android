@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M14 · R06 R14 R18 R22 Batasi efek dan ukur performa saat putaran
+
+Basis terverifikasi 65a7de9307301cd0f5e36ae5029c86994f3e931e. SHA checkpoint ini tersedia dari git log -1.
+
+Kualitas adaptif berdasarkan waktu frame dan empat indikator Android. Batasi ranking, canvas, jumlah animasi dan listener. Tambahkan sampel WebView tanpa rotasi, uji worker, 18 papan AI dan putus sambung Android terisolasi.
+
+Berkas perubahan termasuk V155-AI.md, V155-PERFORMANCE.md, XmsNativePlugin.java.template, evidence/v155-duel.jsonl, tools/v155-beta-build.json, tools/v155-duel.cjs, tools/v155-native-orientation.cjs, tools/v155-shell.cjs, xms-155.js, xms-arcade-fx155.js, xms-arcade155.css.
+
+HIJAU Chromium shell, 40 putaran, 40 ketukan kedua ditolak, audit 5 slot serta 5 bonus dan 15 presentasi. Sepuluh duel dua sisi melawan Hard selesai menang, semua aksi legal termasuk Catur pada 29 dan 62 ply. KUNING hasil Android, perangkat dan soak.
+
+Lanjutan berikutnya. Periksa run Android M14, lanjutkan kontrol admin, data, pengujian akun dan beban. Ulangi build signed setelah revisi aplikasi.
+
 ## M13 · R06 R24 R29 Strategi tanpa informasi tersembunyi dan bukti upgrade
 
 Basis terverifikasi 485374fac06ec11021401c5c2a2fb99cba7254bb. SHA checkpoint ini tersedia dari git log -1.

@@ -140,6 +140,61 @@ assert.equal(games.length,21);
    await evaluate('XMS137.back().then(()=>true)');
    await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
   }
+  const flags=await evaluate('Capacitor.Plugins.XmsNative.resourcePressure()');
+  for(const key of ['saver','lowBattery','hot','lowMemory'])assert.equal(typeof flags[key],'boolean');
+  console.log('PASS native power and thermal flags',JSON.stringify(flags));
+  // Do not mix emulator capture/rotation overhead into WebView frame intervals.
+  for(const mode of ['eco','auto']){
+   await evaluate("XMS144.setMode('"+mode+"');XMSSlots.open('mega');true");
+   await until("innerWidth>innerHeight&&!!document.querySelector('#arcade155 footer .gold:enabled')");
+   await sleep(550);
+   const sample=await evaluate(`(async()=>{
+    const v=document.querySelector('#arcade155'),btn=v.querySelector('footer .gold');
+    const frames=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
+    const initial=(await XMSWallet.request()).wallet.seq;
+    let last,raf;
+    function tick(t){if(last)frames.push(t-last);last=t;raf=requestAnimationFrame(tick);}
+    raf=requestAnimationFrame(tick);
+    try{
+     for(let i=0;i<4;i++){
+      btn.click();btn.click();
+      const start=performance.now();
+      while(btn.disabled&&performance.now()-start<2500)await wait(50);
+      if(btn.disabled)throw Error('Spin timeout');
+      await wait(500);
+     }
+    }finally{cancelAnimationFrame(raf);}
+    frames.sort((a,b)=>a-b);
+    const at=q=>Math.round(frames[Math.floor(frames.length*q)]*10)/10;
+    return {mode:v.dataset.detail,frames:frames.length,spins:(await XMSWallet.request()).wallet.seq-initial,
+     p50:at(.5),p95:at(.95),max:at(.999),fps:Math.round(1000*frames.length/frames.reduce((a,b)=>a+b,0))};
+   })()`);
+   console.log('Frame sample',mode,JSON.stringify(sample));
+   assert.equal(sample.spins,4);assert(sample.frames>0);
+   if(mode==='eco')assert.equal(sample.mode,'eco');
+   await evaluate('XMS137.back().then(()=>true)');await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
+  }
+  await evaluate('XMS134.aiBoard();true');
+  await until("document.querySelectorAll('#v134BotGame option').length===18");
+  for(const id of games.filter(id=>!['kilat','multi','bingo75'].includes(id))){
+   await evaluate("document.querySelector('#v134BotGame').value='"+id+"';document.querySelector('#v134BotStart').click();true");
+   await until("document.querySelector('#v134BotBoard')?.dataset.game142==='"+id+"'");
+   if(id==='ttt'){
+    await evaluate("document.querySelector('#v134BotBoard [data-i=\"4\"]').click();true");
+    await until("document.querySelectorAll('#aiHistory155 li').length===2");
+   }
+   if(id==='reversi'){
+    await evaluate("xmsGame132Action({type:'rev',i:19}).then(()=>true)");
+    await until("document.querySelectorAll('#aiHistory155 li').length>=2");
+   }
+   await sleep(390);capture('ai-'+id,false);
+  }
+  await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await until("!XMSOnline.allowed()&&!document.querySelector('#v134BotBoard')");
+  await call('Network.emulateNetworkConditions',{offline:false,latency:1,downloadThroughput:-1,uploadThroughput:-1});
+  await until('XMSOnline.allowed()');
+  assert.equal(await evaluate("!!document.querySelector('#arcade155,#v134BotBoard')"),false);
+  console.log('PASS 18 AI boards, two worker turns, disconnect, authorized reconnect without autoplay');
   for(const id of games){
    const page=['bingo75','multi'].includes(id)?id:'papan';
    await evaluate(`(async()=>{

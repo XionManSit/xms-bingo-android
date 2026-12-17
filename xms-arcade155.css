@@ -169,3 +169,13 @@ html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
  #arcade155[data-game=mega] .a-sky{background-position:84% center}
 }
 @media (prefers-reduced-motion:reduce){#arcade155 *,#arcade155 *::after{transition:none!important;animation:none!important}}
+
+/* Group reel movement by column on constrained devices. */
+@media (prefers-reduced-motion:no-preference){
+ #arcade155[data-detail=eco] .rolling i{animation:none}
+ #arcade155[data-detail=eco] .rolling .a-column{animation:slotLow155 .27s steps(8,end) infinite}
+ @keyframes slotLow155{0%{transform:translateY(-4%);opacity:.72}100%{transform:translateY(4%);opacity:1}}
+}
+#arcade155[data-detail=eco] :is(.a-board,.a-column,.a-cell,.a-win){box-shadow:none!important;filter:none!important}
+#arcade155[data-detail=eco] .a-sky{transition:none}
+#arcade155[data-detail=off] *{animation:none!important;transition:none!important}

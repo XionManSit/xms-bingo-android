@@ -101,7 +101,7 @@ if(logged){
  api.routes.rank=async(host,current)=>{
   host.append(button('Ranking per game',()=>w.parent.XMS134.rankings(),'gold'));
   const list=el('div','u-stack');host.append(list);message(list,'Memuat peringkat…','loading');
-  const rows=await w.parent.xmsApi('GET','/statistik.json');
+  const rows=await w.parent.xmsApi('GET','/statistik.json?orderBy=%22menang%22&limitToLast=50');
   if(!current())return;
   const ranked=Object.entries(rows||{}).filter(([,s])=>s.main>0).sort((a,b)=>b[1].menang-a[1].menang||a[1].main-b[1].main).slice(0,15);
   list.replaceChildren();

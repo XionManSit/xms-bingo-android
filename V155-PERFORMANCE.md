@@ -66,3 +66,9 @@ Beban yang sama di Chromium mencakup saldo nol, alokasi server, lima spin berhas
 | Referensi hasil per judul | 20 | 14.372 B | 71 ms | 90 ms |
 
 Selisih 37,0% pada sampel ini. Jika ada 1.000 sesi serupa sehari, estimasi 20.000 permintaan dan 14,37 MB payload. Tujuh pembukaan pada profil yang sudah memiliki 30 entri dan indeks lengkap memerlukan maksimal 14 bacaan dokumen untuk saldo dan hasil, sebelumnya 217. Fungsi rate limit, verifikasi identitas, transaksi, retry dan pengamat admin menambah beban tersendiri. Tidak ada listener baru. Biaya uji emulator Rp0. Tanpa penetapan region, kuota dan izin penagihan belum ada estimasi tagihan riil yang dapat diandalkan.
+
+## M14 · adaptasi dan biaya
+
+XmsNative menyediakan empat indikator boolean untuk hemat daya, panas, baterai rendah dan perangkat RAM rendah. Tanpa nomor perangkat. Saat slot aktif periksa sekali saat buka dan maksimal sekali per 30 detik pada putaran. Mode Auto menurunkan efek sesudah dua sampel lambat dan baru menaikkan setelah lima sampel cepat serta jeda minimal 30 detik. Tiap sampel berhenti sesudah 24 interval atau 1,1 detik. Perangkat dengan hemat daya atau panas memprioritaskan efek ringan. Low mengelompokkan animasi per kolom. Kualitas sedang membatasi jumlah efek, resolusi partikel dan bayangan. Ranking tab meminta maksimal 50 baris terindeks menang. Tidak ada perubahan Rules.
+
+Chromium 40 putaran dengan pemeriksaan ketuk ganda, 1225 interval, median dan p95 16,7 ms, dispatch median 1,6 ms dan p95 6,1 ms. Pengukuran ini terpisah dari Android. Periksa run penanda M14 untuk sampel frame WebView tanpa rotasi dan tangkapan layar.

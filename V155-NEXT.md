@@ -1,5 +1,5 @@
-# V155 · M13 · R06 R24 R29 Strategi tanpa informasi tersembunyi dan bukti upgrade
+# V155 · M14 · R06 R14 R18 R22 Batasi efek dan ukur performa saat putaran
 
-Optimalkan frame dan bacaan ranking, lanjutkan pemeriksaan data, uji ulang paket yang terdampak. Soak Node belum selesai.
+Periksa run Android M14, lanjutkan kontrol admin, data, pengujian akun dan beban. Ulangi build signed setelah revisi aplikasi.
 
 Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

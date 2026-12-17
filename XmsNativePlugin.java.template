@@ -1,5 +1,10 @@
 package io.github.xionmansit.twa;
 import android.content.Intent;
+import android.app.ActivityManager;
+import android.os.PowerManager;
+import android.os.BatteryManager;
+import android.os.Build;
+import com.getcapacitor.JSObject;
 import android.content.pm.ActivityInfo;
 import android.view.Window;
 import androidx.core.view.WindowCompat;
@@ -12,6 +17,22 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name="XmsNative")
 public class XmsNativePlugin extends Plugin {
+  // Return coarse flags only. Never persist or transmit device identifiers.
+  @PluginMethod public void resourcePressure(PluginCall call) {
+    try {
+      PowerManager power = getContext().getSystemService(PowerManager.class);
+      ActivityManager activity = getContext().getSystemService(ActivityManager.class);
+      BatteryManager battery = getContext().getSystemService(BatteryManager.class);
+      int level = battery == null ? -1 : battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+      JSObject data = new JSObject();
+      data.put("lowMemory", activity != null && activity.isLowRamDevice());
+      data.put("lowBattery", level >= 0 && level <= 15 && !battery.isCharging());
+      data.put("saver", power != null && power.isPowerSaveMode());
+      data.put("hot", power != null && Build.VERSION.SDK_INT >= 29 &&
+          power.getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE);
+      call.resolve(data);
+    } catch (RuntimeException e) { call.reject("Status perangkat tidak tersedia"); }
+  }
   @PluginMethod public void slotMode(PluginCall call) {
     final boolean enable = Boolean.TRUE.equals(call.getBoolean("enable", false));
     getActivity().runOnUiThread(() -> {

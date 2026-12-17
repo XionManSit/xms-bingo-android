@@ -24,6 +24,7 @@ fs.mkdirSync(out,{recursive:true});
     xmsApi:async(m,key,data)=>{
      if(m!=='GET'){writes.push([m,key]);return;}
      if(key.includes('emailIndex/'))return {uid:'u-test',username:'Nara'};
+     if(key.startsWith('/statistik.json')){window.rankQuery=key;return {};}
      if(key.startsWith('/statistik/'))return {main:12,menang:9};
      if(key.startsWith('/xms138/chat.json'))return {a:{time:Date.now(),name:'Aria',text:'Ayo coba tantangan baru!'}};
      if(key.startsWith('/xms155/balances/'))return {balance:15};
@@ -69,6 +70,7 @@ fs.mkdirSync(out,{recursive:true});
   await back();await landing.locator('[data-arena-tab=home]').waitFor();
   await tab('rank');await landing.locator('.u-screen .u-title').waitFor();
   await back();
+  assert.equal(await p.evaluate(()=>window.rankQuery),'/statistik.json?orderBy=%22menang%22&limitToLast=50');
   assert.equal(await landing.locator('.v134entry .a-pick').count(),0);
   assert.equal(await p.locator('[href*=offline]').count(),0);
   console.log('Mock writes',JSON.stringify(await p.evaluate(()=>writes)));assert.deepEqual(await p.evaluate(()=>writes.filter(([,k])=>k.includes('xms155')||k.includes('chat')||k==='/.json')),[]);
