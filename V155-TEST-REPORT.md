@@ -1,5 +1,6 @@
 # Bukti uji V155
 
+- Uji emulator gabungan lulus lagi termasuk pemeriksaan inkonsistensi saldo sesudah pemulihan, HTTP 16 permintaan dan RTDB 17 izin 32 penolakan. Belum ada restore penuh lintas layanan.
 - Validasi sintaks YAML dan node --check tools/v155-native-orientation.cjs lulus. Hasil Android belum diketahui.
 - Tiga uji emulator berurutan lulus. tools/v155-http.cjs 16 permintaan, total body JSON/teks 4804 byte, median respons 49 ms pada loopback. Belum termasuk overhead keluar Firebase atau transport cloud.
 - npm run prepare:embedded (98 berkas), android:sync dan android:configure sukses. Chromium tools/v155-slot-ui.cjs lulus katalog 26, 5 slot di 640×320, 844×390, 1024×600 dan 360×800, respons hilang, Stop, Back dan putus koneksi dengan API sintetis. Android SDK lokal menunggu persetujuan lisensi.

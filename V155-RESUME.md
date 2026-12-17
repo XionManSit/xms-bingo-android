@@ -30,3 +30,8 @@ Berikutnya R16 validasi native secara terisolasi.
 SHA sebelumnya bbd95459d6a31105d35b6ad2475419e74bbc248d. Tambahkan pemeriksaan khusus APK debug .test pada runner Android standar dengan SDK, tanpa kunci rilis. Artefak dibatasi ke bukti gambar dan metadata.
 Berkas .github/workflows/v155-revision-debug.yml tools/v155-native-orientation.cjs. Validasi sintaks YAML dan node --check tools/v155-native-orientation.cjs lulus. Hasil Android belum diketahui.
 Berikutnya Periksa hasil workflow pada SHA ini. Uji landscape plugin terpisah dari slot online.
+
+## V155 R20 dan R24: verifikasi salinan ledger dan bukti layar sintetis
+SHA sebelumnya 1b1b89788025b947aaa2b8690fe7ec8bd978a7c8. Pemulihan satu dompet ke koleksi terisolasi beserta jurnal dan penanda permintaan. Bukti Chromium login dan lima slot di evidence/v155-browser.
+Berkas functions/integrity.js V155-RECOVERY.md tools/v155-slots.cjs evidence/v155-browser. Uji emulator gabungan lulus lagi termasuk pemeriksaan inkonsistensi saldo sesudah pemulihan, HTTP 16 permintaan dan RTDB 17 izin 32 penolakan. Belum ada restore penuh lintas layanan.
+Berikutnya Uji dampak performa, pemulihan dan alur 21 judul.

@@ -44,6 +44,25 @@ const denied=(q,ctx)=>assert.rejects(send(q,ctx),Invalid);
  }
  assert.equal(total,0);
  assert.deepEqual(list,(await send({kind:'inspect',uid:player.uid},admin)).entries.reverse());
+ const {audit}=require('../functions/integrity');
+ const requests={};
+ for(const entry of list)requests[entry.id]=(await db.collection('slotRequests155').doc(entry.id).get()).data();
+ const snapshot=JSON.parse(JSON.stringify({uid:player.uid,entries:list,wallet:await wallet(),requests}));
+ assert.deepEqual(audit(snapshot),{seq:4,balance:0});
+ const copy=db.collection('restoreTest155').doc(player.uid),batch=db.batch();
+ batch.create(copy,snapshot.wallet);
+ for(const r of snapshot.entries){
+  batch.create(copy.collection('entries').doc(r.id),r);
+  batch.create(copy.collection('requests').doc(r.id),snapshot.requests[r.id]);
+ }
+ await batch.commit();
+ const restored={uid:player.uid,wallet:(await copy.get()).data(),
+  entries:(await copy.collection('entries').orderBy('seq').get()).docs.map(d=>d.data()),
+  requests:Object.fromEntries((await copy.collection('requests').get()).docs.map(d=>[d.id,d.data()]))};
+ assert.deepEqual(restored,snapshot);audit(restored);
+ restored.entries[1].after++;
+ assert.throws(()=>audit(restored),/balance/);
+ console.log('PASS synthetic wallet restore + detection of inconsistent balance');
  const endpoint='http://'+host+'/v1/projects/'+projectId+'/databases/(default)/documents/slotWallets155/'+player.uid;
  for(const method of ['GET','PATCH']){
   const r=await fetch(endpoint,{method,...(method==='PATCH'?{body:'{"fields":{}}',headers:{'content-type':'application/json'}}:{})});
