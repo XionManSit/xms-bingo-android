@@ -6,44 +6,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
   id-token: write
 jobs:
   connection:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          fetch-depth: 3
-      - name: Require the reviewed merge and an active signed release before updating rules
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '00f407ff7cc8d9fdd51c7f570524b219b7212c03'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "d1558fe520cc626ed87d7d0ea9da51ebeeba67b2"
-          test "$(git rev-parse HEAD^^)" = "00f407ff7cc8d9fdd51c7f570524b219b7212c03"
-          test "$(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)" = "$(printf '%s\n' .github/workflows/build-android.yml .github/workflows/firebase-connection-test.yml .xms-release.json)"
-          test "$(cat .xms-release.json)" = '{"versionName":"1.53.0","versionCode":15301,"publish":true}'
-          python3 tools/firebase-rules-deploy.py audit database.rules.json
-          for attempt in {1..180}; do
-            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build-android.yml/runs?event=push&head_sha=$GITHUB_SHA" \
-              --jq '.workflow_runs[] | select(.head_branch=="main") | .id') || { sleep 10; continue; }
-            if [[ "$run_id" =~ ^[0-9]+$ ]]; then
-              jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs") || { sleep 10; continue; }
-              if jq -e 'any(.jobs[]; .conclusion != null and .conclusion != "success")' <<<"$jobs" >/dev/null; then
-                echo 'Release stopped before production changes'; exit 1
-              fi
-              if jq -e 'any(.jobs[]; .name=="android" and .conclusion=="success") and any(.jobs[]; .name=="publish" and .status=="in_progress" and any(.steps[]; .name=="Check signed V153 files before rollout" and .conclusion=="success") and any(.steps[]; .name=="Wait for verified V153 rules" and .status=="in_progress"))' <<<"$jobs" >/dev/null; then
-                echo "Signed build and APK preflight passed for $GITHUB_SHA"
-                exit 0
-              fi
-            fi
-            sleep 10
-          done
-          echo 'Timed out before production changes'; exit 1
       - name: Authenticate with Google Cloud
         id: auth
         uses: google-github-actions/auth@v3
@@ -77,19 +46,16 @@ jobs:
 
       - name: Read active Rules and compare with public source
         env:
-          RELEASE_PUSH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '00f407ff7cc8d9fdd51c7f570524b219b7212c03' }}
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: |
           python3 - <<'PY'
-          import os,json,hashlib,pathlib,urllib.request,subprocess
+          import os,json,hashlib,pathlib,urllib.request
           def canonical(obj):
               return json.dumps(obj,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()
           req=urllib.request.Request('https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app/.settings/rules.json',headers={'Authorization':'Bearer '+os.environ['ACCESS_TOKEN']})
           with urllib.request.urlopen(req,timeout=30) as response:
               live=json.load(response)
           local=json.loads(pathlib.Path('database.rules.json').read_text())
-          if os.environ['RELEASE_PUSH']=='true':
-              local=json.loads(subprocess.check_output(['git','show','HEAD^^:database.rules.json']))
           digest=hashlib.sha256(canonical(live)).hexdigest()
           print('Active Rules SHA256: '+digest)
           if canonical(live)!=canonical(local):
@@ -106,16 +72,3 @@ jobs:
           path: rules-backup/
           retention-days: 30
           if-no-files-found: error
-      - name: Apply approved V153 rules once and verify production readback
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '00f407ff7cc8d9fdd51c7f570524b219b7212c03'
-        env:
-          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          python3 tools/firebase-rules-deploy.py deploy database.rules.json \
-            --backup rules-backup/active.rules.json \
-            --expected-active 589f2d3cfab1fcc444e7ad7357ed5600a0ba9ef18aa2c42b38d090399cbeedc5 \
-            --expected-target 53d1eeb8941f805141733f3ee4d15dc549014d8a2807ed88743c665b49b1729d \
-            --approve XMS-RULES-CHANGE-APPROVED
