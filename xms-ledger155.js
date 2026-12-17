@@ -109,8 +109,6 @@ if(U.adminAction){
   const list=el('div','u-stack');
   view.replaceChildren(el('h3','','50 transaksi terbaru'),list);present(list,entries);
  });
- U.adminAction('Monitor RTP',async view=>{
-  view.replaceChildren(el('h3','','RTP tidak berlaku'),el('p','','Arcade gratis tidak memakai taruhan atau hadiah saldo. Poin hanya terbit melalui admin. Poin ini terpisah dari koin simulasi.'));
- });
+
 }
 })(globalThis);

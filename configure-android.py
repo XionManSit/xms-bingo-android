@@ -39,7 +39,7 @@ if 'XMS_KEYSTORE' not in os.environ:
 manifest=app/'src/main/AndroidManifest.xml';ET.register_namespace('android','http://schemas.android.com/apk/res/android');a='{http://schemas.android.com/apk/res/android}';tree=ET.parse(manifest);r=tree.getroot();application=r.find('application');application.set(a+'hardwareAccelerated','true');application.set(a+'usesCleartextTraffic','false')
 # No automatic backup of tokens or local session data to Android cloud backup.
 application.set(a+'allowBackup','false')
-activity=next(v for v in application.findall('activity') if v.get(a+'name','').endswith('MainActivity'));activity.set(a+'screenOrientation','portrait')
+activity=next(v for v in application.findall('activity') if v.get(a+'name','').endswith('MainActivity'));activity.set(a+'screenOrientation','unspecified')
 for perm in ['android.permission.INTERNET','android.permission.VIBRATE']:
     if not any(x.get(a+'name')==perm for x in r.findall('uses-permission')):ET.SubElement(r,'uses-permission',{a+'name':perm})
 # Direct-distribution build only. Google Play requires a separate build without self-update.

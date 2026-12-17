@@ -1,6 +1,17 @@
 /* One surface per game. No animation loop outside a short burst. */
 window.XMSArcadeFX=function(v,g){
- let audio,raf=0,drift=0;
+ let audio,raf=0,drift=0,beat=0;
+ function volume(key,n){return Math.min(1,Math.max(0,Number(localStorage.getItem('slot155.'+key)??n)/100));}
+ function music(){
+  if(!audio||document.hidden||localStorage.getItem('xms_musik')==='OFF'||localStorage.getItem('xms_suara')==='OFF')return;
+  const level=volume('music',0);
+  if(!level)return;
+  const o=audio.createOscillator(),a=audio.createGain(),t=audio.currentTime;
+  o.type='triangle';o.frequency.value=g.pitch*[147,220,196,247,165,220,294,247][beat++%8];o.connect(a);a.connect(audio.destination);
+  a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(.07*level+.0001,t+.08);
+  a.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.52);
+ }
+ const musicTimer=setInterval(music,540);
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),sky=document.createElement('div');
  sky.className='a-sky';sky.style.backgroundImage='url(arc-'+g.id+'-sky.webp)';
  v.style.setProperty('--sheet','url(arc-'+g.id+'.webp)');
@@ -39,12 +50,13 @@ window.XMSArcadeFX=function(v,g){
    if(prefs.vibration!==false&&quality()!=='eco')navigator.vibrate?.(done?[24,60,46]:10);
    if(localStorage.getItem('xms_suara')==='OFF'||!window.AudioContext)return;
    audio??=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{});
+   const level=volume('fx',60);if(!level)return;
    const pan=audio.createStereoPanner();pan.pan.value=i/(g.cols-1)*1.6-.8;pan.connect(audio.destination);
    const notes=done?[392,494,587,784,988]:[[294,330,370,440,494,587][i]];
    notes.forEach((freq,n)=>{
     const o=audio.createOscillator(),a=audio.createGain(),t=audio.currentTime+n*.084;
-    o.frequency.value=freq;o.type='sine';o.connect(a);a.connect(pan);
-    a.gain.setValueAtTime(.001,t);a.gain.exponentialRampToValueAtTime(.085,t+.009);
+    o.frequency.value=freq*g.pitch;o.type='sine';o.connect(a);a.connect(pan);
+    a.gain.setValueAtTime(.001,t);a.gain.exponentialRampToValueAtTime(.1*level,t+.009);
     a.gain.exponentialRampToValueAtTime(.0001,t+(done?.53:.18));
     o.start(t);o.stop(t+.56);
    });
@@ -83,6 +95,6 @@ window.XMSArcadeFX=function(v,g){
    if(done&&m!=='eco')v.querySelector('.a-board').animate([{transform:'scale(.92)'},{transform:'scale(1.02)',offset:.6},{transform:'none'}],{duration:520});
    v.style.setProperty('--lit',((i+.5)*100/g.cols)+'%');
   },
-  stop(){observer?.disconnect();window.removeEventListener('resize',scale);pause();document.removeEventListener('visibilitychange',turn);}
+  stop(){clearInterval(musicTimer);observer?.disconnect();window.removeEventListener('resize',scale);pause();document.removeEventListener('visibilitychange',turn);}
  };
 };

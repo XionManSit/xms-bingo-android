@@ -23,3 +23,10 @@
 - [ ] Paket kandidat dan checksum
 - [ ] Peninjauan klasifikasi, persetujuan pemilik atas rilis dan perubahan produksi
 - [ ] Android memutar arcade ke landscape penuh dan kembali ke potret ketika ditutup
+
+## Bukti revisi parsial
+- [x] Uji emulasi transaksi inti Firestore dan regresi Rules RTDB.
+- [x] Katalog 26 dan geometri 5 slot dengan API sintetis di Chromium.
+- [ ] End-to-end Auth + Functions, biaya, rate limit, pemulihan, admin, penolakan lintas akun dan validasi hasil ranking di backend.
+- [ ] Migrasikan tes historis yang masih mengharapkan halaman offline dan puzzle. Jangan menganggap workflow 09g sebagai bukti baru.
+- [ ] Uji native landscape, insets, Back, layar kecil, aktivitas dibuat ulang, profil performa dan jaringan, upgrade V154 dengan sertifikat asli.

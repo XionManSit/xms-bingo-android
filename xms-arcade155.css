@@ -53,3 +53,24 @@ html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
  height:calc((100% - var(--spin-height)) / var(--rows) - 2px)!important;
 }
 #arcade155 .a-column .a-spin{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;display:grid;place-items:center;height:var(--spin-height);padding:0}
+#arcade155.u-game[open]{grid-template-rows:auto auto minmax(0,1fr) auto;gap:4px}
+#arcade155 .a-board{--spin-height:0px;max-width:100%;width:min(90vw,calc((100dvh - 125px) * 1.95));height:100%;max-height:100%;margin:0 auto}
+#arcade155 .a-column{height:100%}
+#arcade155 header strong{text-shadow:0 1px 9px #000}
+#arcade155 header small{background:#090920c9;border:1px solid #ffd89b80;border-radius:30px;color:#ffe2a2}
+#arcade155 .a-status{font-size:clamp(12px,3.5vmin,18px);color:#fff9df}
+#arcade155 .a-cell.match{box-shadow:inset 0 0 14px #ffcd63;border-color:#ffc846}
+#arcade155 .a-cell.match::before{display:none}
+#arcade155 footer .gold{min-width:18vw!important;justify-content:center}
+#arcade155 button:disabled{opacity:.63}
+.slot-legend{display:flex;justify-content:space-around;font-size:14px}
+.slot-legend span{display:grid;text-align:center;justify-items:center}
+.slot-legend i{display:block;width:42px;height:42px;background:var(--sheet) 0 0/500% 100% no-repeat}
+.slot-legend i:nth-child(1){background-position:var(--symbol) 0}
+@media(orientation:portrait){#arcade155 .a-board{width:100%;max-height:90vw;align-self:center}}
+@media(max-width:380px){#arcade155.u-game button.u-btn{padding-inline:6px!important;min-width:auto!important}}
+@keyframes slotReel{from{transform:translateY(-90%)}to{transform:translateY(100%)}}
+@media(prefers-reduced-motion:no-preference){
+ #arcade155 .rolling i{animation:slotReel .21s linear infinite}
+ #arcade155 .rolling .a-column:nth-child(even) i{animation-delay:-.09s}
+}

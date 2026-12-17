@@ -1,167 +1,135 @@
-/* Local skill puzzles. The challenge code is the sole input to the board. */
 (function(w){
 'use strict';
 const games=[
- ['golden','GF','Golden Fortune',3,[1,1,1,1,1],0,'Mahkota','#f6b845'],
- ['double','DP','Double Prosperity',4,[1,2,1,2,1],0,'Teratai','#fb659b'],
- ['dragon','FD','Fortune Dragon',4,[0,1,2,3,2],1,'Naga','#3bdebe'],
- ['pharaoh','PT','Pharaoh Treasure',4,[2,1,0,1,2],-1,'Ankh','#4dbaff'],
- ['mega','MF','Mega Fortune',5,[3,1,2,0,2,3],2,'Bintang','#c697ff']
-].map(([id,prefix,title,h,path,link,symbol,color])=>({id,prefix,title,h,path,link,symbol,color,cols:path.length}));
-function codeFor(g){
- let v;
- do{v=crypto.getRandomValues(new Uint32Array(1))[0];}while(v>=4294000000);
- return g.prefix+String(v%1000000).padStart(6,'0');
-}
-function puzzle(code){
- const g=games.find(t=>t.prefix===code.slice(0,2));
- if(!g||!/^[A-Z]{2}\d{6}$/.test(code))throw Error('Masukkan kode dua huruf dan enam angka.');
- const {h,path,link}=g, mod=n=>(n%h+h)%h;
- let seed=Number(code.slice(2))+1;
- function draw(n){
-  do{seed=(seed*48271)%2147483647;}while(seed>Math.floor(2147483646/n)*n);
-  return (seed-1)%n;
- }
- const offsets=path.map((_,i)=>i?draw(h):1+draw(h-1));
- const tiles=path.map(()=>{
-  const rest=[1,2,3,4];
-  for(let i=3;i;i--){const j=draw(i+1);[rest[i],rest[j]]=[rest[j],rest[i]];}
-  return [0,...rest.slice(0,h-1)];
+ ['dragon','Dragon','#43f0c7',1],['pharaoh','Pharaoh','#5ccbff',1.125],
+ ['golden','Golden','#ffd677',1.25],['double','Double Fortune','#ff91af',1.333],
+ ['mega','Mega Fortune','#d1a4ff',1.5]
+].map(([id,title,color,pitch])=>({id,title,color,pitch,cols:5,h:3}));
+if(typeof module!=='undefined'){module.exports={games};return;}
+const U=w.XMS155,{el,button,dialog}=U,d=document;
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function settings(g){
+ const {body}=dialog('Aturan · '+g.title);
+ const legend=el('div','slot-legend');
+ legend.style.setProperty('--sheet','url(arc-'+g.id+'.webp)');
+ ['Wild 5%','A 34%','B 30%','C 26%','Scatter 5%'].forEach((label,i)=>{
+  const item=el('span'),glyph=el('i','a-glyph');
+  glyph.dataset.tile=i;glyph.style.setProperty('--symbol',(i*25)+'%');item.append(glyph,el('small','',label));legend.append(item);
  });
- const solved=()=>offsets.every(n=>n===0);
- const hint=()=>offsets.findIndex(n=>n!==0);
- let steps=0;
- function spin(i){
-  if(!Number.isInteger(i)||i<0||i>=path.length||solved())return false;
-  offsets[i]=mod(offsets[i]+1);
-  if(i+1<path.length)offsets[i+1]=mod(offsets[i+1]+link);
-  steps++;return true;
+ body.append(legend,el('p','','Setiap petak diundi secara independen di server. Satu Spin memakai 10 koin simulasi. Tidak ada nilai uang, penjualan atau penukaran.'),
+  el('p','','Tiga garis horizontal dari kiri. 3, 4 atau 5 simbol sama memberi 10, 25 atau 60 koin per garis. Wild menggantikan A, B atau C. Lima Wild juga memberi 60.'),
+  el('p','','Minimal 3 Scatter di mana saja memberi 3 Free Spin khusus judul ini. Minimal 4 juga memberi 20 koin. Putaran gratis otomatis dipakai lebih dulu. Stop membatalkan putaran berikutnya.'),
+  el('p','','Atur volume lokal'));
+ for(const [key,name,initial] of [['fx','Efek',60],['music','Musik',0]]){
+  const label=el('label','',name),slider=el('input');slider.type='range';
+  slider.value=localStorage.getItem('slot155.'+key)??initial;
+  slider.oninput=()=>localStorage.setItem('slot155.'+key,slider.value);
+  label.append(slider);body.append(label);
  }
- return {g,code,hint,spin,solved,get steps(){return steps;},
-  row:i=>mod(path[i]+offsets[i]),tile:(i,y)=>tiles[i][mod(y-path[i]-offsets[i])]};
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={games,puzzle,codeFor};return;}
-const U=w.XMS155,{el,button,dialog}=U,d=document,host=()=>w.parent.XMSArcade||w.XMSArcade;
-function scores(key){
- try{return JSON.parse(localStorage.getItem(key))||{};}catch{return {};}
+function orientation(enable){
+ const bridge=w.Capacitor?.Plugins?.XmsNative;
+ if(bridge){bridge.slotMode({enable}).catch(()=>{});return;}
+ if(enable){
+  if(!d.fullscreenElement)d.documentElement.requestFullscreen?.().then(()=>{
+   if(d.querySelector('#arcade155[open]'))return screen.orientation?.lock?.('landscape');
+   return d.exitFullscreen();
+  }).catch(()=>{});
+ }else{
+  screen.orientation?.unlock?.();
+  if(d.fullscreenElement)d.exitFullscreen().catch(()=>{});
+ }
 }
-const key=()=> 'xms155.best.'+(w.parent.xmsUid?.()||'guest');
-U.localScores=()=>{
- const items=scores(key()),box=el('section','u-panel');
- box.append(el('b','','Arcade · rekor di perangkat ini'));
- games.forEach(g=>box.append(el('p','',g.title+' · '+(items[g.id]?items[g.id]+' langkah':'Belum selesai'))));
- return box;
-};
-function how(g){
- const {body}=dialog('Cara bermain');
- body.append(el('p','','Pilih kolom untuk memutar satu langkah ke bawah. Arahkan '+g.symbol+' ke setiap kotak bergaris emas. Susun dari kiri ke kanan.'),
- el('p','',g.link?'Kolom di kanan ikut bergerak '+Math.abs(g.link)+' langkah ke '+(g.link<0?'atas.':'bawah.'):'Setiap kolom bergerak sendiri.'),
- el('p','','Coba selesaikan dengan sesedikit mungkin langkah. Bagikan kode untuk memainkan susunan yang sama. Kode acak lokal menentukan susunan awal. Tanpa taruhan, biaya atau hadiah. Rekor langkah hanya di perangkat ini.'));
-}
-function open(id,code){
- if(!w.top.XMSOnline?.allowed())return;
- const type=games.find(t=>t.id===id);
- if(!type||d.querySelector('dialog.u-game[open]'))return;
- let game=puzzle(code||codeFor(type));
- if(game.g!==type)throw Error('Kode tidak sesuai permainan.');
- const g=game.g,k=key(),v=el('dialog','u-game'),header=el('header'),info=el('small'),board=el('div','a-board'),footer=el('footer'),status=el('div','a-status');
- w.addEventListener('xms-pause',()=>v.close(),{once:true});v.id='arcade155';v.style.setProperty('--accent',g.color);v.style.setProperty('--cols',g.cols);v.style.setProperty('--rows',g.h);v.dataset.arcade=id;
+function open(id){
+ const g=games.find(a=>a.id===id);
+ if(!g||w!==w.top||!w.XMSOnline?.allowed())throw Error('Periksa login dan koneksi.');
+ if(d.querySelector('#arcade155'))return;
+ const owner=w.xmsUid(),api=w.XMSWallet;
+ const v=el('dialog','u-game'),header=el('header'),balance=el('small'),board=el('div','a-board'),footer=el('footer'),status=el('div','a-status');
+ v.id='arcade155';v.dataset.game=id;
+ for(const [name,val] of Object.entries({accent:g.color,cols:5,rows:3}))v.style.setProperty('--'+name,val);
  v.setAttribute('aria-label',g.title);status.setAttribute('role','status');
- const challenge=button(game.code,async b=>{
-  try{await navigator.clipboard.writeText(game.code);status.textContent='Kode disalin';}
-  catch{status.textContent='Kode tantangan '+game.code;}
- });
- challenge.setAttribute('aria-label','Salin kode tantangan');
- const next=button('Papan baru',()=>{game=puzzle(codeFor(g));challenge.textContent=game.code;draw();},'gold');
- header.append(button('Keluar',()=>v.close()),el('strong','',g.title),challenge,button('Aturan',()=>how(g)));
- footer.append(info,button('Petunjuk',()=>{
-  const i=game.hint();if(i<0)return;
-  status.textContent='Putar kolom '+(i+1);board.children[i].focus();
- }),button('Ulang',()=>{game=puzzle(game.code);draw();}),next);
- v.append(header,status,board,footer);d.body.append(v);
- const fx=w.XMSArcadeFX?.(v,g);
- function draw(moved=-1){
-  const done=game.solved();
-  for(let i=0;i<g.cols;i++){
-   let b=board.children[i];
-   if(!b){
-    b=el('button','a-column');b.type='button';
-    let previous=-Infinity;
-    b.onclick=()=>{
-     const now=performance.now();if(now-previous<100)return;
-     if(game.spin(i)){previous=now;draw(i);fx?.move(i,game.solved());}
-    };board.append(b);
-   }
-   b.disabled=done;
-   b.setAttribute('aria-label','Putar kolom '+(i+1)+'. '+g.symbol+' di baris '+(game.row(i)+1)+', target '+(g.path[i]+1));
-   b.replaceChildren();
-   for(let y=0;y<g.h;y++){
-    const target=g.path[i]===y,s=game.tile(i,y),cell=el('span','a-cell'+(target?' target':'')+(target&&!s?' match':''));
-    cell.style.setProperty('--row',String(y));
-    const glyph=el('i','a-glyph');glyph.dataset.tile=s;cell.append(glyph);b.append(cell);
-   }
-   b.append(el('span','a-spin','Spin '+(i+1)));
-   if(i===moved||g.link&&i===moved+1&&moved>=0)fx?.animate(b,i===moved?1:g.link);
+ const glyphs=[],columns=[];
+ for(let x=0;x<5;x++){
+  const col=el('div','a-column');
+  for(let y=0;y<3;y++){
+   const cell=el('div','a-cell'),glyph=el('i','a-glyph');
+   cell.style.setProperty('--row',y);cell.append(glyph);col.append(cell);glyphs[5*y+x]=glyph;
   }
-  info.textContent=game.steps+' langkah';
-  status.textContent='Susun '+g.symbol+' di kotak emas'+(g.link?' · kanan ikut '+(g.link>0?'↓':'↑')+Math.abs(g.link):'');
-  if(!done)status.prepend(el('i'));
-  v.classList.toggle('won',done);
-  if(done){
-   status.textContent='Pola sempurna! · '+game.steps+' langkah';
-   const best=scores(k);
-   if(!best[id]||game.steps<best[id]){
-    best[id]=game.steps;
-    try{localStorage.setItem(k,JSON.stringify(best));status.textContent+=' · Rekor baru';}catch{}
-   }
-   next.focus();
-  }
+  board.append(col);columns.push(col);
  }
- draw();v.showModal();fx?.scale();w.parent.XMS137?.arm();
- const own=!d.fullscreenElement;
- if(own&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().then(()=>{
-  if(v.open)return screen.orientation?.lock?.('landscape');
-  return d.exitFullscreen();
- }).catch(()=>{});
+ function paint(symbols,lines=[]){
+  glyphs.forEach((glyph,i)=>{
+   glyph.dataset.tile=symbols[i];glyph.parentElement.classList.toggle('match',lines.includes(Math.floor(i/5)));
+   glyph.setAttribute('aria-label',['Wild','A','B','C','Scatter'][symbols[i]]);
+  });
+ }
+ paint([1,4,3,0,2,2,3,0,1,4,0,2,1,4,3]);
+ let running=false,auto=0,ready=false,closed=false,fx;
+ const valid=()=>v.open&&!closed&&owner===w.xmsUid()&&w.XMSOnline.allowed();
+ const update=wallet=>{balance.textContent='Koin '+wallet.balance+' · Free '+(wallet.free[id]||0);};
+ const onBalance=e=>update(e.detail);
+ const stop=()=>{auto=0;};
+ const spin=button('Spin · 10',()=>play(1),'gold'),repeat=button('Auto ×5',()=>play(5)),halt=button('Stop',stop);
+ function controls(){spin.disabled=repeat.disabled=running||!ready;halt.disabled=!running;}
+ async function load(){
+  status.textContent='Memeriksa saldo…';ready=false;controls();
+  try{
+   await api.recover();
+   const data=await api.request({kind:'history'});
+   if(!valid())return;
+   update(data.wallet);
+   const last=data.entries.find(r=>r.spin?.game===id)?.spin;
+   if(last)paint(last.symbols,last.lines);
+   status.textContent=last?'Hasil terakhir · Hadiah '+last.prize:'Simulasi gratis · Tanpa nilai uang';
+   ready=true;
+  }catch(e){status.textContent=e.message;}
+  controls();
+ }
+ async function play(count){
+  if(!valid()||!ready||running)return;
+  running=true;auto=count;controls();
+  try{
+   while(auto&&valid()){
+    auto--;status.textContent='Memutar…';v.classList.remove('won');
+    fx.move(0,false);board.classList.add('rolling');
+    const entry=await api.change({kind:'spin',game:id});
+    if(!valid())return;
+    const r=entry.spin;
+    if(r?.game!==id||entry.uid!==owner)throw Error('Periksa riwayat.');
+    paint(r.symbols,r.lines);board.classList.remove('rolling');
+    columns.forEach((col,i)=>fx.animate(col,1+i*.15));
+    update({balance:entry.after,free:{[id]:r.remaining}});
+    w.dispatchEvent(new CustomEvent('slot-balance',{detail:{balance:entry.after,free:{[id]:r.remaining},seq:entry.seq}}));
+    status.textContent=(r.free?'Free Spin':'Spin')+' · Hadiah '+r.prize+(r.freeAward?' · +3 Free Spin':'');
+    v.classList.toggle('won',r.prize>0);fx.move(2,r.prize>0);
+    if(auto)await delay(1200);
+   }
+  }catch(e){stop();status.textContent=e.message;}
+  finally{running=false;board.classList.remove('rolling');controls();}
+ }
+ const close=()=>{closed=true;stop();v.close();};
+ header.append(el('strong','',g.title),balance,button('Aturan',()=>{stop();settings(g);}),button('Keluar',close));
+ footer.append(button('Riwayat',()=>{stop();return U.walletDialog();}),spin,repeat,halt,button('Cek',()=>{if(!running)return load();}));
+ v.append(header,status,board,footer);d.body.append(v);v.showModal();w.XMS137?.arm();orientation(true);
+ fx=w.XMSArcadeFX(v,g);
+ const reminder=setInterval(()=>{stop();U.notify('Sudah 15 menit. Luangkan waktu untuk beristirahat.');},900000);
+ w.addEventListener('xms-pause',close);w.addEventListener('slot-balance',onBalance);
  v.addEventListener('close',()=>{
-  fx?.stop();v.remove();
-  if(own&&d.fullscreenElement===d.documentElement){screen.orientation?.unlock?.();d.exitFullscreen().catch(()=>{});}
+  closed=true;stop();clearInterval(reminder);fx.stop();v.remove();orientation(false);
+  w.removeEventListener('xms-pause',close);w.removeEventListener('slot-balance',onBalance);
  },{once:true});
+ load();
 }
-function choose(){
- if(!w.top.XMSOnline?.allowed())return;
- const {body,v}=dialog('Arcade');
- const input=el('input','u-input');input.placeholder='Kode tantangan, misalnya GF004218';input.maxLength=8;
- input.setAttribute('aria-label','Kode tantangan');
- body.append(input,button('Buka tantangan',()=>{
-  const code=input.value.trim().toUpperCase(),p=puzzle(code);v.close();open(p.g.id,code);
- }));
- for(const g of games){const choice=button(g.title+' · '+g.cols+'×'+g.h,()=>{v.close();open(g.id);},'a-choice '+g.id);
-  choice.style.setProperty('background-image','url(arc-'+g.id+'-cover.webp)','important');body.append(choice);
- }
-}
-function picker(body){
- if(body&&!body.querySelector('.a-pick'))body.prepend(button('Arcade · 5 tantangan gratis',()=>host().choose(),'a-pick'));
-}
-w.XMSArcade={games,open,choose,picker};
-async function launch(id){
- if(U.settings&&U.active()&&navigator.onLine){
-  const cfg=await U.settings().catch(()=>null);
-  if(cfg?.pause)return U.notify('Arcade sedang dalam pemeliharaan.');
- }
- if(id)host().open(id);else host().choose();
-}
-function start(){
- picker(d.querySelector('#v134BotGame')?.parentElement);
+w.XMSSlots={games,open};
+d.addEventListener('DOMContentLoaded',()=>{
  const grid=d.querySelector('.arena-game-grid');if(!grid)return;
  for(const g of games){
   const card=el('div','card arena-game u-arcade'),text=el('div'),art=el('div','arena-game-art');
   const im=el('img','x142-catalog-cover');im.alt='';im.loading='lazy';im.src='arc-'+g.id+'-cover.webp';art.append(im);
-  card.dataset.game=g.id;text.append(el('b','',g.title),el('p','small','Arcade · '+g.cols+'×'+g.h));
-  const play=button('Main',()=>launch(g.id),'btn');play.setAttribute('aria-label','Main '+g.title);
+  card.dataset.game=g.id;text.append(el('b','',g.title),el('p','small','Slot Spin · 5 × 3'));
+  const play=button('Main',()=>w.parent.XMSSlots.open(g.id),'btn');play.setAttribute('aria-label','Main '+g.title);
   card.append(art,text,play);grid.append(card);
  }
- d.querySelector('.v134entry')?.append(button('Arcade · tantangan gratis',()=>launch(),'a-pick'));
-}
-d.addEventListener('DOMContentLoaded',start,{once:true});
+},{once:true});
 })(typeof window==='undefined'?globalThis:window);

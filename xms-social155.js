@@ -92,7 +92,7 @@ U.routes.profile=async(host,current)=>{
  const wallet=el('div','u-stack');host.append(wallet);U.wallet?.(wallet,current);
  host.append(row(button('Teman',()=>w.xmsBukaTeman()),button('Misi & EXP',()=>P.XMS134.profile()),button('Statistik',()=>P.XMS138.profile())),
   row(button('Avatar klasik',()=>w.xmsBukaProfil()),button('Riwayat main',()=>P.XMS134.hist()),button('Privasi',()=>P.XMS138.privacy())));
- const personal=U.localScores?.();if(personal)host.append(personal);
+ host.append(button('Riwayat koin slot',()=>U.walletDialog()));
  try{
   const s=await data('GET','/statistik/'+encodeURIComponent(name)+'.json')||{};
   if(!current()||id!==uid())return;
@@ -157,7 +157,7 @@ function adminPanel(){
  U.adminAction('Konfigurasi',async view=>{
   const s=await readSettings(),text=field('Pengumuman untuk beranda',160);text.value=s.notice;
   const pause=el('input'),chat=el('input');pause.type=chat.type='checkbox';pause.checked=s.pause;chat.checked=s.chat;
-  const a=el('label','','Jeda arcade online '),b=el('label','','Izinkan chat global ');a.prepend(pause);b.prepend(chat);
+  const a=el('label','','Jeda Slot Spin '),b=el('label','','Izinkan chat global ');a.prepend(pause);b.prepend(chat);
   view.replaceChildren(text,a,b,button('Simpan',async()=>{
    if(!await U.confirmAction('Simpan pengaturan','Pengaturan berlaku bagi semua pemain yang terhubung.'))return;
    await admin();
