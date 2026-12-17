@@ -1,5 +1,10 @@
 # Bukti uji V155
 
+## Revisi · R01–02
+git fsck --full lulus. git diff --name-only ad53042 62de4be hanya enam Markdown. Node 24, tools/v153-game-smoke.cjs lulus 21/21 simulasi deterministik dan 6 kasus helper. Belum menguji alur aplikasi baru.
+
+## Arsip
+
 ## Pemeriksaan pemulihan 09g
 
 Cabang kandidat di GitHub menunjuk ad5304299c7383f9321a7b3a34ed38c53e012edc saat dibekukan. Pemeriksaan git bundle verify, klona terpisah, kesetaraan SHA dan pohon sumber, status bersih serta git fsck --full lulus. Hash 26 gambar Android, APK lama, Web Spark dan Rules cocok dengan V155-EVIDENCE.json. Uji integritas kedua ZIP dan ketiga checksum internal lulus.

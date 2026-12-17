@@ -1,5 +1,15 @@
 # Kajian praimplementasi · 17 Desember 2026
 
+## R01–02 · Dampak perubahan
+
+- 62de4be menambah enam perubahan dokumentasi saja di atas 09g. Bukti c413f83 hanya historis. Paket dari capacitor.config.json, nama versi dan kode dari configure-android.py cocok. Generator memaksa portrait. Uji ulang WebView, insets, Back, penandatanganan dan upgrade.
+- Node >=22, Capacitor 8.0.0, SDK Firebase 10.12.2, sharp 0.35.5. npm memperingatkan tar 6.2.1 usang. prepare-android.cjs menyalin web-files.json, SDK Auth dan 60 bitmap. Sinkronkan sw.js dan jalur Spark, pertahankan 15 WebP arcade serta generator tools/v155-studio.py.
+- index mengelola iframe dan token, landing memulihkan akun, xms-134/135/137/141/154 dan menu lama memasang jalur lokal. Audit semua handler dan deep link. Jangan menganggap profil tersimpan sebagai izin. Pertahankan mesin dan tes deterministik, ganti skenario UI arcade/latihan sebelum penerimaan.
+- RTDB menolak default di akar. Ledger poin lama dan Rules lama tidak mengesahkan hasil slot. firebase.json menyebut functions tetapi direktori tidak ada. Butuh layanan tepercaya, pembatasan akses, idempotensi, audit hasil ranking lama, uji emulator, rencana biaya dan persetujuan produksi terpisah.
+- Tinjau ulang simulasi untung-untungan, klasifikasi usia dan distribusi. Kajian lama di bawah bukan persetujuan.
+
+## Arsip sebelum revisi
+
 ## Distribusi dan legalitas
 
 - [Permenkominfo 2/2024 tentang Klasifikasi Gim](https://peraturan.go.id/files/permenkominfo-no-2-tahun-2024.pdf), pasal 9–12, mengecualikan simulasi judi dari kelompok lebih muda. Pasal 13 huruf g membahas permainan untung-untungan tanpa pembayaran atau aset yang dapat ditukar pada kategori 18+. Pasal 14 melarang klasifikasi konten tertentu yang memfasilitasi pencairan atau melanggar hukum. Kategori usia tidak otomatis memberi izin. Fitur chat perlu penilaian tersendiri sesuai pasal 12 dan 13.
