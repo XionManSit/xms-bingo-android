@@ -1,5 +1,17 @@
 # XMS Bingo V155 — Ultimate Luxury Gaming Edition
 
+## Status setelah 09g · Menunggu naskah lengkap MASTER REVISI XMS BINGO V155
+
+Pemilik menghentikan spesifikasi lama. MASTER REVISI terbaru menjadi acuan utama dan menggantikan ketentuan lama yang bertentangan. Ringkasan yang diterima di bawah ini belum memuat naskah lengkap. Baca naskah lengkap sebelum melanjutkan implementasi.
+
+- Lanjutkan dari 09g, pertahankan hasil relevan dan seluruh 26 judul. Identitas tetap V155, versi 1.55.0, kode 15501, paket io.github.xionmansit.twa.
+- Ganti lima Arcade Spin Puzzle dengan Slot Spin online menggunakan koin simulasi gratis. Hapus Mode Offline dan Mode Latihan. Semua permainan memerlukan login dan koneksi online.
+- Implementasikan Mode AI Extreme. Selesaikan landscape dan fullscreen.
+- Audit ulang bagian terdampak, perbarui dokumentasi progres, lalu uji ulang dan bangun ulang APK sesudah perubahan selesai. Tahan tahap 10 hingga seluruh spesifikasi baru terpenuhi.
+- Pertahankan target Rp0 dan cabang v155-ultimate-luxury-candidate. Tanpa persetujuan pemilik, dilarang merge ke main, mengubah Firebase produksi atau memublikasikan APK.
+
+## Arsip spesifikasi sebelum revisi · Berlaku hanya sepanjang konsisten dengan arahan terbaru
+
 Kerjakan pengembangan XMS Bingo V155 berdasarkan V154 terbaru pada repositori GitHub XionManSit/xms-bingo-android.
 
 Gunakan branch v155-ultimate-luxury-candidate. Jangan mengganggu branch main, aplikasi produksi dan data pemain.

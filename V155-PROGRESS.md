@@ -1,5 +1,14 @@
 # Progres kandidat V155
 
+## Jeda pemilik · Checkpoint 09g tersimpan
+
+- [Snapshot Git 09g](https://github.com/XionManSit/xms-bingo-android/commit/ad5304299c7383f9321a7b3a34ed38c53e012edc) sudah cocok dengan cabang GitHub sebelum catatan jeda ini. Sumber aplikasi dan APK lama berada di c413f83. V155-EVIDENCE.json mencatat checksum dan bukti historis.
+- Git bundle mandiri 09g berhasil dipulihkan di direktori terpisah. SHA commit dan pohon cocok, 192 berkas terlacak, 226 commit, status bersih, git fsck --full lulus. Arsip pemulihan lokal juga memuat 249 berkas bukti. SHA-256 ZIP pemulihan 7f54a0396c50e5d7b6ac58afdacf1e3355b1962b03f2bce3d08da1257011b7d5.
+- Temuan terbuka terakhir adalah layar Android terkunci potret. Tidak ada perubahan aplikasi atau pengujian produk baru sejak 09g. Hasil uji lama belum memverifikasi persyaratan revisi.
+- Dokumen jeda mencakup AGENTS.md, V155-SPEC.md, V155-PROGRESS.md, V155-NEXT.md, V155-TEST-REPORT.md dan V155-RELEASE-CHECKLIST.md. Naskah master lengkap belum diterima. Implementasi dan tahap 10 ditahan. Ikuti V155-NEXT.md.
+
+## Riwayat sebelum jeda
+
 Gunakan git log -1 --format=%H untuk SHA checkpoint aktif. Setiap catatan menyebut SHA sebelum commit dokumentasinya. Riwayat file persis tersedia melalui git show --stat.
 
 ## 1 · Audit selesai

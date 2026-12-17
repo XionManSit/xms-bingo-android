@@ -1,5 +1,11 @@
 # Bukti uji V155
 
+## Pemeriksaan pemulihan 09g
+
+Cabang kandidat di GitHub menunjuk ad5304299c7383f9321a7b3a34ed38c53e012edc saat dibekukan. Pemeriksaan git bundle verify, klona terpisah, kesetaraan SHA dan pohon sumber, status bersih serta git fsck --full lulus. Hash 26 gambar Android, APK lama, Web Spark dan Rules cocok dengan V155-EVIDENCE.json. Uji integritas kedua ZIP dan ketiga checksum internal lulus.
+
+Seluruh pengujian aplikasi di bawah ini memakai spesifikasi sebelum revisi. Login wajib, koneksi wajib, Slot Spin, AI Extreme serta landscape dan fullscreen perlu diverifikasi sesuai naskah baru setelah implementasi.
+
 1. Verifikasi git ls-remote untuk main dan v15401. git status bersih saat mulai. node tools/v153-game-smoke.cjs memeriksa 21 pertandingan deterministik lokal V154. Belum menguji Android V155.
 
 ### 02 · Navigasi dan komponen bersama
