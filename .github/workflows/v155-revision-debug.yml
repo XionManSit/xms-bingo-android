@@ -1,7 +1,7 @@
 name: V155 revision debug and native orientation
 on:
   push:
-    branches: [v155-ultimate-luxury-candidate]
+    branches: [v155-private-qa-continuation]
     paths: ['tools/v155-native-orientation.cjs', '.github/workflows/v155-revision-debug.yml']
 permissions:
   contents: read
@@ -275,6 +275,8 @@ jobs:
         with:
           name: V155-orientation-evidence
           path: |
+            dist/XMS-Bingo-V155-debug.apk
+            dist/signature.txt
             dist/*.png
             dist/rotation.txt
             dist/package.txt
