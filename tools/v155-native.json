@@ -1,1 +1,1 @@
-{"base":"14db5a7bfcc7a4184ed7e5ab01fc5104d41e601a","baseline":15401,"candidate":15501,"publish":false,"changes":"arcade symbol size for Android WebView"}
+{"base":"8027b5587ededac9cb5a3c50c813eefc6ccfd38b","baseline":15401,"candidate":15501,"publish":false,"changes":"Explicit WebView row geometry for arcade games"}

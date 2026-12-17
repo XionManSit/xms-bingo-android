@@ -136,3 +136,14 @@ Temuan dan batas. Hasil pertandingan lama dari 14db5a7 masih berlaku karena peru
 Belum selesai. Periksa kedua job commit ini. Cocokkan ulang sertifikat, hash, 97 aset, 26 tangkapan dan solusi arcade. Gunakan APK pengganti untuk paket 10.
 
 Berkas tahap ini — .github/workflows/v155-candidate.yml,.github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,V155-UPGRADE.md,tools/v154-qr-test.py,tools/v155-arcade-ui.cjs,tools/v155-native.json,xms-arcade-fx155.js,xms-arcade155.css,xms-arcade155.js
+
+## 09f · Tinggi petak arcade eksplisit di WebView
+Commit sebelumnya 8027b55. Tiap baris memakai tinggi dan posisi dari ukuran kolom, secara independen dari perilaku grid tombol WebView. Pengujian Android memeriksa dimensi setiap petak dan meminta rotasi perangkat setelah judul pertama.
+
+Uji. [WebView 8027b55](https://github.com/XionManSit/xms-bingo-android/actions/runs/50083418722/job/154409969240) menunjukkan simbol selebar 50 sampai 52 piksel dan tinggi 0. Pengujian ulang Chromium meniru perataan awal, memeriksa semua baris tidak bertumpuk di empat viewport serta menuntaskan lima arcade. Cache Spark upgrade dan aset offline lulus.
+
+Temuan dan batas. Anggapan bahwa masalah hanya berasal dari ukuran simbol dikoreksi setelah dimensi aktual petak tercatat. APK fb05c50 dan 8027b55 tidak layak didistribusikan.
+
+Belum selesai. Periksa hasil kedua job untuk commit 09f. Pastikan tangkapan layar 26 game, checksum baru, preferensi dan bukti sudah cocok, kemudian siapkan paket.
+
+Berkas tahap ini — .github/workflows/v155-candidate.yml,.github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PERFORMANCE.md,V155-PROGRESS.md,V155-TEST-REPORT.md,tools/v155-arcade-ui.cjs,tools/v155-native.json,xms-arcade155.css,xms-arcade155.js

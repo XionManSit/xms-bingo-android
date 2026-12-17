@@ -96,6 +96,7 @@ function open(id,code){
    b.replaceChildren();
    for(let y=0;y<g.h;y++){
     const target=g.path[i]===y,s=game.tile(i,y),cell=el('span','a-cell'+(target?' target':'')+(target&&!s?' match':''));
+    cell.style.setProperty('--row',String(y));
     const glyph=el('i','a-glyph');glyph.dataset.tile=s;cell.append(glyph);b.append(cell);
    }
    b.append(el('span','a-spin','Spin '+(i+1)));

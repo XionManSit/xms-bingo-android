@@ -37,3 +37,6 @@ Lulus 6 aksi profil, 4 pintasan beranda, akses arena, pemilih 21 ranking, lapora
 
 ### 09e · Perbaikan simbol WebView dan verifikasi APK kedua
 [Uji Lavapipe](https://github.com/XionManSit/xms-bingo-android/actions/runs/50079419317/job/154395791229) lulus 63 pembukaan, 60 pertandingan lengkap di 20 judul, gerakan catur di tiga tingkat dan skakmat, lalu menemukan simbol kosong di Golden Fortune. Perbaikan lulus Chromium pada empat ukuran, lima solusi, migrasi cache dan 15 gambar offline. Tiga QR profil dan 63 QR room cocok dengan encoder independen. Hasil pertandingan lama dari 14db5a7 masih berlaku karena perubahan aplikasi hanya menyentuh tiga modul arcade. Sampai uji pengganti berhasil, jangan rilis APK pertama.
+
+### 09f · Tinggi petak arcade eksplisit di WebView
+[WebView 8027b55](https://github.com/XionManSit/xms-bingo-android/actions/runs/50083418722/job/154409969240) menunjukkan simbol selebar 50 sampai 52 piksel dan tinggi 0. Pengujian ulang Chromium meniru perataan awal, memeriksa semua baris tidak bertumpuk di empat viewport serta menuntaskan lima arcade. Cache Spark upgrade dan aset offline lulus. Anggapan bahwa masalah hanya berasal dari ukuran simbol dikoreksi setelah dimensi aktual petak tercatat. APK fb05c50 dan 8027b55 tidak layak didistribusikan.

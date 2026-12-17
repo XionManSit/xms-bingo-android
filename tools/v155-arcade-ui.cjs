@@ -16,6 +16,11 @@ fs.mkdirSync(out,{recursive:true});
   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message.slice(0,150))});p.on('dialog',d=>d.dismiss());
   p.setDefaultTimeout(4600);
   const shot=async name=>{await p.waitForTimeout(110);await p.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});};
+ await ctx.addInitScript(()=>{
+  document.addEventListener('DOMContentLoaded',()=>{
+   const css=document.createElement('style');css.textContent='button.a-column{align-items:start!important}';document.head.append(css);
+  });
+ });
  const {games,puzzle}=require('../xms-arcade155.js');
  await p.setViewportSize({width:844,height:390});
  await p.goto(base+'landing.html');
@@ -45,6 +50,8 @@ fs.mkdirSync(out,{recursive:true});
    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
    assert(await p.locator('.a-column').evaluateAll(items=>items.every(b=>{
     const r=b.getBoundingClientRect(),icon=b.querySelector('i');
+    const cells=Array.from(b.querySelectorAll('.a-cell'),cell=>cell.getBoundingClientRect());
+    if(cells.some((c,i)=>c.height<17||i>0&&c.top<cells[i-1].bottom||c.bottom>r.bottom))return false;
     return r.width>=44&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&icon.clientWidth>=15&&icon.clientWidth===icon.clientHeight&&getComputedStyle(icon).backgroundImage.includes(".webp");
    })),g.id+' layout '+width);
   }

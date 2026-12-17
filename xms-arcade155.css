@@ -4,8 +4,8 @@
 .u-game button.u-btn,.u-game small{width:auto!important;min-height:40px!important;font-size:clamp(12px,2vmin,16px)!important;padding:6px 9px!important;display:inline-flex;align-items:center}
 .u-game .a-status{text-align:center;font-weight:700;align-self:center}
 .a-board{display:flex;min-height:0;gap:clamp(2px,.5vw,8px);width:min(100%,calc((100dvh - 119px) * var(--cols) / var(--rows) * 1.35));margin:auto;height:100%;align-self:center;justify-content:center}
-.u-game .a-column{display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr)) auto;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;padding:0;gap:3px;border:none;background:none!important;box-shadow:none;border-radius:9px;touch-action:manipulation;color:#fff;opacity:1}
-.a-cell{display:grid;place-items:center;position:relative;background:#071126ed;box-shadow:inset 0 1px 9px #000;border:1px solid #afcafa42;border-radius:10px;overflow:hidden;min-height:0}
+.u-game .a-column{display:block;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;padding:0;gap:3px;border:none;background:none!important;box-shadow:none;border-radius:9px;touch-action:manipulation;color:#fff;opacity:1}
+.a-cell{display:block;position:absolute;background:#071126ed;box-shadow:inset 0 1px 9px #000;border:1px solid #afcafa42;border-radius:10px;overflow:hidden;min-height:0}
 .a-glyph{font-style:normal;color:var(--accent);font-size:6vmin}
 .a-cell.target{box-shadow:inset 0 0 16px #f1b94b40;border:2px solid #ffce65}
 .a-cell.match{background:#0c583d;border-color:#8dffcd}
@@ -43,3 +43,13 @@ html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
 @media(max-height:320px){html[data-ui] dialog#arcade155.u-game[open]{overflow-y:auto}.u-game .a-status i{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.a-sky{transition:none}}
 .a-bg{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}#arcade155 .a-sky{z-index:auto}#arcade155.u-game .a-column{position:relative}
+
+/* Explicit tracks avoid intrinsic button layout collapsing empty Android cells. */
+#arcade155 .a-board{--spin-height:clamp(19px,6vmin,32px)}
+#arcade155 button.a-column{display:block!important;position:relative!important;height:100%!important;box-sizing:border-box!important;appearance:none}
+#arcade155 .a-column .a-cell{
+ position:absolute!important;box-sizing:border-box!important;left:0;right:0;
+ top:calc((100% - var(--spin-height)) / var(--rows) * var(--row));
+ height:calc((100% - var(--spin-height)) / var(--rows) - 2px)!important;
+}
+#arcade155 .a-column .a-spin{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;display:grid;place-items:center;height:var(--spin-height);padding:0}
