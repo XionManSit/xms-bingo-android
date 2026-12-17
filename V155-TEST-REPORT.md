@@ -1,5 +1,6 @@
 # Bukti uji V155
 
+- Smoke mesin 21/21, posisi menang dan blokir dua judul, 21 lobi dan 18 start AI di Chromium lulus. Ulang uji AI kali ini Catur belum selesai setelah 72 langkah, Reversi dan Sambung Kotak menang. Soak Node 1800 s selesai dengan kenaikan RSS. Bukti visual Android kedua gagal karena prompt.
 - Chromium tools/v155-online.cjs lulus pemeriksaan redaksi, throttling, deep link dan reconnect. prepare:embedded memuat 99 berkas. Belum mengukur crash native atau upload laporan.
 - Gabungan emulator lulus termasuk 23 permintaan HTTP, penolakan pemain untuk kontrol admin, penegakan jeda dan replay kontrol. Chromium tools/v155-admin-controls.cjs lulus konfirmasi alokasi tiruan, 55 handler lama, 19 tombol game dan 7 pembatalan.
 - Chromium tools/v155-games.cjs lulus 21 lobi dan 18 start AI. tools/v155-shell.cjs lulus lima tab, QR, chat tiruan, dialog dan 40 spin sintetis. Metode di PERFORMANCE.
@@ -67,3 +68,6 @@ API 35 mempertahankan UID paket, waktu instalasi pertama, direktori dan suara OF
 
 ## APK debug 1b1b897
 [Job 154480526583](https://github.com/XionManSit/xms-bingo-android/actions/runs/50103344280/job/154480526583) lulus. APK io.github.xionmansit.twa.test 1.55.0 code 15501, hash cocok untuk 98 aset. SHA-256 debug bf2d85ec367063bec781ff4a7cdbba6f4970d9215d4f7cf49f83252c3b648555. Instalasi dan pembukaan dengan jaringan eksternal diblokir, guest ditolak. Plugin landscape 640×320, kembali 320×592 di WebView dan PNG 320×640. Verifikasi SHA-256 ZIP bukti dan inspeksi gambar menunjukkan prompt fullscreen Android menutupi sebagian gambar landscape pertama. Uji ini belum menampilkan slot online. APK debug bukan kandidat upgrade.
+
+## Debug a7b189d · periksa overlay
+[Job 154487345156](https://github.com/XionManSit/xms-bingo-android/actions/runs/50105267991/job/154487345156) mencatat 15 sel setiap slot, 640×320, ukuran minimum kontrol/sel 40,75×40, tanpa overflow DOM. 21 cover lobi dimuat. APK debug SHA-256 3240e1a081a36468e20279f769d54a80a8c35c581820a213cf18812c5a3de2b4. Walaupun job hijau, inspeksi ZIP bukti menunjukkan prompt sistem masih menutupi kelima gambar. Satu warna memenuhi 91,52% wilayah sampel. Bukti visual ini gagal. Ulangi dengan interaksi tombol sistem di koordinat terukur dan pemeriksaan dominasi warna.

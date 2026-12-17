@@ -48,6 +48,10 @@ fs.mkdirSync(out,{recursive:true});
    await p.selectOption('#v134BotGame',id);await p.click('#v134BotStart');
    await p.waitForFunction(id=>document.getElementById('v134BotBoard').dataset.game142===id,id);
    assert(await p.locator('#v134BotBoard').evaluate(e=>e.childElementCount>0&&e.getBoundingClientRect().height>0),id);
+   if(['c4','gomo'].includes(id)){
+    await p.locator('#v134BotBoard [data-bot]').first().click();
+    await p.waitForFunction(()=>!document.querySelector('#v134BotBoard').inert&&/[🔴⚪]/u.test(document.querySelector('#v134BotBoard').innerText));
+   }
    await shot('ai-'+id);
   }
   assert.deepEqual(errors,[]);

@@ -73,3 +73,9 @@ html[data-ui] #u-control.arena-admin-filtered{display:none!important}
 html[data-ui=index]:not([data-online]) #menuMelayangSatu,
 html[data-ui=landing]:has(#areaLoggedIn.hidden) #barisBantuan{display:none!important}
 #session155 button{width:auto;padding:.6rem 1rem;background:#ffd782;color:#281c29;border-radius:10px}
+/* Keep shell controls outside scrollable room content on compact portrait screens. */
+@media(orientation:portrait){
+ html[data-ui=index]:is([data-view=papan],[data-view=bingo75],[data-view=multi],[data-view=admin]) iframe.xms-frame.aktif{
+  height:calc(100% - 64px - env(safe-area-inset-bottom))!important;bottom:auto!important
+ }
+}

@@ -21,3 +21,14 @@ for(const [f,t] of [[101,85],[20,52],[102,70]])s=E.move('catur',s,s.turn,2,{type
 assert.equal(E.move('catur',s,1,2,search('catur',s,350).action).winner,1);
 assert.throws(()=>search('kapal',{}));
 console.log('PASS mate, legality and restricted search domain');
+for(const g of ['c4','gomo']){
+ for(const actor of [0,1]){
+  const s=old.start(g,'hard');s.turn=1;
+  const base=g==='c4'?35:0,length=g==='c4'?3:4;
+  s.b.fill(actor,base,base+length);
+  const out=search(g,s,200);
+  assert.equal(out.action.i,length);
+  assert.doesNotThrow(()=>old.gridStep(s,out.action.i));
+ }
+ console.log('PASS',g,'immediate win and block');
+}

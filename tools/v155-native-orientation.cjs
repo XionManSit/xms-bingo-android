@@ -50,7 +50,7 @@ assert.equal(games.length,21);
    assert.equal(metrics.width>metrics.height,enable);
    fs.writeFileSync('dist/'+(enable?'landscape':'portrait')+'.png',png);
    // Dismiss the emulator first-use immersive prompt observed at 640x320.
-   if(enable&&width===640&&height===320)execFileSync('adb',['shell','input','tap','510','160']);
+   if(enable&&width===640&&height===320){execFileSync('adb',['shell','input','tap','510','190']);await sleep(850);}
    console.log('PASS XmsNative.slotMode',enable,metrics,'screenshot',width,height);
   }
   // Test-only synthetic network and user in the debug WebView. External requests

@@ -253,6 +253,20 @@ jobs:
           test -n "$PID"
           adb forward tcp:9222 "localabstract:webview_devtools_remote_$PID"
           node tools/v155-native-orientation.cjs | tee dist/rotation.txt
+          "$RUNNER_TEMP/xms-python/bin/python" - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          slots=list(Path('dist').glob('slot-*.png'))
+          assert len(slots)==5
+          for file in slots:
+              with Image.open(file) as im:
+                  w,h=im.size
+                  # The Android teaching overlay covers this area in a single pale color.
+                  region=im.convert('RGB').crop((w//4,h//10,3*w//4,h//2))
+                  count=max(n for n,color in region.getcolors(w*h))
+                  assert count < region.width*region.height*.6, f'Check system overlay on {file}'
+                  print(file, im.size, 'largest single-color area', count)
+          PY
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi

@@ -1,12 +1,56 @@
 // Perfect information games only. Search uses the same transitions as the board.
 'use strict';
 const node=typeof module!=='undefined';
-if(!node)importScripts('xms-game132.js');
+if(!node)importScripts('xms-game132.js','xms-bot135.js');
+const B=node?require('./xms-bot135.js'):self.XMSBot135;
 const E=node?require('./xms-game132.js'):self.XMS132;
 const value={p:100,n:320,b:335,r:500,q:900,k:0};
 const corners=new Set([0,7,56,63]);
 const near=new Set([9,14,49,54]);
+const gridDomain=g=>g==='c4'||g==='gomo';
+const linesByGame={};
+function segments(g){
+ if(linesByGame[g])return linesByGame[g];
+ const cols=g==='c4'?7:11,rows=g==='c4'?6:11,k=g==='c4'?4:5;
+ const out=[];
+ for(let i=0;i<cols*rows;i++)for(const [dx,dy] of [[1,0],[0,1],[1,1],[-1,1]]){
+  const lastX=i%cols+dx*(k-1),lastY=Math.floor(i/cols)+dy*(k-1);
+  if(lastX<0||lastX>=cols||lastY>=rows)continue;
+  out.push(Array.from({length:k},(_,j)=>i+j*(dx+dy*cols)));
+ }
+ return linesByGame[g]=out;
+}
+function gridValue(g,s){
+ const weights=[0,1,10,120,1400,18000];
+ let score=0;
+ for(const line of segments(g)){
+  let own=0,enemy=0;
+  for(const i of line){
+   if(s.b[i]===1)own++;else if(s.b[i]===0)enemy++;
+  }
+  if(!enemy)score+=weights[own];
+  if(!own)score-=weights[enemy];
+ }
+ return score;
+}
+function gridPriority(g,s,a){
+ const b=B.drop(s,a.i,s.turn),pos=b.findIndex((v,i)=>s.b[i]!==v);
+ let score=g==='c4'?3-Math.abs(a.i-3):0;
+ for(const line of segments(g)){
+  if(!line.includes(pos))continue;
+  let own=0,enemy=0;
+  for(const i of line){
+   if(s.b[i]===s.turn)own++;else if(s.b[i]===1-s.turn)enemy++;
+  }
+  if(own===line.length-1)return 1e6;
+  if(enemy===line.length-1)score+=50000;
+  if(!enemy)score+=4**own;
+  if(!own)score+=4**enemy;
+ }
+ return score;
+}
 function moves(g,s){
+ if(gridDomain(g))return B.gridMoves(s).map(i=>({type:'place',i}));
  switch(g){
  case 'reversi':return E.revMoves(s.b,s.turn).map(i=>({type:'rev',i}));
  case 'kotak':return s.edges.flatMap((e,i)=>e===-1?[{type:'edge',i}]:[]);
@@ -17,6 +61,7 @@ function moves(g,s){
 const sign=p=>p===1?1:-1;
 function evaluate(g,s){
  if(s.winner!==undefined)return s.winner<0?0:sign(s.winner)*100000;
+ if(gridDomain(g))return gridValue(g,s);
  if(g==='kotak')return s.boxes.reduce((v,b)=>v+(b<0?0:sign(b)*100),0);
  if(g==='reversi'){
   const late=s.b.split('.').length<12;
@@ -36,6 +81,7 @@ function evaluate(g,s){
  return total;
 }
 function priority(g,s,a){
+ if(gridDomain(g))return gridPriority(g,s,a);
  if(g==='reversi')return corners.has(a.i)?100:near.has(a.i)?-10:0;
  if(g==='kotak')return sign(s.turn)*evaluate(g,E.move(g,s,s.turn,2,a));
  return (value[a.p]||0)+(value[s.chess.b[a.t].toLowerCase()]||0);
@@ -56,7 +102,7 @@ function search(g,state,budget=240){
   let score=max?-Infinity:Infinity,action;
   const ranked=moves(g,s).map(a=>({a,rank:JSON.stringify(a)===hit?.preferred?1e6:priority(g,s,a)}));
   for(const {a} of ranked.sort((a,b)=>b.rank-a.rank)){
-   const child=E.move(g,s,s.turn,2,a);
+   const child=gridDomain(g)?B.gridStep(s,a.i):E.move(g,s,s.turn,2,a);
    const v=solve(child,n-1,alpha,beta).score;
    if(max?v>score:v<score){score=v;action=a;}
    if(max)alpha=Math.max(alpha,score);else beta=Math.min(beta,score);

@@ -50,3 +50,8 @@ Berikutnya Audit layanan dan biaya, diagnostik aman, pemulihan sesi.
 SHA sebelumnya d54d6c6377961fdbb3817e0e851a422df785d7a6. Catatan lokal dibatasi 12 per perangkat dengan jeda 15 detik per halaman, kategori dan lokasi sumber tersaring. Statistik RTDB/slot hanya untuk permintaan sukses. Tutup dialog saat sesi berhenti. Perbaiki throttle agar login otomatis setelah daftar tidak diblokir oleh batas formulir yang sama.
 Berkas xms-health155.js xms-wallet155.js xms-online155.js index.html landing.html admin.html bingo75.html multi.html papan.html sw.js web-files.json tools/v155-online.cjs. Chromium tools/v155-online.cjs lulus pemeriksaan redaksi, throttling, deep link dan reconnect. prepare:embedded memuat 99 berkas. Belum mengukur crash native atau upload laporan.
 Berikutnya Uji perangkat dan statistik latensi setara.
+
+## V155 R06 R16 R26: perluas worker dan periksa overlay Android
+SHA sebelumnya dbe4838214326319d12b125b94cc91a79289598b. Tambahkan evaluasi garis, blokir dan pencarian worker untuk Connect Four dan Gomoku. Beri ruang untuk kontrol shell di portrait. Perbaiki pengujian prompt Android. Catat soak lokal pertama.
+Berkas tools/v155-extreme.cjs tools/v155-games.cjs xms-134.js xms-bot135.js xms-extreme155.js xms-155.css tools/v155-native-orientation.cjs .github/workflows/v155-revision-debug.yml V155-PERFORMANCE.md evidence/v155-soak-30m.jsonl. Smoke mesin 21/21, posisi menang dan blokir dua judul, 21 lobi dan 18 start AI di Chromium lulus. Ulang uji AI kali ini Catur belum selesai setelah 72 langkah, Reversi dan Sambung Kotak menang. Soak Node 1800 s selesai dengan kenaikan RSS. Bukti visual Android kedua gagal karena prompt.
+Berikutnya Verifikasi ulang screenshot job ketiga, profil memori dan audit kekuatan AI.

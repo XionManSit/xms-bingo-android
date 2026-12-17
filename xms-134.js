@@ -62,14 +62,24 @@ async function invitations(){let n=requireUser(),t=open('Notifikasi undangan');l
 async function pollInvites(){if(!uid()||!me()?.username){let b=document.getElementById('v134InviteAlert');if(b)b.hidden=true;return;}if(document.hidden||!navigator.onLine)return;await root.XMS135?.loadBlocks();let n=me().username;if(inviteAccount!==uid()){inviteSeen.clear();inviteAccount=uid();}try{let rows=await api('GET','/undangan/'+encodeURIComponent(n)+'.json')||{},items=Object.entries(rows).filter(([k,v])=>now()-v.waktu<600000&&!root.XMS135?.blocked(v.dari));if(me()?.username!==n||inviteAccount!==uid()||document.hidden)return;let b=document.getElementById('v134InviteAlert');if(!b){b=document.createElement('button');b.id='v134InviteAlert';b.onclick=()=>action(invitations)();document.body.append(b);}b.textContent='🔔 '+items.length+' undangan';b.hidden=!items.length;for(let [k,v] of items){if(!inviteSeen.has(k))root.XMS137?.notify('invite',inviteAccount+'|'+k);inviteSeen.add(k);}}catch(e){}}
 function aiBoard(){
  if(!root.XMSOnline?.allowed())return root.XMS155?.notify('Periksa login dan koneksi.',true);
- open('AI Papan');body.innerHTML='<p>Extreme · Catur, Reversi dan Sambung Kotak. Game lain memakai bot papan. Tanpa poin atau ranking.</p>'+select('v134BotGame',botGames)+btn('v134BotStart','Mulai')+'<div id="v134BotInfo" role="status"></div><div id="v134BotBoard"></div>';
+ open('AI Papan');body.innerHTML='<p>Extreme · Catur, Reversi, Sambung Kotak, Connect Four dan Gomoku. Game lain memakai bot papan. Tanpa poin atau ranking.</p>'+select('v134BotGame',botGames)+btn('v134BotStart','Mulai')+'<div id="v134BotInfo" role="status"></div><div id="v134BotBoard"></div>';
  bind('v134BotStart',()=>startBot(q('#v134BotGame').value));root.XMS142?.picker();
 }
-function startBot(g,d='hard'){cancelSearch();if(!root.XMSOnline?.allowed()||!botGames.includes(g))return;root.XMS144?.reset(q('#v134BotBoard'));root.XMS142?.setGame(g,q('#v134BotBoard'));clearTimeout(botTimer);root.XMSBot135?.stop();let ur=['Kamu','Bot'];if(root.XMSBot135.extra.includes(g)){let b={g,d,s:root.XMSBot135.start(g,d)};bot=b;let el=q('#v134BotBoard');q('#v134BotInfo').textContent='AI · '+names[g];const paint=()=>root.XMSBot135.render(el,b.s,s=>{if(!root.XMSOnline?.allowed()||bot!==b)return;b.s=s;paint();});paint();return;}bot={g,d,ur,id:Date.now()+Math.random(),s:g==='ttt'?Array(9).fill(''):g==='suit'?{you:0,bot:0}:root.XMS132.init(g,ur)};paintBot();}
+function startBot(g,d='hard'){cancelSearch();if(!root.XMSOnline?.allowed()||!botGames.includes(g))return;q('#v134BotBoard').inert=false;root.XMS144?.reset(q('#v134BotBoard'));root.XMS142?.setGame(g,q('#v134BotBoard'));clearTimeout(botTimer);root.XMSBot135?.stop();let ur=['Kamu','Bot'];if(root.XMSBot135.extra.includes(g)){let b={g,d,s:root.XMSBot135.start(g,d)};bot=b;let el=q('#v134BotBoard');q('#v134BotInfo').textContent='AI · '+names[g];const paint=async()=>{
+ const state=b.s,thinking=['gomo','c4'].includes(g)&&state.turn===1&&state.winner===undefined;
+ root.XMSBot135.render(el,state,s=>{if(!root.XMSOnline?.allowed()||bot!==b)return;b.s=s;paint();});
+ el.inert=thinking;
+ q('#v134BotInfo').textContent=thinking?'AI berpikir…':'AI · '+names[g];
+ if(!thinking)return;
+ try{
+  const a=await aiMove(g,b);
+  if(root.XMSOnline?.allowed()&&bot===b&&b.s===state){b.s=root.XMSBot135.gridStep(state,a.i);paint();}
+ }catch(e){if(bot===b)note(e.message);}
+};paint();return;}bot={g,d,ur,id:Date.now()+Math.random(),s:g==='ttt'?Array(9).fill(''):g==='suit'?{you:0,bot:0}:root.XMS132.init(g,ur)};paintBot();}
 function botActions(k,s){let i=s.turn;switch(k){case'ludo':return s.die?root.XMS132.ludoMoves(s).map(i=>({type:'piece',i})):[{type:'roll'}];case'gaple':{let a=s.hands[i].flatMap((v,i)=>root.XMS132.gapOptions(s,v).map(end=>({type:'tile',i,end})));return a.length?a:[{type:s.stock.length?'draw':'pass'}];}case'warna':{let t=s.pile[s.pile.length-1],a=s.hands[i].flatMap((v,i)=>v.c===-1?[{type:'card',i,color:Math.floor(Math.random()*4)}]:v.c===s.color||v.v===t.v?[{type:'card',i}]:[]);return a.length?a:[{type:'draw'}];}case'kapal':return Array.from({length:49},(_,i)=>i).filter(i=>!s.shots[s.turn].includes(i)).map(i=>({type:'shot',i}));case'kotak':return s.edges.flatMap((v,i)=>v===-1?[{type:'edge',i}]:[]);case'reversi':return root.XMS132.revMoves(s.b,s.turn).map(i=>({type:'rev',i}));case'catur':return root.XMS132.chLegal(s.chess).map(m=>({type:'chess',f:m.f,t:m.t,p:m.p}));default:return [];}}
 let cancelSearch=()=>{};
 function aiMove(g,b,opts){
- if(!['kotak','reversi','catur'].includes(g))return root.XMSBot135.chooseExisting(g,b.s,opts,b.d);
+ if(!['kotak','reversi','catur','c4','gomo'].includes(g))return root.XMSBot135.chooseExisting(g,b.s,opts,b.d);
  const budget=navigator.hardwareConcurrency>=6&&!root.XMS137?.battery()?450:200;
  return new Promise((resolve,reject)=>{
   const worker=new Worker('xms-extreme155.js');
