@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),sharp=require('sharp'),fs=require('fs'),crypto=require('crypto');
 const {sizes,labels}=require('../xms-spin155');
 (async()=>{
- const a=[],tiles=new Set(),out=process.argv[2]||'qa-v155';fs.mkdirSync(out,{recursive:true});
+ const a=[],tiles=new Set(),bgHashes=new Set(),out=process.argv[2]||'qa-v155';fs.mkdirSync(out,{recursive:true});
  for(const [i,id] of Object.keys(sizes).entries()){
   for(const offset of [0,5]){
   const f='arc-'+id+(offset?'-natural':'')+'.webp', m=await sharp(f).metadata();
@@ -16,11 +16,16 @@ const {sizes,labels}=require('../xms-spin155');
   }
   }
   const cover=await sharp('arc-'+id+'-cover.webp').metadata(),bg=await sharp('arc-'+id+'-sky.webp').metadata();
+  for(const kind of ['sky','bonus']){
+   const path='arc-'+id+'-'+kind+'.webp',im=await sharp(path).metadata();
+   assert(im.width===1280&&im.height===720&&im.format==='webp');
+   bgHashes.add(crypto.createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
+  }
   assert(cover.width===512&&cover.height===512&&bg.width<=1920&&bg.height<=1080);
  }
- assert.equal(tiles.size,50);
+ assert.equal(tiles.size,50);assert.equal(bgHashes.size,10);
  const file=out+'/Katalog-50.png';
  await sharp({create:{width:1080,height:2300,channels:3,background:'#0b1932'}}).composite(a).png().toFile(file);
  await sharp(file).resize(594).png().toFile(out+'/sheet.png');
- console.log('PASS 50 different 256px RGBA symbols, 10 atlases, 5 covers, 5 local worlds');
+ console.log('PASS 50 different 256px RGBA symbols, 10 atlases, 5 covers, 10 local 3D worlds');
 })().catch(e=>{console.error(e);process.exitCode=1});

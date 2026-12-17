@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M09 · Dunia bonus, sinematik lokal dan pemulihan Free Spin
+
+Basis 2ed92852bf62b869660889304cb96e5bf6222994. Sepuluh lingkungan 3D asli, 114 kotak, 50 simbol, musik, efek dan lima transisi dua arah. Status dan ringkasan hasil mengikuti skor. Latihan dipulihkan per game. Monitor admin dan ringkasan transaksi berada dalam transaksi atomik emulator. SPEC memuat tambahan final.
+
+Berkas V155-AUDIT.md, V155-SPEC.md, arc-double-cover.webp, arc-double-sky.webp, arc-dragon-cover.webp, arc-dragon-sky.webp, arc-golden-cover.webp, arc-golden-sky.webp, arc-mega-cover.webp, arc-mega-sky.webp, arc-pharaoh-cover.webp, arc-pharaoh-sky.webp, functions/slots.js, index.html, sw.js, tools/v155-art.cjs, tools/v155-atlas.cjs, tools/v155-native-orientation.cjs, tools/v155-practice.cjs, tools/v155-slots.cjs, web-files.json, xms-155.js, xms-admin155.js, xms-arcade-fx155.js, xms-arcade155.css, xms-arcade155.js, xms-wallet155.js, arc-double-bonus.webp, arc-dragon-bonus.webp, arc-golden-bonus.webp, arc-mega-bonus.webp, arc-pharaoh-bonus.webp, evidence/v155-m09.txt, tools/v155-world-ui.cjs, tools/v155-worlds.py, xms-world155.js. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU 10 latar dan 50 item, 5 dunia dua arah, 15 presentasi tingkat tinggi, 30 keluaran tetap, 40 putaran kinerja dan 20 kombinasi layar, Lewati, hemat, mute, pemulihan, admin, ledger Firestore serta HTTP. Bukti evidence/v155-m09.txt. Blender tidak mendukung OIDN sehingga digunakan 12 sampel dan filter lokal.
+
+Kendala. KUNING verifikasi APK terbaru, kualitas speaker, konsumsi perangkat, sinkronisasi dua perangkat dan soak. TERKUNCI transaksi akun di Spark.
+
+Berikutnya. Gunakan penanda Android baru untuk menguji 112 berkas termasuk adegan bonus. Setelah Private Beta lulus, uji upgrade V154 di AVD terpisah.
+
 ## M08a · Verifikasi Android 50 item dan simpan revisi dunia Scatter
 
 Basis 31a17e737173e2c42bc82335a45db9557a9c780e. Sebelum implementasi dunia bonus. Private Beta 31a17e7 lulus https://github.com/XionManSit/xms-bingo-android/actions/runs/50142437913 dengan CMS terenkripsi. Simpan permintaan Exclusive Scatter dalam SPEC.

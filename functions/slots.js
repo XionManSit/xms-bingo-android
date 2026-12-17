@@ -9,7 +9,7 @@ function amount(n){return Number.isSafeInteger(n)&&n>=0&&n<=MAX;}
 const {draw,score}=require('./xms-spin155');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const schema={spin:['id','game'],grant:['id','uid','amount'],deduct:['id','uid','amount'],return:['id','amount'],
- reconcile:['id'],wallet:[],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after'],directory:['term','after']};
+ reconcile:['id'],monitor:[],wallet:[],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after'],directory:['term','after']};
 function validate(ctx,q){
  check(uid(ctx.uid)&&uid(ctx.adminUid)&&q&&Object.getPrototypeOf(q)===Object.prototype);
  check(typeof q.kind==='string'&&Object.hasOwn(schema,q.kind));
@@ -19,7 +19,7 @@ function validate(ctx,q){
  if(fields.includes('uid'))check(ctx.admin===true&&ctx.uid===ctx.adminUid&&uid(q.uid)&&q.uid!==ctx.uid);
  if(fields.includes('amount'))check(amount(q.amount)&&q.amount>0);
  if(fields.includes('game'))check(games.includes(q.game));
- if(['control','accounts','directory'].includes(q.kind))check(ctx.admin===true&&ctx.uid===ctx.adminUid);
+ if(['control','accounts','directory','monitor'].includes(q.kind))check(ctx.admin===true&&ctx.uid===ctx.adminUid);
  if(q.kind==='control')check(typeof q.paused==='boolean');
  if(q.kind==='directory'){
   check(typeof q.term==='string'&&q.term.length<=160&&(!q.term||/^[a-zA-Z0-9_-]{1,40}$/.test(q.term)||/^[^ @/]+@[^ @/]+$/.test(q.term)));
@@ -39,6 +39,8 @@ async function execute(db,ctx,q){
  const wallet=db.collection('slotWallets155').doc(target);
  const entries=wallet.collection('entries');
  const settings=db.doc('slotControl155/current');
+ const monitor=db.doc('slotMetrics155/current');
+ if(kind==='monitor')return {stats:(await monitor.get()).data()||{}};
  if(kind==='accounts'){
   const {FieldPath}=require('firebase-admin/firestore');
   let page=db.collection('slotWallets155').orderBy(FieldPath.documentId());
@@ -105,6 +107,20 @@ async function execute(db,ctx,q){
    seq:w.seq,time,status:'confirmed',from:kind==='grant'?actor:target,
    to:kind==='grant'?target:['return','deduct'].includes(kind)?ctx.adminUid:'slot-engine',
    spin:kind==='spin'?{id,game:q.game,free,remaining:w.free[q.game],...result}:null};
+  if(kind==='spin'){
+   w.bonus??={};
+   const progress=free?w.bonus[q.game]||{count:0,prize:0,partial:true}:{count:0,prize:0};
+   if(free){progress.count++;progress.prize+=result.prize;}
+   check(amount(progress.count)&&amount(progress.prize));
+   if(entry.spin.remaining)w.bonus[q.game]=progress;
+   else delete w.bonus[q.game];
+   if(free)entry.spin.summary={...progress};
+  }
+  // Same atomic commit as the ledger. Retries and rejected requests never increment.
+  const {FieldValue}=require('firebase-admin/firestore'),inc=n=>FieldValue.increment(n);
+  const counters={net:inc(delta)};
+  if(kind==='spin')counters[q.game]={rounds:inc(1),spent:inc(cost),awards:inc(result.prize),free:inc(Number(free))};
+  tx.set(monitor,counters,{merge:true});
   tx.create(request,{actor,uid:target,fingerprint});
   tx.create(entries.doc(id),entry);
   tx.set(wallet,w);

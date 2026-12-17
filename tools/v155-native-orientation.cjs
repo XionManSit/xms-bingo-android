@@ -71,6 +71,45 @@ assert.equal(games.length,21);
    await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
    console.log('PASS offline practice',g.id,g.cols*g.h);
   }
+  // Synthetic geometry is injected via CDP only. The shipped RNG has no test flag.
+  // Exercise 3 Scatter, a real free round, closing and resuming, and the exit transition.
+  await evaluate(`(()=>{
+   window.qaDraw=XMSSpin.draw;window.qaMusic=0;window.qaRaw=OscillatorNode.prototype.start;
+   OscillatorNode.prototype.start=function(...a){qaMusic++;return qaRaw.apply(this,a);};
+   XMS144.setMode('balanced');localStorage.setItem('xms_suara','ON');localStorage.setItem('slot155.music','20');
+   window.qaClick=trigger=>{
+    const id=document.querySelector('#arcade155').dataset.game,[x,y]=XMSSpin.sizes[id];
+    const a=Array(x*y).fill(4),head=trigger?[4,4,4,1,2]:[1,1,1,2,3];
+    XMSSpin.tracks(id).flat().forEach((p,i)=>a[p]=head[i]??i%3+1);
+    XMSSpin.draw=()=>XMSSpin.score(a,id);
+    document.querySelector('#arcade155 footer button.gold').click();return true;
+   };return true;
+  })()`);
+  for(const g of require('../xms-arcade155.js').games){
+   const open='XMSSlots.practice("'+g.id+'");true',ready="innerWidth>innerHeight&&!!document.querySelector('#arcade155 footer .gold:enabled')";
+   await evaluate("localStorage.removeItem('slot155.practice.v2."+g.id+"');qaMusic=0;"+open);
+   await until(ready);
+   await evaluate('qaClick(true)');
+   await until("!!document.querySelector('#arcade155 .a-cross[data-direction=in]')");
+   await until(ready);await sleep(350);
+   assert.equal(await evaluate("document.querySelector('#arcade155').dataset.world"),'bonus');
+   assert(await evaluate("getComputedStyle(document.querySelector('.a-sky')).backgroundImage.includes('arc-"+g.id+"-bonus.webp')"));
+   assert(await evaluate("qaMusic>0"));
+   capture('bonus-'+g.id,true);
+   await evaluate('qaClick(false)');await until(ready);
+   await evaluate('XMS137.back().then(()=>true)');await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
+   await evaluate(open);await until(ready);
+   assert(await evaluate("document.querySelector('#arcade155 header small').textContent.includes('Free 2')"));
+   await evaluate('qaClick(false)');await until(ready);
+   await evaluate('qaClick(false)');
+   await until("!!document.querySelector('#arcade155 .a-cross[data-direction=out]')");
+   await until(ready);
+   assert.equal(await evaluate("document.querySelector('#arcade155').dataset.world"),'main');
+   assert(await evaluate("document.querySelector('.a-summary').textContent.includes('3 Free Spin · Hadiah 30')"));
+   console.log('PASS bonus',g.id,'two transitions, audio events, restored Free 2, 3 × 10');
+   await evaluate('XMS137.back().then(()=>true)');await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
+  }
+  await evaluate("XMSSpin.draw=qaDraw;OscillatorNode.prototype.start=qaRaw;XMS144.setMode('auto');true");
   // Test-only synthetic network and user in the debug WebView. External requests
   // remain blocked. No fixture, fake identity or response enters web-files.json.
   await call('Network.enable');

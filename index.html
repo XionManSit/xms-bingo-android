@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="xms-arcade155.css?v=155">
 <script defer src="xms-spin155.js?v=155"></script>
 <script defer src="xms-arcade155.js?v=155"></script>
+<script defer src="xms-world155.js?v=155"></script>
 <script defer src="xms-arcade-fx155.js?v=155"></script>
 </head>
 <body>
@@ -266,6 +267,17 @@ DAFTAR_VIEW.forEach(function(v){
 var f = document.getElementById('frame-' + v);
 if(f) f.classList.toggle('aktif', v === nama);
 });
+// Use the incoming view only, never display a suspended game behind the lobby.
+if(_viewSebelum&&_viewSebelum!==nama&&!document.hidden&&['balanced','ultra'].includes(window.XMS144?.mode())){
+ const frame=document.getElementById('frame-'+nama);
+ if(frame&&(_viewSebelum!=='admin'&&nama!=='admin')){
+  const dir=nama==='landing'?-1:1;
+  const motion=frame.animate([{opacity:.4,transform:'translateX('+dir*10+'px)'},{opacity:1,transform:'none'}],{duration:185,easing:'ease-out'});
+  const halt=()=>motion.cancel();
+  document.addEventListener('visibilitychange',halt,{once:true});
+  motion.finished.catch(()=>{}).finally(()=>document.removeEventListener('visibilitychange',halt));
+ }
+}
 try{ window.scrollTo(0,0); }catch(e){}
 }
 function showView(nama){ switchView(nama); }

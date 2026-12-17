@@ -1,6 +1,12 @@
 # XMS Bingo V155 · Ultimate Luxury Gaming & Admin Control Center Edition
 
 Arahan terbaru pemilik menggantikan ketentuan yang bertentangan pada arsip berikut. 1.55.0 (15501), paket io.github.xionmansit.twa, beta .test. Hanya v155-ultimate-luxury-candidate. Basis 3dd82c2 dan perubahan terpilih fc54912. Tanpa perubahan main, Private Beta, produksi, data nyata, publikasi atau biaya. Selalu perbarui RESUME, PROGRESS, NEXT dan bukti tes. Baca SHA dengan git log -1. Tahap 10 ditahan.
+
+## Tambahan final · Cinematic Gaming Experience
+
+Pakai titik masuk dan keluar permainan, transisi masuk dan kembali dari bonus, musik utama dan bonus per dunia, suara tombol khas, Wild unik dan kilauan Special. Bedakan Normal, Big, Mega, Super per tema. Ringkas putaran gratis nyata sesudah bonus. Pengaturan musik, suara dan getaran terpisah, Lewati, rendah, sedang, tinggi, otomatis dan hemat baterai. Hentikan animasi saat latar belakang. Sediakan pemulihan otomatis dan riwayat hasil.
+
+Pertahankan 50 item unik, 114 kotak pada lima papan, 10 latar eksklusif dan lima dunia bonus. Animasi mengikuti hasil. Koin hanya simulasi tanpa nilai uang. Aset dan audio lokal. Prioritaskan performa dan Spark Rp0. Satukan perubahan terkait, checkpoint dan uji nyata per tahap tanpa mengulangi pekerjaan sah. Jangan sentuh main, Firebase produksi atau rilis resmi tanpa persetujuan.
 ## Revisi pemilik · Exclusive Scatter Bonus World Edition
 
 Sesudah verifikasi tahap 50 item, lanjutkan dari kandidat terkini. Tambahkan lima lingkungan bonus 3D yang berbeda dari lima utama, dengan bingkai, cahaya, suara dan transisi masing-masing. Tetap 25 item biasa, 15 Special, 5 Wild, 5 Scatter. Sediakan 15 presentasi Big, Mega dan Super Win khas lima permainan. Tanpa perubahan dimensi papan, jumlah garis, peluang, hadiah atau saldo.

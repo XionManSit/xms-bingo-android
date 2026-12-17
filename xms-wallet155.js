@@ -28,7 +28,7 @@ if(P===w){
    const data=await response.json();
    if(!response.ok)throw Error(data.error||'Transaksi belum terverifikasi.');
    if(uid!==session())throw Error('Sesi berubah.');
-   const read=['inspect','history','wallet','accounts','directory'].includes(q.kind);
+   const read=['inspect','history','wallet','accounts','directory','monitor'].includes(q.kind);
    w.XMSHealth?.measure('slot',start,Number(read),Number(!read),new Blob([JSON.stringify(q),JSON.stringify(data)]).size);
    if(data.wallet&&q.kind!=='inspect')publish(uid,data.wallet);
    return data;

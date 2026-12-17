@@ -27,7 +27,7 @@ fs.mkdirSync(out,{recursive:true});
    const play=OscillatorNode.prototype.start,move=Element.prototype.animate;
    OscillatorNode.prototype.start=function(...args){notes.push(this.frequency.value);return play.apply(this,args);};
    Element.prototype.animate=function(...args){moves++;return move.apply(this,args);};
-   localStorage.setItem('slot155.music','30');localStorage.setItem('xms_suara','ON');localStorage.setItem('xms_musik','ON');
+   XMS144.setMode('balanced');localStorage.setItem('slot155.music','30');localStorage.setItem('xms_suara','ON');localStorage.setItem('xms_musik','ON');
   });
   for(const g of require('../xms-arcade155.js').games){
    await p.setViewportSize({width:390,height:844});
@@ -50,7 +50,7 @@ fs.mkdirSync(out,{recursive:true});
    await shot(g.id+'-table');await p.evaluate(()=>XMS155.backTarget()());
    await p.evaluate(()=>{notes.length=0;moves=0;});
    await v.getByText('Spin gratis',{exact:true}).click();
-   await v.getByText('Lewati',{exact:true}).click();
+   // Let normal effects run. Skip is checked in v155-world-ui.cjs.
    await p.waitForFunction(()=>document.querySelector('.a-status')?.textContent.includes('Hadiah'));
    await p.waitForTimeout(600);
    const m=await p.evaluate(()=>{
@@ -67,6 +67,7 @@ fs.mkdirSync(out,{recursive:true});
    console.log('PASS',g.id,JSON.stringify(m));
    await v.getByText('Riwayat',{exact:true}).click();await p.locator('.u-dialog .u-state').waitFor();
    await p.evaluate(()=>XMS155.backTarget()());
+   await p.waitForFunction(()=>!document.querySelector('#arcade155 footer .gold').disabled);
    const classes=await p.evaluate(async id=>{
     const original=XMSSpin.draw,[c,h]=XMSSpin.sizes[id],active=XMSSpin.tracks(id).flat();
     const results=[];
@@ -77,12 +78,16 @@ fs.mkdirSync(out,{recursive:true});
       await new Promise(resolve=>setTimeout(resolve,360));
       const v=document.querySelector('.u-game'),btn=v.querySelector('footer button.gold');
       const before=notes.length;
-      btn.click();v.querySelector('footer button:last-child').click();
-      await new Promise(resolve=>setTimeout(resolve,85));
+      btn.click();
+      await new Promise(resolve=>setTimeout(resolve,695));
       if(!v.querySelector('.a-status').textContent.includes('Hadiah '+r.prize)||notes.length<=before)throw Error('Audio or prize mismatch '+name);
       if(['Bonus','Scatter'].includes(name)){
        if(!v.querySelector('.a-status').textContent.includes(name))throw Error(name);
       }else if(v.dataset.tier!==name)throw Error(name);
+      if(name==='Scatter'||name==='Bonus'){
+       v.querySelector('footer button:last-child').click();
+       await new Promise(resolve=>setTimeout(resolve,70));
+      }
       results.push([name,r.prize,notes.length-before,v.getAnimations({subtree:true}).length]);
      }
     }finally{XMSSpin.draw=original;}

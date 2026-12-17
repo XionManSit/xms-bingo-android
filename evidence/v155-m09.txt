@@ -1,0 +1,30 @@
+PASS dragon {"notes":12,"moves":18,"actual":0,"shown":"Spin · Hadiah 0","tier":"","expected":"","won":false}
+PASS fixed outcome presentation dragon [["Normal Win",10,13,30],["Big Win",25,14,38],["Mega Win",60,14,40],["Super Win",120,16,50],["Scatter",0,14,0],["Bonus",20,15,0]]
+PASS pharaoh {"notes":12,"moves":28,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation pharaoh [["Normal Win",10,10,35],["Big Win",25,13,43],["Mega Win",60,13,45],["Super Win",120,14,55],["Scatter",0,11,0],["Bonus",20,13,0]]
+PASS golden {"notes":7,"moves":28,"actual":0,"shown":"Spin · Hadiah 0","tier":"","expected":"","won":false}
+PASS fixed outcome presentation golden [["Normal Win",10,8,40],["Big Win",25,10,48],["Mega Win",60,11,59],["Super Win",120,13,60],["Scatter",0,9,0],["Bonus",20,10,0]]
+PASS double {"notes":9,"moves":27,"actual":0,"shown":"Spin · Hadiah 0","tier":"","expected":"","won":false}
+PASS fixed outcome presentation double [["Normal Win",10,11,39],["Big Win",25,12,47],["Mega Win",60,12,49],["Super Win",120,15,59],["Scatter",0,12,0],["Bonus",20,13,0]]
+PASS mega {"notes":7,"moves":34,"actual":0,"shown":"Spin · Hadiah 0","tier":"","expected":"","won":false}
+PASS fixed outcome presentation mega [["Normal Win",10,8,45],["Big Win",25,11,53],["Mega Win",60,11,64],["Super Win",120,12,65],["Scatter",0,9,0],["Bonus",20,11,0]]
+PASS five offline screens, rules, local-only history, Web Audio and motion, no wallet requests
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio dragon {"bg":"arc-dragon-bonus.webp","width":1280,"notes":25,"frame":true,"name":"Istana Naga Kerajaan"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio pharaoh {"bg":"arc-pharaoh-bonus.webp","width":1280,"notes":22,"frame":true,"name":"Ruang Rahasia Piramida"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio golden {"bg":"arc-golden-bonus.webp","width":1280,"notes":29,"frame":true,"name":"Istana Harta Karun"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio double {"bg":"arc-double-bonus.webp","width":1280,"notes":22,"frame":true,"name":"Taman Keberuntungan"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio mega {"bg":"arc-mega-bonus.webp","width":1280,"notes":19,"frame":true,"name":"Dimensi Galaksi"}
+PASS 15 distinct tier scenes, skip, retrigger, mute, battery saver, corrupt session discarded, zero wallet calls
+PASS 26 catalog cards, 5 slots x 4 viewports, Back, response loss reconciliation, Auto Stop and disconnect
+PASS synthetic wallet restore + detection of inconsistent balance
+PASS admin deduction, concurrent replay, overdraw and reconciliation
+PASS admin-only actual return counters, idempotent, balance delta +25
+PASS server bonus progress after reconnect, no replay, one free round recorded
+PASS Firestore emulator: score, roles, zero, grant, return, spin, idempotency, recovery, concurrency, ledger, client denied
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 29 body bytes 8055 median ms 54
+PASS single, multi-deduct, paginated all, ID recovery and wallet audit
+PASS five admin themes, phone and tablet layouts
+Admin controls 55 game toggles 19 cancelled approvals 7
+PASS dispatch and simulated results. Confirmation prompts declined. External requests denied.
+PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, ranking, no legacy shortcut. Zero ledger and chat writes.
+Chromium 156.0.8078.79 {"spins":40,"duration":15541,"toAtlasAndTwoFrames":{"n":5,"median":54.900000005960464,"p95":76.89999999850988},"clickDispatch":{"n":40,"median":1.8999999985098839,"p95":7.100000001490116},"frameInterval":{"n":828,"median":16.69999999999891,"p95":16.80000000000109},"remainingBoards":0}

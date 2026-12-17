@@ -1,5 +1,5 @@
-# V155 · Setelah M08a
+# V155 · Setelah M09
 
-Implementasi dan uji lima dunia, status, audio, konsistensi, pemulihan dan Android ulang hanya setelah perubahan aplikasi.
+Gunakan penanda Android baru untuk menguji 112 berkas termasuk adegan bonus. Setelah Private Beta lulus, uji upgrade V154 di AVD terpisah.
 
-KUNING uji upgrade dan sesi lama. Bukti M08 belum mencakup dunia Scatter. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.
+KUNING verifikasi APK terbaru, kualitas speaker, konsumsi perangkat, sinkronisasi dua perangkat dan soak. TERKUNCI transaksi akun di Spark. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.

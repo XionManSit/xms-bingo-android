@@ -177,6 +177,17 @@ U.adminAction('Audit saldo',async view=>{
  }
  view.replaceChildren(uid,button('Cari UID',inspect),out,filter,rows,button('Daftar dompet',()=>accounts()),dir);
 },'koin');
+U.adminAction('Monitor RTP',async view=>{
+ view.replaceChildren(el('b','','Simulasi · parameter uji'),el('p','','Ekspektasi matematika 89,6581% termasuk Free Spin. Hasil sampel dapat berbeda. Tidak ada kontrol peluang per pemain.'));
+ if(!wallet.available){view.append(el('p','u-state','Statistik online terkunci di Spark.'));return;}
+ const {stats}=await wallet.request({kind:'monitor'});
+ view.append(el('small','','Perubahan saldo bersih sejak monitor aktif · '+money(stats.net||0)));
+ for(const g of P.XMSSlots.games){
+  const m=stats[g.id],rate=m?.spent?(m.awards*100/m.spent).toFixed(2)+'%':'Belum ada sampel';
+  view.append(el('strong','',g.title+' · '+rate),
+   el('small','',(m?.rounds||0)+' putaran · '+(m?.free||0)+' gratis · biaya '+(m?.spent||0)+' · hadiah '+(m?.awards||0)));
+ }
+},'koin');
 const game=el('section','card u-panel');game.dataset.adminGroup='game';
 const slots=el('div','cc-actions');
 async function control(){

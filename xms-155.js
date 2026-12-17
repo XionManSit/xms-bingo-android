@@ -70,7 +70,7 @@ function backTarget(){
  const frame=$('iframe.xms-frame.aktif')?.contentWindow;
  for(const win of [w,frame]){
   const modal=Array.from(win?.document.querySelectorAll('dialog.u-dialog[open],dialog.u-game[open]')||[]).pop();
-  if(modal)return ()=>modal.close();
+  if(modal)return modal.xmsExit||(()=>modal.close());
  }
  return null;
 }
