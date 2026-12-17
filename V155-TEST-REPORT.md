@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M01 · Integrasi workflow beta privat dan kendali build
+
+Kedua HEAD sesuai, riwayat linear, working tree bersih saat mulai. [50125119780](https://github.com/XionManSit/xms-bingo-android/actions/runs/50125119780) sukses, 15 langkah, satu artefak. YAML dan bash -n valid. Belum ada APK baru. Pengujian soak lama 30 menit saja yang selesai. Branch beta dan produksi tidak disentuh.
+
 - node tools/v155-slot-math.cjs 3125 kombinasi lulus. Uji gabungan Auth RTDB Firestore lulus lagi. v153-emulator-test.cjs lulus 1682 pemeriksaan, 967 izin, 715 penolakan, 516 penulisan langkah, 21 lobi dan 19 siklus papan. Lima suite Chromium terbaru lulus.
 - Smoke mesin 21/21, posisi menang dan blokir dua judul, 21 lobi dan 18 start AI di Chromium lulus. Ulang uji AI kali ini Catur belum selesai setelah 72 langkah, Reversi dan Sambung Kotak menang. Soak Node 1800 s selesai dengan kenaikan RSS. Bukti visual Android kedua gagal karena prompt.
 - Chromium tools/v155-online.cjs lulus pemeriksaan redaksi, throttling, deep link dan reconnect. prepare:embedded memuat 99 berkas. Belum mengukur crash native atau upload laporan.

@@ -1,4 +1,17 @@
 # V155 Gold Master
+
+## M01 · Integrasi workflow beta privat dan kendali build
+
+Basis 3dd82c2b24b7bb062c0e32183bdb1fca72d151c5. Periksa 13 commit di atas 62de4be dan satu perubahan beta fc54912. Pertahankan pemicu kandidat dengan penanda tools/v155-beta-build.json. Adaptasi penyimpanan APK beta dalam CMS setelah pengujian, tanda tangan dan bukti. Soak bertahap lokal memakai salinan algoritma 3dd82c2 dengan pencatatan heap.
+
+Berkas .github/workflows/v155-revision-debug.yml, AGENTS.md, V155-RELEASE-CHECKLIST.md, V155-SPEC.md, tools/v155-soak.cjs. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. Kedua HEAD sesuai, riwayat linear, working tree bersih saat mulai. [50125119780](https://github.com/XionManSit/xms-bingo-android/actions/runs/50125119780) sukses, 15 langkah, satu artefak. YAML dan bash -n valid.
+
+Kendala. Belum ada APK baru. Pengujian soak lama 30 menit saja yang selesai. Branch beta dan produksi tidak disentuh.
+
+Berikutnya. Gabungkan aturan untuk ukuran baru, pisahkan mode latihan dari koin, perketat layanan tepercaya dan uji emulator.
+
 R01–02 audit awal selesai. Basis terverifikasi 62de4bedf42f2a585fd48f48ff06735ce8f1ecfd (jeda dokumentasi setelah ad5304299c7383f9321a7b3a34ed38c53e012edc). SHA checkpoint dokumen ini dapat diperoleh dengan git log -1 -- V155-RESUME.md. Perubahan di AGENTS.md dan V155-*.md. R03–05 parsial. Tahap 10 ditahan.
 
 Jalankan git status -sb, git log -3, git merge-base --is-ancestor ad53042 HEAD. Baca AGENTS dan enam dokumen rujukannya. Node >=22, npm install --no-package-lock, node tools/v153-game-smoke.cjs (lulus mesin saja), npm run prepare:embedded, npm run android:add (sekali), npm run android:sync, npm run android:configure. Android SDK dan adb belum tersedia di lingkungan awal. Tes revisi, emulator, upgrade, perangkat nyata dan soak tertunda. Lihat V155-NEXT.md.

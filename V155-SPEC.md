@@ -1,3 +1,22 @@
+# XMS Bingo V155 · Ultimate Luxury Gaming & Admin Control Center Edition
+
+Arahan terbaru pemilik menggantikan ketentuan yang bertentangan pada arsip berikut. 1.55.0 (15501), paket io.github.xionmansit.twa, beta .test. Hanya v155-ultimate-luxury-candidate. Basis 3dd82c2 dan perubahan terpilih fc54912. Tanpa perubahan main, Private Beta, produksi, data nyata, publikasi atau biaya. Selalu perbarui RESUME, PROGRESS, NEXT dan bukti tes. Baca SHA dengan git log -1. Tahap 10 ditahan.
+
+1. Pertahankan hasil sah R01–27, 21 permainan dan semua tambahan. Audit bot, Extreme, Catur, animasi, room, reconnect, sesi, skor/EXP/ranking, Rules, App Check, tombol, worker, heap, RSS dan energi. Target 60 FPS jika didukung. Soak 1, 3, 24 jam bertahap sesuai sumber daya.
+2. XMS Ultimate Luxury Slot Edition. Simulasi gratis tanpa nilai uang, jual beli, transfer atau pencairan. Kontrol manual, latihan offline tanpa saldo akun, riwayat, aturan, peluang dan tabel hadiah, musik, efek, getaran terpisah, layar penuh, lewati animasi, keluar, pemulihan dan idempotensi. Pertahankan matematika Wild dan Scatter yang teruji. Tanpa manipulasi, efek menyesatkan, kemenangan palsu atau autoplay tanpa batas. Normal, Big, Mega, Super, Scatter dan Bonus hanya untuk hasil sah.
+3. Simbol asli 3D 256 × 256, atlas WebP transparan 1280 × 256, sampul 512, latar maksimal 1920 × 1080 atau 1080 × 1920. Kotak persegi, label Wild/Scatter, bingkai, kendali, latar dan audio unik lokal.
+   - Dragon 5×3, kerajaan Tiongkok, naga giok, lampion, emas, liontin, mutiara. Api, naga emas, kerajaan. Gong dan genderang.
+   - Pharaoh 5×4, kuil, Firaun, Ankh, scarab, piramida, mata Horus. Cahaya piramida, Firaun, istana. Perkusi mistis.
+   - Golden 5×5, istana emas, mahkota, rubi, piala, tongkat, peti. Kilau, berlian, takhta. Orkestra.
+   - Double Fortune 6×4, taman festival, semanggi, tapal kuda, kucing, dadu, lonceng. Lampion, pohon, festival. Lonceng dan melodi.
+   - Mega Fortune 6×5, galaksi, kristal, planet, meteor, bintang, portal. Ledakan, nebula, galaksi. Synthesizer.
+4. XMS Admin Control Center Premium Edition. Beranda (statistik pemain, online, saldo, room, sistem dan pintasan), Pemain (cari, foto, akun, statistik, moderator, blokir), Koin, Game (kontrol, room, ranking, turnamen, liga, statistik), Lainnya (moderasi, pengumuman, broadcast, notifikasi, pengaduan, bantuan, keamanan, pengaturan, pemeliharaan, Smart Update, backup, pemulihan, diagnostik). Navigasi bawah, navy/emas, ikon SVG. Audit lima tab dan seluruh fungsi lama.
+5. Formulir koin tunggal. Satu, beberapa atau semua, pencarian username/email terindeks, paginasi, UID, avatar, status, saldo, nominal 100/500/1000/5000 atau manual. Pratinjau daftar, jumlah, sebelumnya, per akun, total dan konfirmasi. Admin terverifikasi saja untuk pemberian dan pengurangan. Pengembalian oleh pemilik. Batas, idempotensi, progres, hasil per penerima, lanjut transaksi, audit dan rekonsiliasi. Saldo awal nol, tanpa negatif. Pisahkan dan kunci fitur backend tepercaya yang tidak tersedia di Spark.
+6. Profil sederhana, avatar/foto, identitas, level, EXP, ranking, statistik, riwayat pertandingan/transaksi, saldo, pengembalian, pengaturan, keamanan, hapus akun. Chat global, pelaporan, blokir, antispam, moderasi dan pusat notifikasi pengumuman, undangan dan giliran. Hindari listener berulang.
+7. Pertahankan logo, lima tema, kartu bawah, indikator hijau atas tengah, kode room, akun, saldo lama dan kompatibilitas TWA. Lazy load, background pause, reduced motion, ponsel dan tablet dua orientasi. Uji seluruh alur dan tombol dengan emulator, data sintetis serta jaringan terisolasi.
+8. Private Beta GitHub Actions dengan cek identitas, tanda tangan, SHA-256, instalasi, offline, gambar dan unduhan privat. Uji upgrade resmi V154 secara terpisah. Tidak ada kelulusan jika uji wajib gagal. Target Gold Master meliputi ZIP sumber, Web Spark, APK beta, Rules, panduan instalasi/admin/upgrade, laporan pengujian/keamanan/performa, gambar tiap game/admin, katalog simbol, bukti animasi/audio, changelog dan checklist. HIJAU lulus terbukti, KUNING belum, MERAH gagal, TERKUNCI menunggu izin.
+
+## Arsip revisi sebelumnya
 # MASTER REVISI FINAL XMS BINGO V155 — ULTIMATE LUXURY GOLD MASTER EDITION
 
 Repository: XionManSit/xms-bingo-android

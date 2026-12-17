@@ -1,11 +1,11 @@
 # Kelayakan V155
 
-## Status revisi · Tahap 10 ditahan
+## Admin Control Center · Tahap 10 ditahan
 
 - [x] Simpan checkpoint Git 09g dan verifikasi pemulihan terpisah
 - [x] Terima dan baca MASTER REVISI lengkap serta petakan persyaratan dan tahapan terdampak
 - [ ] Audit ulang legalitas, keamanan, login, koneksi dan koin simulasi
-- [ ] Verifikasi semua 26 judul, lima Slot Spin online, penghapusan Offline dan Latihan, AI Extreme, landscape dan fullscreen
+- [ ] Verifikasi semua 26 judul, lima Slot Spin online, latihan slot offline terpisah dari akun, AI Extreme, landscape dan fullscreen
 - [ ] Uji ulang, bangun APK baru 1.55.0 (15501) dan verifikasi pembaruan dari V154
 - [ ] Lengkapi bukti seluruh ketentuan master terbaru sebelum tahap 10
 - [ ] Persetujuan eksplisit pemilik sebelum merge, perubahan Firebase produksi atau publikasi APK

@@ -16,6 +16,6 @@ const timer=setInterval(()=>{
  if(state.winner!==undefined){state=E.init('reversi',['A','B']);rounds++;}
  const rss=process.memoryUsage().rss;peak=Math.max(peak,rss);count++;sum+=rss;
  const elapsed=Math.floor((performance.now()-start)/1000),complete=elapsed>=minutes*60;
- if(count%60===0||complete)console.log(JSON.stringify({elapsed,complete,rounds,count,meanRss:Math.round(sum/count),peak,maxSearch,cpu:process.cpuUsage()}));
+ if(count%60===0||complete)console.log(JSON.stringify({elapsed,complete,rounds,count,meanRss:Math.round(sum/count),peak,maxSearch,memory:process.memoryUsage(),cpu:process.cpuUsage()}));
  if(complete)clearInterval(timer);
 },1000);

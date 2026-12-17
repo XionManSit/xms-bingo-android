@@ -2,7 +2,7 @@ name: V155 revision debug and native orientation
 on:
   push:
     branches: [v155-ultimate-luxury-candidate]
-    paths: ['tools/v155-native-orientation.cjs', '.github/workflows/v155-revision-debug.yml']
+    paths: ['tools/v155-beta-build.json']
 permissions:
   contents: read
 jobs:
@@ -270,11 +270,17 @@ jobs:
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
+      - name: Protect private APK after successful checks
+        run: |
+          sha256sum -c dist/SHA256SUMS.txt
+          openssl cms -encrypt -binary -aes256 -in dist/XMS-Bingo-V155-debug.apk -outform DER -out dist/private-beta.cms tools/v155-delivery.pem
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: V155-orientation-evidence
           path: |
+            dist/private-beta.cms
+            dist/signature.txt
             dist/*.png
             dist/rotation.txt
             dist/package.txt

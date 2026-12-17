@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M01 · Integrasi workflow beta privat dan kendali build
+
+Basis 3dd82c2b24b7bb062c0e32183bdb1fca72d151c5. Periksa 13 commit di atas 62de4be dan satu perubahan beta fc54912. Pertahankan pemicu kandidat dengan penanda tools/v155-beta-build.json. Adaptasi penyimpanan APK beta dalam CMS setelah pengujian, tanda tangan dan bukti. Soak bertahap lokal memakai salinan algoritma 3dd82c2 dengan pencatatan heap.
+
+Berkas .github/workflows/v155-revision-debug.yml, AGENTS.md, V155-RELEASE-CHECKLIST.md, V155-SPEC.md, tools/v155-soak.cjs. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. Kedua HEAD sesuai, riwayat linear, working tree bersih saat mulai. [50125119780](https://github.com/XionManSit/xms-bingo-android/actions/runs/50125119780) sukses, 15 langkah, satu artefak. YAML dan bash -n valid.
+
+Kendala. Belum ada APK baru. Pengujian soak lama 30 menit saja yang selesai. Branch beta dan produksi tidak disentuh.
+
+Berikutnya. Gabungkan aturan untuk ukuran baru, pisahkan mode latihan dari koin, perketat layanan tepercaya dan uji emulator.
+
 - Perbaiki pembayaran Wild sebelum Scatter. Pisahkan laporan keamanan, upgrade dan performa historis. Tambahkan data heap.
 - Tambahkan evaluasi garis, blokir dan pencarian worker untuk Connect Four dan Gomoku. Beri ruang untuk kontrol shell di portrait. Perbaiki pengujian prompt Android. Catat soak lokal pertama.
 - Catatan lokal dibatasi 12 per perangkat dengan jeda 15 detik per halaman, kategori dan lokasi sumber tersaring. Statistik RTDB/slot hanya untuk permintaan sukses. Tutup dialog saat sesi berhenti. Perbaiki throttle agar login otomatis setelah daftar tidak diblokir oleh batas formulir yang sama.
