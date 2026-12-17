@@ -1,5 +1,6 @@
 # Bukti uji V155
 
+- Gabungan emulator lulus termasuk 23 permintaan HTTP, penolakan pemain untuk kontrol admin, penegakan jeda dan replay kontrol. Chromium tools/v155-admin-controls.cjs lulus konfirmasi alokasi tiruan, 55 handler lama, 19 tombol game dan 7 pembatalan.
 - Chromium tools/v155-games.cjs lulus 21 lobi dan 18 start AI. tools/v155-shell.cjs lulus lima tab, QR, chat tiruan, dialog dan 40 spin sintetis. Metode di PERFORMANCE.
 - Uji emulator gabungan lulus lagi termasuk pemeriksaan inkonsistensi saldo sesudah pemulihan, HTTP 16 permintaan dan RTDB 17 izin 32 penolakan. Belum ada restore penuh lintas layanan.
 - Validasi sintaks YAML dan node --check tools/v155-native-orientation.cjs lulus. Hasil Android belum diketahui.

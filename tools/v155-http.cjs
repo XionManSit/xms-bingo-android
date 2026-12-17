@@ -56,6 +56,16 @@ const listener=app.listen(0,'127.0.0.1',async()=>{
   const spin={kind:'spin',game:'mega',id:randomUUID()};
   await send(p,spin,400);
   await getDatabase().ref('xms155/config/pause').set(false);
+  const control={kind:'control',id:randomUUID(),game:'mega',paused:true};
+  await send(p,control,400);
+  await send(p,{kind:'accounts',after:''},400);
+  await send(admin,control);
+  await send(p,spin,400);
+  const page=await send(admin,{kind:'accounts',after:''});
+  assert.equal(page.disabled.mega,true);
+  assert.equal(page.accounts.find(a=>a.uid===p.uid).balance,80);
+  await send(admin,{...control,id:randomUUID(),paused:false});
+  await send(admin,control); // An old acknowledgement cannot reactivate a pause.
   const result=await send(p,spin);
   assert.deepEqual(await send(p,{kind:'reconcile',id:spin.id}),result);
   assert.equal((await send(admin,{kind:'inspect',uid:p.uid})).entries.length,3);

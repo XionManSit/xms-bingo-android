@@ -40,3 +40,8 @@ Berikutnya Uji dampak performa, pemulihan dan alur 21 judul.
 SHA sebelumnya 71e3db5a5dee50b1d762c5e2bcd83cd8002e9798. Tambahkan pengukuran dan screenshot Android dengan fixture hanya di harness. Arsip hasil debug pertama di TEST-REPORT.
 Berkas tools/v155-native-orientation.cjs tools/v155-shell.cjs tools/v155-games.cjs V155-PERFORMANCE.md. Chromium tools/v155-games.cjs lulus 21 lobi dan 18 start AI. tools/v155-shell.cjs lulus lima tab, QR, chat tiruan, dialog dan 40 spin sintetis. Metode di PERFORMANCE.
 Berikutnya Periksa hasil job Android dan bukti gambar pada SHA ini.
+
+## V155 R11 R21: daftar dompet, filter dan jeda per slot di server
+SHA sebelumnya a7b189d0c80e35316feee0885c23fabdedaa8e3f. Admin dapat menelusuri dompet per 25 UID, menyaring 30 transaksi dan menjeda per judul dengan konfirmasi serta audit idempotensi. Codebase Functions diisolasi sebagai xms155slots agar tidak menargetkan layanan lama saat peninjauan deployment.
+Berkas firebase.json functions/slots.js tools/v155-admin-controls.cjs tools/v155-http.cjs xms-wallet155.js. Gabungan emulator lulus termasuk 23 permintaan HTTP, penolakan pemain untuk kontrol admin, penegakan jeda dan replay kontrol. Chromium tools/v155-admin-controls.cjs lulus konfirmasi alokasi tiruan, 55 handler lama, 19 tombol game dan 7 pembatalan.
+Berikutnya Audit layanan dan biaya, diagnostik aman, pemulihan sesi.

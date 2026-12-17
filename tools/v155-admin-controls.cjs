@@ -17,8 +17,10 @@ fs.mkdirSync(out,{recursive:true});
   const shot=name=>p.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});
   await p.goto(origin+'index.html');
   await p.locator('#splash').waitFor({state:'hidden',timeout:12500});
-  await p.evaluate(()=>{
-   Object.assign(window,{calls:[],mock:{},getAuthUser:()=>({username:'AdminDemo',role:'admin'}),
+  const l=p.frames().find(f=>f.url().includes('landing.html'));
+  await l.evaluate(()=>{firebase.auth=()=>({currentUser:{uid:'qaAdmin',email:'admin@example.invalid'}});});
+  await p.evaluate(async()=>{
+   Object.assign(window,{calls:[],mock:{},getAuthUser:()=>({username:'admin',role:'admin'}),
     xmsAdminTerverifikasi:async()=>true,xmsUid:()=> 'qaAdmin',_xmsAdminVerified:true,
     xmsApi:async(m,k,data)=>{
      const key=k.split('?')[0];calls.push([m,key]);
@@ -28,11 +30,24 @@ fs.mkdirSync(out,{recursive:true});
      }
      if(m==='DELETE')delete mock[key];else mock[key]=data;return null;
     }});
+   await XMSOnline.changed();
+   window.changes=[];
+   XMSWallet.recover=async()=>false;
+   XMSWallet.change=async q=>changes.push(q);
+   XMSWallet.request=async q=>q.kind==='accounts'?{accounts:[{uid:'qaNara',balance:0}],disabled:{}}:{wallet:{balance:0,distributed:0,returned:0},entries:[]};
    switchView('admin');
   });
   const loc=p.frameLocator('#frame-admin');
   await loc.locator('.arena-admin-nav').waitFor();
   const a=p.frames().find(f=>f.url().includes('admin.html'));
+  await a.getByText('Koin slot',{exact:true}).click();
+  await a.getByText('Daftar dompet dan status slot',{exact:true}).click();
+  await a.getByText('qaNara · 0',{exact:true}).click();
+  await a.getByLabel('Jumlah koin gratis',{exact:true}).fill('25');
+  await a.getByText('Beri koin gratis',{exact:true}).click();
+  await a.getByText('Konfirmasi',{exact:true}).click();
+  assert.deepEqual(await p.evaluate(()=>changes),[{kind:'grant',uid:'qaNara',amount:25}]);
+  await shot('admin-wallet');
   const names=await a.locator('[data-admin-tab]').evaluateAll(bs=>bs.map(b=>b.dataset.adminTab));
   for(const name of names){
    const btn=a.locator('[data-admin-tab='+name+']');await btn.click();

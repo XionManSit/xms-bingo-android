@@ -5,7 +5,7 @@
   "functions": {
     "source": "functions",
     "runtime": "nodejs22",
-    "codebase": "xms135"
+    "codebase": "xms155slots"
   },
   "firestore": {
     "rules": "firestore.rules"

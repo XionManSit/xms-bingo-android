@@ -27,7 +27,7 @@ function score(symbols){
 }
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const schema={spin:['id','game'],grant:['id','uid','amount'],return:['id','amount'],
- reconcile:['id'],wallet:[],history:[],inspect:['uid']};
+ reconcile:['id'],wallet:[],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after']};
 function validate(ctx,q){
  check(uid(ctx.uid)&&uid(ctx.adminUid)&&q&&Object.getPrototypeOf(q)===Object.prototype);
  check(typeof q.kind==='string'&&Object.hasOwn(schema,q.kind));
@@ -36,7 +36,10 @@ function validate(ctx,q){
  if(fields.includes('id'))check(typeof q.id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(q.id));
  if(fields.includes('uid'))check(ctx.admin===true&&ctx.uid===ctx.adminUid&&uid(q.uid)&&q.uid!==ctx.uid);
  if(fields.includes('amount'))check(amount(q.amount)&&q.amount>0);
- if(q.kind==='spin')check(games.includes(q.game));
+ if(fields.includes('game'))check(games.includes(q.game));
+ if(['control','accounts'].includes(q.kind))check(ctx.admin===true&&ctx.uid===ctx.adminUid);
+ if(q.kind==='control')check(typeof q.paused==='boolean');
+ if(q.kind==='accounts')check(q.after===''||uid(q.after));
  if(['spin','return'].includes(q.kind))check(ctx.uid!==ctx.adminUid);
 }
 const zero=()=>({balance:0,seq:0,free:{},distributed:0,returned:0});
@@ -50,6 +53,14 @@ async function execute(db,ctx,q){
  const wallet=db.collection('slotWallets155').doc(target);
  const entries=wallet.collection('entries');
  const settings=db.doc('slotControl155/current');
+ if(kind==='accounts'){
+  const {FieldPath}=require('firebase-admin/firestore');
+  let page=db.collection('slotWallets155').orderBy(FieldPath.documentId());
+  if(q.after)page=page.startAfter(q.after);
+  const [rows,control]=await Promise.all([page.limit(26).get(),settings.get()]);
+  return {accounts:rows.docs.slice(0,25).map(d=>({uid:d.id,balance:d.get('balance')})),
+   after:rows.size>25?rows.docs[24].id:null,disabled:control.data()?.disabled||{}};
+ }
  if(['wallet','history','inspect'].includes(kind)){
   const w=(await wallet.get()).data()||zero();verifyWallet(w);
   const list=kind==='wallet'?[]:(await entries.orderBy('seq','desc').limit(30).get()).docs.map(x=>x.data());
@@ -57,7 +68,9 @@ async function execute(db,ctx,q){
  }
  const id=hash(actor+'|'+q.id);
  const request=db.collection('slotRequests155').doc(id);
- const fingerprint=hash(JSON.stringify([kind,target,q.amount??null,q.game??null]));
+ const data=[kind,target,q.amount??null,q.game??null];
+ if(kind==='control')data.push(q.paused);
+ const fingerprint=hash(JSON.stringify(data));
  // Generate once per invocation. A Firestore retry cannot change a committed result.
  const result=kind==='spin'?score(draw()):null;
  return db.runTransaction(async tx=>{
@@ -66,6 +79,7 @@ async function execute(db,ctx,q){
    check(prior.actor===actor);
    if(prior.cancelled)return {cancelled:true};
    check(kind==='reconcile'||prior.fingerprint===fingerprint,'ID sudah digunakan.');
+   if(prior.control)return {entry:prior.control};
    const entry=(await tx.get(db.collection('slotWallets155').doc(prior.uid).collection('entries').doc(id))).data();
    check(entry?.actor===actor&&entry.id===id);
    return {entry};
@@ -74,6 +88,13 @@ async function execute(db,ctx,q){
   if(kind==='reconcile'){
    tx.create(request,{actor,cancelled:true,time:Date.now()});
    return {cancelled:true};
+  }
+  if(kind==='control'){
+   const entry={kind,id,actor,time:Date.now(),game:q.game,paused:q.paused,status:'confirmed'};
+   tx.set(settings,{disabled:{[q.game]:q.paused}},{merge:true});
+   tx.create(request,{actor,fingerprint,control:entry});
+   tx.create(db.collection('slotAudit155').doc(id),entry);
+   return {entry};
   }
   const w=(await tx.get(wallet)).data()||zero();
   verifyWallet(w);

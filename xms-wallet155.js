@@ -80,12 +80,15 @@ function history(host,rows){
   line.append(el('summary','',new Date(r.time).toLocaleString('id-ID')+' · '+(spin?.game||r.kind)+' · '+(r.delta>0?'+':'')+r.delta),
    el('p','',r.before+' → '+r.after+' · '+r.status+' · '+r.from+' → '+r.to),
    el('small','',r.id));
+  line.dataset.kind=r.kind;
   if(spin)line.append(el('p','','Hadiah '+spin.prize+' · Free Spin tersisa '+spin.remaining+' · '+spin.symbols.join(' ')));
   host.append(line);
  }
 }
 async function walletDialog(){
  const uid=session(),{body,v}=dialog('Koin simulasi');
+ const pause=()=>v.close();
+ P.addEventListener('xms-pause',pause);v.addEventListener('close',()=>P.removeEventListener('xms-pause',pause),{once:true});
  const out=el('div','u-stack'),amount=el('input','u-input'),entries=el('div','u-stack');
  amount.placeholder='Jumlah untuk dikembalikan';amount.type='number';amount.min='1';amount.setAttribute('aria-label',amount.placeholder);
  async function refresh(){
@@ -117,6 +120,31 @@ if(U.adminAction)U.adminAction('Koin slot',async view=>{
  uid.placeholder='UID pemain';amount.type='number';amount.placeholder='Jumlah koin gratis';
  for(const input of [uid,amount])input.setAttribute('aria-label',input.placeholder);
  let current;
+ const overview=el('div','u-stack'),filter=el('select','u-input');
+ filter.setAttribute('aria-label','Jenis transaksi');
+ for(const [value,label] of [['','Semua transaksi'],['grant','Alokasi'],['return','Pengembalian'],['spin','Permainan']]){
+  const opt=el('option','',label);opt.value=value;filter.append(opt);
+ }
+ filter.onchange=()=>{for(const row of rows.children)row.hidden=!!filter.value&&row.dataset.kind!==filter.value;};
+ async function accounts(after=''){
+  const page=await P.XMSWallet.request({kind:'accounts',after});
+  overview.replaceChildren(el('h3','','Status slot'));
+  for(const game of P.XMSSlots.games){
+   const paused=page.disabled[game.id]===true,label=(paused?'Aktifkan ':'Jeda ')+game.title;
+   overview.append(button(label,async()=>{
+    if(!await U.confirmAction(label,'Berlaku untuk semua pemain.'))return;
+    await P.XMSWallet.recover();
+    await P.XMSWallet.change({kind:'control',game:game.id,paused:!paused});
+    await accounts(after);
+   }));
+  }
+  overview.append(el('h3','','Dompet aktif'));
+  for(const a of page.accounts)overview.append(button(a.uid+' · '+a.balance,async()=>{
+   uid.value=a.uid;uid.oninput();await inspect();uid.scrollIntoView({block:'center'});
+  }));
+  if(page.after)overview.append(button('Selanjutnya',()=>accounts(page.after)));
+  if(after)overview.append(button('Halaman awal',()=>accounts()));
+ }
  uid.oninput=()=>{current=null;out.replaceChildren();rows.replaceChildren();};
  async function inspect(){
   current=null;
@@ -127,13 +155,13 @@ if(U.adminAction)U.adminAction('Koin slot',async view=>{
   current=id;
   const a=data.wallet;
   out.textContent='Saldo '+a.balance+' · Diberikan '+a.distributed+' · Dikembalikan '+a.returned;
-  history(rows,data.entries);
+  history(rows,data.entries);filter.onchange();
  }
  view.replaceChildren(uid,button('Cari UID',inspect),out,amount,button('Beri koin gratis',async()=>{
   const id=current,n=amount.valueAsNumber;
   if(!id||!Number.isSafeInteger(n)||n<=0)throw Error('Periksa UID dan jumlah.');
   if(!await U.confirmAction('Konfirmasi alokasi',n+' koin gratis untuk '+id)||id!==current)return;
   await P.XMSWallet.change({kind:'grant',uid:id,amount:n});amount.value='';await inspect();
- },'gold'),rows);
+ },'gold'),filter,rows,button('Daftar dompet dan status slot',()=>accounts()),overview);
 });
 })(window);
