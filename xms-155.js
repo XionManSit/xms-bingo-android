@@ -21,7 +21,7 @@ function button(label,fn,cls=''){
  return b;
 }
 function notify(text,err=false){
- let host=$('dialog[open].u-dialog')||d.body;
+ let host=Array.from(d.querySelectorAll('dialog[open]')).pop()||d.body;
  const bar=el('div','u-notice'+(err?' error':''),text);bar.setAttribute('role',err?'alert':'status');
  host.querySelector('.u-notice')?.remove();host.append(bar);setTimeout(()=>bar.remove(),4000);
 }
@@ -69,7 +69,7 @@ function route(name){
 function backTarget(){
  const frame=$('iframe.xms-frame.aktif')?.contentWindow;
  for(const win of [w,frame]){
-  const modal=win?.document.querySelector('dialog.u-dialog[open],dialog.u-game[open]');
+  const modal=Array.from(win?.document.querySelectorAll('dialog.u-dialog[open],dialog.u-game[open]')||[]).pop();
   if(modal)return ()=>modal.close();
  }
  return null;

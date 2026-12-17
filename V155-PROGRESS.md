@@ -59,3 +59,14 @@ Temuan dan batas. Model teratai dan overflow panorama diperbaiki lalu diuji ulan
 Belum selesai. 07 Periksa cache, reconnect, Back, jeda dan keamanan. 08 Regresi lengkap. 09 Android. 10 Paket.
 
 Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,arc-double-cover.webp,arc-double-sky.webp,arc-double.webp,arc-dragon-cover.webp,arc-dragon-sky.webp,arc-dragon.webp,arc-golden-cover.webp,arc-golden-sky.webp,arc-golden.webp,arc-mega-cover.webp,arc-mega-sky.webp,arc-mega.webp,arc-pharaoh-cover.webp,arc-pharaoh-sky.webp,arc-pharaoh.webp,index.html,landing.html,offline.html,sw.js,tools/v155-art.cjs,tools/v155-studio.py,web-files.json,xms-arcade-fx155.js,xms-arcade155.css,xms-arcade155.js,xms-motion144.js
+
+## 07 · Reconnect, dialog kembali dan validasi akses
+Commit sebelumnya 13a9a68. Pengambilan konfigurasi dikelompokkan per UID selama 15 detik, koneksi pulih hanya menyegarkan tampilan aktif tanpa mengulang penulisan. Tombol Kembali menutup dialog teratas. Ketukan kolom berulang dalam 100 ms diabaikan.
+
+Uji. Chromium 320/390/800 lulus termasuk 4 sinyal online menjadi 1 GET, draf utuh, transaksi tidak diulang. Lima game lulus 320×640, 768×1024, 640×320, 844×390 dan Back dari aturan. Emulator RTDB V155 lulus regresi 1687 pemeriksaan akses (972 diizinkan, 715 ditolak), 521 penulisan mesin, 21 lobby, 19 siklus papan dan 10 migrasi login. Uji mesin 21 pertandingan, 12 skenario transaksi room dan 8 presence lulus.
+
+Temuan dan batas. Sesi Auth, antarmuka dan konflik ETag migrasi disimulasikan. Batas audit login lama dan anti-cheat tetap berlaku.
+
+Belum selesai. 08 Selesaikan tangkapan layar, kontrol dan upgrade Web V154, lanjut 09 Android lalu 10 paket.
+
+Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,tools/v155-arcade-ui.cjs,tools/v155-ui.cjs,xms-155.js,xms-arcade155.js,xms-social155.js

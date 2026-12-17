@@ -57,6 +57,18 @@ fs.mkdirSync(out,{recursive:true});
      await p.locator('.u-screen .lux-chat').waitFor();
      await p.locator('.u-screen input').fill('Halo arena');await p.locator('.u-screen .gold').dblclick();
      assert.equal(await p.evaluate(()=>sent.length),1);
+     if(width===390){
+      await p.locator('.u-screen input').fill('Draf offline');
+      await p.evaluate(()=>{
+       const api=xmsApi;window.reads=0;
+       window.xmsApi=(m,path,...a)=>{if(path.includes('chat.json'))reads++;return api(m,path,...a);};
+       for(let i=0;i<4;i++)dispatchEvent(new Event('online'));
+      });
+      await p.waitForTimeout(780);
+      assert.deepEqual(await p.evaluate(()=>[reads,sent.length]),[1,1]);
+      assert.equal(await p.locator('.u-screen input').inputValue(),'Draf offline');
+      console.log('PASS reconnect read once, no write, draft retained');
+     }
     }
     if(width!==320)await shot(k+'-'+width);
     const layout=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);

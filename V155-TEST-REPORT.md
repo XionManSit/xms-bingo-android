@@ -16,3 +16,6 @@ node tools/v155-arcade.cjs lulus 5.000 susunan, keunikan prefiks dan replay. Chr
 
 ### 06 · Simbol Blender, atlas dan efek arcade
 Blender Cycles dan sharp menghasilkan 15 WebP 512538 byte. node --check kedua modul. Chromium tools/v155-arcade-ui.cjs lulus 5 akhir permainan, termasuk ukuran viewport dan tanpa galat JavaScript. Model teratai dan overflow panorama diperbaiki lalu diuji ulang. Getar fisik dan mutu audio memerlukan perangkat.
+
+### 07 · Reconnect, dialog kembali dan validasi akses
+Chromium 320/390/800 lulus termasuk 4 sinyal online menjadi 1 GET, draf utuh, transaksi tidak diulang. Lima game lulus 320×640, 768×1024, 640×320, 844×390 dan Back dari aturan. Emulator RTDB V155 lulus regresi 1687 pemeriksaan akses (972 diizinkan, 715 ditolak), 521 penulisan mesin, 21 lobby, 19 siklus papan dan 10 migrasi login. Uji mesin 21 pertandingan, 12 skenario transaksi room dan 8 presence lulus. Sesi Auth, antarmuka dan konflik ETag migrasi disimulasikan. Batas audit login lama dan anti-cheat tetap berlaku.

@@ -35,14 +35,21 @@ fs.mkdirSync(out,{recursive:true});
   await p.locator('.a-column').first().waitFor();
   const read=()=>p.locator('.u-game header button').nth(1).textContent(),a=puzzle(await read());
   assert.equal(a.g.id,g.id);
-  await ctrl('Aturan');await p.locator('.u-dialog[open] header button').click();
+  await ctrl('Aturan');await p.evaluate(()=>XMS155.backTarget()());await p.locator('.u-game[open]').waitFor();
   await ctrl('Petunjuk');assert.equal(await p.locator('.a-column:first-child:focus').count(),1);
   await ctrl('Ulang');
   await p.waitForTimeout(350);
   await shot('game-'+g.id);
+  for(const [width,height] of [[320,640],[768,1024],[640,320],[844,390]]){
+   await p.setViewportSize({width,height});
+   assert(await p.locator('.a-column').evaluateAll(items=>items.every(b=>{
+    const r=b.getBoundingClientRect(),icon=b.querySelector('i');
+    return r.width>=44&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&icon.clientWidth>=15;
+   })),g.id+' layout '+width);
+  }
   assert(await p.locator('.u-game').evaluate(n=>n.scrollWidth<=n.clientWidth&&n.scrollHeight<=n.clientHeight+2));
   while(!a.solved()){
-   const i=a.hint();await p.locator('.a-column').nth(i).click();a.spin(i);
+   const i=a.hint();await p.locator('.a-column').nth(i).click();a.spin(i);await p.waitForTimeout(110);
   }
   await p.locator('.won').waitFor();assert.equal(await p.locator('.match').count(),g.cols);
   if(g.id==='mega')await shot('victory');

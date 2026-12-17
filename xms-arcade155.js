@@ -84,7 +84,12 @@ function open(id,code){
   for(let i=0;i<g.cols;i++){
    let b=board.children[i];
    if(!b){
-    b=el('button','a-column');b.type='button';b.onclick=()=>{if(game.spin(i)){draw(i);fx?.move(i,game.solved());}};board.append(b);
+    b=el('button','a-column');b.type='button';
+    let previous=-Infinity;
+    b.onclick=()=>{
+     const now=performance.now();if(now-previous<100)return;
+     if(game.spin(i)){previous=now;draw(i);fx?.move(i,game.solved());}
+    };board.append(b);
    }
    b.disabled=done;
    b.setAttribute('aria-label','Putar kolom '+(i+1)+'. '+g.symbol+' di baris '+(game.row(i)+1)+', target '+(g.path[i]+1));

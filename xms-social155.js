@@ -9,9 +9,13 @@ function field(label,max){
 async function admin(){
  if(!await P.xmsAdminTerverifikasi?.())throw Error('Sesi admin belum terverifikasi. Masuk kembali.');
 }
+let cache;
 async function readSettings(){
- const s=await data('GET','/xms155/config.json');
- return {pause:s?.pause===true,notice:s?.notice||'',chat:s?.chat!==false};
+ const owner=uid();
+ if(owner&&owner===cache?.owner&&cache.until>performance.now())return cache.request;
+ const request=data('GET','/xms155/config.json').then(s=>({pause:s?.pause===true,notice:s?.notice||'',chat:s?.chat!==false}));
+ cache={owner,request,until:performance.now()+15000};
+ try{return await request;}catch(e){if(cache?.request===request)cache=null;throw e;}
 }
 U.settings=readSettings;
 U.admin=admin;
@@ -33,7 +37,19 @@ async function feed(list,limit,owner){
 U.routes.chat=async(host,current)=>{
  const id=uid(),input=field('Tulis pesan global',240),list=el('div','u-stack u-feed');
  const status=el('small','','Satu pesan terbaru per pemain. Jeda kirim 5 detik.');
- async function refresh(){if(current()&&id===uid())await feed(list,40,id);}
+ let fetching=false;
+ async function refresh(){
+  if(fetching||!current()||id!==uid()||d.hidden)return;
+  fetching=true;
+  try{
+   const cfg=await readSettings().catch(()=>null);
+   if(!current()||id!==uid())return;
+   input.disabled=send.disabled=cfg?.chat===false;
+   if(input.disabled)status.textContent='Pengiriman dijeda admin. Anda tetap bisa membaca dan menghapus pesan.';
+   await feed(list,40,id);
+  }finally{fetching=false;}
+ }
+ U.refreshChat=()=>refresh().catch(()=>{if(current())message(list,'Gagal menyambung. Pilih Segarkan.','error');});
  async function change(remove){
   if(!id||id!==uid()||!current())throw Error('Masuk kembali untuk melanjutkan.');
   if(remove&&!await U.confirmAction('Hapus pesan','Hapus pesan global terakhir Anda?'))return;
@@ -106,7 +122,21 @@ function home(){
  }
  d.addEventListener('xms155login',show);
  d.addEventListener('xms155tab',e=>{if(e.detail==='home'&&list.querySelector('.lux-chat'))show();});
- w.addEventListener('online',()=>{if(active())show();});
+ let retry=0,pending=false;
+ function reconnect(){
+  clearTimeout(retry);pending=true;
+  if(!navigator.onLine||d.hidden||!active())return;
+  retry=setTimeout(()=>{
+   if(!navigator.onLine||d.hidden||!active())return;
+   pending=false;cache=null;
+   const tab=d.querySelector('#areaLoggedIn').dataset.arenaTab;
+   if(tab==='chat')U.refreshChat?.();
+   if(tab==='home')show();
+  },500);
+ }
+ w.addEventListener('online',reconnect);
+ d.addEventListener('visibilitychange',()=>{if(pending&&!d.hidden)reconnect();});
+ d.addEventListener('xms155tab',e=>{if(e.detail!=='chat')U.refreshChat=null;});
  if(active())show();
 }
 function adminPanel(){
@@ -134,7 +164,7 @@ function adminPanel(){
    const key=crypto.randomUUID();
    await data('PATCH','/.json',{'xms155/config':{pause:pause.checked,chat:chat.checked,notice:text.value.trim()},
     ['log/'+key]:{t:{'.sv':'timestamp'},teks:'Konfigurasi arena diperbarui oleh '+uid()}});
-   U.notify('Pengaturan disimpan.');
+   cache=null;U.notify('Pengaturan disimpan.');
   },'gold'));
  });
  U.adminAction('Moderasi chat',async view=>{view.replaceChildren();await P.XMS139.moderation();});
