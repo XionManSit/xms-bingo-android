@@ -41,3 +41,9 @@ Enumerasi 3.125 kombinasi satu payline menemukan bahwa Scatter setelah tiga atau
 ## M02 · Papan sampai 30 kotak
 
 Pertahankan 15 posisi yang dinilai agar bobot, hadiah dan ekspektasi R27 tidak berubah. Sebelum simbol diundi, RNG memilih tiga baris aktif siklik, masing-masing berisi lima posisi berurutan. Pada lebar enam, kolom awal bergantian. Hanya posisi aktif yang dihitung, termasuk Scatter. Setiap posisi dapat aktif, bingkai dipilih terpisah dari hasil. Semua 30 posisi bingkai diuji untuk kelima ukuran. Normal Win 10–24, Big 25–59, Mega 60–99 dan Super mulai 100 adalah label presentasi atas total hadiah kotor, tanpa tambahan pembayaran. Uji dengan node tools/v155-slot-math.cjs.
+
+## M07 · 50 item per revisi pemilik
+
+Setiap tema memuat dua atlas transparan lokal 1280 × 256. Satu untuk lima item biasa, satu untuk Wild, Special A/B/C dan Scatter. ID 0–4 tetap valid untuk riwayat lama. Item baru 5–9 mewarisi kelompok A/A/B/B/C. Dua bentuk berbeda dengan huruf sama cocok. Angka pada tabel aturan menunjukkan peluang per kotak. Bobot per ID ialah 5, 6, 6, 6, 5, 14, 14, 12, 12, 20 persen. Total per kelompok tetap 5/34/30/26/5. Bintang menandai Special tanpa pengganda tersembunyi.
+
+Enumerasi berbobot 10⁵ susunan satu garis dibandingkan dengan mesin lima kelompok lama. Peluang garis berhadiah 13,1735%. Hanya 15 posisi terang dihitung. Peluang minimal tiga Scatter 3,6200% dan minimal empat 0,5467%. Ekspektasi simulasi termasuk putaran gratis 8,965815 per 10 unit virtual sesuai mesin awal. Ini parameter simulasi untuk verifikasi, tanpa persetujuan nominal ekonomi atau aktivasi akun. Lihat evidence/v155-m07.txt. Hasil uji presentasi terkontrol menggunakan data sintetis termasuk skenario tanpa hadiah dan bonus. Audio diukur melalui pemicu Web Audio, belum dinilai dengan speaker fisik.

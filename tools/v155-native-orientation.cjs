@@ -61,6 +61,8 @@ assert.equal(games.length,21);
    assert.equal(await evaluate("document.querySelectorAll('.a-cell:not(.inactive)').length"),15);
    assert.equal(await evaluate("document.querySelectorAll('.a-cell').length"),g.cols*g.h);
    assert(await evaluate("Array.from(document.querySelectorAll('.a-cell')).every(e=>Math.abs(e.clientHeight-e.clientWidth)<=1&&e.clientWidth>15)"));
+   assert.equal(await evaluate("new Set(Array.from(document.querySelectorAll('.a-cell i'),n=>n.dataset.tile)).size"),10);
+   assert(await evaluate("(async()=>{for(const suffix of ['','-natural']){const img=new Image();img.src='arc-"+g.id+"'+suffix+'.webp';await img.decode();if(img.naturalWidth!==1280||img.naturalHeight!==256)return false;}return true;})()"));
    capture('practice-'+g.id,true);
    await evaluate("document.querySelector('#arcade155 .gold').click();true");
    await until("document.querySelector('.a-status')?.textContent.includes('Hadiah')");

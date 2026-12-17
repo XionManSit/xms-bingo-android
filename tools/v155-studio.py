@@ -312,15 +312,185 @@ def icon(i,j):
                 arc([aqua,violet,pink][k%3],.866-.112*k,.05,.025*k,k*1.81,k*1.81+5.446)
             jewel(pale,0,0,.14,.161)
             for k in range(8):jewel(gold,.878*cos(k*pi/4),.878*sin(k*pi/4),.18,.063)
+def ordinary(i,j):
+    # Five everyday objects per world. Keep silhouettes readable at phone size.
+    if i==0:
+        if j==5:
+            for k in range(-5,6):
+                a=pi/2+k*.20
+                def xy(a,r):return (r*cos(a),r*sin(a)-.66)
+                shape([(0,-.66),xy(a-.10,1.18),xy(a,1.28),xy(a+.10,1.18)],red if k%2 else cream,.01)
+            jewel(bronze,0,-.64,.15,.11)
+        if j==6:
+            for x,y in [(-.25,-.03),(.22,-.27)]:
+                for k in range(3):
+                    bar(x,y+(k-1)*.54,.19,.484,jade,.03)
+                    bar(x,y+.24+(k-1)*.54,.223,.059,cream,.12)
+            for k in [-1,1]:shape([(0,.1),(.34*k,.59),(.86*k,.66),(.46*k,.22)],jade,.24)
+        if j==7:
+            ring(gold,.512,.06,.259)
+            ring(bronze,.78,.07,.032)
+            for k in range(4):
+                a=k*pi/2
+                for sign in [-1,1]:
+                    x=.476*cos(a)-.074*sign*sin(a);y=.476*sin(a)+.074*sign*cos(a)
+                    bar(x,y,.216,.039,bronze,.304).rotation_euler.z=a
+                bar(.236*cos(a),.236*sin(a),.049,.51,gold,.165).rotation_euler.z=a
+        if j==8:
+            bar(0,0,1.1,1.35,cream,.04)
+            for k in [-1,1]:bar(0,k*.67,1.36,.182,bronze,.178)
+            for y in [-.34,-.16,.18,.34]:bar(-.13,y,.61,.025,bronze,.14)
+            bar(.30,-.33,.25,.24,red,.16)
+        if j==9:
+            for k in [-3,3,-2,2,-1,1,0]:
+                a=k*.46
+                shape([(x*cos(a)+y*sin(a),-x*sin(a)+y*cos(a)-.42) for x,y in [(0,0),(-.24,.64),(0,1.26 if abs(k)<2 else .95),(.24,.64)]],pink if k%2 else red,.175-.106*abs(k))
+            jewel(gold,0,-.42,.31,.51,.34)
+    if i==1:
+        if j==5:
+            shape([(-.69,-.8),(-.68,.76),(.57,.77),(.74,-.68),(-.45,-.84)],cream,.02)
+            for k in [-1,1]:bar(.601*k,0,.151,1.67,gold,.18)
+            shape([(-.25,-.43),(-.1,-.43),(-.1,.0),(-.41,.35),(.31,.44),(-.034,.036),(.11,-.43)],jade,.13)
+        if j==6:
+            ring(bronze,.348,0,.088,.216).location.x=.37
+            jewel(orange,0,-.196,.07,.604,1.08)
+            bar(0,.5,.385,.42,orange,.11);bar(0,.781,.594,.12,bronze,.24)
+            bar(0,-.04,1.124,.097,gold,.511)
+            bar(0,-.774,.644,.128,bronze,.229)
+        if j==7:
+            shape([(-.324,-.7),(-.22,.61),(0,.94),(.22,.61),(.324,-.7)],cream,.036)
+            shape([(0,.94),(.224,.62),(.321,-.696),(0,-.71)],bronze,.133)
+            bar(0,-.79,.85,.179,gold,.12)
+            for k in range(3):jewel(blue,-.125,.32-k*.302,.194,.056,1.5)
+        if j==8:
+            shape([(-.66,-.81),(-.66,.37),(-.4,.683),(0,.78),(.41,.683),(.66,.37),(.66,-.81)],pale,.03)
+            for k in range(3):
+                for x in [-.35,0,.35]:bar(x,.26-k*.31,.064,.19,bronze,.144).rotation_euler.z=-.38+k*.38
+            bar(0,-.59,.87,.079,bronze,.163)
+        if j==9:
+            for k in range(8):
+                for sign in [-1,1]:
+                    x=k*.095-.343;y=k*.159-.68
+                    shape([(x,y),(x-.32*sign,y+.306*sign),(x-.32*sign+.03,y+.306*sign+.12),(x+.063,y+.134)],aqua if k%2 else blue,.09)
+            bar(0,0,.049,1.98,gold,.25).rotation_euler.z=-.52
+    if i==2:
+        if j==5:
+            ring(gold,.34,.1,.104,.464)
+            bar(0,-.38,.148,.982,gold,.15)
+            bar(.161,-.79,.29,.128,gold,.159);bar(.104,-.512,.183,.089,gold,.158)
+        if j==6:
+            ring(gold,.551,.01,.125,-.17)
+            shape([(-.411,.662),(-.287,.845),(.298,.845),(.41,.662),(0,.233)],aqua,.281)
+        if j==7:
+            pts=[(-.733,.63),(0,.814),(.733,.63),(.592,-.321),(0,-.836),(-.592,-.321)]
+            shape(pts,gold,.021);shape([(x*.816,y*.816) for x,y in pts],blue,.167)
+            shape(star(4,.134,.476),cream,.279)
+        if j==8:
+            for k in range(17):
+                a=k*pi/16
+                jewel(gold,.801*cos(a),.66-1.071*sin(a),.06,.097)
+            jewel(red,0,-.602,.212,.223,1.48)
+        if j==9:
+            for k in [-1,1]:shape([(0,-.14),(.32*k,.784),(.711*k,.784),(.26*k,-.31)],red if k>0 else blue,.01)
+            jewel(gold,0,-.303,.139,.558);ring(bronze,.478,.344,.023,-.303)
+            shape([(x,y-.303) for x,y in star(5,.14,.323)],cream,.58)
+    if i==3:
+        if j==5:
+            bar(0,0,1.186,1.568,red,.05)
+            shape([(-.56,.76),(.56,.76),(0,.12)],orange,.145)
+            jewel(gold,0,.081,.238,.223)
+        if j==6:
+            jewel(orange,0,-.164,0,.768,.904)
+            bar(0,.595,.05,.292,bronze,.13)
+            jewel(jade,.297,.603,.202,.182,1.78).rotation_euler.z=-1.163
+        if j==7:
+            for k in range(4):
+                a=k*pi/2
+                ring(red,.282,.109,.082,.331).location.xy=(.41*cos(a),.168+.41*sin(a))
+            for x in [-.101,.101]:bar(x,-.58,.082,.59,red,.082)
+            shape([(0,.51),(.33,.18),(0,-.15),(-.33,.18)],gold,.237)
+        if j==8:
+            jewel(red,0,-.236,.03,.666,.93)
+            shape([(-.33,.36),(-.52,.735),(.492,.735),(.354,.358)],red,.078)
+            bar(0,.333,.796,.119,gold,.284)
+            ring(gold,.243,.523,.055,-.267)
+        if j==9:
+            for k in [-1,0,1]:
+                a=-.42*k
+                bar(.404*k,-.176,.245,.877,red,.07).rotation_euler.z=a
+                shape([(.404*k-.22+.18*k,.227),(.404*k+.22+.18*k,.227),(.404*k+.316*k,.585)],gold,.209)
+            jewel(orange,0,-.741,.07,.111,1.89)
+    if i==4:
+        if j==5:
+            for k in [-1,1]:shape([(0,0),(.51*k,-.25),(.575*k,-.66),(0,-.42)],red,0)
+            jewel(orange,0,-.631,.09,.153,2.07)
+            jewel(cream,0,.169,.155,.33,2.11)
+            shape([(-.297,.485),(0,.923),(.297,.485)],red,.364);jewel(blue,0,.134,.381,.198)
+        if j==6:
+            bar(0,0,1.72,.08,gold,.01)
+            for k in [-1,1]:
+                bar(k*.655,0,.535,.718,blue,.12)
+                for jx in [-1,1]:bar(k*.655+jx*.11,0,.021,.71,aqua,.2)
+            bar(0,0,.527,.928,pale,.24)
+            jewel(pale,0,.494,.245,.347,.372)
+            bar(0,.652,.04,.29,gold,.331)
+        if j==7:
+            arc(cream,.599,.217,.11,pi*.386,pi*1.645)
+            shape([(x+.395,y+.22) for x,y in star(4,.088,.293)],gold,.23)
+        if j==8:
+            for k in [-1,1]:
+                shape([(-.63,-.195),(.924,.64+k*.161),(.019,-.281)],blue if k<0 else aqua,.136*k)
+            jewel(pale,-.385,-.228,.188,.493)
+            shape([(x-.392,y+.219*-1) for x,y in star(4,.094,.383)],aqua,.56)
+        if j==9:
+            jewel(aqua,0,.199,0,.519,.918)
+            jewel(violet,0,-.166,.14,.932,.348)
+            for k in range(-2,3):jewel(pale,k*.31,-.222,.417,.081)
+def emblem(i,j):
+    # Distinct round sunburst and angular relic. Text is bevelled geometry.
+    for o in list(s.objects):
+        if o.type in ['CURVE','MESH']:
+            o.scale*=.746
+            o.location*=.746
+            o.location.y+=.182
+    warm=j==0
+    tint=[jade,blue,red,pink,violet][i] if warm else [red,aqua,jade,orange,blue][i]
+    if warm:
+        shape([(x,y+.123) for x,y in star([13,8,10,15,7][i],.73,.975)],gold,-.51)
+        jewel(obsidian,0,.122,-.981,.803)
+        ring(tint,.752,-.06,.066,.132)
+        ring(gold,.82,-.071,.026,.128)
+    else:
+        for k,m in enumerate([pale,tint,obsidian]):
+            f=1-.092*k
+            shape([(x*f,y*f+.105) for x,y in [(-.961,.105),(-.519,.877),(.519,.877),(.961,.105),(.645,-.69),(0,-.997),(-.645,-.69)]],m,-.548+.124*k)
+        for k in [-1,1]:jewel(aqua,k*.783,.141,-.021,.092,1.4)
+    bar(0,-.598,1.84,.438,gold if warm else pale,.682)
+    bar(0,-.596,1.787,.39,bronze if warm else blue,.759)
+    bpy.ops.object.text_add(location=(0,-.614,.865))
+    text=bpy.context.object
+    txt=text.data
+    txt.body='WILD' if warm else 'SCATTER'
+    txt.font=font
+    txt.align_x='CENTER';txt.align_y='CENTER'
+    txt.extrude=.044;txt.bevel_depth=.005
+    txt.materials.append(cream if warm else pale)
+    bpy.context.view_layer.update()
+    text.scale.x=(1.466 if warm else 1.651)/text.dimensions.x
+    text.scale.y=.322/text.dimensions.y
+font=bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
 for i,name in enumerate(['dragon','pharaoh','golden','double','mega']):
-    for j in range(5):
-        icon(i,j)
+    for j in range(10):
+        if j not in (0,4) and (out/(name+str(j)+'.png')).is_file():continue
+        if j<5:icon(i,j)
+        else:ordinary(i,j)
+        if j in [0,4]:emblem(i,j)
         for o in list(s.objects):
-            if o.type in ['CURVE','MESH']:
+            if o.type in ['CURVE','MESH','FONT']:
                 tilt=math.radians(6)
                 o.location.rotate(__import__('mathutils').Euler((tilt,0,0)))
                 o.rotation_euler.rotate_axis('X',tilt)
         s.render.filepath=str(out/(name+str(j)+'.png'))
         bpy.ops.render.render(write_still=True)
         for o in list(s.objects):
-            if o.type in ['CURVE','MESH']: bpy.data.objects.remove(o,do_unlink=True)
+            if o.type in ['CURVE','MESH','FONT']: bpy.data.objects.remove(o,do_unlink=True)

@@ -3,12 +3,18 @@
 'use strict';
 const sizes={dragon:[5,3],pharaoh:[5,4],golden:[5,5],double:[6,4],mega:[6,5]};
 const labels={
- dragon:['Naga giok','Lampion','Batangan emas','Liontin giok','Mutiara naga'],
- pharaoh:['Firaun','Ankh','Scarab','Piramida','Mata Horus'],
- golden:['Mahkota','Rubi','Piala','Tongkat','Peti harta'],
- double:['Semanggi','Tapal kuda','Kucing','Dadu','Lonceng'],
- mega:['Kristal','Planet','Meteor','Bintang','Portal']
+ dragon:['Naga giok','Lampion','Batangan emas','Liontin giok','Mutiara naga','Kipas','Bambu','Koin Tiongkok','Gulungan sutra','Teratai'],
+ pharaoh:['Firaun','Ankh','Scarab','Piramida','Mata Horus','Papirus','Kendi','Obelisk','Tablet batu','Bulu Maat'],
+ golden:['Mahkota','Rubi','Piala','Tongkat','Peti harta','Kunci emas','Cincin','Perisai','Kalung','Medali'],
+ double:['Semanggi','Tapal kuda','Kucing','Dadu','Lonceng','Angpao','Jeruk emas','Simpul','Kantong rezeki','Kembang api'],
+ mega:['Kristal','Planet','Meteor','Bintang','Portal','Roket','Satelit','Bulan','Komet','UFO']
 };
+// IDs 0..4 remain valid for existing ledger entries. A, B and C retain
+// their previous aggregate weights. No extra payout for visual rarity.
+const families=[0,1,2,3,4,1,1,2,2,3];
+const weights=[5,6,6,6,5,14,14,12,12,20];
+const family=id=>['Wild','A','B','C','Scatter'][families[id]];
+const bag=weights.flatMap((n,i)=>Array(n).fill(i));
 function tracks(game,phase=0){
  const [cols,rows]=sizes[game];
  if(!Number.isInteger(phase)||phase<0||phase>=rows*(cols-4))throw Error('Posisi garis tidak valid.');
@@ -21,11 +27,11 @@ function tracks(game,phase=0){
 function score(symbols,game='dragon',phase=0){
  const [cols,rows]=sizes[game];
  if(!Array.isArray(symbols)||symbols.length!==cols*rows||
-    !Array.from(symbols).every(x=>Number.isInteger(x)&&x>=0&&x<5))throw Error('Susunan simbol tidak valid.');
+    !Array.from(symbols).every(x=>Number.isInteger(x)&&x>=0&&x<10))throw Error('Susunan simbol tidak valid.');
  let prize=0,count=0;
  const lines=[],hits=[];
  tracks(game,phase).forEach(track=>{
-  const row=track.map(i=>symbols[i]),target=row.find(x=>x!==0);
+  const row=track.map(i=>families[symbols[i]]),target=row.find(x=>x!==0);
   count+=row.filter(x=>x===4).length;
   let n=0;
   while(n<5&&(row[n]===0||(target!==4&&row[n]===target)))n++;
@@ -40,10 +46,10 @@ function score(symbols,game='dragon',phase=0){
 function draw(game,rand){
  const [cols,rows]=sizes[game],phase=rand(rows*(cols-4));
  const symbols=Array.from({length:cols*rows},()=>{
-  const x=rand(100);return x<5?0:x<39?1:x<69?2:x<95?3:4;
+  return bag[rand(100)];
  });
  return score(symbols,game,phase);
 }
-const api={sizes,labels,tracks,score,draw};
+const api={weights,family,families,sizes,labels,tracks,score,draw};
 if(typeof module!=='undefined')module.exports=api;else root.XMSSpin=api;
 })(globalThis);

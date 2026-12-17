@@ -21,11 +21,13 @@ window.XMSArcadeFX=function(v,g){
  let musicTimer;
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),sky=document.createElement('div');
  sky.className='a-sky';sky.style.backgroundImage='url(arc-'+g.id+'-sky.webp)';
+ v.style.setProperty('--natural','url(arc-'+g.id+'-natural.webp)');
  v.style.setProperty('--sheet','url(arc-'+g.id+'.webp)');
  canvas.setAttribute('aria-hidden','true');const bg=document.createElement('div');bg.className='a-bg';bg.append(sky);v.prepend(bg);v.append(canvas);
  // Some Android WebViews resolve cqmin to zero in a dialog. Measure one
  // cell when the board resizes, keeping the entire atlas square per tile.
  const board=v.querySelector('.a-board');
+ const champion=document.createElement('div');champion.className='a-champion';champion.setAttribute('aria-hidden','true');v.append(champion);
  function scale(){
   const cell=board.querySelector('.a-cell');
   if(!v.open||!cell)return;
@@ -111,6 +113,40 @@ window.XMSArcadeFX=function(v,g){
    for(const glyph of b.querySelectorAll('i'))glyph.animate([{transform:'translateY('+(-86*n)+'%) scale(.85)'},{transform:'translateY(6%)',offset:.76},{transform:'none'}],{duration:m==='eco'?95:220,easing:'ease-out'});
   },
   skip:pause,
+  reveal(check){
+   const wild=v.querySelectorAll('.a-cell:not(.inactive)[data-special="Wild"] i');
+   const scatter=v.querySelectorAll('.a-cell:not(.inactive)[data-special="Scatter"] i');
+   const modes={dragon:1,pharaoh:2,golden:3,double:4,mega:5},theme=modes[g.id];
+   const q=quality(),motion=q==='ultra'||q==='balanced';
+   if(motion){
+    for(const icon of wild)icon.animate([{transform:'scale(.7) rotate(-12deg)'},{transform:'scale(1.09) rotate(7deg)'},{transform:'none'}],{delay:225,duration:370+theme*38,easing:'ease-out'});
+    for(const icon of scatter)icon.animate([{transform:'rotateY(95deg)'},{transform:'rotateY(0) translateY(-7%)'},{transform:'none'}],{delay:225,duration:480+theme*48,easing:'ease-out'});
+    const tier=check.tier;
+    const stage=v.querySelector('.a-stage');
+    if(tier&&tier!=='Normal Win'){
+     const world=v.querySelector('.a-sky');
+     const crown=v.querySelector('.a-champion');
+     if(tier==='Super Win')world.animate([{scale:1},{scale:1.18,filter:'brightness(1.8)'},{scale:1}],{duration:1560});
+     if(tier==='Mega Win'||tier==='Super Win'){
+      const angles=[0,-22,10,-8,12,38];
+      crown.animate([{opacity:0,transform:'scale(.45)'},{opacity:.93,transform:'rotate('+angles[theme]+'deg) scale(1.14)'},{opacity:0,transform:'translateY(-38%) scale(1)'}],{duration:1360});
+     }
+     stage.animate([{filter:'none'},{filter:'drop-shadow(0 0 14px '+g.color+')'},{filter:'none'}],{duration:tier==='Big Win'?700:1250});
+    }
+   }
+   const gain=volume('fx',60);
+   if(!audio||!gain||localStorage.getItem('xms_suara')==='OFF')return;
+   // One accent per type on active lines. No voices for decorative tiles.
+   for(const [nodes,tone,shape,start] of [[wild,base*3,'triangle',.08],[scatter,base*4,'sine',.27]]){
+    if(!nodes.length)continue;
+    const o=audio.createOscillator(),a=audio.createGain(),t=audio.currentTime+start;
+    o.type=shape;o.frequency.setValueAtTime(tone,t);
+    o.frequency.exponentialRampToValueAtTime(tone*(shape==='sine'?1.5:.5),t+.234);
+    a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(.07*gain,t+.02);
+    a.gain.exponentialRampToValueAtTime(.0001,t+.365);
+    o.connect(a);a.connect(audio.destination);o.start(t);o.stop(t+.38);
+   }
+  },
   move(i,done){
    if(!document.hidden)chime(i,done);
    const m=quality();if(m==='off')return;

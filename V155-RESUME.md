@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M07 · Lima puluh item 3D, dua atlas per tema dan tabel peluang
+
+Basis ea4a41b00549e8764ee64a1b3357f8df11a6d311. M06 disimpan sebelum perubahan. Lima desain biasa baru per tema, tiga Special dan dua artefak berlabel 3D. Dua mesin identik mempertahankan bobot kelompok. Pembedaan animasi dan suara Wild dan Scatter, klasifikasi kemenangan dan angka pada dialog aturan. Lihat V155-AUDIT.md.
+
+Berkas V155-AUDIT.md, V155-SPEC.md, arc-double-cover.webp, arc-double.webp, arc-dragon-cover.webp, arc-dragon.webp, arc-golden-cover.webp, arc-golden.webp, arc-mega-cover.webp, arc-mega.webp, arc-pharaoh-cover.webp, arc-pharaoh.webp, functions/integrity.js, functions/xms-spin155.js, sw.js, tools/v155-art.cjs, tools/v155-atlas.cjs, tools/v155-native-orientation.cjs, tools/v155-practice.cjs, tools/v155-slot-math.cjs, tools/v155-studio.py, web-files.json, xms-arcade-fx155.js, xms-arcade155.css, xms-arcade155.js, xms-spin155.js, arc-double-natural.webp, arc-dragon-natural.webp, arc-golden-natural.webp, arc-mega-natural.webp, arc-pharaoh-natural.webp, evidence/v155-m07.txt. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU untuk 50 gambar unik, 100.000 kombinasi, 30 fase, emulator Firestore dan 29 permintaan HTTP, 30 skenario animasi dan audio, lima latihan offline, empat ukuran layar, chat, profil, Back, putus jaringan dan 40 putaran. Bukti di evidence/v155-m07.txt.
+
+Kendala. KUNING Android untuk versi 50 item, pengukuran panjang dan mutu sinematik di perangkat fisik. TERKUNCI dompet online.
+
+Berikutnya. Bangun Private Beta terisolasi dengan tes latihan dan simbol Android, lanjutkan validasi upgrade terpisah.
+
 ## M06 · Evaluasi Catur Extreme dan validasi sesi saat pulih
 
 Basis e831695d55fb499019b80899cbaa748294a96c52. Tambahkan evaluasi posisi, promosi, pertukaran dan pencarian tangkapan terbatas. Periksa penghentian worker. Ajukan pemulihan room hanya untuk UID sama dan validasi ulang sesudah pembacaan.

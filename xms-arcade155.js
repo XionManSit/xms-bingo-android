@@ -13,15 +13,19 @@ function settings(g){
  const {body}=dialog('Aturan · '+g.title);
  const legend=el('div','slot-legend');
  legend.style.setProperty('--sheet','url(arc-'+g.id+'.webp)');
- ['Wild 5%','A 34%','B 30%','C 26%','Scatter 5%'].forEach((label,i)=>{
+ legend.style.setProperty('--natural','url(arc-'+g.id+'-natural.webp)');
+ S.weights.forEach((rate,i)=>{
+  const label=S.family(i)+(i>0&&i<4?' ★':'')+' '+rate+'%';
   const item=el('span'),glyph=el('i','a-glyph');
-  glyph.dataset.tile=i;glyph.style.setProperty('--symbol',(i*25)+'%');item.append(glyph,el('small','',label),el('small','',S.labels[g.id][i]));legend.append(item);
+  glyph.dataset.tile=i;glyph.style.setProperty('--symbol',(i%5*25)+'%');if(i>=5)glyph.classList.add('natural');item.append(glyph,el('small','',label),el('small','',S.labels[g.id][i]));legend.append(item);
  });
  const table=el('table','prizes');
- for(const [name,pay] of [['Kombinasi','Hadiah'],['3 / 4 / 5 sejenis','10 / 25 / 60'],['3+ Scatter','3 Free Spin'],['4+ Scatter','Tambahan 20']]){
+ for(const [name,pay] of [['Kombinasi','Hadiah'],['3 / 4 / 5 satu huruf','10 / 25 / 60'],['3+ Scatter','3 Free Spin'],['4+ Scatter','Tambahan 20']]){
   const row=el('tr');row.append(el('td','',name),el('td','',pay));table.append(row);
  }
- body.append(legend,table,el('p','','Tiga garis terang, masing-masing lima petak. Posisi garis diundi sebelum simbol. Baca setiap garis dari kiri. Petak redup di luar garis tidak dihitung, termasuk Scatter. Wild menggantikan A, B atau C. Scatter mengakhiri rangkaian.'),
+ body.append(legend,table,
+  el('p','','Cocokkan huruf A, B atau C dari kiri meski gambarnya berbeda. ★ menandai Special. Huruf yang sama membayar hadiah yang sama. Total A 34%, B 30%, C 26%, Wild 5%, Scatter 5%.'),
+ el('p','','Tiga garis terang, masing-masing lima petak. Posisi garis diundi sebelum simbol. Baca setiap garis dari kiri. Petak redup di luar garis tidak dihitung, termasuk Scatter. Wild menggantikan A, B atau C. Scatter mengakhiri rangkaian.'),
   el('p','','Peluang per garis 13,1735%. Peluang 3+ Scatter 3,6200% dan 4+ Scatter 0,5467% per putaran. Hadiah kotor mulai 10 Normal, 25 Big, 60 Mega dan 100 Super. Putaran gratis dipakai lebih dulu.'),
   el('p','','Latihan lokal gratis tanpa saldo akun. Layanan akun membutuhkan server terverifikasi. Biaya di mode akun 10 koin simulasi. Tanpa jual beli atau penukaran.'),
   el('p','','Suara dan getaran'));
@@ -84,14 +88,19 @@ function open(id,practice=false){
   const active=new Set(S.tracks(id,phase).flat());
   glyphs.forEach((glyph,i)=>{
    const cell=glyph.parentElement,n=symbols[i];
-   glyph.dataset.tile=n;cell.classList.toggle('match',!preview&&r.hits?.includes(i));
+   glyph.dataset.tile=n;
+   glyph.classList.toggle('natural',n>=5);
+   glyph.style.setProperty('--symbol',(n%5*25)+'%');
+   cell.dataset.family=S.family(n);
+   cell.classList.toggle('special',n>=1&&n<=3);
+   cell.classList.toggle('match',!preview&&r.hits?.includes(i));
    cell.classList.toggle('inactive',!active.has(i));
    cell.dataset.special=n===0?'Wild':n===4?'Scatter':'';
    glyph.setAttribute('role','img');
-   glyph.setAttribute('aria-label',S.labels[id][n]+(active.has(i)?'':' di luar garis'));
+   glyph.setAttribute('aria-label',S.labels[id][n]+' · '+S.family(n)+(active.has(i)?'':' di luar garis'));
   });
  }
- paint({symbols:Array.from({length:g.cols*g.h},(_,i)=>(i*3+Math.floor(i/g.cols)+1)%5)},true);
+ paint({symbols:Array.from({length:g.cols*g.h},(_,i)=>(i*3+1)%10)},true);
  let running=false,auto=0,ready=false,closed=false,fx;
  const valid=()=>v.open&&!closed&&(practice||owner===w.xmsUid()&&w.XMSOnline.allowed());
  const update=wallet=>{balance.textContent='Koin '+wallet.balance+' · Free '+(wallet.free[id]||0);};
@@ -100,7 +109,7 @@ function open(id,practice=false){
  const spin=button(practice?'Spin gratis':'Spin · 10',()=>play(1),'gold'),repeat=button('Auto ×5',()=>play(5)),halt=button('Stop',()=>{stop();skip();});
  function controls(){spin.disabled=repeat.disabled=running||!ready;halt.disabled=!running;}
  let skip=()=>{};
- const skipButton=button('Lewati',()=>{skip();v.getAnimations({subtree:true}).forEach(a=>a.cancel());fx.skip();});
+ const skipButton=button('Lewati',()=>{badge.textContent='';skip();v.getAnimations({subtree:true}).forEach(a=>a.cancel());fx.skip();});
  async function load(){
   if(practice){
    ready=true;balance.textContent='Latihan · Gratis';status.textContent='Tiga garis terang · Tanpa saldo akun';controls();return;
@@ -153,7 +162,10 @@ function open(id,practice=false){
     v.classList.toggle('won',r.prize>0);
     badge.textContent=check.tier||bonus;
     if(badge.textContent)v.dataset.tier=badge.textContent;
-    fx.move(2,!!badge.textContent);
+    if(!d.hidden){
+     fx.move(2,!!badge.textContent);
+     fx.reveal(check);
+    }
     if(auto)await delay(1200);
    }
   }catch(e){stop();status.textContent=e.message;}

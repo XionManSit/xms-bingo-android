@@ -1,0 +1,21 @@
+{"combinations":3125,"lineHit":0.13173499999999996,"scatter3plus":0.03620023864272914,"scatter4plus":0.0054672586569166695,"expectedCoinsWithFree":8.965814987119137}
+PASS all board positions, tiers, bonus, server/client parity 30 frames
+{"combinations":100000,"weightedLineHit":0.131735,"weightedLineMean":2.6275919625,"observed":[5,6,6,6,5,14,14,12,12,20],"unchanged":true}
+PASS synthetic wallet restore + detection of inconsistent balance
+PASS admin deduction, concurrent replay, overdraw and reconciliation
+PASS Firestore emulator: score, roles, zero, grant, return, spin, idempotency, recovery, concurrency, ledger, client denied
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 29 body bytes 7910 median ms 47
+PASS dragon {"notes":15,"moves":19,"actual":25,"shown":"Spin · Hadiah 25","tier":"Big Win","expected":"Big Win","won":true}
+PASS fixed outcome presentation dragon [["Normal Win",10,10,17],["Big Win",25,12,18],["Mega Win",60,13,18],["Super Win",120,14,20],["Scatter",0,10,19],["Bonus",20,11,20]]
+PASS pharaoh {"notes":10,"moves":24,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation pharaoh [["Normal Win",10,8,22],["Big Win",25,10,23],["Mega Win",60,10,23],["Super Win",120,12,25],["Scatter",0,8,24],["Bonus",20,8,25]]
+PASS golden {"notes":11,"moves":31,"actual":25,"shown":"Spin · Hadiah 25","tier":"Big Win","expected":"Big Win","won":true}
+PASS fixed outcome presentation golden [["Normal Win",10,6,27],["Big Win",25,8,28],["Mega Win",60,8,28],["Super Win",120,10,30],["Scatter",0,6,29],["Bonus",20,6,30]]
+PASS double {"notes":7,"moves":25,"actual":0,"shown":"Spin · Hadiah 0","tier":"","expected":"","won":false}
+PASS fixed outcome presentation double [["Normal Win",10,8,26],["Big Win",25,11,27],["Mega Win",60,10,27],["Super Win",120,12,29],["Scatter",0,9,28],["Bonus",20,8,29]]
+PASS mega {"notes":4,"moves":30,"actual":0,"shown":"Spin · Hadiah 0","tier":"","expected":"","won":false}
+PASS fixed outcome presentation mega [["Normal Win",10,6,32],["Big Win",25,8,33],["Mega Win",60,8,33],["Super Win",120,10,35],["Scatter",0,6,34],["Bonus",20,6,35]]
+PASS five offline screens, rules, local-only history, Web Audio and motion, no wallet requests
+PASS 26 catalog cards, 5 slots x 4 viewports, Back, response loss reconciliation, Auto Stop and disconnect
+PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, ranking, no legacy shortcut. Zero ledger and chat writes.
+Chromium 156.0.8078.79 {"spins":40,"duration":15607,"toAtlasAndTwoFrames":{"n":5,"median":53.899999998509884,"p95":127.30000000447035},"clickDispatch":{"n":40,"median":1.6999999955296516,"p95":6.4000000059604645},"frameInterval":{"n":872,"median":16.69999999999891,"p95":16.799999999999272},"remainingBoards":0}

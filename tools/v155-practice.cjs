@@ -37,10 +37,16 @@ fs.mkdirSync(out,{recursive:true});
    await p.setViewportSize({width:844,height:390});
    await p.waitForTimeout(350);
    await shot(g.id);
+   assert.equal(await v.locator('.a-cell i').evaluateAll(items=>new Set(items.map(i=>i.dataset.tile)).size),10);
+   assert(await v.locator('.a-cell i').evaluateAll(items=>items.every(i=>{
+    const rule=getComputedStyle(i);
+    return rule.backgroundImage.includes(Number(i.dataset.tile)>=5?'-natural.webp':i.closest('.u-game').dataset.game+'.webp')&&parseFloat(rule.backgroundPositionX)===(Number(i.dataset.tile)%5)*25;
+   })));
    assert.equal(await v.locator('.a-cell:not(.inactive)').count(),15);
    assert.equal(await v.locator('.a-cell').count(),g.cols*g.h);
    assert(await v.locator('.a-cell').evaluateAll(cs=>cs.every(e=>Math.abs(e.offsetHeight-e.offsetWidth)<=1)));
    await v.getByText('Aturan',{exact:true}).click();await p.locator('table.prizes').waitFor();
+   assert.equal(await p.locator('.slot-legend i').count(),10);
    await shot(g.id+'-table');await p.evaluate(()=>XMS155.backTarget()());
    await p.evaluate(()=>{notes.length=0;moves=0;});
    await v.getByText('Spin gratis',{exact:true}).click();
@@ -60,7 +66,30 @@ fs.mkdirSync(out,{recursive:true});
    assert(m.notes>=2&&m.moves>=g.h*g.cols);
    console.log('PASS',g.id,JSON.stringify(m));
    await v.getByText('Riwayat',{exact:true}).click();await p.locator('.u-dialog .u-state').waitFor();
-   await p.evaluate(()=>XMS155.backTarget()());await v.getByText('Keluar',{exact:true}).click();await v.waitFor({state:'detached'});
+   await p.evaluate(()=>XMS155.backTarget()());
+   const classes=await p.evaluate(async id=>{
+    const original=XMSSpin.draw,[c,h]=XMSSpin.sizes[id],active=XMSSpin.tracks(id).flat();
+    const results=[];
+    try{
+     for(const [name,row] of [['Normal Win',[5,6,0,2,3]],['Big Win',[7,2,8,0,9]],['Mega Win',[3,9,3,9,3]],['Super Win',[5,6,1,1,0,2,8,7,2,2]],['Scatter',[4,4,4,2,3]],['Bonus',[4,4,4,4,3]]]){
+      const a=Array(c*h).fill(3);active.forEach((idx,i)=>a[idx]=row[i]??i%3+1);
+      const r=XMSSpin.score(a,id);XMSSpin.draw=()=>r;
+      await new Promise(resolve=>setTimeout(resolve,360));
+      const v=document.querySelector('.u-game'),btn=v.querySelector('footer button.gold');
+      const before=notes.length;
+      btn.click();v.querySelector('footer button:last-child').click();
+      await new Promise(resolve=>setTimeout(resolve,85));
+      if(!v.querySelector('.a-status').textContent.includes('Hadiah '+r.prize)||notes.length<=before)throw Error('Audio or prize mismatch '+name);
+      if(['Bonus','Scatter'].includes(name)){
+       if(!v.querySelector('.a-status').textContent.includes(name))throw Error(name);
+      }else if(v.dataset.tier!==name)throw Error(name);
+      results.push([name,r.prize,notes.length-before,v.getAnimations({subtree:true}).length]);
+     }
+    }finally{XMSSpin.draw=original;}
+    return results;
+   },g.id);
+   console.log('PASS fixed outcome presentation',g.id,JSON.stringify(classes));
+   await v.getByText('Keluar',{exact:true}).click();await v.waitFor({state:'detached'});
   }
   assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>calls),0);
   console.log('PASS five offline screens, rules, local-only history, Web Audio and motion, no wallet requests');

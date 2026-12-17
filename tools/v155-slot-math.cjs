@@ -60,3 +60,25 @@ for(const [id,[c,h]] of Object.entries(S.sizes)){
  assert.throws(()=>S.score([],id));
 }
 console.log('PASS all board positions, tiers, bonus, server/client parity',phases,'frames');
+// Independent enumeration of all ten-symbol strings, including mixed families.
+const payFamily=[0,1,2,3,4,1,1,2,2,3],weights10=[5,6,6,6,5,14,14,12,12,20];
+assert.deepEqual(S.families,payFamily);
+assert.deepEqual(S.weights,weights10);
+const observed=Array(10).fill(0);
+for(let i=0;i<100;i++)observed[S.draw('dragon',n=>n===100?i:0).symbols[0]]++;
+assert.deepEqual(observed,weights10);
+let combinations=0,weighted=0,won=0;
+for(let n=0;n<100000;n++){
+ const row=Array.from({length:5},(_,i)=>Math.floor(n/(10**i))%10),fam=row.map(x=>payFamily[x]);
+ const w=row.reduce((v,x)=>v*weights10[x],1);
+ let expected=0;
+ for(const l of [3,4,5])if([1,2,3].some(a=>fam.slice(0,l).every(b=>b===a||b===0)))expected=[0,0,0,10,25,60][l];
+ const r=score([...row,1,2,3,1,2,2,3,1,2,3]);
+ const scatters=row.filter(x=>x===4).length;
+ assert.equal(r.prize,expected+(scatters>=4?20:0));assert.equal(r.freeAward,scatters>=3?3:0);
+ assert.equal(r.hits.length,({0:0,10:3,25:4,60:5})[expected]);
+ if(expected)won+=w;weighted+=w*expected;combinations++;
+}
+assert(Math.abs(weighted/1e10-mean)<1e-10&&Math.abs(won/1e10-hit)<1e-10);
+assert.throws(()=>score(Array(15).fill(10)));
+console.log(JSON.stringify({combinations,weightedLineHit:won/1e10,weightedLineMean:weighted/1e10,observed,unchanged:true}));

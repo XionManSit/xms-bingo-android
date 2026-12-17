@@ -22,9 +22,11 @@ function world(g){
 (async()=>{
  for(const g of games){
   const frame=i=>src+'/'+g.id+i+'.png';
-  const symbols=await Promise.all(Array.from({length:5},async(_,i)=>({input:await sharp(frame(i)).resize(256).png().toBuffer(),left:256*i,top:0})));
   const base='arc-'+g.id;
-  await sharp({create:{width:1280,height:256,channels:4,background:'#00000000'}}).composite(symbols).webp({quality:90,alphaQuality:95}).toFile(base+'.webp');
+  for(const offset of [0,5]){
+  const symbols=await Promise.all(Array.from({length:5},async(_,i)=>({input:await sharp(frame(i+offset)).resize(256).png().toBuffer(),left:256*i,top:0})));
+  await sharp({create:{width:1280,height:256,channels:4,background:'#00000000'}}).composite(symbols).webp({quality:90,alphaQuality:95}).toFile(base+(offset?'-natural':'')+'.webp');
+  }
   const bg=world(g);
   await sharp(bg,{density:120}).resize(1536,864,{fit:"fill"}).webp({quality:84}).toFile(base+'-sky.webp');
   const front=await sharp(frame(0)).resize(386).png().toBuffer();

@@ -16,6 +16,18 @@ Arahan terbaru pemilik menggantikan ketentuan yang bertentangan pada arsip berik
 7. Pertahankan logo, lima tema, kartu bawah, indikator hijau atas tengah, kode room, akun, saldo lama dan kompatibilitas TWA. Lazy load, background pause, reduced motion, ponsel dan tablet dua orientasi. Uji seluruh alur dan tombol dengan emulator, data sintetis serta jaringan terisolasi.
 8. Private Beta GitHub Actions dengan cek identitas, tanda tangan, SHA-256, instalasi, offline, gambar dan unduhan privat. Uji upgrade resmi V154 secara terpisah. Tidak ada kelulusan jika uji wajib gagal. Target Gold Master meliputi ZIP sumber, Web Spark, APK beta, Rules, panduan instalasi/admin/upgrade, laporan pengujian/keamanan/performa, gambar tiap game/admin, katalog simbol, bukti animasi/audio, changelog dan checklist. HIJAU lulus terbukti, KUNING belum, MERAH gagal, TERKUNCI menunggu izin.
 
+## Tambahan prioritas · Premium Slot Graphics
+
+Selesaikan M06 terlebih dahulu. Pertahankan seluruh instruksi relevan, 26 judul, ukuran papan dan batas Rp0. Sepuluh item berbeda per game, total 50 desain. Lima item biasa sederhana dan natural, tiga simbol A/B/C sebelumnya menjadi Special 3D dengan emas dan ornamen, satu Wild dengan aura dan tulisan WILD 3D, satu Scatter artefak legendaris dengan cahaya dan tulisan SCATTER 3D. Bedakan bentuk, warna, bingkai, animasi dan suara Wild serta Scatter per dunia. Daftar tambahan biasa sesuai urutan berikut.
+
+- Dragon — kipas, bambu, koin Tiongkok, gulungan sutra, bunga teratai.
+- Pharaoh — papirus, kendi, obelisk, tablet batu, bulu Maat.
+- Golden — kunci emas, cincin, perisai, kalung, medali.
+- Double Fortune — angpao, jeruk emas, simpul keberuntungan, kantong rezeki, kembang api.
+- Mega Fortune — roket, satelit, bulan, komet, UFO.
+
+Perbarui katalog, mesin, tabel hadiah, peluang dan uji sepuluh item. Seluruh aset lokal dalam APK, optimalkan RAM, baterai dan ukuran. Tanpa nilai uang nyata, perubahan main, deployment Firebase produksi atau rilis resmi. Jangan mengulang pekerjaan terverifikasi di luar dampak revisi.
+
 ## Arsip revisi sebelumnya
 # MASTER REVISI FINAL XMS BINGO V155 — ULTIMATE LUXURY GOLD MASTER EDITION
 

@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M07 · Lima puluh item 3D, dua atlas per tema dan tabel peluang
+
+HIJAU untuk 50 gambar unik, 100.000 kombinasi, 30 fase, emulator Firestore dan 29 permintaan HTTP, 30 skenario animasi dan audio, lima latihan offline, empat ukuran layar, chat, profil, Back, putus jaringan dan 40 putaran. Bukti di evidence/v155-m07.txt. KUNING Android untuk versi 50 item, pengukuran panjang dan mutu sinematik di perangkat fisik. TERKUNCI dompet online.
+
 ## M06 · Evaluasi Catur Extreme dan validasi sesi saat pulih
 
 Smoke 21/21 beserta skakmat. tools/v155-extreme.cjs perft 20/400/8902, langkah sah, mat, blokir dan menang instan. Chromium online dan games lulus 21 lobi, 18 bot, nol worker aktif sesudah berpikir, tawaran pemulihan dan penolakan sesi kedaluwarsa. Lihat evidence/v155-m06.txt. Laga Catur melawan Hard belum selesai pada batas 72 langkah. Room hidup dua perangkat belum diuji pada revisi ini. Soak terpisah memakai sumber 3dd82c2.

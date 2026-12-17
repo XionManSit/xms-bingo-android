@@ -113,3 +113,18 @@ html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
  #arcade155 header strong{font-size:clamp(18px,6vw,30px)}
 }
 @media(prefers-reduced-motion:reduce){#arcade155 .a-win{display:none}}
+/* Two 1280 × 256 local sheets per world. No separate image per cell. */
+#arcade155 .a-cell .a-glyph,.slot-legend .a-glyph{background-position:var(--symbol) 0}
+#arcade155 .a-cell .natural,.slot-legend .natural{background-image:var(--natural)}
+#arcade155 .a-cell:not([data-special=""])::after{content:none}
+#arcade155 .a-cell:not([data-special=""]) i{bottom:0;scale:1}
+#arcade155 .a-cell[data-special=""]::after{content:attr(data-family);position:absolute;bottom:0;left:0;display:grid;place-items:center;background:#050b21dd;border-radius:0 6px 0 0;width:1.38em;color:#fff;font:800 clamp(8px,calc(var(--edge)*.17),16px)/1.24 system-ui}
+#arcade155 .a-cell.special::after{background:#ffde96;color:#45230b}
+#arcade155 .a-cell.special i{scale:.9}
+#arcade155 .a-cell[data-special=Wild]{background:radial-gradient(#ffbd55,#713818 48%,#200f19 90%);border-color:#f8cb68}
+#arcade155 .a-cell[data-special=Scatter]{background:radial-gradient(#95fdff,#1b5388 48%,#0d1734 90%);border-color:#8bd8ff}
+#arcade155 .a-champion{opacity:0;pointer-events:none;position:absolute;top:12%;left:6%;width:min(15vw,24vh);aspect-ratio:1/1;background:var(--sheet) 0 0/500% 100% no-repeat}
+.slot-legend{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 2px}
+.slot-legend span{width:auto;line-height:1.36;grid-template-rows:auto auto 1fr}
+.slot-legend small{font:600 clamp(10px,2.6vw,12px)/1.25 system-ui}
+.slot-legend span:nth-child(2) i,.slot-legend span:nth-child(3) i,.slot-legend span:nth-child(4) i{border-bottom:2px solid #efc376}

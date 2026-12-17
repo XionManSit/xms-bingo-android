@@ -18,7 +18,7 @@ function audit(snapshot){
   verify(Number.isSafeInteger(item.amount)&&item.amount>=0,'amount');
   const s=item.spin;
   if(item.kind==='spin'){
-   verify(s.id===item.id&&s.symbols.every(x=>Number.isInteger(x)&&x>=0&&x<5),'symbols');
+   verify(s.id===item.id&&s.symbols.every(x=>Number.isInteger(x)&&x>=0&&x<10),'symbols');
    const award=score(s.symbols,s.phase===undefined?'dragon':s.game,s.phase),count=free[s.game]||0;
    assert.deepEqual(award.lines,s.lines);
    if(s.phase!==undefined)assert.deepEqual(award.hits,s.hits);
