@@ -1,5 +1,5 @@
-# Tindak lanjut setelah tahap 08
+# Tindak lanjut setelah tahap 09a
 
-09 Verifikasi kandidat Android 15501 terhadap V154 15401 tanpa publikasi. 10 Paket dan laporan.
+Ambil hasil GitHub Actions untuk commit ini. Cocokkan APK, versi, sertifikat, digest, UID, migrasi preferensi dan pertandingan. Jika lolos siapkan paket 10.
 
 Lihat git log -1 untuk SHA checkpoint dan V155-PROGRESS.md untuk batas yang tersisa. Jangan mengubah main atau Firebase produksi.

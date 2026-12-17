@@ -81,3 +81,14 @@ Temuan dan batas. Perbaikan label petak catur dan Tic Tac Toe lulus audit ulang.
 Belum selesai. 09 Verifikasi kandidat Android 15501 terhadap V154 15401 tanpa publikasi. 10 Paket dan laporan.
 
 Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,papan.html,tools/v153-browser-smoke.cjs,tools/v153-storage-test.cjs,tools/v154-embedded.cjs,tools/v154-spark-upgrade.cjs,tools/v154-visual-qa.cjs,tools/v155-ui.cjs,xms-154.js,xms-ledger155.js,xms-social155.js
+
+## 09a · Uji Android kandidat tanpa publikasi
+Commit sebelumnya 5992281. Pemicu terbatas pada penanda kandidat. Workflow Ubuntu standar dengan izin baca, verifikasi tanda tangan, upgrade offline dari APK resmi V154 dan pengujian permainan lokal. Hanya berkas uji terenkripsi disiapkan untuk diambil. Sertifikat pengiriman publik terpisah dari kunci APK.
+
+Uji. Validasi YAML, bash -n, node --check dan uji enkripsi/dekripsi penanda lulus lokal.
+
+Temuan dan batas. Belum ada kesimpulan Android sebelum hasil Actions tersedia. Kunci privat penerima tidak masuk Git.
+
+Belum selesai. Ambil hasil GitHub Actions untuk commit ini. Cocokkan APK, versi, sertifikat, digest, UID, migrasi preferensi dan pertandingan. Jika lolos siapkan paket 10.
+
+Berkas tahap ini — .github/workflows/v155-candidate.yml,.github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,tools/v155-delivery.pem,tools/v155-device-settings.py,tools/v155-native.json,tools/v155-verify-update.py

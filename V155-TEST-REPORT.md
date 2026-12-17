@@ -22,3 +22,6 @@ Chromium 320/390/800 lulus termasuk 4 sinyal online menjadi 1 GET, draf utuh, tr
 
 ### 08 · Regresi Web dan audit aksesibilitas
 Uji Chromium lulus 126 pembukaan papan lama pada dua ukuran dan tiga kesulitan, 42 pemeriksaan visual papan, 21 peluncuran saat offline, 26 kartu di 320/390/800, 80 tangkapan terukur dan efek kemenangan. Audit terakhir 1184 kemunculan kontrol berlabel, fokus dan aksi, 0 temuan. Konfigurasi dan log admin, ledger, pengalihan moderasi dan monitor non-RTP lulus. Upgrade Web Spark dari V154 mempertahankan lima preferensi, memuat 21 sampul lama dan 15 aset arcade offline. Uji restart Chromium mempertahankan 12 item penyimpanan. Perbaikan label petak catur dan Tic Tac Toe lulus audit ulang. Kemunculan mencakup kontrol berulang. Keberhasilan handler bukan bukti seluruh operasi nyata. Uji pengiriman dan akun memakai data sintetis.
+
+### 09a · Uji Android kandidat tanpa publikasi
+Validasi YAML, bash -n, node --check dan uji enkripsi/dekripsi penanda lulus lokal. Belum ada kesimpulan Android sebelum hasil Actions tersedia. Kunci privat penerima tidak masuk Git.
