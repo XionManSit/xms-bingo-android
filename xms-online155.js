@@ -16,7 +16,7 @@ if(page!=='index'){
  }
  return;
 }
-let interrupted=null,ticket,epoch=0,timer,busy,failures=0;
+let interrupted=null,ticket,generation=0,epoch=0,timer,busy,failures=0;
 const landing=()=>document.getElementById('frame-landing')?.contentWindow;
 const profile=()=>window.getAuthUser?.()?.username;
 function allowed(route){
@@ -24,7 +24,7 @@ function allowed(route){
   ticket.uid===window.xmsUid?.() && ticket.name===profile() && (route!=='admin'||ticket.admin);
 }
 function lock(reason){
- ++epoch;clearTimeout(timer);busy=null;
+ ++generation;++epoch;clearTimeout(timer);busy=null;
  const was=ticket;ticket=null;document.documentElement.removeAttribute('data-online');
  if(was){
   const view=window.xmsViewAktif;
@@ -74,7 +74,7 @@ function check(){
     .finally(()=>clearTimeout(timeout));
    if(seq!==epoch)return false;
    if(!ok||uid!==xmsUid()||name!==profile()||!navigator.onLine||document.hidden)throw Error();
-   const opening=!ticket;document.documentElement.setAttribute('data-online','');
+   const opening=!ticket;if(opening)generation++;document.documentElement.setAttribute('data-online','');
    ticket={uid,name,admin,until:Date.now()+65000};
    failures=0;document.getElementById('session155').hidden=true;
    const indicator=document.getElementById('network155');
@@ -101,7 +101,7 @@ function changed(){
  if(ticket&&(ticket.uid!==window.xmsUid?.()||ticket.name!==profile()))lock();
  failures=0;return check();
 }
-window.XMSOnline=Object.freeze({allowed,changed,check,fail,lock});
+window.XMSOnline=Object.freeze({allowed,changed,check,fail,lock,generation:()=>generation});
 window.addEventListener('offline',()=>lock('Koneksi putus. Permainan dihentikan.'));
 window.addEventListener('online',changed);
 window.addEventListener('storage',e=>{if(e.key==='xms_auth')changed();});

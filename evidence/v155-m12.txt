@@ -1,0 +1,12 @@
+PASS Chromium -> local HTTP + emulators: zero, grant, 5 server spins, lost response, reload, 2 reconciliations, return, 7 entries {"calls":20,"bytes":22807,"medianMs":77,"p95Ms":128,"kinds":["wallet","history","spin","reconcile","history","spin","history","spin","history","spin","reconcile","wallet","history","history","spin","history","spin","history","return","history"]}
+PASS synthetic wallet restore + detection of inconsistent balance
+PASS admin deduction, concurrent replay, overdraw and reconciliation
+PASS admin-only actual return counters, idempotent, balance delta +25
+PASS server bonus progress after reconnect, no replay, one free round recorded
+PASS per-game recovery beyond 30 entries, missing reference rejected
+PASS Firestore emulator: score, roles, zero, grant, return, spin, idempotency, recovery, concurrency, ledger, client denied
+PASS zero initial points and atomic multi-UID grant with rollback
+PASS immutable history, race, return to admin, UID privacy and no negative values
+PASS shared config and chat switch. RTDB assertions 17 allowed 32 denied, plus concurrent race
+PASS Chromium -> local HTTP + emulators: zero, grant, 5 server spins, lost response, reload, 2 reconciliations, return, 7 entries {"calls":20,"bytes":14372,"medianMs":71,"p95Ms":90,"kinds":["wallet","resume","spin","reconcile","resume","spin","resume","spin","resume","spin","reconcile","wallet","resume","resume","spin","resume","spin","history","return","history"]}
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 41 body bytes 34804 median ms 41

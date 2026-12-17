@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 function audit(snapshot){
  const {wallet,entries,requests}=snapshot;
  let balance=0,distributed=0,deducted=0,returned=0,seq=0;
- const free={},ids=new Set();
+ const free={},latest={},ids=new Set();
  const verify=(valid,label)=>{if(!valid)throw Error('Integrity: '+label);};
  for(const item of entries){
   verify(item.uid===snapshot.uid&&item.status==='confirmed','owner');
@@ -18,6 +18,7 @@ function audit(snapshot){
   verify(Number.isSafeInteger(item.amount)&&item.amount>=0,'amount');
   const s=item.spin;
   if(item.kind==='spin'){
+   latest[s.game]=item.id;
    verify(s.id===item.id&&s.symbols.every(x=>Number.isInteger(x)&&x>=0&&x<10),'symbols');
    const award=score(s.symbols,s.phase===undefined?'dragon':s.game,s.phase),count=free[s.game]||0;
    assert.deepEqual(award.lines,s.lines);
@@ -43,6 +44,7 @@ function audit(snapshot){
  for(const [k,v] of Object.entries({balance,distributed,returned,seq}))verify(wallet[k]===v,k);
  verify((wallet.deducted??0)===deducted,"deducted");
  assert.deepEqual(wallet.free,free);
+ for(const [g,id] of Object.entries(wallet.lastByGame||{}))verify(latest[g]===id,'latest spin');
  return {seq,balance};
 }
 module.exports={audit};

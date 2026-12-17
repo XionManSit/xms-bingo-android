@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M12 · R08–10 R18–19 Pulihkan spin per judul dan pisahkan sesi
+
+HIJAU emulator gabungan, RTDB 17 izin dan 32 penolakan, transaksi bersamaan, pemulihan lewat 31 entri, referensi rusak ditolak. Chromium dengan Auth Emulator, handler HTTP, RTDB dan Firestore mencatat dua rekonsiliasi sesudah perbaikan, lima hasil resmi sintetis dan tujuh entri. Lihat evidence/v155-m12.txt. KUNING verifikasi pada perangkat dan multi-sesi.
+
 ## M11 · R28–29 Pisahkan verifikasi upgrade signed dari gameplay historis
 
 HIJAU identitas debug .test 15501, 39 PNG, tamu ditolak, 114 kotak, lima bonus, 21 lobi, Back dan dimensi layar. Chromium 40 spin dengan pengaman ketuk ganda, 30 hasil tetap, 100.000 kombinasi, aturan, audio, status suara OFF dan akses tamu lulus. MERAH performa Android p95 300 ms pada skenario campuran. KUNING upgrade signed dan pemeriksaan tambahan rekonsiliasi browser.

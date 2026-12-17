@@ -55,3 +55,14 @@ Pada Chromium 156 di desktop, interval requestAnimationFrame untuk 40 spin sinte
 ## M10 · Android dan Chromium
 
 Android Emulator API 35, Mesa Lavapipe, keseluruhan aktivitas termasuk peluncuran, pergantian orientasi dan tangkapan. Dari 1237 frame, 631 janky (51,01%). p50 32 ms, p95 300 ms. Satu sampel proses aplikasi mencatat PSS 109529 KiB dan RSS 266124 KiB. Perlu profil per layar dan perangkat fisik, angka ini belum memenuhi bukti performa. Chromium terpisah memakai 40 spin sintetis dan 40 ketuk ganda. 1216 interval RAF, median dan p95 16,7 ms, klik median 2 ms dan p95 8,1 ms. Papan tersisa nol. Angka desktop tidak mewakili perangkat Android.
+
+## M12 · muatan layanan akun
+
+Beban yang sama di Chromium mencakup saldo nol, alokasi server, lima spin berhasil, pemutusan respons Golden, reload, riwayat dan pengembalian. Angka berikut mengukur permintaan POST browser ke handler lokal setelah perbaikan sesi, tanpa panggilan pengamat admin, autentikasi, header atau lalu lintas internal layanan. Sampel tunggal per versi dan RNG berubah.
+
+| Versi | Permintaan | Body dua arah | Median | P95 |
+|---|---:|---:|---:|---:|
+| Riwayat 30 entri per buka | 20 | 22.807 B | 77 ms | 128 ms |
+| Referensi hasil per judul | 20 | 14.372 B | 71 ms | 90 ms |
+
+Selisih 37,0% pada sampel ini. Jika ada 1.000 sesi serupa sehari, estimasi 20.000 permintaan dan 14,37 MB payload. Tujuh pembukaan pada profil yang sudah memiliki 30 entri dan indeks lengkap memerlukan maksimal 14 bacaan dokumen untuk saldo dan hasil, sebelumnya 217. Fungsi rate limit, verifikasi identitas, transaksi, retry dan pengamat admin menambah beban tersendiri. Tidak ada listener baru. Biaya uji emulator Rp0. Tanpa penetapan region, kuota dan izin penagihan belum ada estimasi tagihan riil yang dapat diandalkan.

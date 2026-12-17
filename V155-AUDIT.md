@@ -61,3 +61,11 @@ Di emulator, ringkasan bonus akun dan statistik agregat berada dalam transaksi l
 Keputusan eksplisit pemilik menutup latihan slot. Kartu Main membuka jalur akun dengan validasi sesi dan riwayat server. Rekaman latihan lama tidak dibaca, tidak dikirim dan tidak dikonversi. Klien masih menghitung ulang tabel untuk memastikan tampilan sesuai hasil resmi. Pada Spark tanpa layanan tepercaya tombol spin tetap terkunci. Pengujian menggunakan fixture khusus tools di luar manifest. Perubahan cache art3 menghapus cache art2 saat aktivasi. Data V154, Rules dan ledger tidak diubah.
 
 Run [50145582197](https://github.com/XionManSit/xms-bingo-android/actions/runs/50145582197) lulus untuk M09a saja. ZIP 17159375931 terverifikasi dengan SHA-256 8044a01d1241b6a27af4287b1c7ef408243fab26606282b4b485114f3d363e90. APK debug f82911772016486aac1e64e671454c721f35e46fb91770e829f235e264d45a1d, sertifikat debug 84c647795034fcace061840b66d37d9120c1779f745b348f268d51dd7d29c595. 112 berkas cocok. Bukti ini historis karena APK tersebut memuat latihan.
+
+## M12 · R18–19
+
+Sebelum perbaikan, kegagalan RTDB yang terlambat dapat memutus sesi baru. Nomor generasi membatasi respons ke sesi awal. Uji reload memakai token Auth Emulator, profil sintetis di Chromium dan handler HTTP di loopback. Pemeriksaan App Check di luar emulator tetap wajib.
+
+    firebase emulators:exec --project demo-xms-v155 --only auth,firestore,database "node tools/v155-slots.cjs && node tools/v155-emulator.cjs && node tools/v155-http.cjs --browser"
+
+Jalankan dari root setelah npm run prepare:embedded, dengan Chromium, Playwright, Java 21 dan paket functions tersedia. Batasi tujuan emulator ke loopback. Integrasi browser mengganti URL layanan hanya di memori. Produksi tetap terkunci. Data Firestore mendapat lastByGame per UID yang ditulis atomik dan menunjuk entri immutable per judul. Versi lama tanpa referensi masih bisa membaca 30 entri terbaru. Snapshot lama memerlukan pengisian indeks dari riwayat lengkap saat migrasi. Jangan mengimpor tanpa audit.

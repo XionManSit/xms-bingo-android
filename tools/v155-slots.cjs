@@ -89,6 +89,17 @@ const denied=(q,ctx)=>assert.rejects(send(q,ctx),Invalid);
  assert.deepEqual(b.bonus.dragon,recovered.entry.spin.summary);
  assert.equal((await send({kind:'monitor'},admin)).stats.dragon.free,1);
  console.log('PASS server bonus progress after reconnect, no replay, one free round recorded');
+ for(let i=0;i<31;i++)await send({kind:'grant',uid:t.uid,id:randomUUID(),amount:1},admin);
+ assert(!(await send({kind:'history'},t)).entries.some(r=>r.spin));
+ const resume={kind:'resume',game:'dragon'};
+ const restoredSpin=await send(resume,t);
+ assert.deepEqual(restoredSpin.entries,[{spin:a.entry.spin}]);
+ assert.equal(restoredSpin.wallet.balance,31+b.balance);
+ assert.deepEqual((await send({...resume,game:'mega'},t)).entries,[]);
+ await denied({...resume,uid:t.uid},player);
+ await book.update({'lastByGame.dragon':'a'.repeat(64)});
+ await denied(resume,t);
+ console.log('PASS per-game recovery beyond 30 entries, missing reference rejected');
  const endpoint='http://'+host+'/v1/projects/'+projectId+'/databases/(default)/documents/slotWallets155/'+player.uid;
  for(const method of ['GET','PATCH']){
   const r=await fetch(endpoint,{method,...(method==='PATCH'?{body:'{"fields":{}}',headers:{'content-type':'application/json'}}:{})});

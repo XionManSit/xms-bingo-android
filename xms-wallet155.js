@@ -17,18 +17,18 @@ if(P===w){
  };
  async function request(q){
   if(!endpoint)throw Error('Layanan koin belum aktif. Spin terkunci hingga server tersedia.');
-  const uid=session(),auth=await w.xmsToken(true);
-  if(auth.uid!==uid||!auth.token||uid!==session())throw Error('Sesi berubah.');
+  const uid=session(),generation=P.XMSOnline.generation(),auth=await w.xmsToken(true);
+  if(auth.uid!==uid||!auth.token||uid!==session()||generation!==P.XMSOnline.generation())throw Error('Sesi berubah.');
   const start=performance.now(),ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),11000);
   try{
    const response=await fetch(endpoint,{method:'POST',body:JSON.stringify(q),signal:ctrl.signal,
     redirect:'error',cache:'no-store',credentials:'omit',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json'}});
-   if(uid!==session())throw Error('Sesi berubah.');
+   if(uid!==session()||generation!==P.XMSOnline.generation())throw Error('Sesi berubah.');
    if(response.status===401){w.XMSOnline.fail();throw Error('Periksa sesi.');}
    const data=await response.json();
    if(!response.ok)throw Error(data.error||'Transaksi belum terverifikasi.');
-   if(uid!==session())throw Error('Sesi berubah.');
-   const read=['inspect','history','wallet','accounts','directory','monitor'].includes(q.kind);
+   if(uid!==session()||generation!==P.XMSOnline.generation())throw Error('Sesi berubah.');
+   const read=['inspect','history','resume','wallet','accounts','directory','monitor'].includes(q.kind);
    w.XMSHealth?.measure('slot',start,Number(read),Number(!read),new Blob([JSON.stringify(q),JSON.stringify(data)]).size);
    if(data.wallet&&q.kind!=='inspect')publish(uid,data.wallet);
    return data;

@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M12 · R08–10 R18–19 Pulihkan spin per judul dan pisahkan sesi
+
+Basis terverifikasi b8aabed83695ef2de73d0c7c4671ae12788573ca. SHA checkpoint ini tersedia dari git log -1.
+
+Abaikan kegagalan RTDB dari sesi sebelum verifikasi baru. Tambahkan referensi hasil atomik per game, validasi integritas dan uji browser dengan tiga emulator. Akses layanan di luar emulator tetap terkunci.
+
+Berkas perubahan termasuk V155-AUDIT.md, V155-PERFORMANCE.md, evidence/v155-m12.txt, functions/integrity.js, functions/slots.js, index.html, tools/v155-http.cjs, tools/v155-slots.cjs, tools/v155-wallet-browser.cjs, xms-arcade155.js, xms-online155.js, xms-wallet155.js.
+
+HIJAU emulator gabungan, RTDB 17 izin dan 32 penolakan, transaksi bersamaan, pemulihan lewat 31 entri, referensi rusak ditolak. Chromium dengan Auth Emulator, handler HTTP, RTDB dan Firestore mencatat dua rekonsiliasi sesudah perbaikan, lima hasil resmi sintetis dan tujuh entri. Lihat evidence/v155-m12.txt. KUNING verifikasi pada perangkat dan multi-sesi.
+
+Lanjutan berikutnya. Periksa run signed 50152621167, lanjutkan AI, kinerja Android dan soak. Build M11 belum menyertakan perubahan M12.
+
 ## M11 · R28–29 Pisahkan verifikasi upgrade signed dari gameplay historis
 
 Basis terverifikasi 3af9588fb838b20802cfb1e53b9aa943416e33fe. SHA checkpoint ini tersedia dari git log -1.

@@ -134,7 +134,7 @@ function open(id){
   status.textContent='Memeriksa saldo…';ready=false;controls();
   try{
    await api.recover();
-   const data=await api.request({kind:'history'});
+   const data=await api.request({kind:'resume',game:id});
    if(!valid())return;
    update(data.wallet);scene();
    const previous=data.wallet.bonus?.[id];

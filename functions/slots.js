@@ -9,7 +9,7 @@ function amount(n){return Number.isSafeInteger(n)&&n>=0&&n<=MAX;}
 const {draw,score}=require('./xms-spin155');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const schema={spin:['id','game'],grant:['id','uid','amount'],deduct:['id','uid','amount'],return:['id','amount'],
- reconcile:['id'],monitor:[],wallet:[],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after'],directory:['term','after']};
+ reconcile:['id'],monitor:[],wallet:[],resume:['game'],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after'],directory:['term','after']};
 function validate(ctx,q){
  check(uid(ctx.uid)&&uid(ctx.adminUid)&&q&&Object.getPrototypeOf(q)===Object.prototype);
  check(typeof q.kind==='string'&&Object.hasOwn(schema,q.kind));
@@ -28,7 +28,7 @@ function validate(ctx,q){
  if(q.kind==='accounts')check(q.after===''||uid(q.after));
  if(['spin','return'].includes(q.kind))check(ctx.uid!==ctx.adminUid);
 }
-const zero=()=>({balance:0,seq:0,free:{},distributed:0,returned:0});
+const zero=()=>({balance:0,seq:0,free:{},distributed:0,returned:0,lastByGame:{}});
 function verifyWallet(w){
  check([w.balance,w.seq,w.distributed,w.returned,w.deducted??0].every(amount)&&w.free&&
   Object.entries(w.free).every(([g,n])=>games.includes(g)&&amount(n)),'Ledger harus diperiksa.');
@@ -48,6 +48,28 @@ async function execute(db,ctx,q){
   const [rows,control]=await Promise.all([page.limit(26).get(),settings.get()]);
   return {accounts:rows.docs.slice(0,25).map(d=>({uid:d.id,balance:d.get('balance')})),
    after:rows.size>25?rows.docs[24].id:null,disabled:control.data()?.disabled||{}};
+ }
+ // A spin writes its immutable entry and the per-game pointer atomically.
+ // Reading that exact ID keeps recovery independent of the 30-row history page.
+ if(kind==='resume'){
+  const w=(await wallet.get()).data()||zero();
+  verifyWallet(w);
+  const key=w.lastByGame?.[q.game];
+  const response={wallet:{balance:w.balance,seq:w.seq,free:w.free,bonus:w.bonus||{}},entries:[]};
+  if(key!==undefined){
+   check(typeof key==='string'&&/^[a-f0-9]{64}$/.test(key),'Periksa referensi putaran.');
+   const row=(await entries.doc(key).get()).data();
+   check(row?.id===key&&row.seq<=w.seq&&row.uid===actor&&row.actor===actor&&
+    row.kind==='spin'&&row.spin?.id===key&&row.spin.game===q.game&&row.status==='confirmed'&&
+    row.spin.remaining===(w.free[q.game]||0),'Periksa hasil terakhir.');
+   response.entries.push({spin:row.spin});
+  }else if(!w.lastByGame&&w.seq){
+   // Older snapshots can predate the per-game index. Do not invent a result.
+   const legacy=await entries.orderBy('seq','desc').limit(30).get();
+   const last=legacy.docs.map(x=>x.data()).find(r=>r.seq<=w.seq&&r.uid===actor&&r.spin?.game===q.game);
+   if(last)response.entries.push({spin:last.spin});
+  }
+  return response;
  }
  if(['wallet','history','inspect'].includes(kind)){
   const w=(await wallet.get()).data()||zero();verifyWallet(w);
@@ -108,6 +130,7 @@ async function execute(db,ctx,q){
    to:kind==='grant'?target:['return','deduct'].includes(kind)?ctx.adminUid:'slot-engine',
    spin:kind==='spin'?{id,game:q.game,free,remaining:w.free[q.game],...result}:null};
   if(kind==='spin'){
+   w.lastByGame??={};w.lastByGame[q.game]=id;
    w.bonus??={};
    const progress=free?w.bonus[q.game]||{count:0,prize:0,partial:true}:{count:0,prize:0};
    if(free){progress.count++;progress.prize+=result.prize;}

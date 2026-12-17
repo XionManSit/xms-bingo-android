@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M12 · R08–10 R18–19 Pulihkan spin per judul dan pisahkan sesi
+
+Abaikan kegagalan RTDB dari sesi sebelum verifikasi baru. Tambahkan referensi hasil atomik per game, validasi integritas dan uji browser dengan tiga emulator. Akses layanan di luar emulator tetap terkunci.
+
+HIJAU emulator gabungan, RTDB 17 izin dan 32 penolakan, transaksi bersamaan, pemulihan lewat 31 entri, referensi rusak ditolak. Chromium dengan Auth Emulator, handler HTTP, RTDB dan Firestore mencatat dua rekonsiliasi sesudah perbaikan, lima hasil resmi sintetis dan tujuh entri. Lihat evidence/v155-m12.txt. KUNING verifikasi pada perangkat dan multi-sesi.
+
 ## M11 · R28–29 Pisahkan verifikasi upgrade signed dari gameplay historis
 
 Bukti [Android M10](https://github.com/XionManSit/xms-bingo-android/actions/runs/50151326463) dan metadata tersimpan di evidence/v155-m10.txt. ZIP 17159879835 cocok dengan digest 511d97624b8b351e50fcf88d8cdf4b9c5fb090380d1ba84bbfe530928edbe526. Verifikasi upgrade memakai preferensi nondefault pada layar masuk tanpa membuka menu tamu.

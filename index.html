@@ -113,6 +113,7 @@ async function xmsToken(context){
 }
 function xmsDenganToken(path,token){ token=token===undefined?(xmsUid()&&xmsUid()===xmsTokenCacheUid?xmsTokenCache:''):token; return token?path+(path.includes('?')?'&':'?')+'auth='+encodeURIComponent(token):path; }
 async function xmsRequest(method,path,body,extra){
+ const generation155=window.XMSOnline?.generation();
  if(/^\/rooms(?:-multi|-papan)?[/.]/.test(path)&&!window.XMSOnline?.allowed())throw Error('Sesi online diperlukan.');
  if(window.XMS141Core&&!window.XMS141Core.safePath(path))throw Error('Jalur database tidak sah.'); var _start135=performance.now(); var {token,uid:requestUid}=await xmsToken(true); if(xmsUid()!==requestUid)throw Error('Sesi berubah. Coba lagi.');
  if(method!=='GET'&&/^\/rooms-(?:papan|multi)\//.test(path)&&token&&window.XMS134){await window.XMS134.identity();}
@@ -126,7 +127,7 @@ async function xmsRequest(method,path,body,extra){
   var t=await r.text(); if(xmsUid()!==requestUid)throw Error('Sesi berubah. Coba lagi.'); if(window.XMS135){let d=window.XMS135.diag;d.ok++;d.ms=Math.round(performance.now()-_start135);d.last=Date.now();} var result=t?JSON.parse(t):null;
   window.XMSHealth?.measure('rtdb',_start135,Number(method==='GET'),Number(method!=='GET'),new Blob([t,payload155||'']).size);
   if(method==='PUT'&&/^\/rooms(?:-multi|-papan)?\/[^/]+\.json$/.test(path))window.XMS138?.observe(path,result);return {data:result,etag:r.headers.get('ETag')};
-  }catch(e){if(window.XMSOnline?.allowed()&&(e.name==='AbortError'||e.name==='TypeError'||e.status===401))XMSOnline.fail();if(window.XMS135)window.XMS135.diag.fail++;if(e.name==='AbortError')throw new Error('Koneksi terlalu lama. Periksa hasil sebelum mencoba lagi.');throw e;}finally{clearTimeout(timer);}
+  }catch(e){if(window.XMSOnline?.allowed()&&generation155===XMSOnline.generation()&&requestUid===xmsUid()&&(e.name==='AbortError'||e.name==='TypeError'||e.status===401))XMSOnline.fail();if(window.XMS135)window.XMS135.diag.fail++;if(e.name==='AbortError')throw new Error('Koneksi terlalu lama. Periksa hasil sebelum mencoba lagi.');throw e;}finally{clearTimeout(timer);}
 }
 var _reads139=new Map(),_readEpoch139=0;
 async function xmsApi(method,path,body){if(method!=='GET'){_readEpoch139++;return (await xmsRequest(method,path,body)).data;}var u=xmsUid(),k=u+'|'+_readEpoch139+'|'+path; if(!u)return (await xmsRequest(method,path,body)).data; if(_reads139.has(k))return JSON.parse(JSON.stringify(await _reads139.get(k)));var p=(async()=>{var r=(await xmsRequest(method,path,body)).data;if(xmsUid()!==u)throw Error('Sesi berubah.');window.XMS138?.observe(path,r);return r;})();_reads139.set(k,p);try{return JSON.parse(JSON.stringify(await p));}finally{if(_reads139.get(k)===p)_reads139.delete(k);}}

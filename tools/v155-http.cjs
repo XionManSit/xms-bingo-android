@@ -85,6 +85,7 @@ const listener=app.listen(0,'127.0.0.1',async()=>{
   await send(p,wallet,400);
   await getAuth().updateUser(other.uid,{disabled:true});
   await send(other,wallet,401);
+  if(process.argv.includes('--browser'))await require('./v155-wallet-browser.cjs')({url,fixture,admin,send});
   latencies.sort((a,b)=>a-b);
   console.log('PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests',calls,'body bytes',bytes,'median ms',Math.round(latencies[Math.floor(calls/2)]));
  }catch(e){console.error(e.name,e.message.slice(0,160));process.exitCode=1;}
