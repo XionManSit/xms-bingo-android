@@ -1,7 +1,7 @@
 /* Run after npm run prepare:embedded. Static Playwright fixture, localhost only. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const app=path.resolve(__dirname,'../www'),out=path.resolve(process.argv[2]||'qa-v154');
+const app=path.resolve(__dirname,'../www'),out=path.resolve(process.argv[2]||'qa-v155');
 const games=Object.keys(require('../xms-room133.js').prefixes);
 const origin='https://localhost', resources=new Set(fs.readdirSync(app));
 const failures=[],records=[];
@@ -27,6 +27,21 @@ const fixtures=()=>{
   const url=new URL(r.request().url()),file=url.pathname.slice(1);
   return url.origin===origin&&resources.has(file)?r.fulfill({path:path.join(app,file)}):r.abort();
  });
+ await ctx.addInitScript(()=>{
+  const handlers=new WeakSet(),register=EventTarget.prototype.addEventListener;
+  EventTarget.prototype.addEventListener=function(type,...args){
+   if(type==='click')handlers.add(this);
+   return register.call(this,type,...args);
+  };
+  window.auditButtons=()=>Array.from(document.querySelectorAll('button,[role=button],a[href]')).filter(b=>{
+   return b.getClientRects().length&&!b.disabled&&getComputedStyle(b).visibility!=='hidden';
+  }).map(b=>{
+   const label=b.getAttribute('aria-label')||b.innerText.trim()||b.textContent.trim()||b.title||b.querySelector('img')?.alt||'';
+   return {label:label.trim().slice(0,65),id:b.id,cls:String(b.className).slice(0,45),
+    direct:!!(b.onclick||b.href||handlers.has(b)||b.type==='submit'&&b.form),
+    focus:b.tabIndex>=0,w:b.offsetWidth,h:b.offsetHeight};
+  });
+ });
  const p=await ctx.newPage();p.setDefaultTimeout(3800);
  p.on('pageerror',e=>failures.push(e.message.slice(0,145)));
  p.on('dialog',e=>e.dismiss());
@@ -42,7 +57,8 @@ const fixtures=()=>{
   if(status.broken||status.scroll>status.width+2||status.content>status.inner+3)failures.push([group,name,status]);
   const dir=path.join(out,group);fs.mkdirSync(dir,{recursive:true});
   await p.screenshot({path:path.join(dir,name+'.png'),fullPage:full,animations:'disabled'});
-  records.push({group,name,...status});
+  records.push({group,name,...status,buttons:await p.evaluate(()=>auditButtons())});
+  for(const b of records.at(-1).buttons)if(!b.direct||!b.focus||!b.label)failures.push([group,name,b]);
   console.log(group,name);
  }
  const screen=(...args)=>shot('Halaman',...args);
@@ -57,13 +73,14 @@ const fixtures=()=>{
   }
   await p.evaluate(()=>tutupSemuaPopupAuth());
  }
+ await p.evaluate(fixtures);
  await p.evaluate(()=>{renderTampilanUser({username:'Nara'});arenaTab('home')});
  await screen('03-Beranda','#areaLoggedIn');
  await p.evaluate(fixtures);
  await p.evaluate(()=>xmsBukaTeman());await screen('03-Teman','#xmsOv .card');await p.evaluate(()=>xmsOvTutup());
  await p.evaluate(()=>arenaTab('games'));await p.locator('.arena-catalog').evaluate(e=>e.scrollIntoView());
  await screen('04-Katalog','.arena-catalog');
- for(const [i,n] of [21,3,9,3,6].entries()){
+ for(const [i,n] of [26,3,9,3,6,5].entries()){
   await p.locator('.lux-categories button').nth(i).click();
   assert.equal(await p.locator('.arena-game:visible').count(),n);
  }

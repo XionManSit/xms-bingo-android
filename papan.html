@@ -432,7 +432,7 @@ function gambarTtt(r,selesai){
   for(var i=0;i<9;i++){
     var c=p[i];var cls=(c==='X'?'x':(c==='O'?'o':''))+(g.indexOf(i)>=0?' garis':'');
     var bisa=!selesai&&c==='-'&&r.giliran===u;
-    h+='<button class="'+cls+'" '+(bisa?'':'disabled')+' onclick="langkahTtt('+i+')">'+(c==='X'?'❌':(c==='O'?'⭕':''))+'</button>';
+    h+='<button class="'+cls+'" '+(bisa?'':'disabled')+' aria-label="Baris '+(1+Math.floor(i/3))+', kolom '+(1+i%3)+', '+(c==='-'?'kosong':c)+'" onclick="langkahTtt('+i+')">'+(c==='X'?'❌':(c==='O'?'⭕':''))+'</button>';
   }
   $('papanTtt').innerHTML=h;
 }

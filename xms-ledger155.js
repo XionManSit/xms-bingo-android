@@ -79,7 +79,7 @@ U.wallet=async(host,current)=>{
   const h=await head(id);if(!current()||id!==me())return;
   const value=h?.balance||0;
   const controls=el('div','u-row');
-  controls.append(el('strong','',value+' poin'),button('Riwayat',async()=>{
+  controls.append(el('strong','',value+' poin'),button('Mutasi poin',async()=>{
    const {body}=dialog('Riwayat poin');message(body,'Memuat…','loading');
    try{present(body,await get('entries.json?orderBy=%22uid%22&equalTo='+encodeURIComponent(JSON.stringify(id))+'&limitToLast=40'));}
    catch{message(body,'Riwayat tidak tersedia. Periksa koneksi.','error');}

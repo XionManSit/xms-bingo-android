@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const games=Object.keys(require(path.resolve('xms-room133.js')).prefixes);
-const root=path.resolve('www'),out=path.resolve(process.argv[2]||'qa-v154','Tablet');
+const root=path.resolve('www'),out=path.resolve(process.argv[2]||'qa-v155','Tablet');
 fs.mkdirSync(out,{recursive:true});
 const base='http://localhost/';
 (async()=>{
@@ -28,18 +28,22 @@ const base='http://localhost/';
   let rows=await p.locator('.arena-game[data-game]').evaluateAll(cards=>Promise.all(cards.map(async c=>{
    const g=c.dataset.game,im=c.querySelector('img');
    im.loading='eager';await im.decode();const el=c.querySelector('button');
+   if(c.classList.contains('u-arcade')){
+    if(!im.src.endsWith('arc-'+g+'-cover.webp')||im.naturalWidth!==512||!el.onclick||c.scrollWidth>c.clientWidth+1)throw Error('Arcade card '+g);
+    return g;
+   }
    if(im.src!==XMSArt143['cover-'+g]||im.naturalWidth!==576||im.naturalHeight!==324||im.clientWidth<105||c.scrollWidth>c.clientWidth+1||el.clientHeight<40)throw Error('Card '+g);
    if(!el.getAttribute('onclick'))throw Error('No action '+g);
    return g;
   })));
-  assert.deepEqual(rows.sort(),[...games].sort());
+  assert.deepEqual(rows.sort(),[...games,...require("../xms-arcade155.js").games.map(g=>g.id)].sort());
   await p.waitForTimeout(250);
   if(width===800)await p.screenshot({path:path.join(out,'Katalog.png')});
   await p.evaluate(()=>arenaCari('catur'));
   assert.equal(await p.locator('.arena-game:visible').count(),1);
   await p.evaluate(()=>arenaCari(''));
-  assert.equal(await p.locator('.arena-game:visible').count(),21);
-  console.log(width,'PASS catalog, search, all 21 visible, no horizontal clipping');
+  assert.equal(await p.locator('.arena-game:visible').count(),26);
+  console.log(width,'PASS catalog, search, all 26 visible, no horizontal clipping');
   const check=async(g,sel)=>{
    const im=p.locator(sel);
    assert.ok(await im.evaluate(async(im,g)=>{

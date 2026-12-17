@@ -4,7 +4,7 @@ const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require('playwright');
 const root=process.cwd(), files=new Set(JSON.parse(fs.readFileSync('web-files.json','utf8')));
-const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.ico':'image/x-icon'};
+const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.ico':'image/x-icon'};
 const server=http.createServer((req,res)=>{
  try{const name=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname).replace(/^\//,'')||'offline.html';
  if(!files.has(name)){res.writeHead(404);res.end();return;}
@@ -15,11 +15,11 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({headless:true,args:['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.XMS_CHROMIUM_PATH,args:['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
  try{
  const games=Object.keys(require(path.join(root,'xms-room133.js')).prefixes);
  assert.equal(games.length,21);
- fs.mkdirSync('qa-screenshots',{recursive:true});
+ fs.mkdirSync(process.env.XMS_SHOTS||'qa-screenshots',{recursive:true});
  for(const [device,viewport] of [['phone',{width:390,height:844}],['tablet',{width:800,height:1280}]]){
  const ctx=await browser.newContext({viewport,serviceWorkers:'block'});
  await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
@@ -90,7 +90,7 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(visuals.broken,[],device+' '+g+' broken artwork');
     assert.deepEqual(visuals.remote,[],device+' '+g+' remote artwork');
     assert.ok(visuals.width>0&&visuals.scroll<=visuals.width+2,device+' '+g+' horizontal board overflow '+JSON.stringify(visuals));
-    if(device==='phone')await page.screenshot({path:'qa-screenshots/'+g+'.png'});
+    if(device==='phone')await page.screenshot({path:(process.env.XMS_SHOTS||'qa-screenshots')+'/'+g+'.png'});
    }
   }
   console.log('PASS offline board launch: '+device+' '+g+' (three levels)');
@@ -100,7 +100,7 @@ const server=http.createServer((req,res)=>{
   renderTampilanUser({username:'Pemain'});
   arenaTab('games');
  });
- const cards=await page.locator('.arena-game[data-game]').evaluateAll(async list=>Promise.all(list.map(async card=>{
+ const cards=await page.locator('.arena-game[data-game]:not(.u-arcade)').evaluateAll(async list=>Promise.all(list.map(async card=>{
   const img=card.querySelector('.x142-catalog-cover');
   img.loading='eager';
   await img.decode();
@@ -160,12 +160,12 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
  const cacheState=await page.evaluate(async()=>{
-  const keys=await caches.keys(),cache=await caches.open('xms-bingo-v154');
+  const keys=await caches.keys(),cache=await caches.open('xms-bingo-v155');
   const shell=await cache.match(new URL('index.html',location.href));
   return {keys,version:shell?await shell.text():null,files:(await cache.keys()).map(x=>new URL(x.url).pathname)};
  });
- assert.ok(cacheState.keys.includes('xms-bingo-v154'));
- assert.ok(cacheState.version?.includes("VERSI_SHELL = 'V154'"));
+ assert.ok(cacheState.keys.includes('xms-bingo-v155'));
+ assert.ok(cacheState.version?.includes("VERSI_SHELL = 'V155'"));
  const expectedFiles=JSON.parse(fs.readFileSync('web-files.json','utf8')).filter(x=>!['robots.txt','sw.js'].includes(x));
  for(const file of expectedFiles)assert.ok(cacheState.files.includes('/'+file),'Missing cached file '+file);
  const manifest=await page.evaluate(async()=>await (await fetch('manifest.json')).json());
@@ -182,7 +182,7 @@ const server=http.createServer((req,res)=>{
  }
  await pwa.setOffline(false);
  await pwa.close();
- console.log('PASS V154 service worker cache, manifest and 21 actual offline game board launches (not APK/TWA).');
+ console.log('PASS V155 service worker cache, manifest and 21 actual offline game board launches (not APK/TWA).');
 
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

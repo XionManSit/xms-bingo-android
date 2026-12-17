@@ -154,6 +154,11 @@ function board(el,g){
   case 'catur':each('.ng-grid > *',(e,i)=>{
    e.dataset.square=(Math.floor(i/8)+i)%2?'dark':'light';
    const data=JSON.parse(e.dataset.action||'{}');
+   if(Number.isInteger(data.i)){
+    const square='abcdefgh'[data.i&7]+(8-(data.i>>4));
+    const piece=e.querySelector('img')?.alt||e.textContent.trim()||'kosong';
+    e.setAttribute('aria-label',square+' · '+piece);
+   }
    if(i%8===0&&Number.isInteger(data.i))e.dataset.rank=8-(data.i>>4);
    if(e.style.backgroundColor==='rgb(250, 204, 21)')e.dataset.hint='selected';
    if(e.style.backgroundColor==='rgb(134, 239, 172)')e.dataset.hint='target';

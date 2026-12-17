@@ -70,3 +70,14 @@ Temuan dan batas. Sesi Auth, antarmuka dan konflik ETag migrasi disimulasikan. B
 Belum selesai. 08 Selesaikan tangkapan layar, kontrol dan upgrade Web V154, lanjut 09 Android lalu 10 paket.
 
 Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,tools/v155-arcade-ui.cjs,tools/v155-ui.cjs,xms-155.js,xms-arcade155.js,xms-social155.js
+
+## 08 · Regresi Web dan audit aksesibilitas
+Commit sebelumnya 8268334. Port pengujian ke kandidat, label petak dan penamaan riwayat poin serta pertandingan. Fixture lokal tidak terhubung ke produksi.
+
+Uji. Uji Chromium lulus 126 pembukaan papan lama pada dua ukuran dan tiga kesulitan, 42 pemeriksaan visual papan, 21 peluncuran saat offline, 26 kartu di 320/390/800, 80 tangkapan terukur dan efek kemenangan. Audit terakhir 1184 kemunculan kontrol berlabel, fokus dan aksi, 0 temuan. Konfigurasi dan log admin, ledger, pengalihan moderasi dan monitor non-RTP lulus. Upgrade Web Spark dari V154 mempertahankan lima preferensi, memuat 21 sampul lama dan 15 aset arcade offline. Uji restart Chromium mempertahankan 12 item penyimpanan.
+
+Temuan dan batas. Perbaikan label petak catur dan Tic Tac Toe lulus audit ulang. Kemunculan mencakup kontrol berulang. Keberhasilan handler bukan bukti seluruh operasi nyata. Uji pengiriman dan akun memakai data sintetis.
+
+Belum selesai. 09 Verifikasi kandidat Android 15501 terhadap V154 15401 tanpa publikasi. 10 Paket dan laporan.
+
+Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,papan.html,tools/v153-browser-smoke.cjs,tools/v153-storage-test.cjs,tools/v154-embedded.cjs,tools/v154-spark-upgrade.cjs,tools/v154-visual-qa.cjs,tools/v155-ui.cjs,xms-154.js,xms-ledger155.js,xms-social155.js

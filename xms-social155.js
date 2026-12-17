@@ -91,7 +91,7 @@ U.routes.profile=async(host,current)=>{
  host.append(card,switcher,trophies);
  const wallet=el('div','u-stack');host.append(wallet);U.wallet?.(wallet,current);
  host.append(row(button('Teman',()=>w.xmsBukaTeman()),button('Misi & EXP',()=>P.XMS134.profile()),button('Statistik',()=>P.XMS138.profile())),
-  row(button('Avatar klasik',()=>w.xmsBukaProfil()),button('Riwayat',()=>P.XMS134.hist()),button('Privasi',()=>P.XMS138.privacy())));
+  row(button('Avatar klasik',()=>w.xmsBukaProfil()),button('Riwayat main',()=>P.XMS134.hist()),button('Privasi',()=>P.XMS138.privacy())));
  const personal=U.localScores?.();if(personal)host.append(personal);
  try{
   const s=await data('GET','/statistik/'+encodeURIComponent(name)+'.json')||{};

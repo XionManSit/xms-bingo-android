@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {chromium} = require('playwright');
 const oldRoot = process.argv[2];
-assert.ok(oldRoot,'Pass the extracted V153 source directory after preparing both www/ folders');
+assert.ok(oldRoot,'Pass the extracted V154 source directory after preparing both www/ folders');
 const newRoot = path.resolve(__dirname,'..');
 const readConfig = root=>JSON.parse(fs.readFileSync(path.join(root,'capacitor.config.json'),'utf8'));
 const old = readConfig(oldRoot), next = readConfig(newRoot);
@@ -58,7 +58,7 @@ async function check(page) {
 (async()=>{
   const profile=fs.mkdtempSync(path.join(os.tmpdir(),'xms-embedded-'));
   try {
-    const backup=await open(profile,oldRoot,'V153',async page=>{
+    const backup=await open(profile,oldRoot,'V154',async page=>{
       const sound=await menu(page);
       assert.match(await sound.innerText(),/Suara: ON/);
       await sound.click();
@@ -69,9 +69,9 @@ async function check(page) {
       },data);
     });
     assert.deepEqual(JSON.parse(backup).settings,preferences);
-    await open(profile,newRoot,'V154',async page=>{
+    await open(profile,newRoot,'V155',async page=>{
       await check(page);
-      console.log('PASS V153 to V154 packaged web restart: 12 local entries including preferences, device ID, missions, replays and notices');
+      console.log('PASS V154 to V155 packaged web restart: 12 local entries including preferences, device ID, missions, replays and notices');
       const restored=await page.evaluate(value=>{
         for (const key of XMS141Core.keys) localStorage.removeItem(key);
         const count=XMS141Core.restore(localStorage,value);
@@ -79,7 +79,7 @@ async function check(page) {
       },backup);
       assert.deepEqual(restored,[5,preferences]);
     });
-    await open(profile,newRoot,'V154',check);
-    console.log('PASS V153 settings backup restored, other local data retained after second restart (Chromium, no Android runtime or real account)');
+    await open(profile,newRoot,'V155',check);
+    console.log('PASS V154 settings backup restored, other local data retained after second restart (Chromium, no Android runtime or real account)');
   } finally { fs.rmSync(profile,{recursive:true,force:true}); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

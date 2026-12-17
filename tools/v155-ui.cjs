@@ -42,8 +42,11 @@ fs.mkdirSync(out,{recursive:true});
      await p.getByText('Samudra',{exact:true}).click();
      assert.equal(await p.locator('.u-portrait').getAttribute('data-frame'),'aqua');
      if(width===390){
+      await shot('profil-awal');
+      await p.getByText('Mutasi poin',{exact:true}).click();await p.getByText('Belum ada transaksi poin.').waitFor();
+      await shot('mutasi');await p.locator('.u-dialog header button').click();
       await p.getByText('Kembalikan',{exact:true}).click();
-      await p.getByLabel('Jumlah poin').fill('3');await p.getByText('Tinjau',{exact:true}).click();
+      await p.getByLabel('Jumlah poin').fill('3');await shot('pengembalian');await p.getByText('Tinjau',{exact:true}).click();
       await p.getByRole('button',{name:'Konfirmasi',exact:true}).click();
       await p.waitForFunction(()=>sent.length===2);
       const op=await p.evaluate(()=>sent[1]);assert.equal(op[0],'PATCH');assert.equal(op[2]['xms155/balances/u155'].balance,9);
@@ -92,11 +95,22 @@ fs.mkdirSync(out,{recursive:true});
   await p.locator('#u-control .u-actions button').nth(2).click();
   await p.getByText(/Belum ada peristiwa/).waitFor();console.log('PASS admin config and security');
   await p.getByText('Bagikan poin',{exact:true}).click();
-  await p.locator('#u-control textarea').fill('ayu 10\nnara 25');await p.getByText('Tinjau pemberian').click();
+  await p.locator('#u-control textarea').fill('ayu 10\nnara 25');await shot('admin-batch');await p.getByText('Tinjau pemberian').click();
   await p.getByRole('button',{name:'Konfirmasi',exact:true}).click();await p.waitForFunction(()=>calls.length===1);
   assert.equal(await p.evaluate(()=>Object.keys(calls[0]).length),4);
   console.log('PASS batch of two issued with four paths in a single PATCH');
-  // ADDITIONAL CHECKS
+  const adminButton=name=>p.locator('#u-control').getByText(name,{exact:true}).click();
+  await adminButton('Ledger poin');await p.getByText('50 transaksi terbaru').waitFor();await shot('admin-ledger');
+  await adminButton('Monitor RTP');await p.getByText('RTP tidak berlaku').waitFor();await shot('admin-monitor');
+  await adminButton('Konfigurasi');await p.locator('#u-control input.u-input').fill('Uji konfigurasi lokal');
+  await adminButton('Simpan');await p.getByRole('button',{name:'Konfirmasi',exact:true}).click();
+  await p.waitForFunction(()=>calls.length===2);
+  assert.equal(await p.evaluate(()=>calls[1]['xms155/config'].notice),'Uji konfigurasi lokal');
+  assert.equal(await p.evaluate(()=>Object.keys(calls[1]).filter(k=>k.startsWith('log/')).length),1);
+  console.log('PASS ledger, no RTP, audited settings');
+  await p.evaluate(()=>{window.XMS139={moderation:()=>window.qaModeration=true}});
+  await adminButton('Moderasi chat');await p.waitForFunction(()=>window.qaModeration===true);
+  console.log('PASS moderation handoff');
   assert.deepEqual(errors,[]);
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
