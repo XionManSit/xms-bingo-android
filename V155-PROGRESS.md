@@ -1,5 +1,6 @@
 # Progres kandidat V155
 
+- R06 parsial. Worker lokal dengan iterative deepening, alpha-beta, pengurutan langkah dan tabel transposisi untuk Catur, Reversi dan Sambung Kotak. Papan lain tetap memakai mesin lama.
 - R03–05 parsial. Hapus halaman, fallback, shortcut dan menu latihan. Sesi Firebase dan indeks akun diverifikasi sebelum membuka game. Saat putus atau background, hentikan AI dan lepas iframe permainan. Tambah throttle formulir dan retry terbatas. Belum ada pemulihan pertandingan teruji.
 ## Gold Master · R01–02
 Master 35 bagian diterima. Jeda berakhir. Konfigurasi dan dampak awal dipetakan di AUDIT. Tahap 10 masih tertahan.

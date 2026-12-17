@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');
+const E=globalThis.XMS132=require('../xms-game132.js'),old=require('../xms-bot135.js');
+const {moves,search}=require('../xms-extreme155.js');
+for(const g of ['reversi','kotak','catur']){
+ let s=E.init(g,['Old','Extreme']),times=[];
+ for(let i=0;i<72&&s.winner===undefined;i++){
+  let opts=moves(g,s),a;
+  if(s.turn===1){
+   const result=search(g,s,80);
+   a=result.action;times.push(result.ms);
+   assert(opts.some(m=>JSON.stringify(m)===JSON.stringify(a)));
+  }else a=old.chooseExisting(g,s,opts,'hard');
+  s=E.move(g,s,s.turn,2,a);
+ }
+ assert(times.length);
+ console.log(g,'moves',times.length,'max ms',Math.max(...times),'winner',s.winner??'unfinished');
+}
+const mate=E.init('catur',['A','B']);
+let s=mate;
+for(const [f,t] of [[101,85],[20,52],[102,70]])s=E.move('catur',s,s.turn,2,{type:'chess',f,t});
+assert.equal(E.move('catur',s,1,2,search('catur',s,350).action).winner,1);
+assert.throws(()=>search('kapal',{}));
+console.log('PASS mate, legality and restricted search domain');
