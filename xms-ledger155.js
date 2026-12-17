@@ -103,12 +103,12 @@ if(U.adminAction){
     const rows=batch(input.value);
     if(await commit('issue',rows)){input.value='';U.notify('Berhasil untuk '+rows.length+' pemain.');}
    },'gold'));
- });
+ },'koin');
  U.adminAction('Ledger poin',async view=>{
   const entries=await get('entries.json?orderBy=%22time%22&limitToLast=50');
   const list=el('div','u-stack');
   view.replaceChildren(el('h3','','50 transaksi terbaru'),list);present(list,entries);
- });
+ },'koin');
 
 }
 })(globalThis);

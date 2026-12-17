@@ -1,0 +1,16 @@
+PASS single, multi-deduct, paginated all, ID recovery and wallet audit
+PASS five admin themes, phone and tablet layouts
+Admin controls 55 game toggles 19 cancelled approvals 7
+PASS dispatch and simulated results. Confirmation prompts declined. External requests denied.
+PASS player action Teman
+PASS player action Avatar klasik
+PASS player action Misi & EXP
+PASS player action Statistik
+PASS player action Riwayat main
+PASS player action Privasi
+PASS home Kompetisi
+PASS home AI Papan
+PASS home Personalisasi
+PASS home Bantuan
+PASS arena, ranking selector and safety panel
+PASS 21 authenticated fixture lobbies and 18 bot starts. No multiplayer match result asserted.

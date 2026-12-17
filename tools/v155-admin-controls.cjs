@@ -33,27 +33,64 @@ fs.mkdirSync(out,{recursive:true});
    await XMSOnline.changed();
    window.changes=[];
    XMSWallet.recover=async()=>false;
-   XMSWallet.change=async q=>changes.push(q);
-   XMSWallet.request=async q=>q.kind==='accounts'?{accounts:[{uid:'qaNara',balance:0}],disabled:{}}:{wallet:{balance:0,distributed:0,returned:0},entries:[]};
+   XMSWallet.available=true;
+   window.recips=['Nara','Ayu','Sena'].map((username,i)=>({username,uid:'qa'+username,balance:100+i,disabled:false}));
+   XMSWallet.change=async (q,id)=>{changes.push({...q,id});if(window.drop){window.drop=false;throw Error('uji putus');}return q;};
+   XMSWallet.request=async q=>q.kind==='directory'?{accounts:q.after?recips.slice(2):recips.slice(0,2),after:q.after?null:'ayu'}:
+    q.kind==='accounts'?{accounts:[{uid:'qaNara',balance:100}],disabled:{}}:{wallet:{balance:100,distributed:100,returned:0},entries:[]};
    switchView('admin');
   });
   const loc=p.frameLocator('#frame-admin');
   await loc.locator('.arena-admin-nav').waitFor();
   const a=p.frames().find(f=>f.url().includes('admin.html'));
-  await a.getByText('Koin slot',{exact:true}).click();
-  await a.getByText('Daftar dompet dan status slot',{exact:true}).click();
-  await a.getByText('qaNara · 0',{exact:true}).click();
-  await a.getByLabel('Jumlah koin gratis',{exact:true}).fill('25');
-  await a.getByText('Beri koin gratis',{exact:true}).click();
-  await a.getByText('Konfirmasi',{exact:true}).click();
-  assert.deepEqual(await p.evaluate(()=>changes),[{kind:'grant',uid:'qaNara',amount:25}]);
-  await shot('admin-wallet');
+  const tab=name=>a.locator('[data-admin-tab='+name+']').click();
+  const click=name=>a.getByRole('button',{name,exact:true}).first().click();
+  await tab('koin');
+  await a.getByLabel('Username atau email').fill('nara');
+  await click('Cari penerima');await a.getByLabel('Nara',{exact:true}).check();
+  await a.getByLabel('Jumlah per pemain').fill('25');
+  await click('Tinjau transaksi');await shot('preview-one');await click('Konfirmasi');
+  await a.getByText('1 / 1 transaksi berhasil').waitFor();
+  assert.deepEqual(await p.evaluate(()=>changes.map(({kind,uid,amount})=>({kind,uid,amount}))),[{kind:'grant',uid:'qaNara',amount:25}]);
+  await a.getByLabel('Penerima',{exact:true}).selectOption('selected');
+  await a.getByLabel('Tindakan').selectOption('deduct');
+  await a.getByLabel('Username atau email').fill('a');
+  await click('Cari penerima');await a.getByLabel('Nara',{exact:true}).check();await a.getByLabel('Ayu',{exact:true}).check();
+  await click('Tinjau transaksi');await click('Konfirmasi');await a.getByText('2 / 2 transaksi berhasil').waitFor();
+  await a.getByLabel('Penerima',{exact:true}).selectOption('all');
+  await a.getByLabel('Tindakan').selectOption('grant');await click('Cari penerima');
+  await a.getByText(/3 penerima ·/).waitFor();await click('500');
+  await click('Tinjau transaksi');await shot('preview-all');await p.evaluate(()=>window.drop=true);await click('Konfirmasi');
+  await click('Rekonsiliasi');await click('Konfirmasi');await a.getByText('3 / 3 transaksi berhasil').waitFor();
+  const requests=await p.evaluate(()=>changes);
+  assert.equal(requests[3].id,requests[4].id);
+  assert.equal(new Set(requests.map(q=>q.id)).size,6);
+  assert.deepEqual(requests.slice(1,3).map(x=>x.kind),['deduct','deduct']);
+  assert.deepEqual(requests.slice(4).map(x=>x.amount),[500,500,500]);
+  await shot('admin-wallet');await click('Audit saldo');await click('Daftar dompet');await click('qaNara · 100');
+  await a.getByText(/Diberikan 100/).waitFor();
+  console.log('PASS single, multi-deduct, paginated all, ID recovery and wallet audit');
   const names=await a.locator('[data-admin-tab]').evaluateAll(bs=>bs.map(b=>b.dataset.adminTab));
   for(const name of names){
    const btn=a.locator('[data-admin-tab='+name+']');await btn.click();
    assert.equal(await btn.getAttribute('aria-current'),'page');
+   await a.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(140);await shot('tab-'+name);
+   assert.equal(await a.locator('html').evaluate(e=>e.scrollWidth<=innerWidth+1),true,name);
   }
-  assert.equal(names.length,6);
+  assert.deepEqual(names,['ringkas','akun','koin','game','lain']);
+  assert(await a.locator('#admin>[data-admin-group]').evaluateAll(cs=>cs.every(c=>['ringkas','akun','koin','game','lain'].includes(c.dataset.adminGroup))));
+  await p.setViewportSize({width:820,height:1024});
+  for(const name of names){await tab(name);await p.waitForTimeout(130);await shot('tablet-'+name);}
+  await p.setViewportSize({width:390,height:844});
+  await tab('ringkas');
+  const themes=await a.evaluate(()=>Object.keys(xmsDaftarTema));
+  assert.equal(themes.length,5);
+  for(const theme of themes){
+   await a.evaluate(t=>xmsSetTema(t),theme);
+   await p.waitForTimeout(140);await shot('theme-'+theme);
+   assert.equal(await a.locator('.arena-admin-nav button:visible').count(),5);
+  }
+  console.log('PASS five admin themes, phone and tablet layouts');
   const result=await a.evaluate(async()=>{
    const events=[],confirmations=[],info=[];
    window.popupInfo=msg=>info.push(String(msg).slice(0,100));

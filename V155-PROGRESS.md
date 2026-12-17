@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M05 · Control Center lima menu dan distribusi koin bertahap
+
+Basis 1cf9b8dc33feebd5e7e58a4034e12468f34ace4c. Lima tab dengan SVG, statistik dan pintasan, profil dengan level dan EXP. Formulir distribusi tunggal dengan paginasi, pencarian, pratinjau, konfirmasi, penyimpanan ID per penerima, status dan pemulihan. Ledger lama dipisah dari koin akun.
+
+Berkas admin.html, sw.js, tools/v154-visual-qa.cjs, tools/v155-admin-controls.cjs, tools/v155-player-controls.cjs, web-files.json, xms-154.js, xms-155.css, xms-ledger155.js, xms-social155.js, xms-wallet155.js, evidence/v155-m05.txt, xms-admin155.js. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. Chromium lulus lima tema, lima tab 390×844 dan 820×1024, 55 handler lama, 19 sakelar, 7 konfirmasi dibatalkan, pengiriman satu, pengurangan beberapa, semua dua halaman, putus lalu ulang ID sama. Fixture pemain pertama gagal membuka AI karena sesi belum terverifikasi. Setelah memasang Auth sintetis lulus 6 kontrol profil, level 3 dari 510 EXP, 4 pintasan, ranking, laporan, 21 lobi dan 18 start AI. Lihat evidence/v155-m05.txt.
+
+Kendala. Pengujian antarmuka sintetis. Total koin terkunci, foto penerima memakai inisial. Halaman akun lama masih memakai sejumlah pembacaan luas. Operasi aktual dan sistem berbayar tidak diaktifkan.
+
+Berikutnya. Periksa worker, sesi dan pemulihan room lalu validasi APK Private Beta.
+
 ## M04 · Latihan lokal dan pengalaman lima papan
 
 Basis 88c316781125a2ba37138c92e6b2a686ef4f87b6. Latihan tanpa akun atau akses dompet, riwayat sesi, tabel hadiah, visual aktif, penanda Wild dan Scatter, penghentian Auto ×5, lewati, dukungan orientasi, pembersihan timer dan suara sintetis terpisah. Tambahkan pemeriksaan offline nyata sebelum fixture Android.

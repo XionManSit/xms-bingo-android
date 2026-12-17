@@ -288,7 +288,7 @@ function init(){
   if(host&&nav){
    tiles(one('#x153Actions'),'tools');
    const head=node('div','lux-admin');
-   const name=node('strong','','Ringkasan');
+   const name=node('strong','','Beranda');
    head.append(node('small','','XMS BINGO  /  ADMIN'),name);
    nav.before(head);
    nav.addEventListener('click',e=>{

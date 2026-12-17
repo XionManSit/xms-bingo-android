@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M05 · Control Center lima menu dan distribusi koin bertahap
+
+Chromium lulus lima tema, lima tab 390×844 dan 820×1024, 55 handler lama, 19 sakelar, 7 konfirmasi dibatalkan, pengiriman satu, pengurangan beberapa, semua dua halaman, putus lalu ulang ID sama. Fixture pemain pertama gagal membuka AI karena sesi belum terverifikasi. Setelah memasang Auth sintetis lulus 6 kontrol profil, level 3 dari 510 EXP, 4 pintasan, ranking, laporan, 21 lobi dan 18 start AI. Lihat evidence/v155-m05.txt. Pengujian antarmuka sintetis. Total koin terkunci, foto penerima memakai inisial. Halaman akun lama masih memakai sejumlah pembacaan luas. Operasi aktual dan sistem berbayar tidak diaktifkan.
+
 ## M04 · Latihan lokal dan pengalaman lima papan
 
 tools/v155-{practice,slot-ui,online,shell}.cjs lulus Chromium pada konten tertanam. 5 latihan tanpa permintaan dompet, 20 pengukuran layar sintetis, 40 putaran API tiruan, Back, pemulihan respons hilang, login dan reconnect. Hasil yang dirender cocok dengan hadiah. Lihat evidence/v155-m04.txt. Aktivitas Web Audio terukur, belum ada dengar manual. Cinematic per kategori dan perangkat fisik belum lengkap. API nyata tetap terkunci.

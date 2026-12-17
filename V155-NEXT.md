@@ -1,5 +1,5 @@
-# V155 · Setelah M04
+# V155 · Setelah M05
 
-Buat navigasi admin lima menu, operasi massal serta pemeriksaan profil.
+Periksa worker, sesi dan pemulihan room lalu validasi APK Private Beta.
 
-Aktivitas Web Audio terukur, belum ada dengar manual. Cinematic per kategori dan perangkat fisik belum lengkap. API nyata tetap terkunci. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.
+Pengujian antarmuka sintetis. Total koin terkunci, foto penerima memakai inisial. Halaman akun lama masih memakai sejumlah pembacaan luas. Operasi aktual dan sistem berbayar tidak diaktifkan. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.

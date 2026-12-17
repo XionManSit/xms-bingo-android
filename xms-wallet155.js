@@ -28,7 +28,7 @@ if(P===w){
    const data=await response.json();
    if(!response.ok)throw Error(data.error||'Transaksi belum terverifikasi.');
    if(uid!==session())throw Error('Sesi berubah.');
-   const read=['inspect','history','wallet','accounts'].includes(q.kind);
+   const read=['inspect','history','wallet','accounts','directory'].includes(q.kind);
    w.XMSHealth?.measure('slot',start,Number(read),Number(!read),new Blob([JSON.stringify(q),JSON.stringify(data)]).size);
    if(data.wallet&&q.kind!=='inspect')publish(uid,data.wallet);
    return data;
@@ -53,20 +53,24 @@ if(P===w){
    throw Error('Rekonsiliasi belum selesai.');
   }finally{active=false;}
  }
- async function change(q){
+ async function change(q,fixedId){
   const uid=session(),k=key(uid);
-  if(active||localStorage.getItem(k))throw Error('Periksa riwayat untuk menyelesaikan permintaan sebelumnya.');
-  const id=crypto.randomUUID();
+  if(active||(localStorage.getItem(k)&&localStorage.getItem(k)!==fixedId))throw Error('Periksa riwayat untuk menyelesaikan permintaan sebelumnya.');
+  const id=fixedId||crypto.randomUUID();
   localStorage.setItem(k,id);
   active=true;
   try{
-   const {entry}=await request({...q,id});
+   const {entry,cancelled}=await request({...q,id});
+   if(cancelled&&fixedId===id){
+    if(localStorage.getItem(k)===id)localStorage.removeItem(k);
+    return {cancelled:true};
+   }
    if(!entry||entry.actor!==uid||entry.kind!==q.kind)throw Error('Periksa riwayat transaksi.');
    if(localStorage.getItem(k)===id)localStorage.removeItem(k);
    return entry;
   }finally{active=false;}
  }
- w.XMSWallet={request,change,recover};
+ w.XMSWallet={request,change,recover,available:!!endpoint};
  w.addEventListener('xms-pause',()=>{revision=-1;});
  w.addEventListener('xms-ready',async()=>{
   try{
@@ -108,7 +112,7 @@ async function walletDialog(){
   if(uid!==session())return;
   await P.XMSWallet.change({kind:'return',amount:n});amount.value='';await refresh();
  }),button('Muat ulang riwayat',refresh),entries);
- await refresh();
+ try{await refresh();}catch(e){U.message(out,e.message,'error');}
 }
 U.walletDialog=walletDialog;
 if(document.documentElement.dataset.ui==='landing'){
@@ -118,53 +122,5 @@ if(document.documentElement.dataset.ui==='landing'){
  P.addEventListener('slot-unavailable',()=>wallet.textContent='Koin · Layanan belum tersedia');
  P.addEventListener('xms-pause',()=>{wallet.textContent='Koin simulasi · Periksa saldo';});
 }
-if(U.adminAction)U.adminAction('Koin slot',async view=>{
- const uid=el('input','u-input'),amount=el('input','u-input'),out=el('div','u-stack'),rows=el('div','u-stack');
- uid.placeholder='UID pemain';amount.type='number';amount.placeholder='Jumlah koin gratis';
- for(const input of [uid,amount])input.setAttribute('aria-label',input.placeholder);
- let current;
- const overview=el('div','u-stack'),filter=el('select','u-input');
- filter.setAttribute('aria-label','Jenis transaksi');
- for(const [value,label] of [['','Semua transaksi'],['grant','Alokasi'],['return','Pengembalian'],['spin','Permainan']]){
-  const opt=el('option','',label);opt.value=value;filter.append(opt);
- }
- filter.onchange=()=>{for(const row of rows.children)row.hidden=!!filter.value&&row.dataset.kind!==filter.value;};
- async function accounts(after=''){
-  const page=await P.XMSWallet.request({kind:'accounts',after});
-  overview.replaceChildren(el('h3','','Status slot'));
-  for(const game of P.XMSSlots.games){
-   const paused=page.disabled[game.id]===true,label=(paused?'Aktifkan ':'Jeda ')+game.title;
-   overview.append(button(label,async()=>{
-    if(!await U.confirmAction(label,'Berlaku untuk semua pemain.'))return;
-    await P.XMSWallet.recover();
-    await P.XMSWallet.change({kind:'control',game:game.id,paused:!paused});
-    await accounts(after);
-   }));
-  }
-  overview.append(el('h3','','Dompet aktif'));
-  for(const a of page.accounts)overview.append(button(a.uid+' · '+a.balance,async()=>{
-   uid.value=a.uid;uid.oninput();await inspect();uid.scrollIntoView({block:'center'});
-  }));
-  if(page.after)overview.append(button('Selanjutnya',()=>accounts(page.after)));
-  if(after)overview.append(button('Halaman awal',()=>accounts()));
- }
- uid.oninput=()=>{current=null;out.replaceChildren();rows.replaceChildren();};
- async function inspect(){
-  current=null;
-  const id=uid.value.trim();
-  await P.XMSWallet.recover();
-  const data=await P.XMSWallet.request({kind:'inspect',uid:id});
-  if(uid.value.trim()!==id)return;
-  current=id;
-  const a=data.wallet;
-  out.textContent='Saldo '+a.balance+' · Diberikan '+a.distributed+' · Dikembalikan '+a.returned;
-  history(rows,data.entries);filter.onchange();
- }
- view.replaceChildren(uid,button('Cari UID',inspect),out,amount,button('Beri koin gratis',async()=>{
-  const id=current,n=amount.valueAsNumber;
-  if(!id||!Number.isSafeInteger(n)||n<=0)throw Error('Periksa UID dan jumlah.');
-  if(!await U.confirmAction('Konfirmasi alokasi',n+' koin gratis untuk '+id)||id!==current)return;
-  await P.XMSWallet.change({kind:'grant',uid:id,amount:n});amount.value='';await inspect();
- },'gold'),filter,rows,button('Daftar dompet dan status slot',()=>accounts()),overview);
-});
+U.walletHistory=history;
 })(window);

@@ -74,7 +74,7 @@ U.routes.profile=async(host,current)=>{
  let frame=localStorage.getItem(key)||'solar';
  const portrait=el('img');portrait.alt='Avatar';portrait.src=w.XMSArt143['icon-'+({solar:'catur',aqua:'kapal',orchid:'bingo75'}[frame]||'catur')];
  avatar.dataset.frame=frame;avatar.append(portrait);
- info.append(el('small','','XMS  /  KARTU PEMAIN'),el('h3','',name),el('span','','Anggota arena'));
+ const level=el('span','','Anggota arena');info.append(el('small','','KARTU PEMAIN'),el('h3','',name),level);
  const qr=button('QR ID',()=>{
   const {body}=U.dialog('Kartu pemain'),img=el('img','u-qr');
   img.src=w.XMSRoomQR('XMS:player:'+name);img.alt='ID publik '+name;
@@ -92,11 +92,16 @@ U.routes.profile=async(host,current)=>{
  const wallet=el('div','u-stack');host.append(wallet);U.wallet?.(wallet,current);
  host.append(row(button('Teman',()=>w.xmsBukaTeman()),button('Misi & EXP',()=>P.XMS134.profile()),button('Statistik',()=>P.XMS138.profile())),
   row(button('Avatar klasik',()=>w.xmsBukaProfil()),button('Riwayat main',()=>P.XMS134.hist()),button('Privasi',()=>P.XMS138.privacy())));
- host.append(button('Riwayat koin slot',()=>U.walletDialog()));
+ const account=el('div','u-stack');
+ account.append(button('Saldo & riwayat slot',()=>U.walletDialog()),button('Ranking',()=>U.route('rank')));
+ host.append(account,el('small','','Privasi mencakup keamanan dan permintaan penghapusan akun.'));
+ if(!P.XMSWallet?.available)account.prepend(el('small','','Koin akun terkunci · latihan gratis tersedia'));
  try{
   const s=await data('GET','/statistik/'+encodeURIComponent(name)+'.json')||{};
   if(!current()||id!==uid())return;
   const played=Number(s.main)||0,wins=Number(s.menang)||0;
+  const prog=P.XMS134.progress(s);
+  level.textContent='Level '+prog.level+' · '+prog.xp+' EXP';
   metrics.append(stat('Main',played),stat('Menang',wins),stat('Rasio',(played?Math.round(100*wins/played):0)+'%'));
   for(const [limit,label] of [[1,'Debut'],[10,'Penantang'],[50,'Veteran']])if(played>=limit)trophies.append(el('span','',label));
   if(wins>=1)trophies.append(el('span','','Juara'));
@@ -142,10 +147,19 @@ function home(){
 function adminPanel(){
  const hub=d.querySelector('#x153Hub');
  if(!hub)return;
- const pane=el('section','card u-panel');pane.dataset.adminGroup='ringkas';pane.id='u-control';
+ const pane=el('section','card u-panel');pane.dataset.adminGroup='lain';pane.id='u-control';
  const out=el('div','u-stack'),buttons=el('div','u-actions');
  pane.append(el('small','','V155   /   OPERASI'),el('h2','','Kendali arena'),buttons,out);hub.before(pane);
- U.adminAction=(title,fn)=>{
+ const panels={lain:{out,buttons}};
+ U.adminAction=(title,fn,group='lain')=>{
+  if(!panels[group]){
+   const card=el('section','card u-panel'),buttons=el('div','u-actions'),out=el('div','u-stack');
+   card.dataset.adminGroup=group;card.id='u-'+group;
+   card.append(el('h2','','Koin & poin'),buttons,out);hub.before(card);
+   panels[group]={buttons,out};
+   card.classList.add('arena-admin-filtered');
+  }
+  const {buttons,out}=panels[group];
   const btn=button(title,async()=>{
    await admin();
    const current=el('div','u-stack');out.replaceChildren(current);

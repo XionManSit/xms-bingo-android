@@ -18,20 +18,24 @@ fs.mkdirSync(out,{recursive:true});
   await p.goto(origin+'index.html');
   await p.locator('#splash').waitFor({state:'hidden',timeout:12500});
   const landing=p.frames().find(f=>f.url().includes('landing.html'));assert(landing);
-  await p.evaluate(()=>{
+  await landing.evaluate(()=>{firebase.auth=()=>({currentUser:{uid:'u-test',email:'nara@example.invalid'}});});
+  await p.evaluate(async()=>{
    Object.assign(window,{getAuthUser:()=>({username:'Nara'}),xmsUid:()=> 'u-test',writes:[],
     xmsApi:async(m,key,data)=>{
      if(m!=='GET'){writes.push([m,key]);return;}
+     if(key.includes('/emailIndex/'))return {uid:'u-test',username:'Nara'};
      if(key.startsWith('/statistik/'))return {main:12,menang:9};
      if(key.startsWith('/xms138/chat.json'))return {a:{time:Date.now(),name:'Aria',text:'Ayo coba tantangan baru!'}};
      if(key.startsWith('/xms155/balances/'))return {balance:15};
      return null;
     }});
+   await XMSOnline.changed();
   });
+  await p.waitForFunction(()=>XMSOnline.allowed());
   await landing.evaluate(()=>renderTampilanUser({username:'Nara'}));
   const tab=k=>landing.locator('.arena-nav button[data-tab='+k+']').click();
   const back=async()=>{await p.evaluate(()=>XMS137.back());await p.waitForTimeout(140);};
-  await tab('profile');
+  await tab('profile');await landing.getByText('Level 3 · 510 EXP',{exact:true}).waitFor();await shot('Profil');
   const click=name=>landing.locator('.u-screen').getByRole('button',{name,exact:true}).click();
   for(const [name,view] of [['Teman','#xmsOv'],['Avatar klasik','#xmsOv'],['Misi & EXP','#xms134Modal'],['Statistik','#xms138Dialog'],['Riwayat main','#xms134Modal'],['Privasi','#xms138Dialog']]){
    await click(name);

@@ -141,7 +141,7 @@ const fixtures=()=>{
   window.getAuthUser=()=>({username:'AdminDemo',role:'admin'});window.xmsAdminTerverifikasi=async()=>true;
   window._xmsAdminVerified=true;syncAuthAdmin();window.api=async()=>null;
  });
- for(const category of ['ringkas','room','akun','pesan','sistem','semua']){
+ for(const category of ['ringkas','akun','koin','game','lain']){
   await p.locator('[data-admin-tab='+category+']').click();await p.evaluate(()=>window.scrollTo(0,0));
   await shot('Admin',category,'#admin',true);
  }
