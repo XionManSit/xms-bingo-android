@@ -77,5 +77,21 @@
   "xms-social155.js",
   "xms-ledger155.js",
   "xms-arcade155.js",
-  "xms-arcade155.css"
+  "xms-arcade155.css",
+  "arc-double-cover.webp",
+  "arc-double-sky.webp",
+  "arc-double.webp",
+  "arc-dragon-cover.webp",
+  "arc-dragon-sky.webp",
+  "arc-dragon.webp",
+  "arc-golden-cover.webp",
+  "arc-golden-sky.webp",
+  "arc-golden.webp",
+  "arc-mega-cover.webp",
+  "arc-mega-sky.webp",
+  "arc-mega.webp",
+  "arc-pharaoh-cover.webp",
+  "arc-pharaoh-sky.webp",
+  "arc-pharaoh.webp",
+  "xms-arcade-fx155.js"
 ]

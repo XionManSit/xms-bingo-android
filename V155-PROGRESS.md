@@ -48,3 +48,14 @@ Temuan dan batas. Simbol sementara untuk uji mekanik. Kode papan dapat dibagikan
 Belum selesai. 06 Render simbol dan ilustrasi, efek lokal lalu periksa visual. 07 optimasi dan keamanan. 08 regresi. 09 Android. 10 paket.
 
 Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,index.html,landing.html,manifest.json,offline.html,sw.js,tools/v155-arcade-ui.cjs,tools/v155-arcade.cjs,web-files.json,xms-134.js,xms-154.js,xms-arcade155.css,xms-arcade155.js,xms-premium149.js,xms-redesign.js
+
+## 06 · Simbol Blender, atlas dan efek arcade
+Commit sebelumnya d6d7744. 25 simbol render 3D asli, lima atlas, lima latar panorama dan lima sampul tersimpan lokal. Animasi putar, partikel Canvas, pencahayaan, paralaks, panning suara sintetis dan getaran sesuai mode perangkat.
+
+Uji. Blender Cycles dan sharp menghasilkan 15 WebP 512538 byte. node --check kedua modul. Chromium tools/v155-arcade-ui.cjs lulus 5 akhir permainan, termasuk ukuran viewport dan tanpa galat JavaScript.
+
+Temuan dan batas. Model teratai dan overflow panorama diperbaiki lalu diuji ulang. Getar fisik dan mutu audio memerlukan perangkat.
+
+Belum selesai. 07 Periksa cache, reconnect, Back, jeda dan keamanan. 08 Regresi lengkap. 09 Android. 10 Paket.
+
+Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,arc-double-cover.webp,arc-double-sky.webp,arc-double.webp,arc-dragon-cover.webp,arc-dragon-sky.webp,arc-dragon.webp,arc-golden-cover.webp,arc-golden-sky.webp,arc-golden.webp,arc-mega-cover.webp,arc-mega-sky.webp,arc-mega.webp,arc-pharaoh-cover.webp,arc-pharaoh-sky.webp,arc-pharaoh.webp,index.html,landing.html,offline.html,sw.js,tools/v155-art.cjs,tools/v155-studio.py,web-files.json,xms-arcade-fx155.js,xms-arcade155.css,xms-arcade155.js,xms-motion144.js

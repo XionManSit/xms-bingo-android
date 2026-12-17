@@ -4,7 +4,7 @@
 const games=[
  ['golden','GF','Golden Fortune',3,[1,1,1,1,1],0,'Mahkota','#f6b845'],
  ['double','DP','Double Prosperity',4,[1,2,1,2,1],0,'Teratai','#fb659b'],
- ['dragon','FD','Fortune Dragon',4,[0,1,2,3,2],1,'Sisik','#3bdebe'],
+ ['dragon','FD','Fortune Dragon',4,[0,1,2,3,2],1,'Naga','#3bdebe'],
  ['pharaoh','PT','Pharaoh Treasure',4,[2,1,0,1,2],-1,'Ankh','#4dbaff'],
  ['mega','MF','Mega Fortune',5,[3,1,2,0,2,3],2,'Bintang','#c697ff']
 ].map(([id,prefix,title,h,path,link,symbol,color])=>({id,prefix,title,h,path,link,symbol,color,cols:path.length}));
@@ -64,7 +64,7 @@ function open(id,code){
  let game=puzzle(code||codeFor(type));
  if(game.g!==type)throw Error('Kode tidak sesuai permainan.');
  const g=game.g,k=key(),v=el('dialog','u-game'),header=el('header'),info=el('small'),board=el('div','a-board'),footer=el('footer'),status=el('div','a-status');
- v.style.setProperty('--accent',g.color);v.style.setProperty('--cols',g.cols);v.style.setProperty('--rows',g.h);v.dataset.arcade=id;
+ v.id='arcade155';v.style.setProperty('--accent',g.color);v.style.setProperty('--cols',g.cols);v.style.setProperty('--rows',g.h);v.dataset.arcade=id;
  v.setAttribute('aria-label',g.title);status.setAttribute('role','status');
  const challenge=button(game.code,async b=>{
   try{await navigator.clipboard.writeText(game.code);status.textContent='Kode disalin';}
@@ -91,13 +91,14 @@ function open(id,code){
    b.replaceChildren();
    for(let y=0;y<g.h;y++){
     const target=g.path[i]===y,s=game.tile(i,y),cell=el('span','a-cell'+(target?' target':'')+(target&&!s?' match':''));
-    const glyph=el('i','a-glyph',['✦','◆','●','✿','⬟'][s]);glyph.dataset.tile=s;cell.append(glyph);b.append(cell);
+    const glyph=el('i','a-glyph');glyph.dataset.tile=s;cell.append(glyph);b.append(cell);
    }
    b.append(el('span','a-spin','Spin '+(i+1)));
    if(i===moved||g.link&&i===moved+1&&moved>=0)fx?.animate(b,i===moved?1:g.link);
   }
   info.textContent=game.steps+' langkah';
   status.textContent='Susun '+g.symbol+' di kotak emas'+(g.link?' · kanan ikut '+(g.link>0?'↓':'↑')+Math.abs(g.link):'');
+  if(!done)status.prepend(el('i'));
   v.classList.toggle('won',done);
   if(done){
    status.textContent='Pola sempurna! · '+game.steps+' langkah';
@@ -127,7 +128,9 @@ function choose(){
  body.append(input,button('Buka tantangan',()=>{
   const code=input.value.trim().toUpperCase(),p=puzzle(code);v.close();open(p.g.id,code);
  }));
- for(const g of games)body.append(button(g.title+' · '+g.cols+'×'+g.h,()=>{v.close();open(g.id);},'a-choice '+g.id));
+ for(const g of games){const choice=button(g.title+' · '+g.cols+'×'+g.h,()=>{v.close();open(g.id);},'a-choice '+g.id);
+  choice.style.setProperty('background-image','url(arc-'+g.id+'-cover.webp)','important');body.append(choice);
+ }
 }
 function picker(body){
  if(body&&!body.querySelector('.a-pick'))body.prepend(button('Arcade · 5 tantangan gratis',()=>host().choose(),'a-pick'));
@@ -145,6 +148,7 @@ function start(){
  const grid=d.querySelector('.arena-game-grid');if(!grid)return;
  for(const g of games){
   const card=el('div','card arena-game u-arcade'),text=el('div'),art=el('div','arena-game-art');
+  const im=el('img','x142-catalog-cover');im.alt='';im.loading='lazy';im.src='arc-'+g.id+'-cover.webp';art.append(im);
   card.dataset.game=g.id;text.append(el('b','',g.title),el('p','small','Arcade · '+g.cols+'×'+g.h));
   const play=button('Main',()=>launch(g.id),'btn');play.setAttribute('aria-label','Main '+g.title);
   card.append(art,text,play);grid.append(card);

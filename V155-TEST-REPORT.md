@@ -13,3 +13,6 @@ RTDB lokal lulus 17 operasi diizinkan, 32 ditolak, balapan dua penulis hanya sat
 
 ### 05 · Lima teka-teki putar dan kode tantangan
 node tools/v155-arcade.cjs lulus 5.000 susunan, keunikan prefiks dan replay. Chromium tools/v155-arcade-ui.cjs lulus filter 26/5, kode, aturan, petunjuk, ulang, solusi, papan baru dan keluar pada lima game 844×390. Simbol sementara untuk uji mekanik. Kode papan dapat dibagikan, tidak memesan room online. Format arcade gratis sesuai audit. RTP, Bet, saldo game dan hadiah tidak berlaku.
+
+### 06 · Simbol Blender, atlas dan efek arcade
+Blender Cycles dan sharp menghasilkan 15 WebP 512538 byte. node --check kedua modul. Chromium tools/v155-arcade-ui.cjs lulus 5 akhir permainan, termasuk ukuran viewport dan tanpa galat JavaScript. Model teratai dan overflow panorama diperbaiki lalu diuji ulang. Getar fisik dan mutu audio memerlukan perangkat.
