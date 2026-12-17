@@ -1,5 +1,5 @@
-# V155 · Setelah M07
+# V155 · Setelah M08
 
-Bangun Private Beta terisolasi dengan tes latihan dan simbol Android, lanjutkan validasi upgrade terpisah.
+Periksa run M08, perbaiki bila gagal, verifikasi APK terenkripsi dan uji upgrade di jalur terpisah.
 
-KUNING Android untuk versi 50 item, pengukuran panjang dan mutu sinematik di perangkat fisik. TERKUNCI dompet online. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.
+Belum ada hasil pemasangan kandidat 50 item. Debug .test terpisah dari uji upgrade V154. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.

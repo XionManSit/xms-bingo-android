@@ -267,6 +267,8 @@ jobs:
                   assert count < region.width*region.height*.6, f'Check system overlay on {file}'
                   print(file, im.size, 'largest single-color area', count)
           PY
+          adb shell dumpsys meminfo io.github.xionmansit.twa.test > dist/app-memory.txt
+          adb shell dumpsys gfxinfo io.github.xionmansit.twa.test > dist/app-gfx.txt
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
@@ -283,6 +285,9 @@ jobs:
             dist/signature.txt
             dist/*.png
             dist/rotation.txt
+            dist/app-memory.txt
+            dist/app-gfx.txt
+            dist/launch.txt
             dist/package.txt
             dist/SHA256SUMS.txt
             dist/V155-COMMIT.txt

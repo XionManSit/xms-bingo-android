@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M08 · Uji Private Beta Android 50 item dengan pengukuran WebView
+
+HIJAU sintaks tiga workflow, skrip native dan sertifikat pengiriman. KUNING sampai bukti Actions tersedia. Belum ada hasil pemasangan kandidat 50 item. Debug .test terpisah dari uji upgrade V154.
+
 ## M07 · Lima puluh item 3D, dua atlas per tema dan tabel peluang
 
 HIJAU untuk 50 gambar unik, 100.000 kombinasi, 30 fase, emulator Firestore dan 29 permintaan HTTP, 30 skenario animasi dan audio, lima latihan offline, empat ukuran layar, chat, profil, Back, putus jaringan dan 40 putaran. Bukti di evidence/v155-m07.txt. KUNING Android untuk versi 50 item, pengukuran panjang dan mutu sinematik di perangkat fisik. TERKUNCI dompet online.

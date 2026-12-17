@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M08 · Uji Private Beta Android 50 item dengan pengukuran WebView
+
+Basis dff0c49dcef95c5c65e277e4a60b4698b511fbc7. Penanda build untuk dff0c49 di branch kandidat. Pemeriksaan sertifikat, package, pemasangan, isolasi jaringan, rotasi, kelima papan dan tangkapan layar mendahului enkripsi APK uji. Rekam memori dan frame Android.
+
+Berkas .github/workflows/v155-revision-debug.yml, tools/v155-beta-build.json. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU sintaks tiga workflow, skrip native dan sertifikat pengiriman. KUNING sampai bukti Actions tersedia.
+
+Kendala. Belum ada hasil pemasangan kandidat 50 item. Debug .test terpisah dari uji upgrade V154.
+
+Berikutnya. Periksa run M08, perbaiki bila gagal, verifikasi APK terenkripsi dan uji upgrade di jalur terpisah.
+
 ## M07 · Lima puluh item 3D, dua atlas per tema dan tabel peluang
 
 Basis ea4a41b00549e8764ee64a1b3357f8df11a6d311. M06 disimpan sebelum perubahan. Lima desain biasa baru per tema, tiga Special dan dua artefak berlabel 3D. Dua mesin identik mempertahankan bobot kelompok. Pembedaan animasi dan suara Wild dan Scatter, klasifikasi kemenangan dan angka pada dialog aturan. Lihat V155-AUDIT.md.
