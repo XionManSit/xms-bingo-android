@@ -4,7 +4,7 @@ Kandidat `v155-ultimate-luxury-candidate`, versi 1.55.0 (15501), basis [V154 res
 
 ## Permainan dan kompatibilitas
 
-21 permainan lama tetap memakai kode room dan sistem statistik yang sama. Lima tambahan adalah teka-teki putar simbol gratis berdasarkan [audit distribusi](V155-AUDIT.md). Pilih Game → Arcade atau gunakan latihan offline. Putar kolom sampai setiap simbol utama menempati kotak emas. Kode tantangan membagikan pola lokal. Poin apresiasi admin terpisah dari skor. Baca [batas keamanan](V155-SECURITY.md) sebelum menilai kelayakan penerapan Rules.
+21 permainan lama dan 5 Slot Spin memakai login dan koneksi aktif. Koin simulasi gratis tidak bernilai uang. Saldo dan hasil resmi memerlukan backend tepercaya. Akses koin pada Spark masih terkunci. Baca [master](V155-SPEC.md) dan [batas keamanan](V155-SECURITY.md).
 
 ## Paket
 
@@ -16,14 +16,14 @@ npm run prepare:spark
 npm run prepare:embedded
 ```
 
-- `web-spark/` berisi klien web statis. Gunakan direktori keluaran kosong. Untuk memilih tujuan lain jalankan `node tools/prepare-web154.cjs <direktori-kosong>`. Sajikan sebagai situs statis lewat HTTPS atau localhost. Service worker mengisi cache saat kunjungan awal yang berhasil. Latihan bot dan grafis dapat dipakai offline setelah cache terisi.
-- `www/` berisi klien Capacitor dengan SDK Firebase dan bitmap lokal. Perintah persiapan membuat ulang direktori ini. Jalankan `npm run android:add` pada proyek baru lalu `npm run android:sync`. Pembuatan APK memerlukan Android SDK dan konfigurasi build. Pembaruan di atas APK V153 memerlukan sertifikat rilis asli. Kunci pribadi tidak ada di sini.
-- Klien reguler menggunakan konfigurasi Firebase yang sudah ada. Login, sinkronisasi, statistik dan permainan antarperangkat perlu koneksi. Gunakan pengujian terisolasi di bawah untuk mencoba tanpa akun produksi. Berkas `database.rules.json` identik dengan V153. Pembuatan QR undangan berjalan lokal.
+- `web-spark/` berisi klien web statis. Gunakan direktori keluaran kosong. Untuk memilih tujuan lain jalankan `node tools/prepare-web154.cjs <direktori-kosong>`. Sajikan sebagai situs statis lewat HTTPS atau localhost. Service worker mengisi cache saat kunjungan awal yang berhasil. Cache mempercepat tampilan. Semua permainan tetap memerlukan koneksi.
+- `www/` berisi klien Capacitor dengan SDK Firebase dan bitmap lokal. Perintah persiapan membuat ulang direktori ini. Jalankan `npm run android:add` pada proyek baru lalu `npm run android:sync`. Pembuatan APK memerlukan Android SDK dan konfigurasi build. Pembaruan di atas APK V154 memerlukan sertifikat rilis asli. Kunci pribadi tidak ada di sini.
+- Klien reguler menggunakan konfigurasi Firebase yang sudah ada. Login, sinkronisasi, statistik dan permainan antarperangkat perlu koneksi. Gunakan pengujian terisolasi di bawah untuk mencoba tanpa akun produksi. Pembuatan QR undangan berjalan lokal.
 
 ## Visual dan sumber model
 
 - Sistem antarmuka terpusat berada di xms-155.js dan xms-155.css. Modul social155, ledger155 dan arcade155 memisahkan UI akun, transaksi dan permainan lokal.
-- Untuk mereproduksi 25 model asli dan 15 WebP gunakan Blender 4.3 serta sharp. Hasil akhir sudah disertakan di repositori.
+- Untuk mereproduksi model asli dan WebP gunakan Blender 4.3 serta sharp. Hasil akhir sudah disertakan di repositori.
 
 ```sh
 blender --background --factory-startup --python-exit-code 1 --python tools/v155-studio.py -- /tmp/xms-arcade
@@ -51,12 +51,13 @@ node tools/v153-transaction-test.cjs
 python3 tools/v154-qr-test.py
 npm install --no-save playwright
 npx playwright install chromium
-node tools/v153-browser-smoke.cjs
-node tools/v154-embedded.cjs
-node tools/v154-visual-qa.cjs
-node tools/v155-arcade.cjs
-node tools/v155-ui.cjs
-node tools/v155-arcade-ui.cjs
+node tools/v155-online.cjs
+node tools/v155-games.cjs
+node tools/v155-bingo.cjs
+node tools/v155-slot-math.cjs
+node tools/v155-slot-ui.cjs
+node tools/v155-account-ui.cjs
+node tools/v155-world-ui.cjs
 node tools/v155-shell.cjs
 node tools/v155-navigation.cjs
 node tools/v155-admin-controls.cjs

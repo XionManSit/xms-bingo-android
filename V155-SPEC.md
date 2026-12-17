@@ -1,6 +1,12 @@
 # XMS Bingo V155 · Ultimate Luxury Gaming & Admin Control Center Edition
 
-Arahan terbaru pemilik menggantikan ketentuan yang bertentangan pada arsip berikut. 1.55.0 (15501), paket io.github.xionmansit.twa, beta .test. Hanya v155-ultimate-luxury-candidate. Basis 3dd82c2 dan perubahan terpilih fc54912. Tanpa perubahan main, Private Beta, produksi, data nyata, publikasi atau biaya. Selalu perbarui RESUME, PROGRESS, NEXT dan bukti tes. Baca SHA dengan git log -1. Tahap 10 ditahan.
+## Keputusan pemilik setelah M09a
+
+Master R01–R30 di bawah berlaku kembali. Hapus latihan offline termasuk untuk lima slot. Hanya Masuk dan Daftar untuk tamu. Semua permainan memerlukan login dan koneksi. Pertahankan tambahan M01–M09a yang kompatibel, termasuk 50 simbol, 114 petak, lima dunia bonus dan panel admin. Dilarang mengaktifkan saldo atau hasil resmi dari klien saat layanan tepercaya belum tersedia. Pertahankan batas biaya dan larangan publikasi.
+
+## Tambahan M01–M09a
+
+1.55.0 (15501), paket io.github.xionmansit.twa, beta .test. Hanya v155-ultimate-luxury-candidate. Basis 3dd82c2 dan perubahan terpilih fc54912. Tanpa perubahan main, Private Beta, produksi, data nyata, publikasi atau biaya. Selalu perbarui RESUME, PROGRESS, NEXT dan bukti tes. Baca SHA dengan git log -1. Tahap 10 ditahan.
 
 ## Tambahan final · Cinematic Gaming Experience
 
@@ -24,7 +30,7 @@ Validasi kombinasi pada garis aktif sebelum animasi Scatter. Buka gerbang, tampi
 Gunakan WebP, SVG dan audio lokal, tanpa aset di Firebase. Optimalkan RAM, CPU, baterai dan APK. Dukung portrait, landscape dan perangkat rendah. Uji lima transisi, latar, audio, pemulihan, hasil, performa dan Android. Simpan checkpoint, perbaiki kegagalan, uji ulang yang terdampak, commit, push dan laporan bertahap. Spark Rp0, tanpa merge main, deploy produksi atau rilis resmi.
 
 1. Pertahankan hasil sah R01–27, 21 permainan dan semua tambahan. Audit bot, Extreme, Catur, animasi, room, reconnect, sesi, skor/EXP/ranking, Rules, App Check, tombol, worker, heap, RSS dan energi. Target 60 FPS jika didukung. Soak 1, 3, 24 jam bertahap sesuai sumber daya.
-2. XMS Ultimate Luxury Slot Edition. Simulasi gratis tanpa nilai uang, jual beli, transfer atau pencairan. Kontrol manual, latihan offline tanpa saldo akun, riwayat, aturan, peluang dan tabel hadiah, musik, efek, getaran terpisah, layar penuh, lewati animasi, keluar, pemulihan dan idempotensi. Pertahankan matematika Wild dan Scatter yang teruji. Tanpa manipulasi, efek menyesatkan, kemenangan palsu atau autoplay tanpa batas. Normal, Big, Mega, Super, Scatter dan Bonus hanya untuk hasil sah.
+2. XMS Ultimate Luxury Slot Edition. Simulasi gratis tanpa nilai uang, jual beli, transfer atau pencairan. Kontrol manual, akses akun online saja, riwayat, aturan, peluang dan tabel hadiah, musik, efek, getaran terpisah, layar penuh, lewati animasi, keluar, pemulihan dan idempotensi. Pertahankan matematika Wild dan Scatter yang teruji. Tanpa manipulasi, efek menyesatkan, kemenangan palsu atau autoplay tanpa batas. Normal, Big, Mega, Super, Scatter dan Bonus hanya untuk hasil sah.
 3. Simbol asli 3D 256 × 256, atlas WebP transparan 1280 × 256, sampul 512, latar maksimal 1920 × 1080 atau 1080 × 1920. Kotak persegi, label Wild/Scatter, bingkai, kendali, latar dan audio unik lokal.
    - Dragon 5×3, kerajaan Tiongkok, naga giok, lampion, emas, liontin, mutiara. Api, naga emas, kerajaan. Gong dan genderang.
    - Pharaoh 5×4, kuil, Firaun, Ankh, scarab, piramida, mata Horus. Cahaya piramida, Firaun, istana. Perkusi mistis.
@@ -35,7 +41,7 @@ Gunakan WebP, SVG dan audio lokal, tanpa aset di Firebase. Optimalkan RAM, CPU, 
 5. Formulir koin tunggal. Satu, beberapa atau semua, pencarian username/email terindeks, paginasi, UID, avatar, status, saldo, nominal 100/500/1000/5000 atau manual. Pratinjau daftar, jumlah, sebelumnya, per akun, total dan konfirmasi. Admin terverifikasi saja untuk pemberian dan pengurangan. Pengembalian oleh pemilik. Batas, idempotensi, progres, hasil per penerima, lanjut transaksi, audit dan rekonsiliasi. Saldo awal nol, tanpa negatif. Pisahkan dan kunci fitur backend tepercaya yang tidak tersedia di Spark.
 6. Profil sederhana, avatar/foto, identitas, level, EXP, ranking, statistik, riwayat pertandingan/transaksi, saldo, pengembalian, pengaturan, keamanan, hapus akun. Chat global, pelaporan, blokir, antispam, moderasi dan pusat notifikasi pengumuman, undangan dan giliran. Hindari listener berulang.
 7. Pertahankan logo, lima tema, kartu bawah, indikator hijau atas tengah, kode room, akun, saldo lama dan kompatibilitas TWA. Lazy load, background pause, reduced motion, ponsel dan tablet dua orientasi. Uji seluruh alur dan tombol dengan emulator, data sintetis serta jaringan terisolasi.
-8. Private Beta GitHub Actions dengan cek identitas, tanda tangan, SHA-256, instalasi, offline, gambar dan unduhan privat. Uji upgrade resmi V154 secara terpisah. Tidak ada kelulusan jika uji wajib gagal. Target Gold Master meliputi ZIP sumber, Web Spark, APK beta, Rules, panduan instalasi/admin/upgrade, laporan pengujian/keamanan/performa, gambar tiap game/admin, katalog simbol, bukti animasi/audio, changelog dan checklist. HIJAU lulus terbukti, KUNING belum, MERAH gagal, TERKUNCI menunggu izin.
+8. Private Beta GitHub Actions dengan cek identitas, tanda tangan, SHA-256, instalasi, penolakan tanpa jaringan, gambar dan unduhan privat. Uji upgrade resmi V154 secara terpisah. Tidak ada kelulusan jika uji wajib gagal. Target Gold Master meliputi ZIP sumber, Web Spark, APK beta, Rules, panduan instalasi/admin/upgrade, laporan pengujian/keamanan/performa, gambar tiap game/admin, katalog simbol, bukti animasi/audio, changelog dan checklist. HIJAU lulus terbukti, KUNING belum, MERAH gagal, TERKUNCI menunggu izin.
 
 ## Tambahan prioritas · Premium Slot Graphics
 
@@ -49,7 +55,7 @@ Selesaikan M06 terlebih dahulu. Pertahankan seluruh instruksi relevan, 26 judul,
 
 Perbarui katalog, mesin, tabel hadiah, peluang dan uji sepuluh item. Seluruh aset lokal dalam APK, optimalkan RAM, baterai dan ukuran. Tanpa nilai uang nyata, perubahan main, deployment Firebase produksi atau rilis resmi. Jangan mengulang pekerjaan terverifikasi di luar dampak revisi.
 
-## Arsip revisi sebelumnya
+## Master utama R01–R30
 # MASTER REVISI FINAL XMS BINGO V155 — ULTIMATE LUXURY GOLD MASTER EDITION
 
 Repository: XionManSit/xms-bingo-android

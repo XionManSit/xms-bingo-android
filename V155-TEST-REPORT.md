@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M10 · R04–05 Hapus latihan slot dan wajibkan akun terverifikasi
+
+HIJAU Chromium dua opsi tamu dan penolakan rute, 21 lobi, 18 start AI, tiga Bingo, 20 kombinasi slot dan viewport, kontrol admin dan pemain. Uji dunia menemukan klik fixture terlalu cepat untuk pengaman ketuk ganda. Setelah menambahkan durasi minimum reel 490 ms yang bisa dilewati, lima dunia, pemulihan dan 15 presentasi lulus. KUNING regresi waktu, Android, soak dan upgrade. TERKUNCI endpoint akun di Spark.
+
 ## M09a · Verifikasi Private Beta sinematik di Android
 
 HIJAU pemeriksaan lokal skrip Android dan sintaks tiga workflow. KUNING hasil Actions. Tidak menggunakan APK 31a17e7 untuk menilai fitur sinematik. Tahap 10 ditahan.

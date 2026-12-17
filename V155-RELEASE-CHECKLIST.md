@@ -5,10 +5,18 @@
 - [x] Simpan checkpoint Git 09g dan verifikasi pemulihan terpisah
 - [x] Terima dan baca MASTER REVISI lengkap serta petakan persyaratan dan tahapan terdampak
 - [ ] Audit ulang legalitas, keamanan, login, koneksi dan koin simulasi
-- [ ] Verifikasi semua 26 judul, lima Slot Spin online, latihan slot offline terpisah dari akun, AI Extreme, landscape dan fullscreen
+- [ ] Verifikasi semua 26 judul, lima Slot Spin online, penolakan tamu dan ketiadaan mode latihan, AI Extreme, landscape dan fullscreen
 - [ ] Uji ulang, bangun APK baru 1.55.0 (15501) dan verifikasi pembaruan dari V154
 - [ ] Lengkapi bukti seluruh ketentuan master terbaru sebelum tahap 10
 - [ ] Persetujuan eksplisit pemilik sebelum merge, perubahan Firebase produksi atau publikasi APK
+
+- [x] R04 Hapus pilihan latihan M09a, akses langsung, pengundian hasil lokal dan penyimpanan bonus latihan.
+- [x] R05 Chromium menolak jalur tamu lima slot dan rute papan, memeriksa reconnect, logout dan dua tombol awal.
+- [ ] R06 Uji per judul terhadap bot lama dan posisi terukur, legalitas dan batas waktu.
+- [ ] R08–12 Verifikasi server tepercaya, sesi, ranking, dana simulasi dan transaksi lintas perangkat. Endpoint akun masih terkunci pada Spark.
+- [ ] R13–23 Profil energi dan memori perangkat, pemulihan seluruh sesi, pembaruan, audit data dan biaya sebanding.
+- [ ] R24–27 Pertandingan penuh 26 judul, beban dan soak dengan durasi aktual.
+- [ ] R28–30 APK signed dan upgrade terpisah, bukti profil, preferensi, data server, pemeriksaan hukum dan distribusi.
 
 ## Arsip pemeriksaan sebelum revisi · 09g
 

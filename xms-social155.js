@@ -95,7 +95,7 @@ U.routes.profile=async(host,current)=>{
  const account=el('div','u-stack');
  account.append(button('Saldo & riwayat slot',()=>U.walletDialog()),button('Ranking',()=>U.route('rank')));
  host.append(account,el('small','','Privasi mencakup keamanan dan permintaan penghapusan akun.'));
- if(!P.XMSWallet?.available)account.prepend(el('small','','Koin akun terkunci · latihan gratis tersedia'));
+ if(!P.XMSWallet?.available)account.prepend(el('small','','Koin akun terkunci · layanan belum aktif'));
  try{
   const s=await data('GET','/statistik/'+encodeURIComponent(name)+'.json')||{};
   if(!current()||id!==uid())return;

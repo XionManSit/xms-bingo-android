@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M10 · R04–05 Hapus latihan slot dan wajibkan akun terverifikasi
+
+Master R01–R30 kembali berlaku. Cache art3, 112 berkas APK, lima slot memakai jalur akun. Pertahankan uji 50 simbol, animasi dan bonus melalui fixture sintetis di luar APK. Uji Android baru memakai penanda beta terpisah.
+
+HIJAU Chromium dua opsi tamu dan penolakan rute, 21 lobi, 18 start AI, tiga Bingo, 20 kombinasi slot dan viewport, kontrol admin dan pemain. Uji dunia menemukan klik fixture terlalu cepat untuk pengaman ketuk ganda. Setelah menambahkan durasi minimum reel 490 ms yang bisa dilewati, lima dunia, pemulihan dan 15 presentasi lulus. KUNING regresi waktu, Android, soak dan upgrade. TERKUNCI endpoint akun di Spark.
+
 ## M09a · Verifikasi Private Beta sinematik di Android
 
 Basis a0cdcb871d47e00cfeb71a4b4f5454e36300428c. Pemicu setelah perubahan JS, WebP, audio, CSS dan tes CDP. Skenario tetap diinjeksikan hanya dari perangkat uji setelah uji RNG asli selesai.

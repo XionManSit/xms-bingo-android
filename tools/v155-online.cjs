@@ -24,7 +24,19 @@ fs.mkdirSync(out,{recursive:true});
   const l=p.frames().find(f=>f.url().includes('landing.html'));
   assert(l);
   await l.locator('#areaTombolLoginDaftar').waitFor();
-  assert.equal(await l.locator('#areaTombolLoginDaftar button').count(),3);
+  assert.equal(await l.locator('#areaTombolLoginDaftar button').count(),2);
+  assert(!/latihan|offline/i.test(await l.locator('#areaTombolLoginDaftar').innerText()));
+  for(const offline of [false,true]){
+   await c.setOffline(offline);
+   assert(await p.evaluate(()=>{
+    if(XMSSlots.practice||XMSSlots.choose)return false;
+    for(const g of XMSSlots.games){
+     try{XMSSlots.open(g.id,true);return false;}catch{}
+    }
+    return !document.querySelector('#arcade155');
+   }));
+  }
+  await c.setOffline(false);
   await shot('login');
   assert(await l.evaluate(()=>authAllowed155('DaftarEmail')&&authAllowed155('MasukEmail')&&!authAllowed155('MasukEmail')));
   assert(await p.evaluate(()=>{

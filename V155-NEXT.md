@@ -1,5 +1,5 @@
-# V155 · Setelah M09a
+# V155 · M10 · R04–05 Hapus latihan slot dan wajibkan akun terverifikasi
 
-Periksa lima dunia di Android beserta ringkasan, pemulihan, identitas, sertifikat, SHA-256 dan artefak, lanjutkan upgrade terpisah.
+Periksa build M10, uji upgrade V154 signed secara terpisah, uji transaksi UI dengan emulator dan pastikan tidak ada fallback lokal. Lanjutkan gerbang tersisa.
 
-Tidak menggunakan APK 31a17e7 untuk menilai fitur sinematik. Tahap 10 ditahan. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.
+Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

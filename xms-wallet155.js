@@ -16,7 +16,7 @@ if(P===w){
   w.dispatchEvent(new CustomEvent('slot-balance',{detail:wallet}));
  };
  async function request(q){
-  if(!endpoint)throw Error('Koin online terkunci. Latihan offline tersedia.');
+  if(!endpoint)throw Error('Layanan koin belum aktif. Spin terkunci hingga server tersedia.');
   const uid=session(),auth=await w.xmsToken(true);
   if(auth.uid!==uid||!auth.token||uid!==session())throw Error('Sesi berubah.');
   const start=performance.now(),ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),11000);
@@ -56,6 +56,7 @@ if(P===w){
  async function change(q,fixedId){
   const uid=session(),k=key(uid);
   if(active||(localStorage.getItem(k)&&localStorage.getItem(k)!==fixedId))throw Error('Periksa riwayat untuk menyelesaikan permintaan sebelumnya.');
+  if(!endpoint)throw Error('Layanan koin belum aktif.');
   const id=fixedId||crypto.randomUUID();
   localStorage.setItem(k,id);
   active=true;

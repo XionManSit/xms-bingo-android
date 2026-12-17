@@ -18,12 +18,14 @@ fs.mkdirSync(out,{recursive:true});
   await c.setOffline(true);
   await p.goto(origin+'index.html');
   await p.locator('#splash').waitFor({state:'hidden',timeout:15000});
+  assert(await p.evaluate(()=>!navigator.onLine&&!XMSSlots.practice&&!XMSSlots.choose&&!XMSOnline.allowed()));
+  await c.setOffline(false);
+  await p.evaluate(require('./v155-account-fixture.cjs'));
+  await p.waitForFunction(()=>XMSOnline.allowed());
   await p.evaluate(()=>{
-   if(navigator.onLine)throw Error('Network must be offline');
    XMS144.setMode('balanced');
    localStorage.setItem('slot155.music','26');localStorage.setItem('xms_suara','ON');localStorage.setItem('xms_musik','ON');
-   window.calls=0;window.notes=[];window.traces=[];
-   for(const k of ['recover','change','request'])XMSWallet[k]=()=>{calls++;throw Error('wallet');};
+   window.moves=0;window.notes=[];window.traces=[];
    const start=OscillatorNode.prototype.start;
    OscillatorNode.prototype.start=function(...a){notes.push([this.type,this.frequency.value]);return start.apply(this,a);};
    const animate=Element.prototype.animate;
@@ -32,14 +34,14 @@ fs.mkdirSync(out,{recursive:true});
     const [c,h]=XMSSpin.sizes[id],a=Array(c*h).fill(4); // scatter outside the tracks never counts
     XMSSpin.tracks(id).flat().forEach((index,i)=>a[index]=row[i]??i%3+1);
     const result=XMSSpin.score(a,id,0);
-    XMSSpin.draw=()=>result;
+    qaNext=result;
     return result.prize;
    };
   });
   const v=p.locator('#arcade155'),spin=v.locator('footer button.gold');
   const wait=()=>p.waitForFunction(()=>!!document.querySelector('#arcade155 footer button.gold:enabled'));
   const world=()=>v.getAttribute('data-world');
-  const opened=id=>p.evaluate(id=>XMSSlots.practice(id),id);
+  const opened=id=>p.evaluate(id=>XMSSlots.open(id),id);
   const back=async()=>{await p.evaluate(()=>XMS137.back());await v.waitFor({state:'detached'});};
   async function round(id,row){
    await wait();
@@ -103,8 +105,8 @@ fs.mkdirSync(out,{recursive:true});
   assert.equal(await p.evaluate(()=>notes.length),0);
   await back();
   await p.evaluate(()=>localStorage.setItem('slot155.practice.v2.mega',JSON.stringify({at:Date.now(),chain:[[0,[4,4,4]]]})));
-  await opened('mega');await wait();assert.equal(await world(),'main');await back();
-  assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>calls),0);
-  console.log('PASS 15 distinct tier scenes, skip, retrigger, mute, battery saver, corrupt session discarded, zero wallet calls');
+  await opened('mega');await wait();assert.equal(await world(),'bonus');assert.match(await v.locator('header small').innerText(),/Free 5/);await back();
+  assert.deepEqual(errors,[]);assert(await p.evaluate(async()=>(await XMSWallet.request()).entries.length>=35));
+  console.log('PASS 15 distinct tier scenes, skip, retrigger, mute, battery saver, old local record ignored, synthetic wallet restored');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

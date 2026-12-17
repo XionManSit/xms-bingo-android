@@ -53,41 +53,45 @@ assert.equal(games.length,21);
    if(enable&&width===640&&height===320){execFileSync('adb',['shell','input','tap','510','190']);await sleep(850);}
    console.log('PASS XmsNative.slotMode',enable,metrics,'screenshot',width,height);
   }
-  // Real local practice before any synthetic session or wallet is installed.
+  assert.equal(await evaluate("!!(XMSSlots.practice||XMSSlots.choose||frameWindow('frame-landing').document.querySelector('.practice155'))"),false);
+  await call('Network.enable');
+  await call('Network.emulateNetworkConditions',{offline:false,latency:1,downloadThroughput:-1,uploadThroughput:-1});
+  await evaluate('('+require('./v155-account-fixture.cjs').toString()+')()');
+  await until('XMSOnline.allowed()');
   for(const g of require('../xms-arcade155.js').games){
-   await evaluate('XMSSlots.practice("'+g.id+'");true');
-   await until("innerWidth>innerHeight&&!!document.querySelector('#arcade155[data-mode=practice] .gold:enabled')");
+   await evaluate('XMSSlots.open("'+g.id+'");true');
+   await until("innerWidth>innerHeight&&!!document.querySelector('#arcade155[data-mode=account] .gold:enabled')");
    await sleep(650);
    assert.equal(await evaluate("document.querySelectorAll('.a-cell:not(.inactive)').length"),15);
    assert.equal(await evaluate("document.querySelectorAll('.a-cell').length"),g.cols*g.h);
    assert(await evaluate("Array.from(document.querySelectorAll('.a-cell')).every(e=>Math.abs(e.clientHeight-e.clientWidth)<=1&&e.clientWidth>15)"));
    assert.equal(await evaluate("new Set(Array.from(document.querySelectorAll('.a-cell i'),n=>n.dataset.tile)).size"),10);
    assert(await evaluate("(async()=>{for(const suffix of ['','-natural']){const img=new Image();img.src='arc-"+g.id+"'+suffix+'.webp';await img.decode();if(img.naturalWidth!==1280||img.naturalHeight!==256)return false;}return true;})()"));
-   capture('practice-'+g.id,true);
+   capture('catalog-'+g.id,true);
    await evaluate("document.querySelector('#arcade155 .gold').click();true");
    await until("document.querySelector('.a-status')?.textContent.includes('Hadiah')");
-   assert.equal(await evaluate("XMSOnline.allowed()"),false);
+   assert.equal(await evaluate("XMSOnline.allowed()"),true);
    await evaluate('XMS137.back().then(()=>true)');
    await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
-   console.log('PASS offline practice',g.id,g.cols*g.h);
+   console.log('PASS synthetic account',g.id,g.cols*g.h);
   }
   // Synthetic geometry is injected via CDP only. The shipped RNG has no test flag.
   // Exercise 3 Scatter, a real free round, closing and resuming, and the exit transition.
   await evaluate(`(()=>{
-   window.qaDraw=XMSSpin.draw;window.qaMusic=0;window.qaRaw=OscillatorNode.prototype.start;
+   window.qaMusic=0;window.qaRaw=OscillatorNode.prototype.start;
    OscillatorNode.prototype.start=function(...a){qaMusic++;return qaRaw.apply(this,a);};
    XMS144.setMode('balanced');localStorage.setItem('xms_suara','ON');localStorage.setItem('slot155.music','20');
    window.qaClick=trigger=>{
     const id=document.querySelector('#arcade155').dataset.game,[x,y]=XMSSpin.sizes[id];
     const a=Array(x*y).fill(4),head=trigger?[4,4,4,1,2]:[1,1,1,2,3];
     XMSSpin.tracks(id).flat().forEach((p,i)=>a[p]=head[i]??i%3+1);
-    XMSSpin.draw=()=>XMSSpin.score(a,id);
+    qaNext=XMSSpin.score(a,id);
     document.querySelector('#arcade155 footer button.gold').click();return true;
    };return true;
   })()`);
   for(const g of require('../xms-arcade155.js').games){
-   const open='XMSSlots.practice("'+g.id+'");true',ready="innerWidth>innerHeight&&!!document.querySelector('#arcade155 footer .gold:enabled')";
-   await evaluate("localStorage.removeItem('slot155.practice.v2."+g.id+"');qaMusic=0;"+open);
+   const open='XMSSlots.open("'+g.id+'");true',ready="innerWidth>innerHeight&&!!document.querySelector('#arcade155 footer .gold:enabled')";
+   await evaluate("qaMusic=0;"+open);
    await until(ready);
    await evaluate('qaClick(true)');
    await until("!!document.querySelector('#arcade155 .a-cross[data-direction=in]')");
@@ -109,23 +113,7 @@ assert.equal(games.length,21);
    console.log('PASS bonus',g.id,'two transitions, audio events, restored Free 2, 3 × 10');
    await evaluate('XMS137.back().then(()=>true)');await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
   }
-  await evaluate("XMSSpin.draw=qaDraw;OscillatorNode.prototype.start=qaRaw;XMS144.setMode('auto');true");
-  // Test-only synthetic network and user in the debug WebView. External requests
-  // remain blocked. No fixture, fake identity or response enters web-files.json.
-  await call('Network.enable');
-  await call('Network.emulateNetworkConditions',{offline:false,latency:1,downloadThroughput:-1,uploadThroughput:-1});
-  await evaluate(`(async()=>{
-   const l=frameWindow('frame-landing');
-   l.firebase.auth=()=>({currentUser:{uid:'demo',email:'demo@example.invalid'}});
-   window.xmsUid=()=> 'demo';
-   window.xmsApi=async(m,k)=>k.includes('emailIndex/')?{uid:'demo',username:'Demo'}:null;
-   XMSWallet.request=async()=>({wallet:{balance:100,seq:0,free:{}},entries:[]});
-   let seq=0;
-   XMSWallet.change=async q=>({seq:++seq,uid:'demo',after:100,spin:{game:q.game,remaining:0,...XMSSpin.score(Array.from({length:XMSSpin.sizes[q.game][0]*XMSSpin.sizes[q.game][1]},(_,i)=>i<3?1:i===3?2:i%3+1),q.game)}});
-   setAuthUser({username:'Demo'});l.renderTampilanUser({username:'Demo'});
-   return await XMSOnline.changed();
-  })()`);
-  await until('XMSOnline.allowed()');
+  await evaluate("OscillatorNode.prototype.start=qaRaw;XMS144.setMode('auto');true");
   function capture(name,landscape){
    const png=execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:16000000});
    assert.ok(png.length>4000);assert.equal(png.readUInt32BE(16)>png.readUInt32BE(20),landscape);
