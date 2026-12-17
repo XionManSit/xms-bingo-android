@@ -24,21 +24,22 @@ html[data-ui] dialog#arcade155.u-game>header{padding:0!important;background:none
 html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
 .a-board{background:linear-gradient(135deg,#f4de98,#8c561d 35%,#653916 75%,#fff3ac);padding:3px;box-sizing:border-box;border-radius:13px;box-shadow:0 7px 28px #000a,0 0 20px #0007;gap:2px}
 .a-board .a-column{background:#191624!important;gap:2px}
-.a-column .a-cell{container-type:size;background:radial-gradient(ellipse at center,#2c344a,#10142d 76%);border-radius:7px;border-color:#425067}
+.a-column .a-cell{background:radial-gradient(ellipse at center,#2c344a,#10142d 76%);border-radius:7px;border-color:#425067}
 .a-column .target{border-color:#ffcf6a;background:radial-gradient(ellipse at center,#492a12,#211625)}
 .a-column .target::before{content:"";position:absolute;left:2px;top:calc(50% - 5px);border-left:6px solid #ffd366;border-block:5px solid transparent}
 .a-column .match{background:radial-gradient(ellipse at center,#0f8564,#0b433f);border-color:#89ffcc}
 .a-column .match::before{border-left-color:#bfffea}
-.a-cell .a-glyph,.a-status i{display:inline-block;font-size:0;width:100cqmin;aspect-ratio:1;background:var(--sheet) 0 0/500% 100% no-repeat}
+.a-cell .a-glyph,.a-status i{display:inline-block;font-size:0;width:var(--a-side,92%);height:var(--a-side,92%);background:var(--sheet) 0 0/500% 100% no-repeat}
 .a-cell .a-glyph[data-tile="1"]{background-position:25% 0}
 .a-cell .a-glyph[data-tile="2"]{background-position:50% 0}
 .a-cell .a-glyph[data-tile="3"]{background-position:75% 0}
 .a-cell .a-glyph[data-tile="4"]{background-position:100% 0}
 .a-status{position:relative;text-shadow:0 1px 4px #000}
-.a-status i{width:27px;vertical-align:middle;margin-right:5px}
+.a-cell .a-glyph{position:absolute;inset:0;margin:auto}
+.a-status i{width:27px;height:27px;vertical-align:middle;margin-right:5px}
 .a-choice.u-btn{background-position:right center!important;background-size:80px auto!important;background-repeat:no-repeat!important;text-align:left!important;padding-right:84px!important;min-height:52px}
 .u-game.won .a-board{box-shadow:0 0 30px var(--accent)}
 @media (orientation:portrait){.u-game .a-board{width:100%;max-height:min(105vw,100%)}}
-@media(max-height:320px){html[data-ui] dialog#arcade155.u-game[open]{overflow-y:auto}.u-game .a-status i{width:18px}}
+@media(max-height:320px){html[data-ui] dialog#arcade155.u-game[open]{overflow-y:auto}.u-game .a-status i{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.a-sky{transition:none}}
 .a-bg{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}#arcade155 .a-sky{z-index:auto}#arcade155.u-game .a-column{position:relative}

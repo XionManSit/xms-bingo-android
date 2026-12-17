@@ -125,3 +125,14 @@ Temuan dan batas. Segmentation fault kedua terjadi di proses emulator Linux, buk
 Belum selesai. Periksa hasil debug dengan Lavapipe dari commit ini dan sertakan tangkapan layar Android setelah semua pengujian berhasil.
 
 Berkas tahap ini — .github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,tools/v155-gameplay-retry.json
+
+## 09e · Perbaikan simbol WebView dan verifikasi APK kedua
+Commit sebelumnya 14db5a7. Ukuran sprite mengikuti ukuran sel dan perubahan orientasi, tanpa ketergantungan pada cqmin. APK pertama dikeluarkan dari paket. Uji ulang terarah memeriksa ukuran setiap simbol, lima solusi dan 21 papan normal. Rangkaian lengkap tetap tersedia.
+
+Uji. [Uji Lavapipe](https://github.com/XionManSit/xms-bingo-android/actions/runs/50079419317/job/154395791229) lulus 63 pembukaan, 60 pertandingan lengkap di 20 judul, gerakan catur di tiga tingkat dan skakmat, lalu menemukan simbol kosong di Golden Fortune. Perbaikan lulus Chromium pada empat ukuran, lima solusi, migrasi cache dan 15 gambar offline. Tiga QR profil dan 63 QR room cocok dengan encoder independen.
+
+Temuan dan batas. Hasil pertandingan lama dari 14db5a7 masih berlaku karena perubahan aplikasi hanya menyentuh tiga modul arcade. Sampai uji pengganti berhasil, jangan rilis APK pertama.
+
+Belum selesai. Periksa kedua job commit ini. Cocokkan ulang sertifikat, hash, 97 aset, 26 tangkapan dan solusi arcade. Gunakan APK pengganti untuk paket 10.
+
+Berkas tahap ini — .github/workflows/v155-candidate.yml,.github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,V155-UPGRADE.md,tools/v154-qr-test.py,tools/v155-arcade-ui.cjs,tools/v155-native.json,xms-arcade-fx155.js,xms-arcade155.css,xms-arcade155.js

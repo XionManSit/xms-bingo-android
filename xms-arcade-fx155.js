@@ -5,6 +5,17 @@ window.XMSArcadeFX=function(v,g){
  sky.className='a-sky';sky.style.backgroundImage='url(arc-'+g.id+'-sky.webp)';
  v.style.setProperty('--sheet','url(arc-'+g.id+'.webp)');
  canvas.setAttribute('aria-hidden','true');const bg=document.createElement('div');bg.className='a-bg';bg.append(sky);v.prepend(bg);v.append(canvas);
+ // Some Android WebViews resolve cqmin to zero in a dialog. Measure one
+ // cell when the board resizes, keeping the entire atlas square per tile.
+ const board=v.querySelector('.a-board');
+ function scale(){
+  const cell=board.querySelector('.a-cell');
+  if(!v.open||!cell)return;
+  const edge=Math.min(cell.clientWidth,cell.clientHeight);
+  if(edge>4)board.style.setProperty('--a-side',(edge-2)+'px');
+ }
+ const observer=window.ResizeObserver?new ResizeObserver(scale):null;
+ observer?.observe(board);window.addEventListener('resize',scale);
  function quality(){
   if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return 'off';
   return window.XMS144?.mode()||'balanced';
@@ -61,6 +72,7 @@ window.XMSArcadeFX=function(v,g){
  }
  v.addEventListener('pointermove',pan);document.addEventListener('visibilitychange',turn);
  return {
+  scale,
   animate(b,n){
    const m=quality();if(m==='off')return;
    for(const glyph of b.querySelectorAll('i'))glyph.animate([{transform:'translateY('+(-86*n)+'%) scale(.85)'},{transform:'translateY(6%)',offset:.76},{transform:'none'}],{duration:m==='eco'?95:220,easing:'ease-out'});
@@ -71,6 +83,6 @@ window.XMSArcadeFX=function(v,g){
    if(done&&m!=='eco')v.querySelector('.a-board').animate([{transform:'scale(.92)'},{transform:'scale(1.02)',offset:.6},{transform:'none'}],{duration:520});
    v.style.setProperty('--lit',((i+.5)*100/g.cols)+'%');
   },
-  stop(){pause();document.removeEventListener('visibilitychange',turn);}
+  stop(){observer?.disconnect();window.removeEventListener('resize',scale);pause();document.removeEventListener('visibilitychange',turn);}
  };
 };

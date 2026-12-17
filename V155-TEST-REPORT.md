@@ -34,3 +34,6 @@ Lulus 6 aksi profil, 4 pintasan beranda, akses arena, pemilih 21 ranking, lapora
 
 ### 09d · Pindahkan pengujian emulator ke Mesa Lavapipe
 [Uji kedua](https://github.com/XionManSit/xms-bingo-android/actions/runs/50078047548/job/154390918702) lulus 18 pembukaan judul dalam tiga kesulitan hingga Sambung Kotak. Emulator terhenti saat mulai Reversi. YAML, shell dan JavaScript uji terverifikasi untuk percobaan berikut. Segmentation fault kedua terjadi di proses emulator Linux, bukan bukti kesalahan khusus Connect Four. Tidak ada kasus uji yang dinonaktifkan.
+
+### 09e · Perbaikan simbol WebView dan verifikasi APK kedua
+[Uji Lavapipe](https://github.com/XionManSit/xms-bingo-android/actions/runs/50079419317/job/154395791229) lulus 63 pembukaan, 60 pertandingan lengkap di 20 judul, gerakan catur di tiga tingkat dan skakmat, lalu menemukan simbol kosong di Golden Fortune. Perbaikan lulus Chromium pada empat ukuran, lima solusi, migrasi cache dan 15 gambar offline. Tiga QR profil dan 63 QR room cocok dengan encoder independen. Hasil pertandingan lama dari 14db5a7 masih berlaku karena perubahan aplikasi hanya menyentuh tiga modul arcade. Sampai uji pengganti berhasil, jangan rilis APK pertama.

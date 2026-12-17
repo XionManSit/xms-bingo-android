@@ -42,9 +42,10 @@ fs.mkdirSync(out,{recursive:true});
   await shot('game-'+g.id);
   for(const [width,height] of [[320,640],[768,1024],[640,320],[844,390]]){
    await p.setViewportSize({width,height});
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
    assert(await p.locator('.a-column').evaluateAll(items=>items.every(b=>{
     const r=b.getBoundingClientRect(),icon=b.querySelector('i');
-    return r.width>=44&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&icon.clientWidth>=15;
+    return r.width>=44&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&icon.clientWidth>=15&&icon.clientWidth===icon.clientHeight&&getComputedStyle(icon).backgroundImage.includes(".webp");
    })),g.id+' layout '+width);
   }
   assert(await p.locator('.u-game').evaluate(n=>n.scrollWidth<=n.clientWidth&&n.scrollHeight<=n.clientHeight+2));

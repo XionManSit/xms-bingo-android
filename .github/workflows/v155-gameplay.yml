@@ -1,6 +1,10 @@
 name: V155 Android gameplay
 on:
   workflow_call:
+    inputs:
+      arcade_recheck:
+        type: boolean
+        default: false
   push:
     branches: [v155-ultimate-luxury-candidate]
     paths: ['tools/v155-gameplay-retry.json']
@@ -12,6 +16,7 @@ jobs:
     timeout-minutes: 40
     env:
       XMS_VERSION_CODE: '15501'
+      XMS_ARCADE_RECHECK: ${{ inputs.arcade_recheck || false }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -333,8 +338,18 @@ jobs:
               width:board.clientWidth,scroll:board.scrollWidth
              };
             }
+            const dialogErrors=[],dialogs=[];
+            ws.addEventListener('message',event=>{
+             const m=JSON.parse(event.data);
+             if(m.method!=='Page.javascriptDialogOpening')return;
+             const expected=m.params.type==='confirm'&&m.params.message==='Menyerah dari permainan?';
+             dialogs.push(m.params.type);
+             if(!expected)dialogErrors.push(m.params.message);
+             call('Page.handleJavaScriptDialog',{accept:expected}).catch(e=>dialogErrors.push(e.message));
+            });
+            const recheck=process.env.XMS_ARCADE_RECHECK==='true';
             for(const g of games){
-             for(const d of ['easy','normal','hard']){
+             for(const d of recheck?['normal']:['easy','normal','hard']){
               console.log('START board',g,d);
               const args=JSON.stringify([g,d]);
               const result=await evaluate('(()=>{const [g,d]='+args+';const game=document.querySelector("#v134BotGame"),level=document.querySelector("#v135Difficulty"),board=document.querySelector("#v134BotBoard");game.value=g;game.dispatchEvent(new Event("change",{bubbles:true}));level.value=d;level.dispatchEvent(new Event("change",{bubbles:true}));board.replaceChildren();document.querySelector("#v134BotStart").click();return {game:game.value,level:level.value,children:board.children.length,visible:board.getBoundingClientRect().width>0&&board.getBoundingClientRect().height>0};})()');
@@ -367,8 +382,9 @@ jobs:
                fs.writeFileSync('dist/game-screenshots/'+g+'.png',png);
               }
              }
-             console.log('PASS native WebView offline board launch: '+g+' (three difficulties)');
+             console.log('PASS native WebView offline board launch: '+g+(recheck?' (normal)':' (three difficulties)'));
             }
+            if(!recheck){
             // Exercise the actual rendered controls through a complete Tic-Tac-Toe
             // match on every difficulty, rather than counting board launches as play.
             for(const d of ['easy','normal','hard']){
@@ -634,15 +650,6 @@ jobs:
              }
              return {info,done,enabled:enabled.length,signature};
             }
-            const dialogErrors=[],dialogs=[];
-            ws.addEventListener('message',event=>{
-             const m=JSON.parse(event.data);
-             if(m.method!=='Page.javascriptDialogOpening')return;
-             const expected=m.params.type==='confirm'&&m.params.message==='Menyerah dari permainan?';
-             dialogs.push(m.params.type);
-             if(!expected)dialogErrors.push(m.params.message);
-             call('Page.handleJavaScriptDialog',{accept:expected}).catch(e=>dialogErrors.push(e.message));
-            });
             for(const d of ['easy','normal','hard']){
              await invoke(startPractice,'catur',d);
              let state=await invoke(chessStep,'read'),moves=0;
@@ -712,6 +719,10 @@ jobs:
             await invoke(startPractice,'catur','easy');
             assert.ok(await invoke(chessBoardMatches,chessEngine.init('catur',['A','B']).chess.b),'Native restart after checkmate failed');
             console.log('PASS native WebView natural chess checkmate and restart (deterministic easy bot, real UI, no state injection)');
+            }
+            assert.deepEqual(dialogErrors,[],'Unexpected native dialogs before arcade');
+            assert.deepEqual(networkErrors,[],'Network interception errors before arcade');
+            assert.deepEqual(errors,[],'WebView exceptions before arcade');
             const arcade=require('./xms-arcade155.js');
             const decodedArcade=await evaluate("(async()=>Promise.all(XMSArcade.games.flatMap(g=>['','-sky','-cover'].map(async x=>{const img=new Image();img.src='arc-'+g.id+x+'.webp';await img.decode();return img.naturalWidth>0}))))()");
             assert.equal(decodedArcade.length,15);assert.ok(decodedArcade.every(Boolean));
@@ -721,7 +732,10 @@ jobs:
              await until("!!document.querySelector('.u-game[open] .a-column')");
              await sleep(850);
              assert.equal(await evaluate("document.querySelectorAll('.a-cell').length"),g.cols*g.h);
-             assert.ok(await evaluate("document.querySelector('.a-glyph').clientWidth>0 && getComputedStyle(document.querySelector('.a-glyph')).backgroundImage.includes('.webp')"));
+             const metrics=await evaluate("Array.from(document.querySelectorAll('.a-glyph'),i=>[i.clientWidth,i.clientHeight,getComputedStyle(i).backgroundImage.includes('.webp')])");
+             assert.equal(metrics.length,g.cols*g.h);
+             assert.ok(metrics.every(([w,h,atlas])=>w>=15&&h===w&&atlas),JSON.stringify(metrics));
+             console.log('PASS visible sprites',g.id,metrics.length,metrics[0][0]);
              const png=execFileSync('adb',['exec-out','screencap','-p'],{timeout:15000,maxBuffer:12*1024*1024});
              assert.ok(png.length>4000);
              fs.writeFileSync('dist/game-screenshots/'+g.id+'.png',png);
@@ -743,7 +757,8 @@ jobs:
             assert.deepEqual(dialogErrors,[],'Unexpected native dialogs');
             assert.deepEqual(networkErrors,[],'Network interception errors');
             assert.deepEqual(errors,[],'WebView uncaught exceptions');
-            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 60 complete offline matches across 20 games and three chess move/resignation lifecycle tests and one deterministic natural checkmate (not exhaustive chess coverage, not signed release).');
+            if(recheck)console.log('PASS Android recheck 21 legacy boards, five complete arcade games and all 26 screenshots');
+            else console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 60 complete offline matches across 20 games and three chess move/resignation lifecycle tests and one deterministic natural checkmate (not exhaustive chess coverage, not signed release).');
            }finally{ws.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           XMS_NATIVE_QA

@@ -1,4 +1,5 @@
 # Bukti pembaruan Android V154 ke V155
+> Bukti sementara untuk APK pertama. APK ini ditarik dari paket kandidat setelah kegagalan visual di WebView. Tunggu bukti APK pengganti sebelum memakai hasil ini.
 
 [Verifikasi APK bertanda tangan](https://github.com/XionManSit/xms-bingo-android/actions/runs/50076812356/job/154386587555) lulus pada Android Emulator API 35, x86_64. Commit sumber APK [fb05c50](https://github.com/XionManSit/xms-bingo-android/commit/fb05c50eb119c8010fe46de18163ccd2c041702a). Pekerjaan uji gameplay terpisah pada eksekusi awal berhenti karena proses emulator Linux mengalami segmentation fault. Lihat [laporan uji](V155-TEST-REPORT.md) untuk hasil pengulangan.
 

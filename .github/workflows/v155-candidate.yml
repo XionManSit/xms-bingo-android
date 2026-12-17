@@ -223,3 +223,5 @@ jobs:
           retention-days: 7
   gameplay:
     uses: ./.github/workflows/v155-gameplay.yml
+    with:
+      arcade_recheck: ${{ github.event.before == '14db5a7bfcc7a4184ed7e5ab01fc5104d41e601a' }}

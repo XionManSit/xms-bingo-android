@@ -115,7 +115,7 @@ function open(id,code){
    next.focus();
   }
  }
- draw();v.showModal();w.parent.XMS137?.arm();
+ draw();v.showModal();fx?.scale();w.parent.XMS137?.arm();
  const own=!d.fullscreenElement;
  if(own&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().then(()=>{
   if(v.open)return screen.orientation?.lock?.('landscape');
