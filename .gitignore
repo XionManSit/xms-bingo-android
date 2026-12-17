@@ -8,3 +8,7 @@ android/
 *.aab
 .env*
 local.properties
+
+web-spark/
+qa-screenshots/
+qa-v154/

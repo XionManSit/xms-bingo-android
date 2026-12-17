@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-ui="papan"><head><script src="xms-platform145.js?v=145"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Game Papan - XMS Bingo</title>
-<meta name="xms-versi" content="153">
+<meta name="xms-versi" content="154">
 <style>
 :root{--bg-page:radial-gradient(circle at 15% 0%,#1a0533 0%,#070124 45%,#02010a 100%);--text-main:#ffffff;--text-muted:#b8c6ff;--title-grad:linear-gradient(90deg,#00f0ff 0%,#ff2ea6 50%,#a3ff12 100%);--title-shadow:0 0 16px rgba(0,240,255,.75),0 0 34px rgba(255,46,166,.45);--card-bg:rgba(18,5,48,.88);--card-border:rgba(0,240,255,.45);--card-shadow:0 0 22px rgba(0,240,255,.22),0 0 48px rgba(255,46,166,.14),0 4px 14px rgba(0,0,0,.5);--tile-bg:#1c0640;--tile-border:rgba(0,240,255,.55);--tile-text:#ffffff;--linkbox-bg:#150838;--particle-opacity:.6;--accent:#00f0ff;--btn-sec-bg:#230a55;--btn-sec-text:#00f0ff;--btn-dis-bg:#2a2a3d;--btn-dis-text:#8a8aa5;--input-bg:#0e0233;--input-border:rgba(0,240,255,.5);--input-ro-bg:#180538;--modal-bg:#150838;--placeholder-color:#8b8bb5;--danger-text:#ff5470;--warn-text:#ffd166;--ok-text:#3dff88;--box-danger-bg:rgba(255,20,90,.14);--box-danger-border:rgba(255,20,90,.6);--box-warn-bg:rgba(255,209,102,.12);--box-warn-border:rgba(255,209,102,.55)}
 *{box-sizing:border-box}
@@ -62,17 +62,20 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 <link rel="stylesheet" href="xms-redesign.css?v=145">
 <link rel="stylesheet" href="xms-game132.css?v=145">
 <script src="xms-room133.js?v=145"></script>
+<script src="xms-qr154.js?v=154"></script>
 <link rel="stylesheet" href="xms-135.css?v=145"><link rel="stylesheet" href="xms-android137.css?v=152">
 <link rel="stylesheet" href="xms-140.css?v=145">
 <link rel="stylesheet" href="xms-141.css?v=145">
-<link rel="stylesheet" href="xms-142.css?v=145">
-<link rel="stylesheet" href="xms-143.css?v=145">
-<script src="xms-art143.js?v=150"></script>
-<script src="xms-142.js?v=145"></script>
-<script src="xms-motion144.js?v=151"></script>
+<link rel="stylesheet" href="xms-142.css?v=154">
+<link rel="stylesheet" href="xms-143.css?v=154">
+<script src="xms-art143.js?v=154"></script>
+<script src="xms-142.js?v=154"></script>
+<script src="xms-motion144.js?v=154"></script>
 <link rel="stylesheet" href="xms-144.css?v=151">
 
-<link rel="stylesheet" href="xms-premium149.css?v=152">
+<link rel="stylesheet" href="xms-premium149.css?v=154">
+<link rel="stylesheet" href="xms-154.css?v=154">
+<script src="xms-154.js?v=154" defer></script>
 </head><body><div class="wrap">
 <h1>🎲 Game Papan</h1>
 <p class="small" style="text-align:center;margin:0">Main bareng teman lewat Kode Room</p>
@@ -138,7 +141,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 </div>
 </div>
 
-<script src="xms-game132.js?v=145"></script>
+<script src="xms-game132.js?v=154"></script>
 <script>
 var DB='https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app';
 var GAMES=[
@@ -396,7 +399,8 @@ function polaSelect(){var o='';Object.keys(POLA_NAMA).forEach(function(k){o+='<o
 function keluarKilat(r){return (r.urut||[]).slice(0,r.n||0);}
 function polaLengkap(kartu,keluar,pola){var set={};keluar.forEach(function(x){set[x]=1;});var tanda=kartu.map(function(x){return !!set[x];});return (POLA_IDX[pola]||POLA_IDX.garis).some(function(ix){return ix.every(function(i){return tanda[i];});});}
 function gambarKilat(r,selesai){var u=saya(),keluar=keluarKilat(r),kartu=(r.kartuK||{})[u]||[],set={};keluar.forEach(function(x){set[x]=1;});
-  $('kilatAngka').textContent=keluar.length?'🎱 '+keluar[keluar.length-1]:'Bersiap...';
+  window.XMS154?.ball($('kilatAngka'),keluar.at(-1),25);
+  $('kilatAngka').textContent=keluar.length?keluar[keluar.length-1]:'Bersiap...';
   $('kilatRiwayat').textContent=keluar.length>1?'Sebelumnya: '+keluar.slice(0,-1).reverse().slice(0,10).join(' • '):'';
   $('kilatPola').textContent='Pola: '+(POLA_NAMA[r.pola]||'')+' • angka keluar: '+keluar.length+'/25';
   $('kilatKartu').innerHTML=kartu.map(function(x){return '<div class="'+(set[x]?'t':'')+'">'+x+'</div>';}).join('');
@@ -690,7 +694,12 @@ async function kirimKata(){
 // ---- QR dan kartu kemenangan
 function toggleQR(){
   var b=$('boxQR');if(b.style.display==='block'){b.style.display='none';return;}
-  b.innerHTML='<img alt="Kode QR" width="220" height="220" style="background:#fff;padding:8px;border-radius:12px" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(linkUndang())+'"><div class="small">Pindai untuk bergabung ke room ini. Butuh internet.</div>';
+  var card=document.createElement('img'),note=document.createElement('div');
+  card.alt='Kode QR undangan';card.width=246;card.height=246;
+  card.style.cssText='background:white;border-radius:14px;max-width:100%;height:auto';
+  card.src=XMSRoomQR(linkUndang());note.className='small';
+  note.textContent='Pindai untuk bergabung. Pemain perlu koneksi internet untuk masuk room.';
+  b.replaceChildren(card,note);
   b.style.display='block';
 }
 async function bagikanKartu(){
@@ -750,5 +759,5 @@ gambarMenu();
 <script>window.xms134Room=function(){return kode&&data?{game:data.game,type:'rooms-papan',code:kode}:null;};window.xms134Create=async function(g){if(kode)throw Error('Keluar dari room aktif sebelum membuat room baru.');await muatGameOff();xmsPapanPilih(g);await buatRoom(g,'');if(!kode)throw Error('Room belum berhasil dibuat. Periksa pesan pada halaman game.');return {game:g,type:'rooms-papan',code:kode};};</script>
 <script>window.xms135State=()=>kode&&data?{type:'rooms-papan',code:kode,session:data.dibuat,status:data.status,turn:data.giliran,round:data.putaran||0}:null;</script><script src="xms-frame137.js?v=145"></script>
 
-<script src="xms-premium149.js?v=152"></script>
+<script src="xms-premium149.js?v=154"></script>
 </body></html>

@@ -14,6 +14,11 @@ async function packArtwork(){
  const art={...globalThis.XMSArt143};
  const generated=new Set();
  for(const key of Object.keys(art)){
+  if(/^(chess|pawn|piece)-/.test(key)){
+   const meta=await sharp(Buffer.from(art[key].split(',')[1],'base64')).metadata();
+   if(meta.width!==256||meta.height!==256||!meta.hasAlpha)throw Error('Invalid V154 figurine '+key);
+   generated.add(art[key]);continue;
+  }
   const svg=make153(key);
   if(!svg)continue;
   const {data,info}=await sharp(Buffer.from(svg),{density:216})
@@ -22,8 +27,8 @@ async function packArtwork(){
   art[key]='data:image/webp;base64,'+data.toString('base64');
   generated.add(art[key]);
  }
- if(generated.size!==60)throw Error('Expected 60 distinct V153 bitmaps, got '+generated.size);
+ if(generated.size!==60)throw Error('Expected 60 distinct V154 bitmaps, got '+generated.size);
  fs.writeFileSync(path.join(out,'xms-art143.js'),'window.XMSArt143=Object.freeze('+JSON.stringify(art)+');\n');
 }
-packArtwork().then(()=>console.log('Embedded www: '+fs.readdirSync(out).length+' files. Local Firebase SDK and 60 V153 bitmaps included.'))
+packArtwork().then(()=>console.log('Embedded www: '+fs.readdirSync(out).length+' files. Local Firebase SDK and 60 V154 bitmaps included.'))
  .catch(error=>{console.error(error);process.exitCode=1;});

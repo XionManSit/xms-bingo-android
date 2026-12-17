@@ -1,8 +1,9 @@
 {
-  "name": "xms-bingo-v153",
-  "version": "1.53.0",
+  "name": "xms-bingo-v154",
+  "version": "1.54.0",
   "private": true,
   "scripts": {
+    "prepare:spark":"node tools/prepare-web154.cjs",
     "prepare:embedded": "node prepare-android.cjs",
     "android:add": "npx cap add android",
     "android:sync": "npx cap sync android",

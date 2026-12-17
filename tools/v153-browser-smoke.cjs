@@ -40,16 +40,39 @@ const server=http.createServer((req,res)=>{
   return Promise.all(keys.map(async key=>{
    const image=new Image(),uri=window.XMS142.asset(key);
    image.src=uri;
-   try{await image.decode();return {key,local:uri.startsWith('data:image/svg+xml,'),width:image.naturalWidth,height:image.naturalHeight};}
+   try{await image.decode();return {key,local:uri.startsWith(/^(chess|pawn|piece)-/.test(key)?'data:image/webp;base64,':'data:image/svg+xml,'),width:image.naturalWidth,height:image.naturalHeight};}
    catch(e){return {key,error:String(e)};}
   }));
  });
  assert.equal(decoded.length,60);
  for(const asset of decoded)assert.ok(asset.local&&asset.width>0&&asset.height>0,device+' invalid sprite '+JSON.stringify(asset));
- console.log('PASS 60 embedded premium SVG decodes: '+device);
+ console.log('PASS 60 local SVG and WebP decodes: '+device);
+
+ const collection=await page.evaluate(async ids=>{
+  const sources=new Set();
+  for(const id of ids){
+   for(const prefix of ['cover-','icon-']){
+    const key=prefix+id,img=new Image();
+    img.src=XMS142.asset(key);
+    await img.decode();
+    const ratio=prefix==='cover-'?16/9:1;
+    if(!img.src.startsWith('data:image/webp;base64,')||img.naturalWidth/img.naturalHeight!==ratio)
+     throw new Error('Invalid game art '+key);
+    sources.add(img.src);
+   }
+  }
+  return sources.size;
+ },games);
+ assert.equal(collection,42,device+' distinct local covers and icons');
+ console.log('PASS 21 game covers and 21 icons: '+device);
 
  for(const g of games){
   await page.locator('#v134BotGame').selectOption(g);
+  const cover=page.locator('.x142-picker .x142-cover');
+  assert.ok(await cover.evaluate(async(img,id)=>{
+   await img.decode();
+   return img.src===XMS142.asset('cover-'+id)&&img.clientWidth>0;
+  },g),device+' '+g+' practice cover');
   for(const d of ['easy','normal','hard']){
    await page.locator('#v135Difficulty').selectOption(d);
    await page.locator('#v134BotStart').click();
@@ -72,6 +95,21 @@ const server=http.createServer((req,res)=>{
   }
   console.log('PASS offline board launch: '+device+' '+g+' (three levels)');
  }
+ await page.goto(base+'/landing.html');
+ await page.evaluate(()=>{
+  renderTampilanUser({username:'Pemain'});
+  arenaTab('games');
+ });
+ const cards=await page.locator('.arena-game[data-game]').evaluateAll(async list=>Promise.all(list.map(async card=>{
+  const img=card.querySelector('.x142-catalog-cover');
+  img.loading='eager';
+  await img.decode();
+  if(img.src!==XMS142.asset('cover-'+card.dataset.game)||!img.clientWidth||card.scrollWidth>card.clientWidth+1)
+   throw new Error('Invalid catalogue card '+card.dataset.game);
+  return card.dataset.game;
+ })));
+ assert.deepEqual(cards.sort(),[...games].sort(),device+' catalogue');
+ console.log('PASS 21 visible catalogue covers: '+device);
  assert.deepEqual(errors,[],device+' browser runtime errors');
  await ctx.close();
  }
@@ -122,12 +160,12 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
  const cacheState=await page.evaluate(async()=>{
-  const keys=await caches.keys(),cache=await caches.open('xms-bingo-v153');
+  const keys=await caches.keys(),cache=await caches.open('xms-bingo-v154');
   const shell=await cache.match(new URL('index.html',location.href));
   return {keys,version:shell?await shell.text():null,files:(await cache.keys()).map(x=>new URL(x.url).pathname)};
  });
- assert.ok(cacheState.keys.includes('xms-bingo-v153'));
- assert.ok(cacheState.version?.includes("VERSI_SHELL = 'V153'"));
+ assert.ok(cacheState.keys.includes('xms-bingo-v154'));
+ assert.ok(cacheState.version?.includes("VERSI_SHELL = 'V154'"));
  const expectedFiles=JSON.parse(fs.readFileSync('web-files.json','utf8')).filter(x=>!['robots.txt','sw.js'].includes(x));
  for(const file of expectedFiles)assert.ok(cacheState.files.includes('/'+file),'Missing cached file '+file);
  const manifest=await page.evaluate(async()=>await (await fetch('manifest.json')).json());
@@ -144,7 +182,7 @@ const server=http.createServer((req,res)=>{
  }
  await pwa.setOffline(false);
  await pwa.close();
- console.log('PASS V153 service worker cache, manifest and 21 actual offline game board launches (not APK/TWA).');
+ console.log('PASS V154 service worker cache, manifest and 21 actual offline game board launches (not APK/TWA).');
 
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

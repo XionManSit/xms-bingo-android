@@ -1,0 +1,295 @@
+/* Luxury Gaming & UI Experience Edition. Inherit all five theme palettes. */
+html[data-ui]{
+ --lux-gold:#f2bd62;--lux-line:#c99f623f;--lux-ink:#101b36;
+ --lux-cta:linear-gradient(115deg,#ffecb6,#f8ca71 62%,#e8ae51);
+ --lux-panel:linear-gradient(128deg,#ffffff0a,#ffffff01),var(--card-bg,#172239);
+ --lux-r:18px;--lux-shadow:0 8px 24px #0206191c;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-variant-numeric:tabular-nums;
+}
+html[data-ui]:not([data-tema]),html[data-ui][data-tema=rapi]{
+ --ui-bg:radial-gradient(ellipse at 75% 0,#282657,transparent 34rem),#090f21;
+ --card-bg:#151f37;--card-border:#304160;--text-muted:#bbc9de;
+}
+html[data-ui] :is(button,input,textarea,select){box-sizing:border-box;max-width:100%}
+html[data-ui] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range],[type=file]){
+ min-width:0;border-radius:12px!important;font:inherit;line-height:1.35;
+ border:1px solid var(--card-border,#52617d)!important;min-height:46px;
+}
+html[data-ui] :is(button,input,textarea,select,a):focus-visible{outline:3px solid #55c8ff!important;outline-offset:2px}
+html[data-ui] :is(.card,.v138card,.v134item,dialog,.v140card,#v135Panel>section,#xms134Modal>section){
+ border-radius:var(--lux-r)!important;box-shadow:var(--lux-shadow);overflow-wrap:anywhere;
+}
+html[data-ui] :is(dialog,#xms134Modal>section,#v135Panel>section){
+ background:var(--lux-panel)!important;border:1px solid var(--lux-line)!important;
+ color:var(--text-main,#f5f8ff);width:min(94vw,640px);max-height:94dvh;
+}
+html[data-ui] dialog::backdrop{background:#040919c7}
+html[data-ui] :is(dialog,#xms134Modal>section,#v135Panel>section)>header{
+ display:flex;align-items:center;gap:9px;min-width:0;padding:12px 15px!important;
+ background:linear-gradient(115deg,#273861,#171932 75%)!important;color:#fff!important;
+ border-bottom:1px solid #f1bf7266!important;
+}
+html[data-ui] :is(dialog,#xms134Modal>section)>header :is(h2,b){flex:1;min-width:0;line-height:1.2;font-size:clamp(16px,4vw,21px)!important;color:white!important;margin:0}
+html[data-ui] :is(dialog,#xms134Modal>section)>header button{background:#ffffff12!important;color:#fff!important;border:1px solid #ffffff30!important;min-width:40px;min-height:42px;padding:7px!important}
+html[data-ui] :is(dialog,#xms134Modal>section)>header>div{display:flex;gap:5px;flex:none}
+html[data-ui] :is(#xms134Modal>section>header,.v134row,dialog header,dialog section,.v134body,.v134tiles,.v138grid)>*{min-width:0}
+.lux-insignia,.lux-tile,.lux-logo{object-fit:cover;flex:none;vertical-align:middle;border:1px solid #fce9ac66;border-radius:12px}
+.lux-logo{width:38px;height:38px;object-fit:contain;border:none}
+.lux-feature{position:relative;overflow:hidden;isolation:isolate;border-radius:15px;margin:0 auto 14px;background:#131d3d;color:white}
+.lux-feature .lux-photo{display:block;width:100%;height:clamp(104px,32vw,165px);object-fit:cover}
+.lux-feature strong{position:absolute;bottom:0;left:0;right:0;padding:30px 14px 12px;background:linear-gradient(transparent,#060b23ed)}
+.lux-access .lux-feature{margin:-10px -10px 13px}
+.lux-access .lux-photo{height:clamp(88px,23vw,128px)}
+html[data-ui] :is(#modalMasuk,#modalDaftar,#modalLupa,#modalBantuan) .card{background:var(--lux-panel)!important;border:1px solid var(--lux-line)!important;padding:20px!important}
+html[data-ui] .lux-access> b:first-of-type{font-size:23px!important;display:block;letter-spacing:-.03em}
+html[data-ui] .lux-access label{font-weight:650;display:block;margin:12px auto 4px;font-size:14px}
+html[data-ui] .lux-access input{width:100%;padding:11px 12px}
+
+html[data-ui] :is(#masukPass,#daftarPass){padding-right:72px!important}
+html[data-ui] .lux-access .xmsMata{position:absolute;top:50%;right:6px;transform:translateY(-50%);margin:0!important;width:auto!important;min-height:36px!important;font-size:13px!important;padding:6px 10px!important;background:#28406a!important;color:white!important}
+#areaTombolLoginDaftar .lux-feature{margin:-5px -5px 16px}
+#areaTombolLoginDaftar .lux-photo{height:clamp(155px,48vw,220px)}
+html[data-ui] :is(#areaTombolLoginDaftar button:first-of-type,#btnDaftarEmail,#btnMasukEmail,#btnLanjutDaftar,#v134BotStart,#btnJadiHostHome,#btnReady,#btnSpin,#btnDadu,#btnKilat,#btnBuatRoom,#startOffline){
+ background:var(--lux-cta)!important;color:#251825!important;box-shadow:inset 0 1px 0 #fff9,0 3px 0 #986629!important;
+ font-weight:800!important;border:1px solid #f9db9a!important;
+}
+html[data-ui] #areaTombolLoginDaftar button:nth-of-type(2){background:linear-gradient(120deg,#324677,#393577)!important;color:white!important;border:1px solid #768ece88!important}
+html[data-ui] .xmsIndikator span.on{background:var(--lux-cta)!important;color:#251825!important}
+html[data-ui] .lux-categories{display:flex;align-items:center;gap:6px;overflow:auto;padding:2px 1px 10px;scrollbar-width:thin}
+html[data-ui] .lux-categories button{
+ padding:8px 12px!important;flex:none;width:auto!important;font-size:13px!important;min-height:39px!important;margin:0!important;
+ border-radius:20px!important;background:var(--card-bg,#1d2940)!important;border:1px solid var(--card-border,#34415b)!important;color:var(--text-main,#fff)!important;
+}
+html[data-ui] .lux-categories button[aria-pressed=true],html[data-ui] .arena-admin-nav button[aria-current=true]{background:var(--lux-cta)!important;color:#211827!important}
+html[data-ui] #areaLoggedIn .arena-game.lux-exclude,html[data-ui] #admin .lux-exclude{display:none!important}
+html[data-ui] #areaLoggedIn .arena-nav{box-shadow:0 -8px 28px #05091e38!important}
+#areaLoggedIn[data-papan=tutup] .lux-categories{display:none}
+html[data-ui] .lux-select{display:grid;align-items:center;grid-template-columns:42px minmax(0,1fr);gap:9px;margin:10px 0}
+.lux-select .lux-tile{height:42px;width:42px}
+html[data-ui] #xms134Modal :is(.v134hero,.v134tiles button),html[data-ui] #xms138Dialog .v138grid button{
+ border:1px solid #859dd153!important;text-align:left!important;background:linear-gradient(135deg,#223961,#1a2141)!important;
+ color:white!important;padding:13px!important;line-height:1.35;min-height:54px;overflow-wrap:anywhere;
+}
+html[data-ui] #xms134Modal .v134hero{background:linear-gradient(90deg,#0d142ff5 16%,#131733a0 72%),url(lux-club.webp) center/cover!important;padding:20px!important;min-height:94px}
+#xms134Modal .v134hero b{font-size:21px;color:#ffe5a8}
+html[data-ui] #xms134Modal .v134tiles button#v134_practice{background:linear-gradient(90deg,#122042f5,#12204285),url(lux-bot.webp) center/cover!important}
+html[data-ui] #xms134Modal .v134tiles button#v134_tour{background:linear-gradient(90deg,#122042f5,#12204285),url(lux-trophy.webp) center/cover!important}
+html[data-ui] :is(.v134body,.v138grid,dialog section)>button:not(.ng-btn){margin:4px 2px;min-height:44px;border-radius:12px!important;line-height:1.25}
+.lux-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px auto}
+.lux-metrics>div,.lux-rank,.lux-chat{background:linear-gradient(120deg,#233659,#151d38);border:1px solid #6c83ae66;color:white;border-radius:14px;padding:12px}
+.lux-metrics strong,.lux-rank strong{display:block;overflow-wrap:anywhere}
+.lux-metrics strong{font-size:clamp(19px,5.4vw,26px);color:#ffe198}
+.lux-rate{display:block;accent-color:#44ccaa;width:100%;height:10px;margin:8px 0}
+.lux-rank{display:grid;align-items:center;grid-template-columns:38px 1fr auto;gap:9px;margin:8px 0}
+.lux-rank>b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#455585}
+.lux-rank:nth-of-type(1)>b{background:var(--lux-cta);color:#362314}
+.lux-rank:nth-of-type(2)>b{background:#d4e2f6;color:#172039}
+.lux-rank:nth-of-type(3)>b{background:#dd9461;color:#311816}
+.lux-rank small,.lux-chat small{font-size:12px;color:#c1cfe8}
+.lux-chat{margin:10px 15% 10px 0;border-bottom-left-radius:3px}
+.lux-chat.mine{margin:10px 0 10px 15%;background:#303c77;border-radius:13px 13px 3px 13px}
+.lux-chat p{margin:6px 0 0;white-space:pre-wrap;color:white!important;overflow-wrap:anywhere}
+.lux-chat small{margin-left:12px}
+html[data-ui] :is(.v134item,.v138card,.v140card){padding:13px 14px!important;border-color:var(--lux-line)!important}
+html[data-ui] :is(#xms134Modal,dialog) button:not(.ng-btn):focus-visible{outline-offset:1px}
+html[data-ui] :is(#popupInfo,#popupTanya,#popupTanyaMulti,#popupBingo,#popupAngka,#popBuat,#popGabung,#popupBuatRoom,#popupGabungRoom,#modalProfilHost)>div:first-child{
+ border-radius:19px!important;border:1px solid #cfac6466!important;box-shadow:0 20px 50px #03071570!important;overflow-wrap:anywhere;
+}
+html[data-ui] :is(#xms134InviteAlert,#bannerUndangan,#bannerUpdate,#v135Toast,#bannerSinyal){border:1px solid #eab968!important;border-radius:14px!important;box-shadow:0 8px 16px #0207194d!important}
+html[data-ui] :is(#kodeRoom,#labelKodeRoom,#awalanRoom){letter-spacing:.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html[data-ui] :is(#lobbyReady,#areaTunggu,#daftarPemain,#isiDaftarPemain,#areaAkhir){border-radius:14px;overflow-wrap:anywhere}
+html[data-ui] :is(#home,#vMenu,#vRoom,#player,#host,#game) .card{border-color:var(--lux-line)!important;box-shadow:var(--lux-shadow)!important}
+html[data-ui] :is(#popupMenuShell,#v135Panel>section){border:1px solid #c69e5c57!important;border-radius:20px!important}
+html[data-ui] .x148-head{background:linear-gradient(105deg,#221d44,#193254)!important;color:#fff!important}
+html[data-ui] .x148-section{border-radius:14px!important;border-color:var(--lux-line)!important}
+html[data-ui] :is(#headerAdmin,#admin){max-width:1080px;margin:auto;min-width:0}
+#admin .lux-admin,#admin>.lux-search{grid-column:1/-1}
+.lux-admin{background:linear-gradient(90deg,#09152d 5%,#132441ab 58%,transparent),url(lux-command.webp) right center/auto 145% no-repeat,#09152d;padding:20px;border-radius:18px;margin:8px 0 14px;color:white;border:1px solid #b79c6866}
+.lux-admin small{font-size:11px;font-weight:800;color:#ffdf9d;letter-spacing:.14em}
+.lux-admin strong{display:block;margin-top:5px;font-size:25px}
+#admin .lux-search{width:100%;padding:11px 14px;margin:8px auto}
+html[data-ui] #admin .arena-admin-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html[data-ui] #admin .arena-admin-nav button{min-width:0;white-space:normal;padding:8px 5px!important;margin:0;min-height:44px!important}
+#admin [data-admin-group],#admin #x153Hub,#admin #x153Results{min-width:0;overflow-wrap:anywhere}
+html[data-ui] #admin .card{border:1px solid var(--lux-line)!important;padding:16px!important;box-shadow:var(--lux-shadow)!important}
+html[data-ui] #admin :is(input,textarea,select){max-width:100%!important;min-width:0}
+html[data-ui] #admin #x153Actions button{background:linear-gradient(130deg,#184866,#253363)!important;border:1px solid #779ddb77!important;color:white!important}
+html[data-ui] #admin meter{accent-color:#43ddbd}
+html[data-ui=tentang] .k{border-radius:16px;border:1px solid var(--lux-line);background:var(--lux-panel)}
+html[data-ui="404"] body{background:linear-gradient(0deg,#071431 25%,#08132be8 58%,#0f16375c),url(lux-gate.webp) center top/cover!important;color:#fff}
+@media(min-width:700px){html[data-ui] #admin .arena-admin-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.lux-admin{padding:28px}}
+@media(max-width:360px){html[data-ui] :is(dialog,#xms134Modal>section)>header{padding:9px!important;gap:6px}.lux-insignia{width:32px;height:32px}.lux-rank{grid-template-columns:32px 1fr auto;font-size:13px;padding:8px}}
+
+
+/* Two selectors and the existing bottom play area retain the same DOM order. */
+#xms134Modal .v134body:has(#v134BotGame){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px;align-content:start}
+#xms134Modal .v134body:has(#v134BotGame)>:not(select){grid-column:1/-1;margin:0!important;min-width:0}
+#xms134Modal .v134body:has(#v134BotGame)>p{font-size:13px;line-height:1.45}
+#xms134Modal #v134BotStart{width:100%;min-height:44px}
+#xms134Modal :is(#v134BotGame,#v135Difficulty){font-size:14px!important;padding-inline:8px!important}
+#xms134Modal .v134body #v134BotInfo{font-size:13px;font-weight:700;letter-spacing:.02em}
+#xms134Modal #v134BotBoard[data-game142]{width:100%;max-width:100%;position:relative;isolation:isolate}
+#xms134Modal .x142-picker .compact{margin-block:0!important;box-shadow:none}
+#xms134Modal .x142-picker .compact .x142-cover{height:auto;min-height:0;aspect-ratio:16/9}
+#xms134Modal .x142-picker .compact .x142-caption{padding:8px 12px}
+#xms134Modal #v134BotBoard .lux-score{font-size:12px;margin:0 0 8px;line-height:1.4;display:flex;align-items:center;gap:8px}
+#xms134Modal .x142-stage+.lux-score .lux-tile{display:none}
+#xms134Modal .lux-score .lux-tile{width:27px;height:27px;border-radius:8px}
+html[data-ui] .ng-head b .lux-tile{margin-right:8px}
+html[data-ui] :is(#areaMain,#areaBaru,#v134BotBoard)[data-game142]{
+ background:radial-gradient(ellipse at 80% -10%,#ffffff18,transparent 46%),repeating-linear-gradient(120deg,#ffffff04 0 1px,transparent 1px 5px),linear-gradient(150deg,var(--v153-light),var(--v153-deep) 82%)!important;
+ border-color:#fbe0a983!important;box-shadow:inset 0 2px 2px #ffffff20,inset 0 -5px 9px #0002,0 5px 18px #0002!important;
+}
+html[data-ui] [data-game142] :is(.v134board,.v135grid,.ng-grid,.ttt,.gomo,.ng-dots,.mem,.ular,.c4){position:relative;isolation:isolate;max-width:100%}
+html[data-ui] [data-game142] :is(.ng-note,.ng-head){line-height:1.36;overflow-wrap:anywhere}
+.lux-ludo,.lux-sonar,.lux-mat{position:relative;isolation:isolate;min-width:0}
+.lux-inlay{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ffebc5;stroke-width:.55;stroke-opacity:.72;pointer-events:none;z-index:1}
+.lux-home{width:17%;height:17%;position:absolute;object-fit:contain;pointer-events:none;z-index:2}
+.lux-home:nth-of-type(1){left:17%;top:17%}
+.lux-home:nth-of-type(2){right:17%;top:17%}
+.lux-home:nth-of-type(3){left:17%;bottom:17%}
+.lux-home:nth-of-type(4){right:17%;bottom:17%}
+.lux-sonar .lux-inlay{stroke:#79fbff;stroke-width:.35;opacity:.35}
+.lux-bingo{display:grid;gap:4px;grid-template-columns:repeat(5,1fr);place-items:center;margin:8px 4px 5px}
+.lux-bingo b{border:1px solid #ffffff80;display:grid;place-items:center;border-radius:50%;width:clamp(26px,7vw,34px);aspect-ratio:1;font-size:17px;background:radial-gradient(circle at 35% 15%,#fff9,transparent 44%),var(--hue,#355cd0);color:white;text-shadow:0 1px 3px #0008;box-shadow:inset 0 -4px 6px #05092466,0 2px 4px #0004}
+.lux-bingo b:nth-child(2){--hue:#cc2944}.lux-bingo b:nth-child(3){--hue:#ac6406}.lux-bingo b:nth-child(4){--hue:#108963}.lux-bingo b:nth-child(5){--hue:#7947be}
+html[data-ui] :is([data-game142=bingo75],[data-game142=multi],[data-game142=kilat]) .v135grid button:not(.x143-marked,.x143-free),
+html[data-ui] :is(#kartu,#kilatKartu) .cell:not(.mark,.t,.free,.bingo,.pilih,.pil,.terpilih){
+ background-image:radial-gradient(circle at 40% 16%,#fff9,transparent 48%),linear-gradient(150deg,#ffffff22,#0001)!important;
+ box-shadow:inset 0 0 0 2px #ffffff61,inset 0 -4px 1px #592f182b!important;font-weight:850!important
+}
+html[data-ui] :is([data-game142=bingo75],[data-game142=multi],[data-game142=kilat]) .v135grid button:not(.x143-marked,.x143-free){
+ background-color:hsl(calc(38 + var(--lane)*5) 74% 90%)!important;color:#23213b!important;font-size:clamp(14px,4vw,21px)!important;opacity:1!important}
+html[data-ui] [data-game142=multi] .v135grid{background:linear-gradient(145deg,#226192,#161340)!important}
+html[data-ui] [data-game142=kilat] .v135grid{background:repeating-linear-gradient(120deg,#22143c,#22143c 16px,#522461 17px,#441c72 34px)!important}
+html[data-ui] [data-game142] .v135grid button.x143-marked{background:radial-gradient(circle at 40% 15%,#0c9674,#05483f)!important;color:white!important}
+html[data-ui] #v134BotBoard[data-game142=ttt] .v134board,html[data-ui] #papanTtt{gap:6px!important;padding:8px!important;background:radial-gradient(#77eaff,#4569ae 48%,#142d50)!important}
+html[data-ui] [data-game142=ttt] :is(.ttt,.v134board) button{border-radius:13px!important;background:linear-gradient(145deg,#213f65,#061933)!important;box-shadow:inset 0 2px 0 #80c9ff5c,inset 0 -6px 1px #060c2555!important}
+html[data-ui] [data-game142=ttt] button .x142-token{width:85%;height:85%}
+html[data-ui] [data-game142=ular] :is(.ular,.v135grid){background:linear-gradient(135deg,#154937,#17283d)!important}
+html[data-ui] [data-game142=ular] :is(.v135grid>span,.ular>div){border-radius:5px!important;box-shadow:inset 0 -2px #0002}
+html[data-ui] [data-game142=ular] [data-route=up]{background:linear-gradient(140deg,#17694c,#0f493d)!important;color:white!important}
+html[data-ui] [data-game142=ular] [data-route=down]{background:linear-gradient(140deg,#9b354a,#5d2843)!important;color:white!important}
+html[data-ui] [data-game142=c4] :is(.v135grid>span,.c4>div){border-radius:50%!important;box-shadow:inset 0 4px 5px #0008,0 1px 1px #fff6!important}
+html[data-ui] [data-game142=c4] .lux-slot{background:radial-gradient(#111937,#081631)!important;color:transparent!important}
+html[data-ui] [data-game142=suit] button[data-hand]{display:inline-flex!important;flex-direction:column;align-items:center;width:30%!important;max-width:30%!important;margin:1.5%!important;padding:7px 2px!important;vertical-align:top}
+html[data-ui] [data-game142=suit] button[data-hand] img{width:85%!important;max-height:90px!important;object-fit:contain}
+html[data-ui] [data-game142=suit] button[data-hand]::after{content:attr(data-hand);font-size:12px;font-weight:800}
+html[data-ui] [data-game142=memory] :is(.v135grid,.mem) .lux-back{background:radial-gradient(#6943ae,#201345)!important;border:1px solid #ecc172!important;border-radius:12px!important}
+html[data-ui] [data-game142=memory] .lux-back img{padding:3px;box-sizing:border-box}
+html[data-ui] [data-game142=gomo] :is(.gomo,.v135grid){background:repeating-linear-gradient(5deg,#92612619 0 1px,transparent 2px 5px),linear-gradient(110deg,#d6a563,#ffe1a1,#c08a4e)!important;gap:0!important}
+html[data-ui] [data-game142=gomo] :is(.gomo,.v135grid) button{border:0!important;border-radius:0!important;background:transparent!important;color:#774729!important;box-shadow:none!important}
+[data-game142=gomo] .lux-inlay{z-index:1;stroke:#79421f;stroke-width:.27;opacity:.65}
+html[data-ui] [data-game142=gaple] :is(.ng-chain,.ng-hand){background:repeating-linear-gradient(45deg,#ffffff05 0 1px,transparent 1px 3px),radial-gradient(ellipse,#1c705e,#0b3535)!important;padding:9px;border-radius:13px;color:#fff}
+html[data-ui] [data-game142=gaple] .lux-bone .x142-token{filter:drop-shadow(1px 3px 1px #001e1788)}
+html[data-ui] [data-game142=warna] .x142-card-face{position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff70,inset 0 -5px 0 #12092833,0 3px 7px #0004!important;border:2px solid #fff2d4!important}
+.x142-card-face::after{content:'';position:absolute;inset:7%;border-radius:48%;border:1.5px solid #fff9;transform:rotate(28deg);pointer-events:none}
+html[data-ui] [data-game142=kapal] .ng-grid{background:repeating-radial-gradient(ellipse at bottom right,#093458,#0f5572 16px,#093458 32px)!important;border-color:#6ccedc!important}
+html[data-ui] [data-game142=kapal] .ng-grid button{border-radius:6px!important}
+html[data-ui] [data-game142=kotak] .ng-dots{background:radial-gradient(ellipse,#233269,#090f27)!important}
+html[data-ui] [data-game142=kotak] .ng-dot{background:radial-gradient(circle,#fcfff6,#76e7fa 40%,#24a8de 60%,transparent 72%);border-radius:50%}
+html[data-ui] [data-game142=kotak] button[data-edge]{position:relative;border:0!important;color:transparent!important;background-image:none!important;box-shadow:inset 0 0 0 1px #ace8fa4a!important}
+html[data-ui] [data-game142=kotak] button[data-edge]::after{content:'';position:absolute;inset:44% 9%;border-radius:10px;background:#8ce1ff;box-shadow:0 0 7px #52cbff}
+html[data-ui] [data-game142=kotak] button[data-edge=v]::after{inset:9% 44%}
+html[data-ui] [data-game142=reversi] .ng-grid{background:linear-gradient(125deg,#104c39,#367a4f,#0a4839)!important}
+html[data-ui] [data-game142=reversi] .ng-grid .lux-slot:not([style*="outline"]){box-shadow:inset 0 2px 3px #052c2288!important}
+html[data-ui] [data-game142=catur] .ng-grid{gap:0!important;border:4px double #efc586!important;overflow:hidden}
+html[data-ui] [data-game142=catur] .ng-grid [data-square]{position:relative;border-radius:0!important;box-shadow:none!important;opacity:1!important}
+html[data-ui] [data-game142=catur] .ng-grid [data-square=light]{background-image:repeating-linear-gradient(148deg,#fff4,transparent 3px,#fff1 10px),linear-gradient(140deg,#fffae9,#e0be8a)!important}
+html[data-ui] [data-game142=catur] .ng-grid [data-square=dark]{background-image:repeating-linear-gradient(6deg,#fff1,transparent 3px,#0001 9px),linear-gradient(130deg,#86553c,#4a2b28)!important}
+html[data-ui] [data-game142=catur] .ng-grid [data-square][data-hint]{background-image:none!important;box-shadow:inset 0 0 0 2px #11795f!important}
+html[data-ui] [data-game142=catur] .ng-grid [data-square] img{height:95%;width:95%}
+html[data-ui] [data-game142=catur] .ng-grid [data-rank]::before{content:attr(data-rank);position:absolute;left:1px;top:1px;color:#ffe5b3;font-size:8px;line-height:1}
+html[data-ui] [data-game142=catur] .ng-grid [data-rank][data-square=light]::before{color:#68422c}
+.lux-range,.lux-letters,.lux-pencils{display:flex;align-items:center;gap:8px;justify-content:center;padding:8px;margin:8px 0;pointer-events:none}
+.lux-range{background:linear-gradient(135deg,#121b38,#184855);border-radius:14px}
+.lux-range i{flex:1;height:6px;border-radius:6px;background:linear-gradient(90deg,#55ecc7,#f5dd7c,#ff7285)}
+.lux-range b{font-size:21px;color:#fff}
+.lux-letters b{display:grid;place-items:center;width:16%;max-width:56px;aspect-ratio:1;border-radius:9px;background:linear-gradient(160deg,#fff5cf,#d6ac73);color:#281823;font-size:22px;box-shadow:0 3px 0 #976336}
+html[data-ui] [data-game142] button[data-option]{width:100%;display:flex!important;align-items:center;gap:10px;text-align:left;margin:5px 0!important;overflow-wrap:anywhere}
+html[data-ui] [data-game142] button[data-option]::before{content:attr(data-option);width:28px;height:28px;display:grid;place-items:center;flex:none;background:#1b2848;border-radius:50%;color:white;font-size:14px}
+[data-option] .x142-control{display:none!important}
+html[data-ui] [data-game142=emo] h3{text-align:center;font-size:24px;line-height:1.5}
+.lux-pencils{margin:0;padding:8px;background:#262149;border-radius:12px 12px 0 0}
+.lux-pencils i{display:block;height:8px;border-radius:2px;width:10%;background:currentColor;box-shadow:inset 0 -2px 0 #0003}
+html[data-ui] [data-game142=gambar] canvas{background:white;border-radius:0 0 12px 12px!important;touch-action:none}
+html[data-ui] .x146-fx.x144-win .x146-trophy{width:154px;height:154px;top:-77px;left:-77px;object-fit:cover;border-radius:50%;border:3px solid #ffda8e;box-shadow:0 0 32px #f7ce75aa}
+html[data-ui] .x146-fx.x144-win .x146-win-label{top:85px}
+.lux-comet{position:absolute;left:-3px;top:-7px;width:6px;height:15px;background:linear-gradient(#fff,#fcc951);border-radius:100%;animation:lux-orbit 1.25s var(--delay) cubic-bezier(.14,.61,.18,1) both}
+@keyframes lux-orbit{0%{opacity:0;transform:rotate(var(--angle)) translateY(0)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-160px) rotate(270deg)}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-v150-motion] .arena-game:active .x142-catalog-cover{transform:scale(1.025);transition:transform .15s ease-out}
+ html[data-v150-motion] .lux-chat:last-child{animation:lux-arrive .2s ease-out both}
+ @keyframes lux-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.lux-comet{animation:none;display:none}}
+
+html[data-ui] .lux-access .xaPanel{background:transparent!important;border-radius:0!important;padding:6px 0!important;display:flex;align-items:center;justify-content:center;gap:9px;border-block:1px solid var(--lux-line);color:var(--text-main,#fff)}
+html[data-ui] .lux-access .xaPanel>b{display:none}
+html[data-ui] .lux-access .xaPanel p{margin:0;font-size:13px}
+html[data-ui] .lux-access .xaPanel button{border:1px solid #9ba8da88!important;padding:8px 14px!important;border-radius:10px!important;color:var(--text-main,#fff)!important}
+html[data-ui] .lux-access .xaForm{padding:12px 0 6px}
+html[data-ui] .lux-access .xaForm>b:first-child{font-size:23px!important}
+html[data-ui] .lux-access .xaForm input{background:var(--input-bg,#f4f6fc)!important;color:var(--input-text,#13213b)!important}
+html[data-ui] .lux-access .xaForm :is(.btnKirimUlang,button[onclick*="bukaPopupLupa"]){background:#273957!important;border:1px solid #7e8cb988!important;color:#fff!important}
+html[data-ui] #modalProfilHost .lux-feature{margin-bottom:0}
+html[data-ui] #modalProfilHost .lux-feature img{height:112px}
+html[data-ui] #modalProfilHost .kotak{max-height:90dvh;overflow:auto}
+/* Active elements in the playfield remain opaque in all palettes. */
+html[data-ui] .lux-access .xaForm input{color:var(--text-main,#fff)!important;background:var(--input-bg,#132240)!important}
+html[data-ui] .lux-access .xaForm input::placeholder{color:var(--text-muted,#bbc6de);opacity:.95}
+html[data-ui] [data-game142=memory] :is(.mem,.v135grid) button.lux-back img,
+html[data-ui] [data-game142=ttt] :is(.ttt,.v134board) button:disabled,
+html[data-ui] [data-game142=gomo] :is(.gomo,.v135grid) button:disabled{opacity:1!important}
+html[data-ui] [data-game142=memory] :is(.mem,.v135grid) button.lux-back{background:linear-gradient(145deg,#673089,#251747)!important}
+html[data-ui] [data-game142] .lux-clue{display:inline-grid;place-items:center;font-size:1.4em;min-width:1.65em;min-height:1.65em;background:linear-gradient(145deg,#ffebba,#ce9757);box-shadow:inset 0 1px white,0 3px #995d31!important;border-radius:12px}
+html[data-ui] .lux-symbol{width:24px;height:24px;pointer-events:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;vertical-align:middle}
+html[data-ui] :is(.v134tiles,.v138grid,#x153Actions,.v134row)>button:has(.lux-symbol){display:flex;align-items:center;gap:9px}
+html[data-ui] :is(.v134tiles,.v138grid,#x153Actions,.v134row) .lux-symbol{color:#ffdb8e}
+html[data-ui] #admin #x153Actions button{padding:12px 10px!important;min-height:62px;text-align:left;font-weight:650}
+html[data-ui] #admin .arena-admin-nav button[aria-current=page]{background:var(--lux-cta)!important;color:#191b36!important}
+html[data-ui] #admin .card :is(input,select,textarea),html[data-ui] #modalProfilHost .kotak input{background:var(--input-bg,#0d172f)!important;color:var(--text-main,#fff)!important;padding:11px!important;line-height:1.4}
+html[data-ui] #admin .card input:not([type=checkbox]){margin:4px 0 8px}
+html[data-ui] #admin .card button:not([style*="display:none"]){margin-block:4px;min-height:43px}
+html[data-ui] #modalProfilHost .kotak button:not([style*="display:none"]){min-height:44px}
+html[data-ui] .x146-fx.x144-win .lux-comet{animation:lux-orbit 1.35s var(--delay) cubic-bezier(.14,.61,.18,1) both!important}
+html[data-ui] .x146-fx.x144-win .x146-win-label{background:#120e26ef!important;color:#ffdc93!important;font-size:12px;text-shadow:none}
+html[data-v150-motion] .lux-chat:last-child{animation:lux-arrive .2s ease-out both!important}
+@media(max-width:370px){html[data-ui] #admin #x153Actions button{font-size:12px!important;gap:5px}html[data-ui] .lux-symbol{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){html[data-ui] .lux-chat:last-child,html[data-ui] .x146-fx.x144-win .lux-comet{animation:none!important}}
+html[data-ui] #xmsToast,html[data-ui] #v135Toast{
+ background:linear-gradient(112deg,#153554,#171933)!important;
+ color:white!important;border:1px solid #8fd9ec88!important;border-left:4px solid #76e5d4!important;
+ border-radius:14px!important;padding:13px 16px!important;font:650 14px/1.4 system-ui!important;
+ width:max-content;max-width:88vw!important;box-shadow:0 8px 26px #040a2066!important;
+}
+html[data-ui] #vRoom :is(.org,.msg),html[data-ui] #labelReadyCount{
+ padding:8px 12px!important;line-height:1.35;border:1px solid #88a9d966;border-radius:13px!important;
+}
+html[data-ui] #vRoom .org.giliran{background:linear-gradient(140deg,#13534e,#116757)!important;color:white!important}
+html[data-ui] #vRoom #kodeRoom,html[data-ui] #game #labelKodeRoom{
+ display:inline-block;max-width:100%;border-radius:12px;padding:8px 12px;
+ background:linear-gradient(120deg,#20375a,#22193e)!important;border:1px solid var(--lux-line);color:#ffdb91!important
+}
+html[data-ui] #vRoom #infoGiliran{font-weight:800}
+html[data-ui=papan] :is(#vMenu,#popBuat,#popGabung,#areaTunggu)>:not(.hidden) .btn:not([disabled]):first-of-type,
+html[data-ui=multi] :is(#isiMulaiMain,#popupBuatRoom,#popupGabungRoom) button:first-of-type{
+ background:var(--lux-cta)!important;color:#281d25!important;
+}
+html[data-ui] #admin [data-admin-group] > b:first-child{display:block;font-size:17px;line-height:1.35;padding-bottom:8px}
+#admin .lux-search{background:var(--input-bg,#11213b);color:var(--text-main,#fff)}
+html[data-ui] #admin .lux-search::placeholder{color:var(--text-muted,#bacbe3)}
+html[data-ui=index] #splash{background:radial-gradient(ellipse at 50% 30%,#3d3176,#0b122b 75%)!important}
+html[data-ui=index] #splash small{letter-spacing:.14em;color:#f8d491!important}
+html[data-ui=landing] #xmsOv .lux-feature{margin:0 0 12px}
+html[data-ui=landing] #xmsOv .card>button:first-of-type{z-index:1}
+/* The number remains selectable text over the locally rendered enamel sphere. */
+html[data-ui] :is(#angkaTerakhir,#angkaPlayer,#kilatAngka,.x142-called).lux-ball{
+ background:transparent var(--lux-ball) center/contain no-repeat!important;
+ color:#151c33!important;text-shadow:0 1px #fff8!important;
+ font:900 clamp(22px,6.2vw,33px)/1 system-ui!important;letter-spacing:-.04em;
+ width:clamp(86px,25vw,110px)!important;height:clamp(86px,25vw,110px)!important;
+ display:grid;place-items:center;padding:0!important;margin:6px auto!important;
+ box-shadow:none!important;filter:drop-shadow(0 5px 5px #05092166);border:0!important;
+}
+html[data-ui=bingo75] :is(#angkaTerakhir,#angkaPlayer).lux-ball{font-size:clamp(17px,5vw,24px)!important}
