@@ -1,0 +1,73 @@
+// Only local demo emulators. Run tests serially after the older RTDB suite.
+'use strict';
+const assert=require('node:assert/strict'),{randomUUID}=require('node:crypto');
+const projectId='demo-xms-v155';
+for(const name of ['FIREBASE_AUTH_EMULATOR_HOST','FIREBASE_DATABASE_EMULATOR_HOST','FIRESTORE_EMULATOR_HOST']){
+ assert.match(process.env[name]||'',/^127\.0\.0\.1:\d+$/);
+}
+assert.equal(process.env.GCLOUD_PROJECT,projectId);
+process.env.FIREBASE_CONFIG=JSON.stringify({projectId,databaseURL:'https://'+projectId+'.firebaseio.com'});
+const serverRequire=require('node:module').createRequire(require.resolve('../functions/slots'));
+const {slot155}=require('../functions');
+const express=serverRequire('express'),app=express();
+const {getAuth}=serverRequire('firebase-admin/auth'),{getDatabase}=serverRequire('firebase-admin/database');
+const {getFirestore}=serverRequire('firebase-admin/firestore');
+app.use(express.json({verify(req,res,buf){req.rawBody=buf;}}));
+app.post('/slot155',slot155);
+async function fixture(name){
+ const email=name+'@example.invalid',password=randomUUID();
+ const user=await getAuth().createUser({email,password,emailVerified:true});
+ const response=await fetch('http://'+process.env.FIREBASE_AUTH_EMULATOR_HOST+'/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo',{
+  method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})
+ });
+ const {idToken}=await response.json();assert.ok(idToken);
+ const uid=user.uid;
+ await getDatabase().ref('config').update({
+  ['users/'+name]:{authUid:uid,email},
+  ['emailIndex/'+name+'_at_example,invalid']:{username:name,uid}
+ });
+ return {uid,token:idToken,email};
+}
+const listener=app.listen(0,'127.0.0.1',async()=>{
+ try{
+  const admin=await fixture('owner'),p=await fixture('player'),other=await fixture('other');
+  await getDatabase().ref('config/admin/email').set(admin.email);
+  const url='http://127.0.0.1:'+listener.address().port+'/slot155';
+  let calls=0,bytes=0;const latencies=[];
+  async function send(actor,q,status=200){
+   const start=performance.now(),body=JSON.stringify(q);
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(actor?{Authorization:'Bearer '+actor.token}:{})},body});
+   const answer=await r.text();
+   calls++;bytes+=Buffer.byteLength(answer)+Buffer.byteLength(body);latencies.push(performance.now()-start);
+   assert.equal(r.status,status,'Unexpected '+q.kind+' HTTP '+r.status);
+   if(status===200)return JSON.parse(answer);
+  }
+  const wallet={kind:'wallet'},grant={kind:'grant',id:randomUUID(),uid:p.uid,amount:100};
+  await send(null,wallet,401);await send({token:'invalid'},wallet,401);
+  assert.equal((await send(p,wallet)).wallet.balance,0);
+  await send(p,grant,400);
+  await send(admin,grant);await send(admin,grant);
+  assert.equal((await send(p,wallet)).wallet.balance,100);
+  await send(other,{kind:'inspect',uid:p.uid},400);
+  const ret={kind:'return',id:randomUUID(),amount:20};
+  await send(p,{...ret,uid:other.uid},400);
+  assert.equal((await send(p,ret)).entry.to,admin.uid);
+  await getDatabase().ref('xms155/config/pause').set(true);
+  const spin={kind:'spin',game:'mega',id:randomUUID()};
+  await send(p,spin,400);
+  await getDatabase().ref('xms155/config/pause').set(false);
+  const result=await send(p,spin);
+  assert.deepEqual(await send(p,{kind:'reconcile',id:spin.id}),result);
+  assert.equal((await send(admin,{kind:'inspect',uid:p.uid})).entries.length,3);
+  await getFirestore().collection('slotRates155').doc(p.uid).set({start:Date.now(),count:90});
+  await send(p,wallet,400);
+  await getAuth().updateUser(other.uid,{disabled:true});
+  await send(other,wallet,401);
+  latencies.sort((a,b)=>a-b);
+  console.log('PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests',calls,'body bytes',bytes,'median ms',Math.round(latencies[Math.floor(calls/2)]));
+ }catch(e){console.error(e.name,e.message.slice(0,160));process.exitCode=1;}
+ finally{
+  listener.close();
+  await serverRequire('firebase-admin/app').deleteApp(serverRequire('firebase-admin/app').getApp());
+ }
+});

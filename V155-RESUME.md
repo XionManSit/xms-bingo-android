@@ -20,3 +20,8 @@ Berikutnya Sambung UI, uji autentikasi HTTP, biaya, isolasi dan pemulihan.
 SHA sebelumnya fac5e35a7abe19409d3620ae220d43611d0ce5b1. Lima slot 5×3 menggantikan puzzle. Saldo, riwayat, pengembalian, alokasi UID, Auto ×5, Stop, animasi, volume, 25 simbol dan mode landscape di plugin. API kandidat belum di-deploy.
 Berkas MainActivity.java.template XmsNativePlugin.java.template configure-android.py admin.html index.html landing.html sw.js web-files.json xms-154.js xms-arcade-fx155.js xms-arcade155.css xms-arcade155.js xms-ledger155.js xms-motion144.js xms-social155.js xms-wallet155.js tools/v155-slot-ui.cjs V155-RELEASE-CHECKLIST.md V155-NEXT.md. npm run prepare:embedded (98 berkas), android:sync dan android:configure sukses. Chromium tools/v155-slot-ui.cjs lulus katalog 26, 5 slot di 640×320, 844×390, 1024×600 dan 360×800, respons hilang, Stop, Back dan putus koneksi dengan API sintetis. Android SDK lokal menunggu persetujuan lisensi.
 Berikutnya Uji integrasi Auth + Functions dan native. Status R11–23 parsial. R24–30 belum lulus.
+
+## V155 R12: uji HTTP lokal dengan Auth, RTDB dan Firestore Emulator
+SHA sebelumnya 24873da63adb5410e398242882ad4cf4136fa1ae. Integrasi handler Functions lokal memverifikasi identitas Firebase, peran, jeda, pembatasan, pengembalian dan akun dinonaktifkan.
+Berkas firebase.json tools/v155-http.cjs V155-AUDIT.md. Tiga uji emulator berurutan lulus. tools/v155-http.cjs 16 permintaan, total body JSON/teks 4804 byte, median respons 49 ms pada loopback. Belum termasuk overhead keluar Firebase atau transport cloud.
+Berikutnya R16 validasi native secara terisolasi.

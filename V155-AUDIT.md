@@ -27,3 +27,10 @@ Masalah awal mencakup empat tab, jalan pintas berulang, angka 21 yang disalin di
 Ledger slot memakai Firestore dengan transaksi per akun dan dokumen idempotensi per aktor/UUID agar tidak perlu mengunduh seluruh riwayat RTDB. Setiap pengembalian masuk sebagai entri dengan penerima UID admin terverifikasi. Saldo dan riwayat lama di RTDB tetap terpisah. Admin SDK memverifikasi ID token termasuk pencabutan, direktori pengguna serta admin RTDB. Firestore Rules yang baru menutup SELURUH akses langsung. Sebelum integrasi, inventarisasi koleksi/rules yang mungkin sudah ada pada proyek tujuan. Jangan menimpa konfigurasi yang aktif. Functions dan Firestore dapat memerlukan billing, tinjau kuota, biaya dan lokasi data sebelum izin pemilik. Tidak ada deployment.
 
 Instal npm ci --prefix functions, npm install --no-package-lock di root. Uji dengan Firebase CLI 14.22.0 dan JDK 21 menggunakan firebase emulators:exec --project demo-xms-v155 --only firestore,database "node tools/v155-slots.cjs && env -u HTTP_PROXY -u http_proxy node tools/v155-emulator.cjs". Uji Firestore memanggil modul transaksi langsung. Token Auth, HTTPS Function dan biaya riil belum diuji.
+
+## R12 · simulasi autentikasi
+Jalankan dari root dengan CLI Firebase tersedia di PATH. Skrip HTTP mengikat Express ke loopback dan memanggil handler Functions di proses lokal memakai emulator Auth, RTDB dan Firestore. Kredensial pengujian hanya di memori.
+
+    firebase emulators:exec --project demo-xms-v155 --only auth,firestore,database "node tools/v155-slots.cjs && env -u HTTP_PROXY -u http_proxy timeout 60 node tools/v155-emulator.cjs && env -u HTTP_PROXY -u http_proxy timeout 80 node tools/v155-http.cjs"
+
+Kosongkan variabel proxy hanya untuk koneksi loopback emulator. Seluruh uji tidak memerlukan produksi.

@@ -1,5 +1,6 @@
 # Progres kandidat V155
 
+- Integrasi handler Functions lokal memverifikasi identitas Firebase, peran, jeda, pembatasan, pengembalian dan akun dinonaktifkan.
 - Lima slot 5×3 menggantikan puzzle. Saldo, riwayat, pengembalian, alokasi UID, Auto ×5, Stop, animasi, volume, 25 simbol dan mode landscape di plugin. API kandidat belum di-deploy.
 - R08–10 implementasi server sebelum R07. Functions dan Firestore hanya kandidat. Putaran acak di server, jurnal atomik, pagar pembatalan untuk respons lambat, kontrol UID dan batas nominal.
 - R06 parsial. Worker lokal dengan iterative deepening, alpha-beta, pengurutan langkah dan tabel transposisi untuk Catur, Reversi dan Sambung Kotak. Papan lain tetap memakai mesin lama.
