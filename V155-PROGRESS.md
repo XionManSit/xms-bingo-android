@@ -103,3 +103,14 @@ Temuan dan batas. [Job gameplay](https://github.com/XionManSit/xms-bingo-android
 Belum selesai. Periksa job khusus gameplay pada commit ini. Jangan ulang penandatanganan untuk perubahan pengujian. Susun bukti dan paket tahap 10 bila lulus.
 
 Berkas tahap ini — .github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PERFORMANCE.md,V155-PROGRESS.md,V155-SECURITY.md,V155-TEST-REPORT.md,tools/v155-gameplay-retry.json,tools/v155-navigation.cjs,tools/v155-shell.cjs
+
+## 09c · Uji tombol pemain, panel admin dan bukti upgrade
+Commit sebelumnya 9c4a51e. Pengujian tambahan pada shell dan bingkai aktual dengan jaringan luar diblokir. Panduan V155 dan laporan APK disimpan. Tidak ada perubahan pada program aplikasi.
+
+Uji. Lulus 6 aksi profil, 4 pintasan beranda, akses arena, pemilih 21 ranking, laporan pemain, 6 tab admin dan 55 tombol admin lama termasuk 19 sakelar papan. Pengunduhan sintetis tercatat terpisah. Tujuh permintaan konfirmasi dibatalkan dalam simulasi.
+
+Temuan dan batas. Pengujian awal membaca kontrol game sebelum panel selesai memuat. Fixture kini menunggu muatPemel. Pengujian lokal tidak menyentuh database produksi atau mengirim pesan sungguhan.
+
+Belum selesai. Periksa [uji gameplay khusus](https://github.com/XionManSit/xms-bingo-android/actions/runs/50078047548) dari 9c4a51e. Arsipkan bukti yang lolos dan finalisasi paket.
+
+Berkas tahap ini — README.md,V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,V155-UPGRADE.md,tools/v155-admin-controls.cjs,tools/v155-player-controls.cjs

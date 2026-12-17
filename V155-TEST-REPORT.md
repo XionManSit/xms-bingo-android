@@ -28,3 +28,6 @@ Validasi YAML, bash -n, node --check dan uji enkripsi/dekripsi penanda lulus lok
 
 ### 09b · Bukti upgrade dan uji ulang emulator gameplay
 Upgrade 15401 ke 15501 pada API 35 mempertahankan UID, direktori data, waktu instalasi pertama dan suara OFF. Verifikasi lokal 97 berkas, sertifikat blok v2 V154 dan V155 identik, cocok dengan metadata. Chromium menelusuri 21 kartu ke lobi masing-masing, 5 arcade, 6 panel baca admin, moderasi, keamanan, QR, pembatalan bertingkat dan menilai 40 ketukan. Lihat V155-PERFORMANCE.md dan V155-SECURITY.md. [Job gameplay](https://github.com/XionManSit/xms-bingo-android/actions/runs/50076812356/job/154386588086) terhenti saat render c4 normal. Log mencatat segmentation fault pada proses emulator Linux dan CDP timeout. Keseluruhan run pertama gagal walaupun job upgrade lulus.
+
+### 09c · Uji tombol pemain, panel admin dan bukti upgrade
+Lulus 6 aksi profil, 4 pintasan beranda, akses arena, pemilih 21 ranking, laporan pemain, 6 tab admin dan 55 tombol admin lama termasuk 19 sakelar papan. Pengunduhan sintetis tercatat terpisah. Tujuh permintaan konfirmasi dibatalkan dalam simulasi. Pengujian awal membaca kontrol game sebelum panel selesai memuat. Fixture kini menunggu muatPemel. Pengujian lokal tidak menyentuh database produksi atau mengirim pesan sungguhan.
