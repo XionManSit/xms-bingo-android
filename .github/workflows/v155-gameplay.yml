@@ -1,6 +1,9 @@
 name: V155 Android gameplay
 on:
   workflow_call:
+  push:
+    branches: [v155-ultimate-luxury-candidate]
+    paths: ['tools/v155-gameplay-retry.json']
 permissions:
   contents: read
 jobs:
@@ -170,11 +173,12 @@ jobs:
           grep -Fx xms-v155 dist/avd-list.txt
           # Avoid the legacy indirect graphics path on headless Linux. Keep the
           # guest on GLES for this WebView run, with enough RAM for all boards.
-          emulator -avd xms-v155 -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -memory 3072 -no-snapshot > dist/emulator.log 2>&1 &
+          emulator -avd xms-v155 -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -cores 2 -memory 3072 -no-snapshot > dist/emulator.log 2>&1 &
           EMU_PID=$!
           finish_emulator() {
             result=$?
             if [[ "$result" != 0 ]]; then
+              if ! kill -0 "$EMU_PID" 2>/dev/null; then echo "::error::Android emulator process stopped"; fi
               timeout 10 adb logcat -d -t 600 -v threadtime AndroidRuntime:E chromium:W WebViewFactory:I ActivityManager:W libc:F '*:S' > dist/android-failure.txt || true
               timeout 10 adb shell dumpsys meminfo io.github.xionmansit.twa.test > dist/app-memory.txt || true
               timeout 10 adb exec-out screencap -p > dist/last-screen.png || true
@@ -334,6 +338,8 @@ jobs:
               console.log('PAINT board',g,d);
               // Give WebView a paint opportunity before replacing this board.
               await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
+              // Leave time for headless SwiftShader to drain the previous frame.
+              await sleep(350);
               if(d==='normal'){
                console.log('CHECK artwork',g);
                const deadline=Date.now()+15000;

@@ -92,3 +92,14 @@ Temuan dan batas. Belum ada kesimpulan Android sebelum hasil Actions tersedia. K
 Belum selesai. Ambil hasil GitHub Actions untuk commit ini. Cocokkan APK, versi, sertifikat, digest, UID, migrasi preferensi dan pertandingan. Jika lolos siapkan paket 10.
 
 Berkas tahap ini — .github/workflows/v155-candidate.yml,.github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,tools/v155-delivery.pem,tools/v155-device-settings.py,tools/v155-native.json,tools/v155-verify-update.py
+
+## 09b · Bukti upgrade dan uji ulang emulator gameplay
+Commit sebelumnya fb05c50. [Job upgrade](https://github.com/XionManSit/xms-bingo-android/actions/runs/50076812356/job/154386587555) berhasil. APK kandidat dari fb05c50, SHA-256 834819103e8d282cfbec4dd372a316aaaa98be392c0d0b8b3c545b35b0d59e71. Pengulangan khusus debug dengan dua inti dan jeda antarpapan 350 ms. Tidak ada perubahan aplikasi.
+
+Uji. Upgrade 15401 ke 15501 pada API 35 mempertahankan UID, direktori data, waktu instalasi pertama dan suara OFF. Verifikasi lokal 97 berkas, sertifikat blok v2 V154 dan V155 identik, cocok dengan metadata. Chromium menelusuri 21 kartu ke lobi masing-masing, 5 arcade, 6 panel baca admin, moderasi, keamanan, QR, pembatalan bertingkat dan menilai 40 ketukan. Lihat V155-PERFORMANCE.md dan V155-SECURITY.md.
+
+Temuan dan batas. [Job gameplay](https://github.com/XionManSit/xms-bingo-android/actions/runs/50076812356/job/154386588086) terhenti saat render c4 normal. Log mencatat segmentation fault pada proses emulator Linux dan CDP timeout. Keseluruhan run pertama gagal walaupun job upgrade lulus.
+
+Belum selesai. Periksa job khusus gameplay pada commit ini. Jangan ulang penandatanganan untuk perubahan pengujian. Susun bukti dan paket tahap 10 bila lulus.
+
+Berkas tahap ini — .github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PERFORMANCE.md,V155-PROGRESS.md,V155-SECURITY.md,V155-TEST-REPORT.md,tools/v155-gameplay-retry.json,tools/v155-navigation.cjs,tools/v155-shell.cjs

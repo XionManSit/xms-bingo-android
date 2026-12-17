@@ -1,0 +1,25 @@
+# V155 · Laporan keamanan kandidat
+
+**Lingkup** Pemeriksaan kode V155, pengujian lokal pada Firebase Realtime Database Emulator dan data sintetis. Rules kandidat memiliki SHA-256 `f9ed1dcc05fea271c7a1035ea14cfc1fbd42a0977d244e4f1652b336c5d2777b`. Belum diterapkan ke produksi.
+
+## Hasil
+
+| Kontrol | Bukti |
+|---|---|
+| Penerbitan dan pengembalian | tools/v155-emulator.cjs mencatat 17 operasi diizinkan dan 32 ditolak sesuai ekspektasi. Dua penulisan bersamaan untuk kepala saldo yang sama menghasilkan satu keberhasilan. |
+| Saldo awal dan otorisasi | UID baru tanpa entri berarti nol. Penerbitan memerlukan admin dengan email terverifikasi. Pemilik hanya dapat mengurangi saldo sendiri melalui pengembalian. Akun nonaktif dan UID berbeda ditolak. |
+| Konsistensi | Satu PATCH memperbarui saldo dan tanda terima tiap UID. Rules mencocokkan identitas, nominal bulat, urutan, waktu, batas saldo dan isi kedua jalur. Uji multi-UID mencakup pembatalan menyeluruh ketika satu entri salah. |
+| Riwayat | Entri yang telah dibuat tidak bisa diganti melalui Rules. Pengguna biasa hanya dapat membaca entri miliknya dengan kueri terbatas. Admin melihat 50 entri menurut waktu. |
+| Konfigurasi dan chat | Admin mengelola pemberitahuan dan jeda. Pengujian membuktikan aturan penolakan kirim pesan saat chat dijeda. Aksi konfigurasi dari antarmuka menghasilkan catatan log. |
+| Kompatibilitas | tools/v153-emulator-test.cjs meloloskan 1.687 pemeriksaan termasuk 715 penolakan yang diharapkan, 521 penulisan langkah, 21 lobi dan 19 siklus papan. tools/v153-migration-test.cjs meloloskan 10 kasus login dengan Auth dan konflik ETag simulasi. |
+| Sesi dan navigasi | Uji browser menolak pengiriman ganda, menguji pembatalan transaksi melalui Kembali, serta menyambung ulang chat tanpa mengirim ulang perubahan. QR publik hanya berisi identitas tampilan. |
+
+## Batas dan keputusan
+
+- Poin apresiasi adalah pencatatan terpisah. Pengembalian mengurangi saldo dan mencatat penerimaan oleh sistem admin. Tidak ada dompet admin yang dapat dicairkan. Identitas transaksi dan urutan mencegah pengulangan permintaan yang sama. Dua instruksi yang disetujui ulang dengan ID baru tetap merupakan operasi berbeda.
+- Konfigurasi jeda arcade berlaku di akses katalog online. Latihan lokal tetap tersedia. Kode publik menentukan posisi simbol melalui urutan deterministik. Target tetap dan hasil ditentukan langkah pemain. Skor lokal dapat diubah pada perangkat dan tidak digunakan dalam saldo, peringkat atau turnamen.
+- Firebase Spark memvalidasi perubahan data melalui Rules. Klien masih menjalankan mekanik permainan. Sistem ini tidak menjamin otoritas penuh server, pencegahan seluruh kecurangan, atau log yang kebal terhadap akses istimewa pemilik proyek.
+- Riwayat pengguna dibatasi hingga 40 hasil berdasarkan kueri UID, kemudian diurutkan di perangkat. Riwayat lengkap perlu diperiksa di basis data oleh pengelola berwenang. Daftar aktivitas sensitif menyaring 50 entri log berdasarkan kunci.
+- Jalur identifikasi email lama untuk kompatibilitas login masih perlu peninjauan privasi sebelum rilis. Pengujian ini tidak mencakup audit independen, autentikasi akun riil, sesi multipemain internet langsung atau uji beban produksi.
+- Tidak ada taruhan, nilai tukar, hadiah koin, Bet atau RTP. Dasar pilihan alternatif arcade ada di [V155-AUDIT.md](V155-AUDIT.md). Klasifikasi dan kelayakan distribusi tetap memerlukan peninjauan pemilik.
+- Tanpa pemasangan Rules kandidat, fitur baru yang memerlukan akses ke xms155 mungkin ditolak di produksi. APK pengujian mempertahankan identitas aplikasi utama. Gunakan perangkat terisolasi untuk pengujian. Belum ada persetujuan mengubah produksi, menerbitkan APK atau menggabungkan ke main.

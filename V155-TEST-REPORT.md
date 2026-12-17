@@ -25,3 +25,6 @@ Uji Chromium lulus 126 pembukaan papan lama pada dua ukuran dan tiga kesulitan, 
 
 ### 09a · Uji Android kandidat tanpa publikasi
 Validasi YAML, bash -n, node --check dan uji enkripsi/dekripsi penanda lulus lokal. Belum ada kesimpulan Android sebelum hasil Actions tersedia. Kunci privat penerima tidak masuk Git.
+
+### 09b · Bukti upgrade dan uji ulang emulator gameplay
+Upgrade 15401 ke 15501 pada API 35 mempertahankan UID, direktori data, waktu instalasi pertama dan suara OFF. Verifikasi lokal 97 berkas, sertifikat blok v2 V154 dan V155 identik, cocok dengan metadata. Chromium menelusuri 21 kartu ke lobi masing-masing, 5 arcade, 6 panel baca admin, moderasi, keamanan, QR, pembatalan bertingkat dan menilai 40 ketukan. Lihat V155-PERFORMANCE.md dan V155-SECURITY.md. [Job gameplay](https://github.com/XionManSit/xms-bingo-android/actions/runs/50076812356/job/154386588086) terhenti saat render c4 normal. Log mencatat segmentation fault pada proses emulator Linux dan CDP timeout. Keseluruhan run pertama gagal walaupun job upgrade lulus.
