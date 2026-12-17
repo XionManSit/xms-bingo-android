@@ -1,0 +1,726 @@
+name: V154 Android gameplay
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      XMS_VERSION_CODE: '15401'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Restore Gradle dependency cache
+        id: gradle-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: xms-v154-debug-gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package.json', 'package-lock.json') }}-maven-v1
+          restore-keys: |
+            xms-v154-debug-gradle-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install Android tools and emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          printf '%s\n' "$SDK/platform-tools" "$SDK/emulator" "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          mkdir -p dist
+          # Retry only interrupted/corrupt SDK downloads. Never bypass SDK
+          # installation or use an unverified alternate source.
+          for attempt in 1 2 3; do
+            log="dist/sdk-install-$attempt.txt"
+            if "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$log"; then
+              test -x "$SDK/emulator/emulator"
+              test -x "$SDK/platform-tools/adb"
+              test -f "$SDK/system-images/android-35/google_apis/x86_64/system.img"
+              test -f "$SDK/system-images/android-35/google_apis/x86_64/package.xml"
+              echo 'PASS Android SDK and emulator system image installed.'
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eqi 'Error on ZipFile|unknown archive|unexpected end|connection reset|timed out|checksum|HTTP (429|50[0234])' "$log"; then
+              exit 1
+            fi
+            echo "Retrying interrupted SDK package installation (attempt $attempt)"
+            # Remove temporary failed downloads only, not installed SDK packages.
+            if [[ -d "$SDK/.temp" ]]; then
+              find "$SDK/.temp" -mindepth 1 -maxdepth 1 -name 'PackageOperation*' -exec rm -rf -- {} +
+            fi
+            sleep $((15 * attempt))
+          done
+      - name: Build isolated debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/xms-python"
+          "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
+          npm run prepare:embedded
+          npx --no-install cap add android
+          npx --no-install cap sync android
+          # Enable CDP exclusively in this isolated debug build's generated config.
+          node -e 'const fs=require("node:fs"),p="android/app/src/main/assets/capacitor.config.json",c=JSON.parse(fs.readFileSync(p));c.android.webContentsDebuggingEnabled=true;fs.writeFileSync(p,JSON.stringify(c));'
+          "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
+          cd android
+          chmod +x gradlew
+          # A restored cache may already contain every required dependency. Prefer
+          # the normal repository metadata and avoid network calls if possible.
+          if [[ "${{ steps.gradle-cache.outputs.cache-matched-key }}" != '' ]]; then
+            if ./gradlew --offline --no-daemon assembleDebug 2>&1 | tee "$RUNNER_TEMP/xms-debug-offline.log"; then
+              mkdir -p ../dist
+              cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V154-debug.apk
+              exit 0
+            fi
+            # Only fall back online when Gradle explicitly reports a missing cache entry.
+            if ! grep -Eqi 'No cached version|not available for offline mode|not available in offline mode|not cached|no cached resource' "$RUNNER_TEMP/xms-debug-offline.log"; then
+              exit 1
+            fi
+          fi
+          # Retry only transient Maven rate limiting, never a compiler or test failure.
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/xms-debug-build-$attempt.log"
+            if ./gradlew --no-daemon assembleDebug 2>&1 | tee "$log"; then
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then
+              exit 1
+            fi
+            if [[ "$attempt" == 1 ]] && grep -Fq 'repo.maven.apache.org/maven2/' "$log"; then
+              # repo1.maven.org is the alternate HTTPS endpoint of Maven Central.
+              # Change only generated Gradle repository declarations, not dependency coordinates.
+              python3 - <<'PY'
+          from pathlib import Path
+          import re
+          roots = [Path('.'), Path('../node_modules/@capacitor/android')]
+          changed = 0
+          for root in roots:
+              for file in root.rglob('*'):
+                  if file.name not in ('build.gradle', 'settings.gradle', 'build.gradle.kts', 'settings.gradle.kts'):
+                      continue
+                  if 'build' in file.parts or '.gradle' in file.parts:
+                      continue
+                  source = file.read_text()
+                  out = re.sub(r'\bmavenCentral\s*\(\s*\)', 'maven { url = uri("https://repo1.maven.org/maven2/") }', source)
+                  if out != source:
+                      file.write_text(out)
+                      changed += 1
+          assert changed > 0, 'No generated Maven Central declarations found'
+          print('Switched generated Maven Central declarations:', changed)
+          PY
+            fi
+            sleep $((30 * attempt))
+          done
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V154-debug.apk
+      - name: Save Gradle dependencies after successful debug build
+        if: steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
+      - name: Verify APK contents and identity
+        run: |
+          set -euo pipefail
+          APK=dist/XMS-Bingo-V154-debug.apk
+          python3 verify-android.py "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK" > dist/signature.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > dist/package.txt
+          grep -F "name='io.github.xionmansit.twa.test' versionCode='15401' versionName='1.54.0'" dist/package.txt
+          sha256sum "$APK" > dist/SHA256SUMS.txt
+          git rev-parse HEAD > dist/V154-COMMIT.txt
+      - name: Android emulator offline installation and launch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/xms-avds"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/xms-android-user"
+          mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
+          adb start-server
+          printf 'no\n' | avdmanager create avd --force --name xms-v154 --path "$ANDROID_AVD_HOME/xms-v154.avd" --package 'system-images;android-35;google_apis;x86_64'
+          # Explicit shared directory for avdmanager and emulator, plus preflight.
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-v154.ini" && -f "$ANDROID_USER_HOME/avd/xms-v154.ini" ]]; then
+            cp "$ANDROID_USER_HOME/avd/xms-v154.ini" "$ANDROID_AVD_HOME/xms-v154.ini"
+          fi
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-v154.ini" && -f "$HOME/.android/avd/xms-v154.ini" ]]; then
+            cp "$HOME/.android/avd/xms-v154.ini" "$ANDROID_AVD_HOME/xms-v154.ini"
+          fi
+          ls -la "$ANDROID_AVD_HOME"
+          test -f "$ANDROID_AVD_HOME/xms-v154.ini"
+          test -f "$ANDROID_AVD_HOME/xms-v154.avd/config.ini"
+          emulator -list-avds | tee dist/avd-list.txt
+          grep -Fx xms-v154 dist/avd-list.txt
+          # Avoid the legacy indirect graphics path on headless Linux. Keep the
+          # guest on GLES for this WebView run, with enough RAM for all boards.
+          emulator -avd xms-v154 -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -memory 3072 -no-snapshot > dist/emulator.log 2>&1 &
+          EMU_PID=$!
+          finish_emulator() {
+            result=$?
+            if [[ "$result" != 0 ]]; then
+              timeout 10 adb logcat -d -t 600 -v threadtime AndroidRuntime:E chromium:W WebViewFactory:I ActivityManager:W libc:F '*:S' > dist/android-failure.txt || true
+              timeout 10 adb shell dumpsys meminfo io.github.xionmansit.twa.test > dist/app-memory.txt || true
+              timeout 10 adb exec-out screencap -p > dist/last-screen.png || true
+            fi
+            kill "$EMU_PID" 2>/dev/null || true
+            tail -80 dist/emulator.log || true
+            exit "$result"
+          }
+          trap finish_emulator EXIT
+          booted=false
+          for attempt in $(seq 1 90); do
+            kill -0 "$EMU_PID" || { echo 'Emulator exited before boot'; exit 1; }
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then booted=true; break; fi
+            sleep 5
+          done
+          [[ "$booted" == true ]] || { adb devices -l; echo 'Emulator boot timeout'; exit 1; }
+          # Wait for binder services, then verify actual network isolation.
+          # Mobile-data settings can be subscription-specific on Android 35.
+          offline=false
+          for attempt in $(seq 1 30); do
+            kill -0 "$EMU_PID" || { echo 'Emulator exited during service startup'; exit 1; }
+            ready=true
+            for service in phone connectivity wifi; do
+              result="$(timeout 10 adb shell service check "$service" | tr -d '\r' || true)"
+              if [[ "$result" != "Service $service: found" ]]; then ready=false; fi
+              echo "Service readiness: $result"
+            done
+            if [[ "$ready" == true ]]; then
+              commands=true
+              timeout 10 adb shell cmd connectivity airplane-mode enable || commands=false
+              timeout 10 adb shell svc wifi disable || commands=false
+              timeout 10 adb shell svc data disable || commands=false
+              sleep 2
+              airplane="$(timeout 10 adb shell settings get global airplane_mode_on | tr -d '\r' || true)"
+              wifi="$(timeout 10 adb shell cmd wifi status | tr -d '\r' || true)"
+              mobile="$(timeout 10 adb shell settings get global mobile_data | tr -d '\r' || true)"
+              network="$(timeout 15 adb shell dumpsys connectivity | tr -d '\r' | grep -m1 'Active default network:' || true)"
+              echo "Offline preflight attempt $attempt: commands=$commands airplane=$airplane wifi=$wifi mobile_data=$mobile default=$network"
+              if [[ "$commands" == true && "$airplane" == 1 ]] &&
+                 grep -qi '^Wifi is disabled' <<< "$wifi" &&
+                 grep -Eq 'Active default network: (none|null)[[:space:]]*$' <<< "$network"; then
+                offline=true
+                break
+              fi
+            fi
+            sleep 3
+          done
+          [[ "$offline" == true ]] || { adb shell dumpsys connectivity > dist/connectivity-failed.txt; echo 'Offline isolation preflight failed'; exit 1; }
+          adb shell input keyevent 82
+          echo 'PASS Android services ready; airplane mode enabled, Wi-Fi disabled, data disable command successful and no active default network before APK installation.'
+          adb install dist/XMS-Bingo-V154-debug.apk
+          adb logcat -c
+          adb shell am start -W -n io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity > dist/launch.txt
+          grep -F 'Status: ok' dist/launch.txt
+          sleep 15
+          adb shell pidof io.github.xionmansit.twa.test
+          adb shell dumpsys activity activities > dist/activities.txt
+          grep -E 'mResumedActivity|topResumedActivity' dist/activities.txt | grep -F 'io.github.xionmansit.twa.test'
+          # UiAutomation dump can itself crash during Android startup, even
+          # when the app remains healthy. Do not launch that auxiliary process.
+          # Capture the foreground activity and screen; the mandatory CDP
+          # preflight below independently proves the installed WebView is alive.
+          adb exec-out screencap -p > dist/first-launch.png
+          adb shell dumpsys window windows > dist/window-state.txt
+          echo 'Foreground activity and screenshot captured; WebView verified through CDP.' | tee dist/accessibility-status.txt
+
+          # Test all boards in the actual installed debug WebView, not desktop Chromium.
+          PID="$(adb shell pidof io.github.xionmansit.twa.test | tr -d '\r' | awk '{print $1}')"
+          test -n "$PID"
+          adb forward tcp:9222 "localabstract:webview_devtools_remote_$PID"
+          cat > "$GITHUB_WORKSPACE/.v154-native-qa.cjs" <<'XMS_NATIVE_QA'
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const {execFileSync}=require('node:child_process');
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const games=Object.keys(require('./xms-room133.js').prefixes);
+          assert.equal(games.length,21);
+          (async()=>{
+           let target;
+           for(let attempt=0;attempt<30;attempt++){
+            try{
+             const response=await fetch('http://127.0.0.1:9222/json/list',{signal:AbortSignal.timeout(2000)});
+             if(response.ok){
+              const targets=await response.json();
+              target=targets.find(t=>t.type==='page'&&t.url.startsWith('https://localhost/')&&t.webSocketDebuggerUrl);
+              if(target)break;
+             }
+            }catch(e){if(attempt===29)console.error('Last WebView target probe:',e.message);}
+            await sleep(1000);
+           }
+           assert.ok(target?.webSocketDebuggerUrl,'No packaged WebView target after bounded readiness checks');
+           const ws=new WebSocket(target.webSocketDebuggerUrl);
+           await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('CDP open timeout')),15000);ws.addEventListener('open',()=>{clearTimeout(timer);resolve();},{once:true});ws.addEventListener('error',()=>{clearTimeout(timer);reject(Error('CDP connection failed'));},{once:true});});
+           let id=0;const pending=new Map(),errors=[],blocked=[],networkErrors=[];
+           ws.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.method==='Fetch.requestPaused'){const p=m.params,url=p.request.url;const local=url.startsWith('https://localhost/')||url.startsWith('data:')||url.startsWith('blob:https://localhost/');if(!local)blocked.push(url);call(local?'Fetch.continueRequest':'Fetch.failRequest',local?{requestId:p.requestId}:{requestId:p.requestId,errorReason:'BlockedByClient'}).catch(e=>networkErrors.push(e.message));}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text+': '+(m.params.exceptionDetails.exception?.description||''));const cb=pending.get(m.id);if(cb){pending.delete(m.id);clearTimeout(cb.timer);m.error?cb.reject(Error(JSON.stringify(m.error))):cb.resolve(m.result);}});
+           function call(method,params={}){return new Promise((resolve,reject)=>{const n=++id,timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},20000);pending.set(n,{resolve,reject,timer});ws.send(JSON.stringify({id:n,method,params}));});}
+           async function evaluate(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
+           async function until(expression){for(let i=0;i<120;i++){try{if(await evaluate(expression))return;}catch(e){if(!/context|navigation/i.test(e.message))throw e;}await sleep(250);}throw Error('WebView condition timeout: '+expression);}
+           try{
+            await call('Page.enable');await call('Runtime.enable');
+            // WebView navigator.onLine can report true on an emulator's virtual Ethernet.
+            // Keep OS airplane mode and additionally deny every non-packaged network request.
+            await call('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
+            await call('Page.navigate',{url:'https://localhost/offline.html'});
+            await until("location.pathname==='/offline.html' && !!document.querySelector('#v134BotGame') && document.querySelector('#v134BotGame').options.length===21");
+            assert.equal(execFileSync('adb',['shell','settings','get','global','airplane_mode_on'],{encoding:'utf8'}).trim(),'1','Airplane mode must remain enabled');
+            const probe='https://xms-offline-probe.invalid/blocked';
+            assert.equal(await evaluate('fetch('+JSON.stringify(probe)+',{mode:"no-cors"}).then(()=>false,()=>true)'),true,'External network probe must fail');
+            assert.ok(blocked.includes(probe),'CDP must explicitly block the external probe');
+            assert.deepEqual(networkErrors,[],'Network interception errors');
+            console.log('PASS OS airplane mode and WebView external request denial; navigator.onLine='+await evaluate('navigator.onLine'));
+            assert.equal(await evaluate('window.XMS145?.embedded'),true);
+            // Check the real packaged resolver in Android WebView while external network is denied.
+            const premiumKeys=[];
+            for(const c of ['w','b'])for(const k of ['k','q','r','b','n','p'])premiumKeys.push('chess-'+k+'-'+c);
+            for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)premiumKeys.push('domino-'+i+'-'+j);
+            for(let i=1;i<=6;i++)premiumKeys.push('dice-'+i);
+            for(const c of ['red','blue','green','yellow','black','white'])premiumKeys.push('piece-'+c);
+            for(const c of ['red','blue','green','yellow'])premiumKeys.push('pawn-'+c);
+            premiumKeys.push('obj-x','obj-o','obj-ship','obj-hit');
+            const decoded=await evaluate('(async()=>{const keys='+JSON.stringify(premiumKeys)+';return Promise.all(keys.map(async key=>{const im=new Image();const uri=window.XMS142.asset(key);im.src=uri;try{await im.decode();return {key,local:uri.startsWith("data:image/webp;base64,"),w:im.naturalWidth,h:im.naturalHeight};}catch(e){return {key,error:String(e)};}}));})()');
+            assert.equal(decoded.length,60);
+            for(const d of decoded)assert.ok(d.local&&d.w>0&&d.h>0,'Packaged premium sprite cannot decode: '+JSON.stringify(d));
+            console.log('PASS all 60 local WebP sprites decoded in native Android WebView with external network blocked.');
+            const bitmaps=await evaluate('(async()=>{const keys='+JSON.stringify(premiumKeys)+';return Promise.all(keys.map(async key=>{const im=new Image();im.src=window.XMSArt143[key];await im.decode();return {key,local:im.src.startsWith("data:image/webp;"),w:im.naturalWidth,h:im.naturalHeight};}));})()');
+            assert.equal(bitmaps.length,60);
+            for(const b of bitmaps)assert.ok(b.local&&b.w===256&&b.h===256,'Invalid packaged bitmap '+b.key);
+            console.log('PASS 60 offline V154 WebP images for Android boards.');
+            assert.ok(await evaluate('typeof window.XMS154?.board==="function"'));
+            const covers=await evaluate('(async()=>Promise.all(Object.keys(XMSRoom.prefixes).map(async id=>{const im=new Image();im.src=XMS142.asset("cover-"+id);await im.decode();return im.naturalWidth===576&&im.naturalHeight===324;})))()');
+            assert.equal(covers.length,21);assert.ok(covers.every(Boolean),'Expected 21 local V154 covers');
+            console.log('PASS 21 V154 cover images in Android WebView');
+            fs.mkdirSync('dist/game-screenshots',{recursive:true});
+            // Wait for the displayed images before checking geometry. A global
+            // Promise.all(img.decode()) can stall the entire CDP request on
+            // Android when the preceding board has just been detached.
+            function readBoard(){
+             const board=document.querySelector('#v134BotBoard');
+             const imgs=[...board.querySelectorAll('img[data-art143]')];
+             const keys=xs=>xs.map(im=>im.dataset.art143);
+             return {
+              game:board.dataset.game142,
+              loading:keys(imgs.filter(im=>!im.complete)),
+              broken:keys(imgs.filter(im=>im.complete&&(!im.naturalWidth||!im.naturalHeight))),
+              remote:keys(imgs.filter(im=>!im.src.startsWith('data:')&&!im.src.startsWith('https://localhost/'))),
+              pieces:imgs.filter(im=>im.dataset.art143.startsWith('chess-')&&im.src.startsWith('data:image/webp;')&&im.naturalWidth===256&&im.naturalHeight===256).length,
+              vectors:keys(imgs.filter(im=>im.src.startsWith('data:image/svg+xml'))),
+              width:board.clientWidth,scroll:board.scrollWidth
+             };
+            }
+            for(const g of games){
+             for(const d of ['easy','normal','hard']){
+              console.log('START board',g,d);
+              const args=JSON.stringify([g,d]);
+              const result=await evaluate('(()=>{const [g,d]='+args+';const game=document.querySelector("#v134BotGame"),level=document.querySelector("#v135Difficulty"),board=document.querySelector("#v134BotBoard");game.value=g;game.dispatchEvent(new Event("change",{bubbles:true}));level.value=d;level.dispatchEvent(new Event("change",{bubbles:true}));board.replaceChildren();document.querySelector("#v134BotStart").click();return {game:game.value,level:level.value,children:board.children.length,visible:board.getBoundingClientRect().width>0&&board.getBoundingClientRect().height>0};})()');
+              assert.equal(result.game,g);assert.equal(result.level,d);assert.ok(result.children>0&&result.visible,g+' '+d+' board not rendered');
+              console.log('PAINT board',g,d);
+              // Give WebView a paint opportunity before replacing this board.
+              await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
+              if(d==='normal'){
+               console.log('CHECK artwork',g);
+               const deadline=Date.now()+15000;
+               let visuals;
+               do{
+                visuals=await evaluate('('+readBoard.toString()+')()');
+                if(!visuals.loading.length)break;
+                await sleep(100);
+               }while(Date.now()<deadline);
+               assert.deepEqual(visuals.loading,[],g+' artwork load timed out');
+               assert.equal(visuals.game,g,'Premium game style missing: '+g);
+               assert.deepEqual(visuals.broken,[],g+' broken artwork');
+               assert.deepEqual(visuals.remote,[],g+' remote artwork');
+               assert.deepEqual(visuals.vectors,[],g+' expected pre-rendered board artwork');
+               if(g==='catur')assert.equal(visuals.pieces,32,'Missing starting chess pieces');
+               assert.ok(visuals.width>0&&visuals.scroll<=visuals.width+2,g+' horizontal overflow '+JSON.stringify(visuals));
+               console.log('CAPTURE board',g);
+               await sleep(150);
+               const png=execFileSync('adb',['exec-out','screencap','-p'],{timeout:15000,maxBuffer:12*1024*1024});
+               assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a',g+' invalid screenshot');
+               fs.writeFileSync('dist/game-screenshots/'+g+'.png',png);
+              }
+             }
+             console.log('PASS native WebView offline board launch: '+g+' (three difficulties)');
+            }
+            // Exercise the actual rendered controls through a complete Tic-Tac-Toe
+            // match on every difficulty, rather than counting board launches as play.
+            for(const d of ['easy','normal','hard']){
+             const level=JSON.stringify(d);
+             await evaluate('(()=>{document.querySelector("#v134BotGame").value="ttt";document.querySelector("#v135Difficulty").value='+level+';document.querySelector("#v134BotStart").click();})()');
+             const snapshot=()=>evaluate('(()=>({cells:[...document.querySelectorAll("#v134BotBoard button[data-i]")].map(b=>({value:b.textContent.trim(),disabled:b.disabled,index:Number(b.dataset.i)})),info:document.querySelector("#v134BotInfo").textContent.trim()}))()');
+             const initial=await snapshot();
+             assert.equal(initial.cells.length,9);
+             assert.ok(initial.cells.every(c=>c.value==='·'&&!c.disabled),'Fresh board must be empty');
+             let finished=false;
+             for(let turn=0;turn<5;turn++){
+              const before=await snapshot(), move=before.cells.find(c=>!c.disabled);
+              assert.ok(move,'No legal player move before terminal state');
+              await evaluate('document.querySelectorAll("#v134BotBoard button[data-i]")['+move.index+'].click()');
+              const after=await snapshot();
+              assert.equal(after.cells[move.index].value,'X','Player move must persist');
+              for(const c of before.cells){if(c.value==='X'||c.value==='O')assert.equal(after.cells[c.index].value,c.value,'Previously played cell changed');}
+              const x=after.cells.filter(c=>c.value==='X').length,o=after.cells.filter(c=>c.value==='O').length;
+              assert.ok(x===o||x===o+1,'Invalid turn balance');
+              if(after.cells.every(c=>c.disabled)){
+               assert.ok(['Seri','Kamu menang!','Bot menang.'].includes(after.info),'Unexpected terminal status: '+after.info);
+               finished=true;break;
+              }
+              assert.equal(x,o,'Bot must respond before next player turn');
+             }
+             assert.ok(finished,'Tic-Tac-Toe must terminate within five player moves');
+             await evaluate('document.querySelector("#v134BotStart").click()');
+             const reset=await snapshot();
+             assert.ok(reset.cells.length===9&&reset.cells.every(c=>c.value==='·'&&!c.disabled),'Restart must clear completed match');
+             console.log('PASS native WebView full Tic-Tac-Toe match and restart: '+d);
+            }
+            // Play the real UI to completion using only visible controls and legal inputs.
+            // No direct writes to engine state or mocked game results.
+            function startPractice(g,d){
+             document.querySelector('#v134BotGame').value=g;
+             document.querySelector('#v135Difficulty').value=d;
+             document.querySelector('#v134BotStart').click();
+            }
+            function practiceStep(g,step,perform){
+             const board=document.querySelector('#v134BotBoard');
+             if(g==='suit'){
+              const buttons=[...board.querySelectorAll('button[data-i]')];
+              const info=document.querySelector('#v134BotInfo').textContent.trim();
+              if(buttons.length!==3)throw Error('Expected three suit controls');
+              const done=buttons.every(b=>b.disabled);
+              if(perform&&!done)buttons[step%3].click();
+              return {done,info,count:buttons.length,enabled:buttons.filter(b=>!b.disabled).length};
+             }
+             const status=board.querySelector('p[role="status"]')?.textContent.trim()||'';
+             const done=/^(Kamu menang!|Bot menang[.]|Seri[.])/.test(status);
+             const buttons=[...board.querySelectorAll('button[data-bot]')];
+             const enabled=buttons.filter(b=>!b.disabled).map(b=>({b,a:JSON.parse(decodeURIComponent(b.dataset.bot))}));
+             if(perform&&!done){
+              let next;
+              if(['bingo75','multi','kilat'].includes(g)){
+               next=enabled.find(x=>x.a.type==='mark')||enabled.find(x=>x.a.type==='call');
+              }else{
+               next=enabled[0];
+              }
+              if(!next)throw Error('No legal UI control for '+g+': '+status);
+              const input=board.querySelector('input');
+              if(g==='tebak'){
+               const lo=Number(input.min),hi=Number(input.max);
+               if(!Number.isInteger(lo)||!Number.isInteger(hi)||lo>hi)throw Error('Invalid guess bounds');
+               input.value=String(Math.floor((lo+hi)/2));
+              }
+              if(g==='kata'){
+               const guesses=['ANGIN','BUNGA','HUJAN','BULAN','PINTU','KAPAL'];
+               if(step>=guesses.length)throw Error('Word game exceeded six guesses');
+               input.value=guesses[step];
+              }
+              next.b.click();
+             }
+             return {done,info:status,count:buttons.length,enabled:enabled.length};
+            }
+            const invoke=(fn,...args)=>evaluate('('+fn.toString()+')(...'+JSON.stringify(args)+')');
+            const fullLimits={suit:100,c4:42,gomo:121,tebak:10,kuis:10,emo:10,kata:6,bingo75:102,multi:52,kilat:36,ular:1000};
+            for(const [g,limit] of Object.entries(fullLimits)){
+             for(const d of ['easy','normal','hard']){
+              console.log('START match',g,d);
+              await invoke(startPractice,g,d);
+              let state=await invoke(practiceStep,g,0,false);
+              assert.ok(!state.done&&state.enabled>0,g+' '+d+' must start with legal controls');
+              assert.ok(g==='suit'?state.info.startsWith('Kamu 0 — 0 Bot'):state.info.startsWith('Latihan lokal'),g+' invalid initial status');
+              let step=0;
+              for(;step<limit&&!state.done;step++){
+               await invoke(practiceStep,g,step,true);
+               state=await invoke(practiceStep,g,step,false);
+              }
+              assert.ok(state.done,g+' '+d+' did not terminate after '+step+' actions: '+state.info);
+              if(g==='suit'){
+               assert.match(state.info,/Kamu menang!|Bot menang[.]/);
+              }else{
+               assert.match(state.info,/^(Kamu menang!|Bot menang[.]|Seri[.])/);
+              }
+              assert.equal(state.enabled,0,g+' '+d+' terminal controls still enabled');
+              if(g==='kuis'||g==='emo')assert.equal(step,10,g+' must complete all ten questions');
+              await invoke(startPractice,g,d);
+              const reset=await invoke(practiceStep,g,0,false);
+              assert.ok(!reset.done&&reset.enabled>0,g+' '+d+' restart failed');
+              assert.ok(g==='suit'?reset.info.startsWith('Kamu 0 — 0 Bot'):reset.info.includes('Kamu 0 : 0 Bot'),g+' restart did not reset score');
+              console.log('PASS native WebView full match and restart: '+g+' '+d+' ('+step+' actions)');
+             }
+            }
+            // Memory: learn only from cards exposed by actual clicks. Wait for the
+            // game's normal asynchronous bot turn before selecting another pair.
+            function memoryView(index){
+             const board=document.querySelector('#v134BotBoard');
+             const buttons=[...board.querySelectorAll('button[data-bot]')];
+             if(index!==null){
+              const b=buttons.find(b=>JSON.parse(decodeURIComponent(b.dataset.bot)).i===index);
+              if(!b||b.disabled)throw Error('Memory card unavailable: '+index);
+              b.click();
+             }
+             const info=board.querySelector('p[role="status"]').textContent.trim();
+             return {info,done:/^(Kamu menang!|Bot menang[.]|Seri[.])/.test(info),cards:[...board.querySelectorAll('button[data-bot]')].map(b=>({i:JSON.parse(decodeURIComponent(b.dataset.bot)).i,v:b.textContent.trim(),disabled:b.disabled}))};
+            }
+            for(const d of ['easy','normal','hard']){
+             await invoke(startPractice,'memory',d);
+             const known=new Map();
+             let state=await invoke(memoryView,null),pairs=0;
+             assert.equal(state.cards.length,16);
+             assert.ok(state.cards.every(c=>!c.disabled&&c.v==='?'));
+             while(!state.done&&pairs<80){
+              const free=state.cards.filter(c=>!c.disabled);
+              assert.ok(free.length>=2,'Memory has fewer than two available cards');
+              const match=free.find(c=>known.has(c.i)&&free.some(j=>j.i!==c.i&&known.get(j.i)===known.get(c.i)));
+              const first=match||free.find(c=>!known.has(c.i))||free[0];
+              state=await invoke(memoryView,first.i);
+              const revealed=state.cards.find(c=>c.i===first.i);
+              assert.ok(revealed.disabled&&revealed.v!=='?','First card did not reveal');
+              known.set(first.i,revealed.v);
+              const choices=state.cards.filter(c=>!c.disabled);
+              const second=choices.find(c=>known.get(c.i)===revealed.v)||choices.find(c=>!known.has(c.i))||choices[0];
+              assert.ok(second,'Missing second memory card');
+              state=await invoke(memoryView,second.i);
+              const other=state.cards.find(c=>c.i===second.i);
+              if(other.v!=='?'&&other.v!=='✓')known.set(second.i,other.v);
+              pairs++;
+              if(!state.done){
+               await until("(()=>{const b=document.querySelector('#v134BotBoard');return /^(Kamu menang!|Bot menang[.]|Seri[.])/.test(b.querySelector('p[role=status]').textContent.trim())||[...b.querySelectorAll('button[data-bot]')].some(x=>!x.disabled)})()");
+               state=await invoke(memoryView,null);
+              }
+             }
+             assert.ok(state.done,'Memory did not finish: '+d);
+             assert.ok(state.cards.every(c=>c.disabled),'Memory terminal controls still active');
+             await invoke(startPractice,'memory',d);
+             const reset=await invoke(memoryView,null);
+             assert.ok(!reset.done&&reset.cards.length===16&&reset.cards.every(c=>!c.disabled&&c.v==='?'),'Memory restart failed');
+             console.log('PASS native WebView full match and restart: memory '+d+' ('+pairs+' pairs)');
+            }
+            // Existing board games use a delayed bot response. Wait for the actual
+            // player's turn and choose a legal enabled control, never alter engine state.
+            function boardPracticeStep(perform){
+             const board=document.querySelector('#v134BotBoard');
+             const info=document.querySelector('#v134BotInfo').textContent.trim();
+             const done=['Seri','Kamu menang!','Bot menang.'].includes(info);
+             const buttons=[...board.querySelectorAll('button[data-action]')];
+             const enabled=buttons.filter(b=>!b.disabled);
+             if(perform){
+              if(done||info!=='Giliran kamu'||!enabled.length)throw Error('Invalid board practice turn: '+info);
+              enabled[0].click();
+             }
+             return {info,done,enabled:enabled.length,count:buttons.length};
+            }
+            const boardLimits={gaple:60,warna:300,kapal:49,kotak:24,reversi:60,ludo:1000};
+            for(const [g,limit] of Object.entries(boardLimits)){
+             for(const d of ['easy','normal','hard']){
+              await invoke(startPractice,g,d);
+              let state=await invoke(boardPracticeStep,false),moves=0;
+              assert.ok(!state.done&&state.enabled>0&&state.info==='Giliran kamu',g+' invalid initial board');
+              while(!state.done&&moves<limit){
+               await invoke(boardPracticeStep,true);
+               moves++;
+               await until("(()=>{const t=document.querySelector('#v134BotInfo').textContent.trim();return ['Giliran kamu','Seri','Kamu menang!','Bot menang.'].includes(t)})()");
+               state=await invoke(boardPracticeStep,false);
+              }
+              assert.ok(state.done,g+' '+d+' did not terminate after '+moves+' actions: '+state.info);
+              assert.equal(state.enabled,0,g+' terminal actions still enabled');
+              await invoke(startPractice,g,d);
+              const reset=await invoke(boardPracticeStep,false);
+              assert.ok(!reset.done&&reset.enabled>0&&reset.info==='Giliran kamu',g+' restart failed');
+              console.log('PASS native WebView full match and restart: '+g+' '+d+' ('+moves+' actions)');
+             }
+            }
+            // Picture game: exercise actual canvas pointer input and all three rounds.
+            function pictureStep(action){
+             const board=document.querySelector('#v134BotBoard');
+             const info=board.querySelector('p[role="status"]').textContent.trim();
+             const done=/^(Kamu menang!|Bot menang[.]|Seri[.])/.test(info);
+             const buttons=[...board.querySelectorAll('button[data-bot]')].filter(b=>!b.disabled);
+             const find=type=>buttons.find(b=>JSON.parse(decodeURIComponent(b.dataset.bot)).type===type);
+             if(action==='guess'){
+              if(!find('guess'))throw Error('Missing guess control');
+              board.querySelector('input').value='rumah';
+              find('guess').click();
+             }
+             if(action==='draw'){
+              if(!find('draw'))throw Error('Missing draw control');
+              const canvas=board.querySelector('canvas');
+              canvas.scrollIntoView({block:'center',inline:'center'});
+              const r=canvas.getBoundingClientRect(),left=Math.max(0,r.left),right=Math.min(innerWidth,r.right),top=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom);
+              if(right-left<30||bottom-top<30)throw Error('Canvas is not visible');
+              return {x1:left+(right-left)*.25,y1:top+(bottom-top)*.35,x2:left+(right-left)*.7,y2:top+(bottom-top)*.65};
+             }
+             if(action==='submit'){
+              const cv=board.querySelector('canvas'),data=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+              if(!data.some((v,i)=>i%4!==3&&v<100))throw Error('Actual canvas stroke missing');
+              if(!find('draw'))throw Error('Missing submit drawing control');
+              find('draw').click();
+             }
+             return {done,info,guess:!!find('guess'),draw:!!find('draw'),enabled:buttons.length};
+            }
+            for(const d of ['easy','normal','hard']){
+             await invoke(startPractice,'gambar',d);
+             let state=await invoke(pictureStep,'read');
+             assert.ok(!state.done&&state.guess&&state.info.includes('Kamu 0 : 0 Bot'));
+             for(let round=0;round<3;round++){
+              await invoke(pictureStep,'guess');
+              const p=await invoke(pictureStep,'draw');
+              await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:p.x1,y:p.y1});
+              await call('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x1,y:p.y1,button:'left',buttons:1,clickCount:1});
+              await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:p.x2,y:p.y2,button:'left',buttons:1});
+              await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x2,y:p.y2,button:'left',buttons:0,clickCount:1});
+              await invoke(pictureStep,'submit');
+              state=await invoke(pictureStep,'read');
+              assert.equal(state.done,round===2,'Picture game must finish on round three');
+             }
+             assert.equal(state.enabled,0,'Picture terminal controls still active');
+             await invoke(startPractice,'gambar',d);
+             state=await invoke(pictureStep,'read');
+             assert.ok(!state.done&&state.guess&&state.info.includes('Kamu 0 : 0 Bot'),'Picture restart failed');
+             console.log('PASS native WebView full match and restart: gambar '+d+' (three drawn rounds)');
+            }
+            // Chess: validate real piece selection, legal highlighted destinations,
+            // opponent turns and terminal/restart. A resignation is reported separately
+            // from a natural checkmate or draw, not as a complete competitive match.
+            function chessStep(perform){
+             const board=document.querySelector('#v134BotBoard');
+             const info=document.querySelector('#v134BotInfo').textContent.trim();
+             const done=['Seri','Kamu menang!','Bot menang.'].includes(info);
+             const buttons=()=>[...board.querySelectorAll('button[data-action]')];
+             const action=b=>JSON.parse(b.dataset.action);
+             const enabled=buttons().filter(b=>!b.disabled);
+             const signature=buttons().filter(b=>action(b).type==='select').map(b=>b.textContent.trim()).join('|');
+             if(perform==='move'){
+              if(done||info!=='Giliran kamu')throw Error('Invalid chess turn');
+              const sources=enabled.filter(b=>action(b).type==='select').map(b=>action(b).i);
+              for(const i of sources){
+               const source=buttons().find(b=>action(b).type==='select'&&action(b).i===i);
+               if(!source||source.disabled)continue;
+               const pawn=source.textContent.trim()==='♙';
+               source.click();
+               const target=buttons().find(b=>!b.disabled&&action(b).type==='select'&&b.style.background==='rgb(134, 239, 172)'&&(!pawn||action(b).i>=8));
+               if(target){target.click();return {signature};}
+              }
+              throw Error('No legal non-promotion chess destination found');
+             }
+             if(perform==='resign'){
+              const b=enabled.find(b=>action(b).type==='resign');
+              if(!b||done)throw Error('Missing chess resignation control');
+              b.click();
+             }
+             return {info,done,enabled:enabled.length,signature};
+            }
+            const dialogErrors=[],dialogs=[];
+            ws.addEventListener('message',event=>{
+             const m=JSON.parse(event.data);
+             if(m.method!=='Page.javascriptDialogOpening')return;
+             const expected=m.params.type==='confirm'&&m.params.message==='Menyerah dari permainan?';
+             dialogs.push(m.params.type);
+             if(!expected)dialogErrors.push(m.params.message);
+             call('Page.handleJavaScriptDialog',{accept:expected}).catch(e=>dialogErrors.push(e.message));
+            });
+            for(const d of ['easy','normal','hard']){
+             await invoke(startPractice,'catur',d);
+             let state=await invoke(chessStep,'read'),moves=0;
+             const initial=state.signature;
+             assert.ok(!state.done&&state.enabled>0&&state.info==='Giliran kamu');
+             for(;moves<8&&!state.done;moves++){
+              const before=state.signature;
+              await invoke(chessStep,'move');
+              await until("(()=>{const t=document.querySelector('#v134BotInfo').textContent.trim();return ['Giliran kamu','Seri','Kamu menang!','Bot menang.'].includes(t)})()");
+              state=await invoke(chessStep,'read');
+              assert.notEqual(state.signature,before,'Chess move did not change the board');
+             }
+             assert.ok(moves>0,'Chess never played a legal move');
+             let natural=state.done;
+             if(!natural){
+              const count=dialogs.length;
+              await invoke(chessStep,'resign');
+              await until("document.querySelector('#v134BotInfo').textContent.trim()==='Bot menang.'");
+              state=await invoke(chessStep,'read');
+              assert.equal(dialogs.length,count+1,'Chess resignation confirmation missing');
+             }
+             assert.ok(state.done&&state.enabled===0,'Chess terminal controls still active');
+             await invoke(startPractice,'catur',d);
+             state=await invoke(chessStep,'read');
+             assert.ok(!state.done&&state.signature===initial&&state.enabled>0,'Chess restart failed');
+             console.log('PASS native WebView chess legal moves and restart: '+d+' ('+moves+' player moves; '+(natural?'natural terminal':'resignation')+')');
+            }
+            // Reproduce Fool's Mate using actual UI clicks and the existing easy bot.
+            // Control only the random sample for reproducibility, never the game state.
+            const chessEngine=require('./xms-game132.js');
+            let expectedChess=chessEngine.init('catur',['A','B']);
+            const dialogsBeforeMate=dialogs.length;
+            function chessClick(f,t){
+             const board=document.querySelector('#v134BotBoard');
+             const at=i=>[...board.querySelectorAll('button[data-action]')].find(b=>{const a=JSON.parse(b.dataset.action);return a.type==='select'&&a.i===i;});
+             const source=at(f);if(!source||source.disabled)throw Error('Missing chess source '+f);
+             source.click();const target=at(t);
+             if(!target||target.disabled||target.style.background!=='rgb(134, 239, 172)')throw Error('Missing legal chess target '+t);
+             target.click();
+            }
+            function chessBoardMatches(expected){
+             const glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎','.':''};
+             const cells=[...document.querySelectorAll('#v134BotBoard button[data-action]')].filter(b=>JSON.parse(b.dataset.action).type==='select');
+             return cells.length===64&&cells.every(b=>b.textContent.trim()===glyph[expected[JSON.parse(b.dataset.action).i]]);
+            }
+            await invoke(startPractice,'catur','easy');
+            assert.ok(await invoke(chessBoardMatches,expectedChess.chess.b),'Initial native chess board mismatch');
+            await evaluate('window.__xmsQaOriginalRandom = Math.random');
+            try{
+             for(const [white,black] of [[[101,85],[20,52]],[[102,70],[3,71]]]){
+              expectedChess=chessEngine.move('catur',expectedChess,0,2,{type:'chess',f:white[0],t:white[1]});
+              const legal=chessEngine.chLegal(expectedChess.chess);
+              const index=legal.findIndex(m=>m.f===black[0]&&m.t===black[1]);
+              assert.ok(index>=0,'Expected bot move must be legal');
+              const sample=(index+.5)/legal.length;
+              await evaluate('Math.random = () => '+sample);
+              await invoke(chessClick,...white);
+              await until("(()=>{const t=document.querySelector('#v134BotInfo').textContent.trim();return ['Giliran kamu','Bot menang.'].includes(t)})()");
+              expectedChess=chessEngine.move('catur',expectedChess,1,2,{type:'chess',f:black[0],t:black[1]});
+              assert.ok(await invoke(chessBoardMatches,expectedChess.chess.b),'Native board differs from legal move sequence');
+             }
+            }finally{await evaluate('Math.random = window.__xmsQaOriginalRandom; delete window.__xmsQaOriginalRandom');}
+            const mate=await invoke(chessStep,'read');
+            assert.equal(expectedChess.winner,1,'Expected natural checkmate');
+            assert.ok(mate.done&&mate.info==='Bot menang.'&&mate.enabled===0,'Native checkmate must finish and lock controls');
+            assert.equal(dialogs.length,dialogsBeforeMate,'Natural checkmate must not open resignation dialog');
+            await invoke(startPractice,'catur','easy');
+            assert.ok(await invoke(chessBoardMatches,chessEngine.init('catur',['A','B']).chess.b),'Native restart after checkmate failed');
+            console.log('PASS native WebView natural chess checkmate and restart (deterministic easy bot, real UI, no state injection)');
+            assert.deepEqual(dialogErrors,[],'Unexpected native dialogs');
+            assert.deepEqual(networkErrors,[],'Network interception errors');
+            assert.deepEqual(errors,[],'WebView uncaught exceptions');
+            console.log('PASS 63 offline board launches inside installed Android debug APK; 21 screenshots; 60 complete offline matches across 20 games and three chess move/resignation lifecycle tests and one deterministic natural checkmate (not exhaustive chess coverage, not signed release).');
+           }finally{ws.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          XMS_NATIVE_QA
+          node .v154-native-qa.cjs 2>&1 | tee dist/native-game-qa.txt
+          rm -f .v154-native-qa.cjs
+          adb forward --remove tcp:9222
+          adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
+          if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
+          echo 'PASS debug APK installation, offline native launch, foreground WebView, 63 offline board launches, 60 complete offline matches with restart across 20 games, three chess lifecycle tests, one deterministic natural checkmate and no fatal exception (not signed release or exhaustive chess coverage).'
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: XMS-Bingo-V154-final-native-evidence
+          path: |
+            dist/
+            !dist/*.apk
+          if-no-files-found: warn
+          retention-days: 14
