@@ -1,0 +1,4 @@
+PASS seed two Auth UIDs, RTDB profile and points, three Firestore entries, one cancellation 2161 ms
+Seed and export 24 s
+PASS restore Auth, RTDB, Firestore, replay, late cancellation, next return and isolation 1755 ms
+Import, verification and shutdown 19 s

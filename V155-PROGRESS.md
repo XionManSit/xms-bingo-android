@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M17 · R20 Ekspor dan pemulihan tiga emulator
+
+Tambahkan simulasi terisolasi dua proses, pemeriksaan checksum, ledger dan kontinuitas akun. Seluruh ekspor sementara disimpan di luar Git.
+
+HIJAU ekspor 24 detik dan impor sampai shutdown 19 detik. Dua UID, poin lama, tiga transaksi, satu pembatalan, replay dan transaksi baru lulus. KUNING ukuran produksi dan pemulihan akun perangkat.
+
 ## M16 · R12 R17 R24–25 Peringkat dari langkah sah dan uji Android
 
 Tiga papan kompetitif memakai langkah tervalidasi, hasil dan peringkat server terisolasi dengan pemulihan kode per akun. Pertahankan skor lama sebagai statistik santai. Simpan hasil pengukuran M14.

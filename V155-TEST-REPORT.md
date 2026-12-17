@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M17 · R20 Ekspor dan pemulihan tiga emulator
+
+HIJAU ekspor 24 detik dan impor sampai shutdown 19 detik. Dua UID, poin lama, tiga transaksi, satu pembatalan, replay dan transaksi baru lulus. KUNING ukuran produksi dan pemulihan akun perangkat.
+
 ## M16 · R12 R17 R24–25 Peringkat dari langkah sah dan uji Android
 
 HIJAU 200 laga acak sesuai mesin lama, tiga laga dua pemain di emulator termasuk retry bersamaan, UI sampai menang, pemulihan dan peringkat. Android M14 lulus alur layar dan AI. MERAH 41,60 persen frame terlambat pada skenario campuran. KUNING perangkat, aktivasi App Check serta validasi judul lain.

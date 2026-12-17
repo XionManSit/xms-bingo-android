@@ -14,4 +14,10 @@ Pulihkan ke lingkungan kosong, dengan akses aplikasi ditutup. Periksa checksum, 
 
 Jika ada selisih, hentikan pembukaan layanan. Pertahankan kedua snapshot dan identifikasi entri pertama yang berbeda. Pulihkan snapshot konsisten terakhir di lingkungan baru dan rekonsiliasi transaksi sesudah batas waktu. Jangan menghapus transaksi atau mengubah saldo pengguna langsung. Versi layanan lama hanya dapat diaktifkan jika memahami format jurnal, ID dan pembatalan yang sama. Jika tidak kompatibel, pertahankan layanan slot tertutup. Setiap operasi produksi memerlukan izin terpisah.
 
-Uji otomatis tools/v155-slots.cjs terbatas pada salinan satu dompet sintetis. Pemulihan penuh lintas layanan dan pengukuran waktu pemulihan masih harus dilakukan.
+## M17 · Pemulihan antarlayanan
+
+Jalankan `bash tools/v155-restore.sh` dari checkout dengan Firebase CLI dan dependensi Functions terpasang. Pastikan port emulator lokal kosong. Skrip membatasi tujuan ke proyek demo-xms-v155 dan loopback. Direktori temporer privat menampung ekspor selama uji. SHA-256 berkas ekspor, Rules, indeks dalam database.rules.json dan sumber dicek sebelum impor. CLI memulai tiga emulator baru dari salinan. Rules dan indeks dimuat dari berkas repo saat startup.
+
+Ekspor sampel termasuk pembuatan data dan shutdown memerlukan 24 detik. Impor sampai shutdown 19 detik. Pemeriksaan data sesudah impor 1.755 ms. Dua UID Auth, relasi profil, empat nilai poin lama, tiga transaksi, hasil spin dan satu permintaan dibatalkan cocok. Replay tiga transaksi mempertahankan saldo. Pengembalian baru menjadi nomor empat dan tidak mengubah poin lama. Lihat evidence/v155-m17.txt. Waktu ini berlaku untuk sampel kecil sintetis.
+
+Sertakan juga slotAudit155, agregat, status pencabutan dan seluruh koleksi verified* beserta subkoleksi dalam rencana cadangan. Sampel ini belum menguji integritas identitas pengguna nyata, pemulihan provider eksternal, kapasitas produksi atau pencabutan yang sedang berlangsung. Jangan melanjutkan permintaan pencabutan pending secara otomatis.

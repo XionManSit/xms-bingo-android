@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M17 · R20 Ekspor dan pemulihan tiga emulator
+
+Basis terverifikasi 150fdb43c37eed4cb9ea6643db0a5513d71834cb. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan simulasi terisolasi dua proses, pemeriksaan checksum, ledger dan kontinuitas akun. Seluruh ekspor sementara disimpan di luar Git.
+
+Berkas perubahan termasuk V155-RECOVERY.md, evidence/v155-m17.txt, tools/v155-restore.cjs, tools/v155-restore.sh.
+
+HIJAU ekspor 24 detik dan impor sampai shutdown 19 detik. Dua UID, poin lama, tiga transaksi, satu pembatalan, replay dan transaksi baru lulus. KUNING ukuran produksi dan pemulihan akun perangkat.
+
+Lanjutan berikutnya. Lanjutkan pengujian AI berdasarkan informasi yang terlihat, Auth UI dan aktualisasi APK. Pantau soak satu jam.
+
 ## M16 · R12 R17 R24–25 Peringkat dari langkah sah dan uji Android
 
 Basis terverifikasi ca4f8302b006894b0beae31fa8b16443eef7d0cc. SHA checkpoint ini tersedia dari git log -1.
