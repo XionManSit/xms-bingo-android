@@ -147,3 +147,14 @@ Temuan dan batas. Anggapan bahwa masalah hanya berasal dari ukuran simbol dikore
 Belum selesai. Periksa hasil kedua job untuk commit 09f. Pastikan tangkapan layar 26 game, checksum baru, preferensi dan bukti sudah cocok, kemudian siapkan paket.
 
 Berkas tahap ini — .github/workflows/v155-candidate.yml,.github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PERFORMANCE.md,V155-PROGRESS.md,V155-TEST-REPORT.md,tools/v155-arcade-ui.cjs,tools/v155-native.json,xms-arcade155.css,xms-arcade155.js
+
+## 09g · Verifikasi simbol dan identitas APK sebelum rotasi
+Commit sebelumnya c413f83. APK c413f83 lulus [upgrade V154](https://github.com/XionManSit/xms-bingo-android/actions/runs/50084838893/job/154414939588) dan [uji gameplay Android](https://github.com/XionManSit/xms-bingo-android/actions/runs/50084838893/job/154414940402). Lihat V155-UPGRADE.md dan V155-EVIDENCE.json.
+
+Uji. API 35 mempertahankan UID paket, waktu instalasi pertama, direktori dan suara OFF. Sertifikat sama dan 97 berkas tertanam cocok. 105 simbol pada lima arcade, lima solusi, 21 papan lama dan 26 gambar Android. Chromium mencatat median klik 4,7 ms pada 40 sampel.
+
+Temuan dan batas. Inspeksi PNG menunjukkan layar 320 × 640 meski emulator diminta berputar. AndroidManifest mengunci potret. Pertahankan pengaturan lama di luar arcade.
+
+Belum selesai. 09h Perbaiki orientasi dan layar penuh lewat plugin Android khusus arcade. Tambahkan syarat pengukuran rotasi serta pemulihan potret. Uji kembali APK sebelum pengemasan.
+
+Berkas tahap ini — V155-EVIDENCE.json,V155-NEXT.md,V155-PERFORMANCE.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,V155-UPGRADE.md

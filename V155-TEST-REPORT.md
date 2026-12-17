@@ -40,3 +40,6 @@ Lulus 6 aksi profil, 4 pintasan beranda, akses arena, pemilih 21 ranking, lapora
 
 ### 09f · Tinggi petak arcade eksplisit di WebView
 [WebView 8027b55](https://github.com/XionManSit/xms-bingo-android/actions/runs/50083418722/job/154409969240) menunjukkan simbol selebar 50 sampai 52 piksel dan tinggi 0. Pengujian ulang Chromium meniru perataan awal, memeriksa semua baris tidak bertumpuk di empat viewport serta menuntaskan lima arcade. Cache Spark upgrade dan aset offline lulus. Anggapan bahwa masalah hanya berasal dari ukuran simbol dikoreksi setelah dimensi aktual petak tercatat. APK fb05c50 dan 8027b55 tidak layak didistribusikan.
+
+### 09g · Verifikasi simbol dan identitas APK sebelum rotasi
+API 35 mempertahankan UID paket, waktu instalasi pertama, direktori dan suara OFF. Sertifikat sama dan 97 berkas tertanam cocok. 105 simbol pada lima arcade, lima solusi, 21 papan lama dan 26 gambar Android. Chromium mencatat median klik 4,7 ms pada 40 sampel. Inspeksi PNG menunjukkan layar 320 × 640 meski emulator diminta berputar. AndroidManifest mengunci potret. Pertahankan pengaturan lama di luar arcade.

@@ -1,5 +1,5 @@
-# Tindak lanjut setelah tahap 09f
+# Tindak lanjut setelah tahap 09g
 
-Periksa hasil kedua job untuk commit 09f. Pastikan tangkapan layar 26 game, checksum baru, preferensi dan bukti sudah cocok, kemudian siapkan paket.
+09h Perbaiki orientasi dan layar penuh lewat plugin Android khusus arcade. Tambahkan syarat pengukuran rotasi serta pemulihan potret. Uji kembali APK sebelum pengemasan.
 
 Lihat git log -1 untuk SHA checkpoint dan V155-PROGRESS.md untuk batas yang tersisa. Jangan mengubah main atau Firebase produksi.

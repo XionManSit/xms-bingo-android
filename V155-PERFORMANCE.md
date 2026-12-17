@@ -1,12 +1,12 @@
 # V155 · Pengukuran performa
 
-Pengujian `tools/v155-shell.cjs` pada Chromium 156.0.8078.79 headless, konten tertanam, viewport 844 × 390, mode Standar. Pengujian memutar satu kolom delapan kali di masing-masing lima papan. Sampel selama 7,212 detik, jeda antarketukan 155 ms.
+Pengujian `tools/v155-shell.cjs` pada Chromium 156.0.8078.79 headless, konten tertanam, viewport 844 × 390, mode Standar. Pengujian memutar satu kolom delapan kali di masing-masing lima papan. Sampel selama 7,265 detik, jeda antarketukan 155 ms.
 
 | Metrik | Jumlah | Median | P95 |
 |---|---:|---:|---:|
-| Buka papan sampai atlas terurai dan dua frame berikutnya | 5 | 36,9 ms | 62,2 ms |
-| Pemrosesan klik sinkron | 40 | 4,3 ms | 9,8 ms |
-| Selang frame tampilan | 373 | 16,7 ms | 16,7 ms |
+| Buka papan sampai atlas terurai dan dua frame berikutnya | 5 | 54,8 ms | 63,6 ms |
+| Pemrosesan klik sinkron | 40 | 4,7 ms | 11,1 ms |
+| Selang frame tampilan | 379 | 16,7 ms | 16,7 ms |
 
 Tidak ada elemen dialog permainan atau kanvas di dalamnya yang tertinggal setelah penutupan. Nilai klik hanya mengukur pemanggilan fungsi hingga kembali. Interval frame mencakup jeda antarketukan. Hasil desktop dengan sampel kecil tidak memprediksi FPS, penggunaan RAM, baterai, panas atau waktu respons sentuhan pada HP.
 

@@ -1,0 +1,67 @@
+{
+  "version": {
+    "schema": 1,
+    "versionCode": 15501,
+    "versionName": "1.55.0",
+    "packageName": "io.github.xionmansit.twa",
+    "certificateSha256": "2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87",
+    "size": 8893816,
+    "sha256": "5048bada1d448658d4384a1662b3336371ef52dcda2c5a735a1eac5ca06d755e"
+  },
+  "jobs": {
+    "apk": {
+      "sha": "c413f837e488c4b747b478dbdce73560a4d51ebd",
+      "url": "https://github.com/XionManSit/xms-bingo-android/actions/runs/50084838893/job/154414939588",
+      "conclusion": "success"
+    },
+    "gameplay": {
+      "sha": "c413f837e488c4b747b478dbdce73560a4d51ebd",
+      "url": "https://github.com/XionManSit/xms-bingo-android/actions/runs/50084838893/job/154414940402",
+      "conclusion": "success"
+    }
+  },
+  "rulesSHA256": "f9ed1dcc05fea271c7a1035ea14cfc1fbd42a0977d244e4f1652b336c5d2777b",
+  "sparkZipSHA256": "02f28391dfa809b0eb7ed828b2618eab86a5565a25ab073a6f92a5c01d484cff",
+  "browser": {
+    "measuredScreens": 80,
+    "controlOccurrences": 1184,
+    "adminInlineHandlers": 55,
+    "cancelledConfirmations": 7
+  },
+  "androidScreenshots": {
+    "bingo75": "233a608ebd3dc9e44286d72aad55ff16ea68dee272d242aea7b9e8e31111bb8d",
+    "c4": "d095ff3bd57954e2e5f7ad1745603508f20d1a5928996ff4040fd5ce57806d01",
+    "catur": "711498b66f53394095eb8e95d2886bc5d33a13bf1df90abd385bdf289be12b47",
+    "double": "4af61fe1c5d0c912d042fd5a6cfeb4acfa5398e2c0d8fdc6085f5d9e8056fc41",
+    "dragon": "436c65f51d9df1bdcc22b34cf6ccf826cb6033ad69c81f6b2f051c22f79b3cca",
+    "emo": "d92708887ddcb4daab8848420b4787a74850ee7960cfb3290178dd01f4964d8b",
+    "gambar": "c6c3e5b139e9637e5e7e96662d0b506e5d79458fc1614b4cae7c5ecdbf867647",
+    "gaple": "f6a81e0ad204f96541ad40802031527662937df910743144af91466cb58d3257",
+    "golden": "1fa0e07ea10faa7f3745a5dde20a25278cb4a66e0b57e4c98f472fa24d60f22e",
+    "gomo": "f80de4c4c72c265e9a502dbe0f5ca497987fe45fb45e83410ab01d1c6d30c446",
+    "kapal": "71b42af5279d1c6c6b8bd72a5803c61677792d44a0d76e30a93b6a29a80f543a",
+    "kata": "71f712185bacccce9b17d739a6411f47513f8c0856ef2bbdce6bb56af6b64845",
+    "kilat": "dd45fafc5eafd2ec392761309c83863467c1b486eb0bc7fc70cafa618c111f99",
+    "kotak": "b10133ca45bf1d879adac8366fd74e6c201fab62a287ad62864ead38922268bc",
+    "kuis": "036ad6a9011e48bc16aacf0fb06f531ec52fa679ebfbaa464081cbc3d6d9fd38",
+    "ludo": "47bd0616300f7d111bb3a1f1b675390f5f2b15a71ba51bfa8daf48e343096273",
+    "mega": "697e19841163a16724d57e5103947bfc713ffe08efa35131315eb4a88b4573cc",
+    "memory": "a4643b3e6b49118ef5b1954f25328e999ccd41c2eeddcb631dd055d944f7d468",
+    "multi": "cce9d70258fd2d51573ee8a68fda74c2fc2a6657817d4df802e2cc8209ca0b0f",
+    "pharaoh": "da5b814b5d9f7c62c6d2dbe08d362118b8f3d2f6f098cc06a8e1d7f11d3d3d04",
+    "reversi": "1d7e2d3589007b56da22d2a55e20df1ff4036b8feefd0f1c9f972de9cca1e93f",
+    "suit": "a4643b3e6b49118ef5b1954f25328e999ccd41c2eeddcb631dd055d944f7d468",
+    "tebak": "325cdbc00a71190d1960f5b949e6cae1eb6f0c6ae66af45a7c9392ca0c73f2e1",
+    "ttt": "291531affe39d4c48c5a1df3f316041dd8281caa750b64c496f4081f9f9feeca",
+    "ular": "e31b5ca9a69f0ee73bda942ac1c5b698337515ad10e163b33259649d6b366a69",
+    "warna": "3021af44cd10379399daaa95f401144af3605e5ee7167b12477a87f46b72d150"
+  },
+  "legacyMatchRun": {
+    "url": "https://github.com/XionManSit/xms-bingo-android/actions/runs/50079419317/job/154395791229",
+    "source": "14db5a7bfcc7a4184ed7e5ab01fc5104d41e601a",
+    "fullMatches": 60,
+    "naturalCheckmate": true,
+    "conclusion": "failure",
+    "reason": "Golden Fortune symbol sizing after all legacy tests. Retested after correction."
+  }
+}

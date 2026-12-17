@@ -5,8 +5,9 @@
 - [x] Isolasi ledger dan uji penolakan Rules
 - [x] 26 game dan aset lokal
 - [x] Regresi visual, label, fokus dan mode offline
-- [ ] Upgrade APK pengganti di atas V154
-- [ ] Gameplay Android untuk 26 judul
+- [x] Upgrade APK pengganti di atas V154
+- [x] Gameplay Android untuk 26 judul
 - [ ] Uji akun nyata, operasi sensitif menyeluruh dan HP fisik
 - [ ] Paket kandidat dan checksum
 - [ ] Peninjauan klasifikasi, persetujuan pemilik atas rilis dan perubahan produksi
+- [ ] Android memutar arcade ke landscape penuh dan kembali ke potret ketika ditutup
