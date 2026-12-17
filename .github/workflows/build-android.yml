@@ -171,9 +171,10 @@ jobs:
     needs: [config, android]
     if: ${{ needs.config.outputs.signed == 'true' && needs.config.outputs.publish == 'true' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 16
     permissions:
       contents: write
+      actions: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -183,7 +184,7 @@ jobs:
         with:
           name: XMS-Bingo-V153-Android
           path: dist
-      - name: Publish official immutable-version release
+      - name: Check signed V153 files before rollout
         shell: bash
         run: |
           set -euo pipefail
@@ -206,4 +207,25 @@ jobs:
           with open(p,'rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
           assert m['versionCode']==int(os.environ['XMS_VERSION_CODE']) and m['sha256']==digest and m['size']==os.path.getsize(p)
           PYTHON
-          gh release create "$tag" dist/XMS-Bingo-update.apk dist/xms-update.json --target "$GITHUB_SHA" --title "XMS Bingo V153 ($XMS_VERSION_CODE)" --notes "APK resmi XMS Bingo, verifikasi SHA-256 dan sertifikat. Pemasangan membutuhkan persetujuan pengguna." --latest
+      - name: Wait for verified V153 rules
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..75}; do
+            state=$(gh api "repos/$GH_REPO/actions/workflows/firebase-connection-test.yml/runs?event=push&head_sha=$GITHUB_SHA" \
+              --jq '.workflow_runs[] | select(.head_branch=="main") | .conclusion // .status') || { sleep 8; continue; }
+            case "$state" in
+              success) echo 'Production rules verified for this release commit'; exit 0 ;;
+              failure|timed_out|cancelled|skipped|action_required|stale) echo "Rules verification: $state"; exit 1 ;;
+            esac
+            sleep 8
+          done
+          echo "Rules verification timed out. No publication."
+          exit 1
+      - name: Publish official immutable-version release
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$XMS_VERSION_CODE"
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$tag" dist/XMS-Bingo-update.apk dist/xms-update.json --target "$GITHUB_SHA" --title "XMS Bingo V153 ($XMS_VERSION_CODE)" --notes "Perbarui ke V153 sebelum bermain online agar statistik pertandingan baru tercatat. Pembaruan ini memperbaiki pemulihan profil lama dan tampilan papan game. Pasang APK di atas versi lama tanpa menghapus aplikasi." --latest
