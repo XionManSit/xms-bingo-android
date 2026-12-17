@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M03 · Model Blender dan atlas untuk lima dunia
+
+Basis 6dfc74a9a6ce0cabb1eba909891e2d7534d5e493. Ganti model berulang dengan 25 objek lokal termasuk naga giok, topeng Firaun, mahkota, semanggi dan kristal. Sumber Blender, generator WebP dan generator katalog tersedia.
+
+Berkas arc-double-cover.webp, arc-double-sky.webp, arc-double.webp, arc-dragon-cover.webp, arc-dragon-sky.webp, arc-dragon.webp, arc-golden-cover.webp, arc-golden-sky.webp, arc-golden.webp, arc-mega-cover.webp, arc-mega-sky.webp, arc-mega.webp, arc-pharaoh-cover.webp, arc-pharaoh-sky.webp, arc-pharaoh.webp, tools/v155-art.cjs, tools/v155-studio.py, tools/v155-atlas.cjs. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. Blender 4.3.2 Cycles merender 25 gambar. tools/v155-atlas.cjs memeriksa hash 25 petak RGBA 256, lima atlas 1280×256, lima sampul 512 dan latar 1536×864. Inspeksi katalog setelah memperbaiki kurva terbuka dan mata kucing.
+
+Kendala. Belum diuji di WebView beta terbaru.
+
+Berikutnya. Hubungkan layar, kontrol dan efek serta verifikasi visual dan latihan tanpa jaringan.
+
 ## M02 · Papan bervariasi dan transaksi admin terisolasi
 
 Basis 0290ff20323a347d182240f7dfc2a156e2d60bf6. Mesin otoritatif dan evaluasi latihan identik. Tambahkan direktori terindeks, pengurangan idempoten, audit pemulihan, penguncian endpoint dan App Check di luar emulator.

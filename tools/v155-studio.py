@@ -65,6 +65,7 @@ obsidian = material("Midnight",(.018,.023,.08),.12,.22)
 def plate(points,m,z,thick=.105,bevel=.03):
     c=bpy.data.curves.new('Cameo','CURVE')
     c.dimensions='2D'
+    c.fill_mode='BOTH'
     c.extrude=thick
     c.bevel_depth=bevel
     c.bevel_resolution=4
@@ -150,33 +151,173 @@ def nova():
     jewel(alt,0,0,.32,.24)
     ring(pale,.233,.38,.026)
 
-for i,name in enumerate(['golden','double','dragon','pharaoh','mega']):
+red,pink,jade,blue,violet=jewels
+cream=material('Porcelain',(.99,.82,.55),.08,.22)
+orange=material('Solar',(1,.15,.02),.45,.24)
+aqua=material('Cyan',(.025,.8,1),.38,.19)
+def bar(x,y,w,h,m,z=.23):
+    return plate([(x-w/2,y-h/2),(x+w/2,y-h/2),(x+w/2,y+h/2),(x-w/2,y+h/2)],m,z,.042,.025)
+def arc(m,r,w,z,a,b,y=0):
+    plate([(R*cos(t),y+R*sin(t)) for R,k in ((r+w,1),(r-w,-1)) for t in [a+(b-a)*i/32 for i in (range(33) if k==1 else reversed(range(33)))]],m,z,.06,.025)
+def shape(coords,m,z):
+    return plate(coords,m,z,.06,.029)
+def icon(i,j):
+    global gem,alt
+    gem,alt=[(jade,red),(blue,aqua),(red,blue),(jade,pink),(violet,aqua)][i]
+    if i==0:
+        if j==0: dragon()
+        if j==1:
+            for k in range(-1,2):jewel(gold,k*.09,-.7,0,.041,4)
+            jewel(red,0,.12,0,.77,.8)
+            for k in range(-2,3):
+                jewel(gold if k%2 else orange,k*.23,.12,.25 if abs(k)>1 else .43,.17,3.45 if abs(k)<2 else 2.7)
+                jewel(red,k*.23,.12,.29 if abs(k)>1 else .47,.151,3.6 if abs(k)<2 else 2.9)
+            for y in [-.49,.73]:bar(0,y,.76,.139,gold,.39)
+            shape(star(4,.14,.36),gold,.73)
+        if j==2:
+            jewel(gold,0,.13,0,.62,.98)
+            shape([(-.97,.39),(-.39,.08),(0,.01),(.39,.08),(.97,.39),(.54,-.56),(0,-.7),(-.54,-.56)],gold,.49)
+            jewel(bronze,0,-.34,.57,.28,.68)
+            jewel(gold,0,-.34,.62,.214,.63)
+        if j==3:
+            ring(jade,.51,.1,.23);ring(gold,.75,.1,.051);ring(gold,.303,.18,.045)
+            ring(gold,.16,.2,.075,.788)
+            for k in range(3):jewel(gold,0,-.55,.33,.069,1.2).location.x=(k-1)*.2
+            bar(0,.55,.18,.45,red,.34)
+        if j==4:
+            ring(gold,.75,.04,.044)
+            jewel(pale,0,0,.05,.6)
+            for k in range(6):
+                a=k*pi/3
+                shape([(.56*cos(a),.56*sin(a)),(.95*cos(a+.48),.95*sin(a+.48)),(.71*cos(a-.27),.71*sin(a-.27))],orange if k%2 else gold,.09)
+            jewel(gold,0,0,.47,.224)
+            shape(star(5,.075,.16),red,.65)
+    if i==1:
+        if j==0:
+            medallion([(-.85,-.65),(-.58,.11),(-.68,.46),(-.4,.82),(0,.95),(.4,.82),(.68,.46),(.58,.11),(.85,-.65),(0,-.51)],blue)
+            for k in range(5):bar(0,.32-.207*k,1.04+k*.094,.07,gold,.208)
+            jewel(gold,0,.1,.29,.468,1.44)
+            bar(0,.49,1,.098,blue,.64);jewel(red,0,.56,.72,.11,1.7)
+            for k in [-1,1]:jewel(obsidian,k*.2,.09,.697,.123,.46)
+            jewel(gold,0,-.064,.67,.08,1.68);bar(0,-.28,.25,.042,bronze,.61)
+            bar(0,-.655,.202,.46,gold,.52)
+            for k in range(3):bar(0,-.544-k*.13,.19,.027,blue,.598)
+        if j==1:ankh()
+        if j==2:
+            for k in [-1,1]:
+                for n in range(4):
+                    shape([(0,-.5),(.36*k,.19-n*.127),((.97-.06*n)*k,.65-n*.29),((.8-.06*n)*k,.31-n*.29)],gold if n%2 else aqua,.14-.065*n)
+            jewel(gold,0,.51,.14,.264)
+            jewel(gold,0,-.064,.26,.42,1.54)
+            for k in [-1,1]:jewel(blue,.152*k,-.077,.43,.178,2.82)
+            jewel(jade,0,.17,.56,.275,.73)
+        if j==3:
+            shape([(-.98,-.6),(0,.84),(.93,-.49),(.17,-.81)],gold,.12)
+            shape([(0,.78),(.89,-.48),(.18,-.764)],bronze,.221)
+            for k in range(5):bar(-.063-k*.07,.21-.20*k,.40+k*.158,.02,bronze,.243)
+            shape([(-.212,.52),(0,.9),(.212,.52)],aqua,.272)
+        if j==4:
+            shape([(-.96,.05),(-.41,.47),(.18,.49),(.94,.084),(.24,-.21),(-.25,-.23)],gold,0)
+            shape([(-.79,.06),(-.27,.364),(.25,.31),(.76,.08),(.06,-.162)],cream,.115)
+            jewel(blue,0,.13,.22,.288);jewel(obsidian,0,.13,.4,.17)
+            shape([(-.87,.52),(-.53,.78),(.1,.78),(.89,.39),(.1,.596),(-.45,.62)],gold,.14)
+            shape([(-.38,-.16),(-.16,-.22),(-.32,-.85)],gold,.14)
+            arc(gold,.226,.054,.14,-pi*.96,pi*1.08,-.57)
+    if i==2:
+        if j==0:crown()
+        if j==1:
+            medallion([(-.92,.27),(-.5,.71),(.5,.71),(.92,.27),(0,-.9)],red)
+            for k in [-1,1]:
+                shape([(0,-.72),(k*.72,.22),(k*.34,.22)],pink if k<0 else bronze,.228)
+                shape([(k*.39,.57),(k*.71,.27),(0,.27)],orange,.226)
+        if j==2:
+            for k in [-1,1]: ring(gold,.30,.01,.079,.323).location.x=k*.534
+            jewel(gold,0,.42,.18,.591,.94)
+            bar(0,.82,1.164,.146,gold,.56);bar(0,-.38,.177,.565,gold,.18)
+            jewel(gold,0,-.72,.22,.47,.324)
+            jewel(red,0,.352,.615,.198,1.24)
+        if j==3:
+            bar(0,-.29,.144,1.23,gold);jewel(blue,0,-.75,.32,.138)
+            ring(gold,.443,.21,.096,.392);jewel(violet,0,.42,.21,.347)
+            shape([(x,y+.42) for x,y in star(4,.11,.26)],pale,.46)
+            for k in [-1,1]:shape([(k*.12,-.158),(k*.26,-.236),(k*.71,.416)],gold,.24)
+        if j==4:
+            bar(0,-.05,1.65,1.235,bronze,0)
+            for y in [-.63,.04,.563]:bar(0,y,1.72,.102,gold,.20)
+            for x in [-.695,.695]:bar(x,-.053,.126,1.26,gold,.185)
+            for k in range(5):jewel(gold,(k-2)*.285,.56,.06,.172,1.24)
+            bar(0,-.053,.42,.53,gold,.29);jewel(red,0,-.055,.38,.158)
+
+    if i==3:
+        if j==0:
+            bar(.06,-.51,.112,.87,gold,.01).rotation_euler.z=.31
+            for k in range(4):
+                for off in [-.31,.31]:
+                    a=k*pi/2+off
+                    jewel(jade,.52*sin(a),.52*cos(a),.14,.273,1.34).rotation_euler.z=-a
+                a=k*pi/2
+                shape([(0,0),(.37*sin(a-.61),.37*cos(a-.61)),(.675*sin(a),.675*cos(a)),(.37*sin(a+.61),.37*cos(a+.61))],jade,.128)
+            jewel(gold,0,0,.38,.166)
+        if j==1:
+            arc(gold,.691,.173,.12,.65+pi*.5,2.5*pi-.65)
+            for k in range(9):
+                a=pi/2+.84+k*(2*pi-1.68)/8
+                jewel(red if k%2 else jade,.691*cos(a),.691*sin(a),.358,.087)
+            for k in [-1,1]:bar(.45*k,.57,.478,.175,gold,.23)
+        if j==2:
+            for k in [-1,1]:
+                shape([(k*.61,.262),(k*.541,.902),(k*.075,.567)],cream,.1)
+                shape([(k*.511,.427),(k*.478,.776),(k*.26,.52)],pink,.19)
+            jewel(cream,0,-.36,.036,.609,.867)
+            jewel(cream,0,.216,.219,.666,.777)
+            for k in [-1,1]:
+                jewel(obsidian,.267*k,.227,.712,.062,1.63)
+                jewel(pink,.401*k,.056,.649,.082,.64)
+            jewel(red,0,.073,.709,.094,.66)
+            bar(0,-.268,.85,.124,red,.56);jewel(gold,0,-.54,.643,.247)
+            jewel(cream,.69,-.12,.49,.201,1.59)
+        if j==3:
+            shape([(-.785,.61),(.6,.802),(.8,-.572),(-.59,-.78)],cream,.169)
+            for k in [-1,0,1]:
+                for h in [-1,1]:
+                    if k or h==1:jewel(red,.41*k+.054*k*h,.412*k*h-.055*k,.31,.122)
+        if j==4:
+            ring(gold,.18,.148,.062,.754);jewel(orange,0,-.589,.16,.263)
+            jewel(gold,0,.144,0,.62)
+            shape([(-.82,-.522),(-.59,-.172),(-.547,.31),(.547,.31),(.59,-.172),(.82,-.522)],gold,.174)
+            bar(0,-.503,1.61,.144,gold,.341)
+            jewel(pink,0,-.14,.474,.183)
+            for k in [-1,1]:jewel(red,.219*k,.578,.49,.27,.59)
+    if i==4:
+        if j==0:
+            for k in [-1,1,0]:
+                x=.495*k;y=.181-abs(k)*.32
+                shape([(x-.317,y+.21),(x+.107*k,y+.74),(x+.331,y+.21),(x,y-.741)],aqua if k else violet,.184-abs(k)*.21)
+                shape([(x,y+.19),(x+.098*k,y+.66),(x+.217,y+.193),(x,y-.55)],blue if k else pink,.291-abs(k)*.21)
+            ring(pale,.676,-.33,.039)
+        if j==1:
+            jewel(blue,0,0,.02,.716)
+            for k in range(3):
+                o=ring([pale,gold,pink][k],.817+k*.072,.04,.036)
+                o.rotation_euler=(1.22,-.01,-.48)
+        if j==2:
+            for k in [-1,1,0]:
+                shape([(-.54+.381*k,-.45),(.852+.201*k,.88-.231*k),(-.29,-.721+.38*k)],red if k else gold,.046)
+            jewel(orange,-.28,-.267,.195,.605)
+            for x,y,r in [(-.4,.033,.155),(-.1,-.402,.194),(-.58,-.52,.076)]:
+                jewel(bronze,x,y,.61,r,.81)
+        if j==3:nova()
+        if j==4:
+            for k in range(6):
+                arc([aqua,violet,pink][k%3],.866-.112*k,.05,.025*k,k*1.81,k*1.81+5.446)
+            jewel(pale,0,0,.14,.161)
+            for k in range(8):jewel(gold,.878*cos(k*pi/4),.878*sin(k*pi/4),.18,.063)
+for i,name in enumerate(['dragon','pharaoh','golden','double','mega']):
     for j in range(5):
-        gem,alt=jewels[(i+j)%5],jewels[(i+j+2)%5]
-        if j==0: [crown,lotus,dragon,ankh,nova][i]()
-        elif j==1:
-            medallion([(0,.91),(.71,.07),(0,-.92),(-.71,.07)],gem)
-            for a in [1,-1]:
-                plate([(0,.67),(a*.44,.04),(0,-.51)],alt if a>0 else pale,.23,.018)
-        elif j==2:
-            ring(gold,.639,0,.092)
-            for a in range(8):
-                jewel(gem,.64*sin(a*pi/4),.64*cos(a*pi/4),.09,.167)
-            jewel(alt,0,0,0,.451)
-            ring(gold,.443,.16)
-        elif j==3:
-            medallion(star(4,.41,.925),alt)
-            ring(gold,.312,.24)
-            jewel(gem,0,0,.234,.288)
-        else:
-            for a in range(6):
-                ang=a*pi/3
-                jewel(gem,.54*sin(ang),.54*cos(ang),.03,.25,1.52).rotation_euler.z=-ang
-            ring(gold,.285,.209,.067)
-            jewel(pale,0,0,.2,.24)
+        icon(i,j)
         for o in list(s.objects):
             if o.type in ['CURVE','MESH']:
-                tilt=math.radians(11)
+                tilt=math.radians(6)
                 o.location.rotate(__import__('mathutils').Euler((tilt,0,0)))
                 o.rotation_euler.rotate_axis('X',tilt)
         s.render.filepath=str(out/(name+str(j)+'.png'))

@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M03 · Model Blender dan atlas untuk lima dunia
+
+Blender 4.3.2 Cycles merender 25 gambar. tools/v155-atlas.cjs memeriksa hash 25 petak RGBA 256, lima atlas 1280×256, lima sampul 512 dan latar 1536×864. Inspeksi katalog setelah memperbaiki kurva terbuka dan mata kucing. Belum diuji di WebView beta terbaru.
+
 ## M02 · Papan bervariasi dan transaksi admin terisolasi
 
 evidence/v155-m02.txt mencatat 3125 kombinasi, 30 posisi bingkai, 29 permintaan Auth HTTP, 17 izin dan 32 penolakan RTDB. Balapan, pengembalian, pemulihan dan pengurangan diuji di Firestore. Fixture tiga Wild diikuti A seharusnya empat cocok, fixture diperbaiki lalu lulus. Fitur saldo online dikunci. Emulator tidak membuktikan konfigurasi App Check perangkat. Uji 30 menit dari versi lama hanya historis.
