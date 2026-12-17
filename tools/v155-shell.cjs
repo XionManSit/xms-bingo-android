@@ -75,7 +75,7 @@ fs.mkdirSync(out,{recursive:true});
   console.log('PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, ranking, no legacy shortcut. Zero ledger and chat writes.');
   await p.evaluate(()=>{
    let seq=0;window.spinCount=()=>seq;
-   XMSWallet.change=async q=>({seq:++seq,uid:'u-test',after:100,spin:{game:q.game,prize:10,remaining:0,lines:[0],symbols:[1,1,1,2,3,0,1,2,3,4,4,1,0,2,3]}});
+   XMSWallet.change=async q=>({seq:++seq,uid:'u-test',after:100,spin:{game:q.game,remaining:0,...XMSSpin.score(Array.from({length:XMSSpin.sizes[q.game][0]*XMSSpin.sizes[q.game][1]},(_,i)=>i<3?1:i===3?2:i%3+1),q.game)}});
   });
   await p.setViewportSize({width:844,height:390});
   const result=await p.evaluate(async()=>{

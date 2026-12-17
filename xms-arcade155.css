@@ -74,3 +74,42 @@ html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
  #arcade155 .rolling i{animation:slotReel .21s linear infinite}
  #arcade155 .rolling .a-column:nth-child(even) i{animation-delay:-.09s}
 }
+
+/* Separate stages reserve a square for every symbol before WebView scales its sprite. */
+#arcade155{--frame:#edbf63;--well:#201727;--corner:10px}
+#arcade155[data-game=dragon]{--well:#072a2a;--frame:#b78542;--corner:16px 3px}
+#arcade155[data-game=pharaoh]{--well:#06234b;--frame:#e9b054;--corner:2px}
+#arcade155[data-game=double]{--well:#471838;--frame:#fb9582;--corner:50%}
+#arcade155[data-game=mega]{--well:#1e1057;--frame:#8782ef;--corner:4px 14px}
+#arcade155 .a-stage{display:grid;min-width:0;min-height:0;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#arcade155 .a-board{width:calc(var(--edge)*var(--cols) + 8px);height:calc(var(--edge)*var(--rows) + 8px);max-height:none;gap:0;padding:4px;box-shadow:0 0 0 1px #342130,0 0 0 2px var(--frame),0 10px 32px #000a;background:linear-gradient(140deg,#fff7cf,var(--frame) 22%,var(--well) 63%,var(--accent));border-radius:13px}
+#arcade155 .a-column{border-radius:0;background:var(--well)!important}
+#arcade155 .a-column .a-cell{width:calc(var(--edge) - 2px);height:calc(var(--edge) - 2px)!important;top:calc(var(--edge)*var(--row) + 1px);left:1px;border-radius:var(--corner);border:1px solid var(--frame);background:radial-gradient(circle at 52% 18%,#fff2,transparent 70%),var(--well);box-shadow:inset 0 1px 4px #fff2,inset 0 -6px 9px #05041980}
+#arcade155 .a-cell.inactive{opacity:.40;border-color:transparent;background:#050915}
+#arcade155 .a-cell.match{background:radial-gradient(#facc45,#7d4305);border:1px solid #fff}
+#arcade155 .a-cell:not([data-special=""])::after{content:attr(data-special);background:#030c21ee;color:#ffda90;position:absolute;inset:auto 0 0;text-align:center;font:800 clamp(7px,calc(var(--edge)*.15),13px)/1.15 system-ui;letter-spacing:.02em}
+#arcade155 .a-cell:not([data-special=""]) i{bottom:12%;scale:.86}
+#arcade155 .a-win{pointer-events:none;position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font:900 clamp(20px,6vmin,52px)/1.2 Georgia,serif;white-space:nowrap;text-shadow:0 2px 8px #000;color:#ffe6ac;border-radius:32px;z-index:3}
+#arcade155 .a-win:not(:empty){padding:8px 32px;background:linear-gradient(95deg,transparent,var(--well) 22% 78%,transparent);animation:a-medal 1.25s ease-out forwards}
+@keyframes a-medal{0%{opacity:0;scale:.75}20%,65%{opacity:1;scale:1}100%{opacity:0;scale:1.07}}
+#arcade155 footer button.u-btn,#arcade155 header button.u-btn{border:1px solid #ffffff38;background:linear-gradient(#fff1,transparent),var(--well)!important;color:#ffefce!important;min-height:38px!important;border-radius:11px;justify-content:center}
+#arcade155 footer button.gold.u-btn{background:linear-gradient(145deg,#fff4c0,var(--frame))!important;color:#161022!important;box-shadow:0 3px 0 #653c1d,0 0 15px #fed55740}
+#arcade155[data-game=double] footer button{border-radius:24px}
+#arcade155[data-game=pharaoh] footer button{border-radius:2px;border-bottom:3px solid #e9b054}
+#arcade155[data-game=dragon] footer button{border-radius:15px 4px}
+#arcade155[data-game=mega] footer button{border-radius:4px 18px;box-shadow:inset 0 0 10px #a57eff45}
+#arcade155 header strong{letter-spacing:.02em;text-shadow:0 3px 6px #000}
+#arcade155 .a-status{min-height:1.35em}
+#arcade155 .a-sky{opacity:1}
+#arcade155[data-tier] .a-status{color:#ffdd89}
+.prizes{border-collapse:collapse;width:100%;font-size:14px}
+.prizes td{padding:7px;border-bottom:1px solid #8894ae66}
+.prizes tr:first-child{font-weight:bold}
+.slot-legend span{width:20%;justify-items:center;font-size:13px;text-align:center;overflow-wrap:anywhere}
+.practice155.u-btn{margin-top:12px!important;width:100%}
+@media(max-width:560px){
+ #arcade155 footer{gap:5px}
+ #arcade155 footer button.u-btn{font-size:11px!important;padding:6px 5px!important;min-height:38px!important}
+ #arcade155 header strong{font-size:clamp(18px,6vw,30px)}
+}
+@media(prefers-reduced-motion:reduce){#arcade155 .a-win{display:none}}

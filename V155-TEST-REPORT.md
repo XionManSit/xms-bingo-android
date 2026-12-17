@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M04 · Latihan lokal dan pengalaman lima papan
+
+tools/v155-{practice,slot-ui,online,shell}.cjs lulus Chromium pada konten tertanam. 5 latihan tanpa permintaan dompet, 20 pengukuran layar sintetis, 40 putaran API tiruan, Back, pemulihan respons hilang, login dan reconnect. Hasil yang dirender cocok dengan hadiah. Lihat evidence/v155-m04.txt. Aktivitas Web Audio terukur, belum ada dengar manual. Cinematic per kategori dan perangkat fisik belum lengkap. API nyata tetap terkunci.
+
 ## M03 · Model Blender dan atlas untuk lima dunia
 
 Blender 4.3.2 Cycles merender 25 gambar. tools/v155-atlas.cjs memeriksa hash 25 petak RGBA 256, lima atlas 1280×256, lima sampul 512 dan latar 1536×864. Inspeksi katalog setelah memperbaiki kurva terbuka dan mata kucing. Belum diuji di WebView beta terbaru.

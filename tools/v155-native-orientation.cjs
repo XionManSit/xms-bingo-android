@@ -53,6 +53,22 @@ assert.equal(games.length,21);
    if(enable&&width===640&&height===320){execFileSync('adb',['shell','input','tap','510','190']);await sleep(850);}
    console.log('PASS XmsNative.slotMode',enable,metrics,'screenshot',width,height);
   }
+  // Real local practice before any synthetic session or wallet is installed.
+  for(const g of require('../xms-arcade155.js').games){
+   await evaluate('XMSSlots.practice("'+g.id+'");true');
+   await until("innerWidth>innerHeight&&!!document.querySelector('#arcade155[data-mode=practice] .gold:enabled')");
+   await sleep(650);
+   assert.equal(await evaluate("document.querySelectorAll('.a-cell:not(.inactive)').length"),15);
+   assert.equal(await evaluate("document.querySelectorAll('.a-cell').length"),g.cols*g.h);
+   assert(await evaluate("Array.from(document.querySelectorAll('.a-cell')).every(e=>Math.abs(e.clientHeight-e.clientWidth)<=1&&e.clientWidth>15)"));
+   capture('practice-'+g.id,true);
+   await evaluate("document.querySelector('#arcade155 .gold').click();true");
+   await until("document.querySelector('.a-status')?.textContent.includes('Hadiah')");
+   assert.equal(await evaluate("XMSOnline.allowed()"),false);
+   await evaluate('XMS137.back().then(()=>true)');
+   await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
+   console.log('PASS offline practice',g.id,g.cols*g.h);
+  }
   // Test-only synthetic network and user in the debug WebView. External requests
   // remain blocked. No fixture, fake identity or response enters web-files.json.
   await call('Network.enable');
@@ -64,7 +80,7 @@ assert.equal(games.length,21);
    window.xmsApi=async(m,k)=>k.includes('emailIndex/')?{uid:'demo',username:'Demo'}:null;
    XMSWallet.request=async()=>({wallet:{balance:100,seq:0,free:{}},entries:[]});
    let seq=0;
-   XMSWallet.change=async q=>({seq:++seq,uid:'demo',after:100,spin:{game:q.game,prize:10,remaining:0,lines:[0],symbols:[1,1,1,2,3,0,1,2,3,4,4,1,0,2,3]}});
+   XMSWallet.change=async q=>({seq:++seq,uid:'demo',after:100,spin:{game:q.game,remaining:0,...XMSSpin.score(Array.from({length:XMSSpin.sizes[q.game][0]*XMSSpin.sizes[q.game][1]},(_,i)=>i<3?1:i===3?2:i%3+1),q.game)}});
    setAuthUser({username:'Demo'});l.renderTampilanUser({username:'Demo'});
    return await XMSOnline.changed();
   })()`);
@@ -90,7 +106,7 @@ assert.equal(games.length,21);
    })()`);
    console.log('Synthetic slot',g.id,JSON.stringify(metrics));
    capture('slot-'+g.id,true);
-   assert.equal(metrics.cells,15);
+   assert.equal(metrics.cells,g.cols*g.h);
    assert(metrics.minWidth>4&&metrics.minHeight>4&&metrics.visible&&!metrics.overflow);
    await evaluate('XMS137.back().then(()=>true)');
    await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");

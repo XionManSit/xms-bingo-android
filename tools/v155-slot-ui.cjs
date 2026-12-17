@@ -17,12 +17,15 @@ fs.mkdirSync(out,{recursive:true});
   const shot=name=>p.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});
   let seq=0,balance=100,spins=0,drop=false;
   const entries=[];
-  await p.route('https://asia-southeast1-*.cloudfunctions.net/slot155',async route=>{
+  await p.route('**/xms-wallet155.js*',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(app,'xms-wallet155.js'),'utf8').replace('const endpoint=null',"const endpoint='https://localhost/api/slot155'")}));
+  await p.route('https://localhost/api/slot155',async route=>{
    const q=route.request().postDataJSON();
    let json={wallet:{balance,seq,free:{}},entries};
    if(q.kind==='spin'){
     spins++;
-    const spin={game:q.game,prize:10,remaining:0,lines:[1],symbols:[2,1,0,2,4,1,0,1,3,2,0,4,2,3,1]};
+    const S=require('../xms-spin155'),[c,h]=S.sizes[q.game],a=Array.from({length:c*h},(_,i)=>i%3+1);
+    a.splice(0,5,1,1,1,2,3);
+    const spin={game:q.game,remaining:0,...S.score(a,q.game)};
     const entry={actor:'demo',uid:'demo',kind:q.kind,id:q.id,seq:++seq,spin,after:balance,before:balance,delta:0,time:Date.now()};
     entries.unshift(entry);json={entry};
     if(drop){drop=false;return route.abort();}
@@ -59,7 +62,7 @@ fs.mkdirSync(out,{recursive:true});
       edge:Math.round(v.querySelector(".a-glyph").getBoundingClientRect().width),overflow:v.scrollHeight>v.clientHeight+1||v.scrollWidth>v.clientWidth+1};
     });
     if(width===844||g.id==='dragon')await shot(g.id+'-'+width);
-    assert.equal(metrics.width,width);assert.equal(metrics.height,height);assert.equal(metrics.cells,15);
+    assert.equal(metrics.width,width);assert.equal(metrics.height,height);assert.equal(metrics.cells,g.cols*g.h);
     assert(metrics.visible&&!metrics.overflow,JSON.stringify(metrics));
     if(g.id==='dragon')console.log(metrics);
     await p.evaluate(()=>XMS137.back());await v.waitFor({state:'detached'});

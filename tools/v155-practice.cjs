@@ -1,0 +1,68 @@
+// Chromium, embedded files only. Synthetic profile and stubbed API after signed-out checks.
+const assert=require('node:assert/strict'),{chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
+const app=path.resolve(__dirname,'../www'),out=path.resolve(process.argv[2]||'qa-v155','Practice');
+const origin='https://localhost/',files=new Set(fs.readdirSync(app));
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.XMS_CHROMIUM_PATH,args:['--host-resolver-rules=MAP * ~NOTFOUND']});
+ try{
+  const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844},locale:'id-ID'});
+  await c.route('**/*',r=>{
+   const url=new URL(r.request().url()),file=url.pathname.slice(1);
+   return url.origin+'/'===origin&&files.has(file)?r.fulfill({path:path.join(app,file)}):r.abort();
+  });
+  const p=await c.newPage(),errors=[];
+  p.on('pageerror',e=>errors.push(e.message.slice(0,128)));p.on('dialog',evt=>evt.dismiss());
+  p.setDefaultTimeout(6500);
+  const shot=name=>p.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});
+  await c.setOffline(true);
+  await p.goto(origin+'index.html');
+  await p.locator('#splash').waitFor({state:'hidden',timeout:15000});
+  const f=p.frameLocator('#frame-landing'),guest=f.locator('.practice155');
+  await guest.waitFor();
+  await p.evaluate(()=>{
+   if(navigator.onLine)throw Error('Unexpected network');
+   window.calls=0;window.notes=[];window.moves=0;
+   for(const method of ['recover','change','request'])XMSWallet[method]=()=>{calls++;throw Error('Unexpected wallet call');};
+   const play=OscillatorNode.prototype.start,move=Element.prototype.animate;
+   OscillatorNode.prototype.start=function(...args){notes.push(this.frequency.value);return play.apply(this,args);};
+   Element.prototype.animate=function(...args){moves++;return move.apply(this,args);};
+   localStorage.setItem('slot155.music','30');localStorage.setItem('xms_suara','ON');localStorage.setItem('xms_musik','ON');
+  });
+  for(const g of require('../xms-arcade155.js').games){
+   await p.setViewportSize({width:390,height:844});
+   await guest.click();await p.locator('.a-choice').filter({hasText:g.title}).click();
+   const v=p.locator('#arcade155[data-mode=practice]');
+   await v.waitFor();
+   await p.setViewportSize({width:844,height:390});
+   await p.waitForTimeout(350);
+   await shot(g.id);
+   assert.equal(await v.locator('.a-cell:not(.inactive)').count(),15);
+   assert.equal(await v.locator('.a-cell').count(),g.cols*g.h);
+   assert(await v.locator('.a-cell').evaluateAll(cs=>cs.every(e=>Math.abs(e.offsetHeight-e.offsetWidth)<=1)));
+   await v.getByText('Aturan',{exact:true}).click();await p.locator('table.prizes').waitFor();
+   await shot(g.id+'-table');await p.evaluate(()=>XMS155.backTarget()());
+   await p.evaluate(()=>{notes.length=0;moves=0;});
+   await v.getByText('Spin gratis',{exact:true}).click();
+   await v.getByText('Lewati',{exact:true}).click();
+   await p.waitForFunction(()=>document.querySelector('.a-status')?.textContent.includes('Hadiah'));
+   await p.waitForTimeout(600);
+   const m=await p.evaluate(()=>{
+    const v=document.querySelector('.u-game'),id=v.dataset.game,[c,h]=XMSSpin.sizes[id],a=[];
+    v.querySelectorAll('.a-column').forEach((col,i)=>col.querySelectorAll('.a-glyph').forEach((glyph,y)=>a[i+c*y]=Number(glyph.dataset.tile)));
+    const visible=[...v.querySelectorAll('.a-column')].flatMap((col,i)=>[...col.children].flatMap((e,y)=>e.classList.contains('inactive')?[]:[i+c*y])).sort((a,b)=>a-b).join();
+    const phase=Array.from({length:h*(c-4)},(_,j)=>j).find(j=>XMSSpin.tracks(id,j).flat().sort((a,b)=>a-b).join()===visible);
+    const actual=XMSSpin.score(a,id,phase);
+    return {notes:notes.length,moves,actual:actual.prize,shown:v.querySelector('.a-status').textContent,tier:v.dataset.tier||'',expected:actual.tier||(actual.scatter>=3?'Scatter':''),won:v.classList.contains('won')};
+   });
+   assert.equal(m.tier,m.expected);assert.equal(m.won,m.actual>0);
+   assert.equal(Number(m.shown.match(/Hadiah (\d+)/)[1]),m.actual);
+   assert(m.notes>=2&&m.moves>=g.h*g.cols);
+   console.log('PASS',g.id,JSON.stringify(m));
+   await v.getByText('Riwayat',{exact:true}).click();await p.locator('.u-dialog .u-state').waitFor();
+   await p.evaluate(()=>XMS155.backTarget()());await v.getByText('Keluar',{exact:true}).click();await v.waitFor({state:'detached'});
+  }
+  assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>calls),0);
+  console.log('PASS five offline screens, rules, local-only history, Web Audio and motion, no wallet requests');
+ }finally{await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

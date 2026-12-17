@@ -24,7 +24,7 @@ fs.mkdirSync(out,{recursive:true});
   const l=p.frames().find(f=>f.url().includes('landing.html'));
   assert(l);
   await l.locator('#areaTombolLoginDaftar').waitFor();
-  assert.equal(await l.locator('#areaTombolLoginDaftar button').count(),2);
+  assert.equal(await l.locator('#areaTombolLoginDaftar button').count(),3);
   await shot('login');
   assert(await l.evaluate(()=>authAllowed155('DaftarEmail')&&authAllowed155('MasukEmail')&&!authAllowed155('MasukEmail')));
   assert(await p.evaluate(()=>{

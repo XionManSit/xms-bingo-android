@@ -47,3 +47,7 @@ tools/v155-soak.cjs 30 pada fac5e35 (algoritma Reversi dan penilaian simbol). Du
 Chromium, mode dan interval sama dengan sampel revisi di atas. Pengujian berbarengan dengan eksekusi emulator di mesin yang sama. Dalam 15.892 ms tercatat 40 spin, 778 interval frame, median 16,7 ms dan P95 33,4 ms. Median dan P95 waktu atlas 54,7 dan 72,7 ms. Dispatch 2,9 dan 44,2 ms. Tidak ada dialog game atau canvas tersisa. Variasi ini tidak cukup untuk menyatakan 60 FPS stabil.
 
 node --expose-gc tools/v155-heap.cjs pada revisi 4af886f menjalankan 6 batch × 120 langkah. Heap Node setelah GC dari 5.294.912 ke 5.364.104 byte. RSS dari 61.358.080 ke 78.880.768 byte. Pengujian singkat 19,3 detik ini memisahkan heap JS dari memori proses, belum menyingkirkan risiko kebocoran. Lihat evidence/v155-heap.jsonl. GC paksa hanya di skrip uji.
+
+## M04 · Layar baru dengan API sintetis
+
+Pada Chromium 156 di desktop, interval requestAnimationFrame untuk 40 spin sintetis pada 844 × 390 selama 15,483 detik memiliki median dan P95 16,7 ms. Median waktu buka atlas dan dua frame 40,9 ms, P95 58,8 ms. Tidak ada papan atau canvas tertinggal. Bukti di evidence/v155-m04.txt. Angka ini mencakup jeda ketukan, tidak menjamin FPS Android, baterai atau keluaran speaker.

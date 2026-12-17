@@ -1,0 +1,10 @@
+PASS 26 catalog cards, 5 slots x 4 viewports, Back, response loss reconciliation, Auto Stop and disconnect
+PASS routes, login, synthetic session, board gate, disconnect, reconnect, logout
+PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, ranking, no legacy shortcut. Zero ledger and chat writes.
+Chromium 156.0.8078.79 {"spins":40,"duration":15483,"toAtlasAndTwoFrames":{"n":5,"median":40.899999998509884,"p95":58.79999999701977},"clickDispatch":{"n":40,"median":1.8999999985098839,"p95":5.300000004470348},"frameInterval":{"n":869,"median":16.69999999999891,"p95":16.700000000000728},"remainingBoards":0}
+PASS dragon {"notes":8,"moves":15,"actual":0,"shown":"Spin · Hadiah 0","tier":"","expected":"","won":false}
+PASS pharaoh {"notes":6,"moves":20,"actual":0,"shown":"Spin · Hadiah 0","tier":"","expected":"","won":false}
+PASS golden {"notes":7,"moves":26,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS double {"notes":9,"moves":25,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS mega {"notes":6,"moves":31,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS five offline screens, rules, local-only history, Web Audio and motion, no wallet requests

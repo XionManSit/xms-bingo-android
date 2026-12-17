@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M04 · Latihan lokal dan pengalaman lima papan
+
+Basis 88c316781125a2ba37138c92e6b2a686ef4f87b6. Latihan tanpa akun atau akses dompet, riwayat sesi, tabel hadiah, visual aktif, penanda Wild dan Scatter, penghentian Auto ×5, lewati, dukungan orientasi, pembersihan timer dan suara sintetis terpisah. Tambahkan pemeriksaan offline nyata sebelum fixture Android.
+
+Berkas V155-PERFORMANCE.md, tools/v155-native-orientation.cjs, tools/v155-online.cjs, tools/v155-shell.cjs, tools/v155-slot-ui.cjs, xms-arcade-fx155.js, xms-arcade155.css, xms-arcade155.js, evidence/v155-m04.txt, tools/v155-practice.cjs. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. tools/v155-{practice,slot-ui,online,shell}.cjs lulus Chromium pada konten tertanam. 5 latihan tanpa permintaan dompet, 20 pengukuran layar sintetis, 40 putaran API tiruan, Back, pemulihan respons hilang, login dan reconnect. Hasil yang dirender cocok dengan hadiah. Lihat evidence/v155-m04.txt.
+
+Kendala. Aktivitas Web Audio terukur, belum ada dengar manual. Cinematic per kategori dan perangkat fisik belum lengkap. API nyata tetap terkunci.
+
+Berikutnya. Buat navigasi admin lima menu, operasi massal serta pemeriksaan profil.
+
 ## M03 · Model Blender dan atlas untuk lima dunia
 
 Basis 6dfc74a9a6ce0cabb1eba909891e2d7534d5e493. Ganti model berulang dengan 25 objek lokal termasuk naga giok, topeng Firaun, mahkota, semanggi dan kristal. Sumber Blender, generator WebP dan generator katalog tersedia.
