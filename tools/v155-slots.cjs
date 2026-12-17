@@ -63,6 +63,16 @@ const denied=(q,ctx)=>assert.rejects(send(q,ctx),Invalid);
  restored.entries[1].after++;
  assert.throws(()=>audit(restored),/balance/);
  console.log('PASS synthetic wallet restore + detection of inconsistent balance');
+ const deduct={kind:'deduct',uid:player.uid,amount:45,id:randomUUID()};
+ await denied(deduct);await denied(deduct,admin);
+ await send(grant(70),admin);
+ const [d1,d2]=await Promise.all([send(deduct,admin),send(deduct,admin)]);
+ assert.deepEqual(d1,d2);assert.equal(d1.entry.after,25);
+ await denied({...deduct,id:randomUUID()},admin);
+ const final=(await send({kind:'history'})).entries.reverse();
+ for(const e of final.slice(-2))requests[e.id]=(await db.collection('slotRequests155').doc(e.id).get()).data();
+ assert.deepEqual(audit({uid:player.uid,entries:final,wallet:await wallet(),requests}),{seq:6,balance:25});
+ console.log('PASS admin deduction, concurrent replay, overdraw and reconciliation');
  const endpoint='http://'+host+'/v1/projects/'+projectId+'/databases/(default)/documents/slotWallets155/'+player.uid;
  for(const method of ['GET','PATCH']){
   const r=await fetch(endpoint,{method,...(method==='PATCH'?{body:'{"fields":{}}',headers:{'content-type':'application/json'}}:{})});

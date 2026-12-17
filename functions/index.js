@@ -18,6 +18,41 @@ async function identity(token){
  if(user.uid===owner.uid&&!admin)throw Error();
  return {uid:user.uid,adminUid:owner.uid,admin};
 }
+// RTDB keys are indexed. Fetch one page of public-facing fields, never profile secrets.
+async function directory(db,ctx,q){
+ const r=getDatabase().ref('config');
+ let term=q.term.toLowerCase(),emailUid;
+ const email=term.includes('@');
+ if(email){
+  let user;
+  try{user=await getAuth().getUserByEmail(term);}catch(e){
+   if(e.code==='auth/user-not-found')return {accounts:[],after:null};
+   throw e;
+  }
+  emailUid=user.uid;
+  const key=term.replace('@','_at_').replaceAll('.',',').replace(/[^a-z0-9_,-]/g,'_');
+  const idx=(await r.child('emailIndex/'+key).get()).val();
+  if(idx?.uid!==emailUid||!/^[-_a-z0-9]{1,40}$/i.test(idx.username))return {accounts:[],after:null};
+  term=idx.username;
+ }
+ let query=r.child('users').orderByKey();
+ if(email)query=query.equalTo(term);
+ else {
+  if(q.after)query=query.startAfter(q.after);
+  else if(term)query=query.startAt(term);
+  if(term)query=query.endAt(term+'');
+ }
+ const snapshot=await query.limitToFirst(13).get(),rows=[];
+ snapshot.forEach(doc=>{rows.push([doc.key,doc.val()]);});
+ const selected=rows.slice(0,12).filter(([,p])=>p&&/^[a-zA-Z0-9_-]{1,128}$/.test(p.authUid||'')&&
+  p.authUid!==ctx.uid&&(!emailUid||emailUid===p.authUid));
+ const accounts=await Promise.all(selected.map(async([username,p])=>{
+  const uid=p.authUid;
+  const [wallet,blocked]=await Promise.all([db.collection('slotWallets155').doc(uid).get(),r.child('blokir/'+username).get()]);
+  return {username,uid,balance:wallet.get('balance')??0,disabled:!!p.nonaktif||blocked.child('sampai').val()>Date.now()};
+ }));
+ return {accounts,after:rows.length>12?rows[11][0]:null};
+}
 async function active(user){
  if(user.disabled||!user.email)throw Error();
  const db=getDatabase();
@@ -42,6 +77,14 @@ async function rate(db,uid){
 exports.slot155=onRequest({region:'asia-southeast1',cors:allowedOrigins,maxInstances:3,timeoutSeconds:20},async(req,res)=>{
  res.set('Cache-Control','no-store');
  if(req.method!=='POST'||!req.is('application/json')||req.rawBody.length>1024)return res.sendStatus(400);
+ // Disabled outside isolated emulators until hosting and attestation are approved.
+ const local=process.env.GCLOUD_PROJECT==='demo-xms-v155'&&
+  ['FIRESTORE_EMULATOR_HOST','FIREBASE_DATABASE_EMULATOR_HOST','FIREBASE_AUTH_EMULATOR_HOST'].every(k=>/^127\.0\.0\.1:\d+$/.test(process.env[k]||''));
+ if(!local){
+  if(process.env.XMS155_APPROVED!=='yes')return res.sendStatus(503);
+  try{await require('firebase-admin/app-check').getAppCheck().verifyToken(req.get('X-Firebase-AppCheck')||'');}
+  catch{return res.sendStatus(403);}
+ }
  const match=/^Bearer (\S+)$/.exec(req.get('Authorization')||'');
  if(!match)return res.sendStatus(401);
  let ctx;
@@ -50,7 +93,8 @@ exports.slot155=onRequest({region:'asia-southeast1',cors:allowedOrigins,maxInsta
   const db=getFirestore(),q=req.body;
   validate(ctx,q);
   await rate(db,ctx.uid);
-  if(!ctx.admin||q.kind==='grant')await active(await getAuth().getUser(q.uid||ctx.uid));
+  if(q.kind==='directory')return res.json(await directory(db,ctx,q));
+  if(!ctx.admin||['grant','deduct'].includes(q.kind))await active(await getAuth().getUser(q.uid||ctx.uid));
   if(q.kind==='spin')ctx.paused=(await getDatabase().ref('xms155/config/pause').get()).val()===true;
   return res.json(await execute(db,ctx,q));
  }catch(err){

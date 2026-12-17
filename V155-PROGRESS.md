@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M02 · Papan bervariasi dan transaksi admin terisolasi
+
+Basis 0290ff20323a347d182240f7dfc2a156e2d60bf6. Mesin otoritatif dan evaluasi latihan identik. Tambahkan direktori terindeks, pengurangan idempoten, audit pemulihan, penguncian endpoint dan App Check di luar emulator.
+
+Berkas V155-AUDIT.md, V155-SECURITY.md, functions/index.js, functions/integrity.js, functions/slots.js, index.html, landing.html, sw.js, tools/v155-http.cjs, tools/v155-slot-math.cjs, tools/v155-slots.cjs, web-files.json, xms-wallet155.js, evidence/v155-m02.txt, functions/xms-spin155.js, xms-spin155.js. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. evidence/v155-m02.txt mencatat 3125 kombinasi, 30 posisi bingkai, 29 permintaan Auth HTTP, 17 izin dan 32 penolakan RTDB. Balapan, pengembalian, pemulihan dan pengurangan diuji di Firestore. Fixture tiga Wild diikuti A seharusnya empat cocok, fixture diperbaiki lalu lulus.
+
+Kendala. Fitur saldo online dikunci. Emulator tidak membuktikan konfigurasi App Check perangkat. Uji 30 menit dari versi lama hanya historis.
+
+Berikutnya. Pasang model dan layar lima slot, latihan, panel admin, profil dan uji integrasi.
+
 ## M01 · Integrasi workflow beta privat dan kendali build
 
 Basis 3dd82c2b24b7bb062c0e32183bdb1fca72d151c5. Periksa 13 commit di atas 62de4be dan satu perubahan beta fc54912. Pertahankan pemicu kandidat dengan penanda tools/v155-beta-build.json. Adaptasi penyimpanan APK beta dalam CMS setelah pengujian, tanda tangan dan bukti. Soak bertahap lokal memakai salinan algoritma 3dd82c2 dengan pencatatan heap.

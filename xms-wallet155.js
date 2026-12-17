@@ -1,7 +1,7 @@
 (function(w){
 'use strict';
 const P=w.parent,U=w.XMS155,{el,button,dialog}=U;
-const endpoint='https://asia-southeast1-gen-lang-client-0952182913.cloudfunctions.net/slot155';
+const endpoint=null; // Spark candidate. No trusted service approved.
 function session(){
  const id=P.xmsUid?.();
  if(!id||!P.XMSOnline?.allowed())throw Error('Login dan koneksi aktif diperlukan.');
@@ -16,6 +16,7 @@ if(P===w){
   w.dispatchEvent(new CustomEvent('slot-balance',{detail:wallet}));
  };
  async function request(q){
+  if(!endpoint)throw Error('Koin online terkunci. Latihan offline tersedia.');
   const uid=session(),auth=await w.xmsToken(true);
   if(auth.uid!==uid||!auth.token||uid!==session())throw Error('Sesi berubah.');
   const start=performance.now(),ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),11000);

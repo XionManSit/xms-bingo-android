@@ -1,0 +1,9 @@
+PASS synthetic wallet restore + detection of inconsistent balance
+PASS admin deduction, concurrent replay, overdraw and reconciliation
+PASS Firestore emulator: score, roles, zero, grant, return, spin, idempotency, recovery, concurrency, ledger, client denied
+PASS zero initial points and atomic multi-UID grant with rollback
+PASS immutable history, race, return to admin, UID privacy and no negative values
+PASS shared config and chat switch. RTDB assertions 17 allowed 32 denied, plus concurrent race
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 29 body bytes 7910 median ms 33
+{"combinations":3125,"lineHit":0.13173499999999996,"scatter3plus":0.03620023864272914,"scatter4plus":0.0054672586569166695,"expectedCoinsWithFree":8.965814987119137}
+PASS all board positions, tiers, bonus, server/client parity 30 frames

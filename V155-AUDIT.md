@@ -37,3 +37,7 @@ Kosongkan variabel proxy hanya untuk koneksi loopback emulator. Seluruh uji tida
 
 ## R27 · aturan Wild
 Enumerasi 3.125 kombinasi satu payline menemukan bahwa Scatter setelah tiga atau empat Wild menghilangkan hadiah untuk rangkaian Wild sebelumnya. Perbaikan menghentikan garis tepat pada Scatter dan tetap membayar rangkaian yang sah. Perhitungan independen tools/v155-slot-math.cjs dengan bobot 5/34/30/26/5 menghasilkan peluang garis menang 13,1735%, peluang minimal tiga Scatter dari 15 petak 3,6200% dan minimal empat Scatter 0,5467%. Nilai harapan total 8,9658 koin per 10 koin jika semua putaran gratis turunannya dipakai, tanpa batas saldo dan tanpa perubahan aturan. Hanya simulasi, tanpa nilai ekonomi. Ini hasil teoretis, tidak menguji distribusi acak layanan produksi.
+
+## M02 · Papan sampai 30 kotak
+
+Pertahankan 15 posisi yang dinilai agar bobot, hadiah dan ekspektasi R27 tidak berubah. Sebelum simbol diundi, RNG memilih tiga baris aktif siklik, masing-masing berisi lima posisi berurutan. Pada lebar enam, kolom awal bergantian. Hanya posisi aktif yang dihitung, termasuk Scatter. Setiap posisi dapat aktif, bingkai dipilih terpisah dari hasil. Semua 30 posisi bingkai diuji untuk kelima ukuran. Normal Win 10–24, Big 25–59, Mega 60–99 dan Super mulai 100 adalah label presentasi atas total hadiah kotor, tanpa tambahan pembayaran. Uji dengan node tools/v155-slot-math.cjs.

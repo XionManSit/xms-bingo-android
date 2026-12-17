@@ -6,29 +6,10 @@ class Invalid extends Error{}
 function check(ok,msg='Permintaan tidak valid.'){if(!ok)throw new Invalid(msg);}
 function uid(s){return typeof s==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(s)&&!/^__.*__$/.test(s);}
 function amount(n){return Number.isSafeInteger(n)&&n>=0&&n<=MAX;}
-function draw(){
- // 3 independent horizontal paylines. 0 wild, 4 scatter.
- return Array.from({length:15},()=>{
-  const x=randomInt(100);
-  return x<5?0:x<39?1:x<69?2:x<95?3:4;
- });
-}
-function score(symbols){
- let prize=0,lines=[];
- for(let i=0;i<3;i++){
-  const row=symbols.slice(i*5,i*5+5),first=row.find(x=>x!==0);
-  // A scatter ends the line but a leading run of Wild still pays.
-  const target=first===4?0:(first??0);
-  let n=0;
-  while(n<5&&(row[n]===target||row[n]===0))n++;
-  if(n>=3){lines.push(i);prize+=[0,0,0,10,25,60][n];}
- }
- const count=symbols.filter(x=>x===4).length;
- return {symbols,lines,prize:prize+(count>=4?20:0),freeAward:count>=3?3:0};
-}
+const {draw,score}=require('./xms-spin155');
 const hash=s=>createHash('sha256').update(s).digest('hex');
-const schema={spin:['id','game'],grant:['id','uid','amount'],return:['id','amount'],
- reconcile:['id'],wallet:[],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after']};
+const schema={spin:['id','game'],grant:['id','uid','amount'],deduct:['id','uid','amount'],return:['id','amount'],
+ reconcile:['id'],wallet:[],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after'],directory:['term','after']};
 function validate(ctx,q){
  check(uid(ctx.uid)&&uid(ctx.adminUid)&&q&&Object.getPrototypeOf(q)===Object.prototype);
  check(typeof q.kind==='string'&&Object.hasOwn(schema,q.kind));
@@ -38,14 +19,18 @@ function validate(ctx,q){
  if(fields.includes('uid'))check(ctx.admin===true&&ctx.uid===ctx.adminUid&&uid(q.uid)&&q.uid!==ctx.uid);
  if(fields.includes('amount'))check(amount(q.amount)&&q.amount>0);
  if(fields.includes('game'))check(games.includes(q.game));
- if(['control','accounts'].includes(q.kind))check(ctx.admin===true&&ctx.uid===ctx.adminUid);
+ if(['control','accounts','directory'].includes(q.kind))check(ctx.admin===true&&ctx.uid===ctx.adminUid);
  if(q.kind==='control')check(typeof q.paused==='boolean');
+ if(q.kind==='directory'){
+  check(typeof q.term==='string'&&q.term.length<=160&&(!q.term||/^[a-zA-Z0-9_-]{1,40}$/.test(q.term)||/^[^ @/]+@[^ @/]+$/.test(q.term)));
+  check(q.after===''||/^[A-Za-z0-9_-]{1,40}$/.test(q.after)&&typeof q.after==='string');
+ }
  if(q.kind==='accounts')check(q.after===''||uid(q.after));
  if(['spin','return'].includes(q.kind))check(ctx.uid!==ctx.adminUid);
 }
 const zero=()=>({balance:0,seq:0,free:{},distributed:0,returned:0});
 function verifyWallet(w){
- check([w.balance,w.seq,w.distributed,w.returned].every(amount)&&w.free&&
+ check([w.balance,w.seq,w.distributed,w.returned,w.deducted??0].every(amount)&&w.free&&
   Object.entries(w.free).every(([g,n])=>games.includes(g)&&amount(n)),'Ledger harus diperiksa.');
 }
 async function execute(db,ctx,q){
@@ -73,7 +58,7 @@ async function execute(db,ctx,q){
  if(kind==='control')data.push(q.paused);
  const fingerprint=hash(JSON.stringify(data));
  // Generate once per invocation. A Firestore retry cannot change a committed result.
- const result=kind==='spin'?score(draw()):null;
+ const result=kind==='spin'?draw(q.game,randomInt):null;
  return db.runTransaction(async tx=>{
   const prior=(await tx.get(request)).data();
   if(prior){
@@ -108,16 +93,17 @@ async function execute(db,ctx,q){
   }
   const before=w.balance,free=kind==='spin'&&(w.free[q.game]||0)>0;
   const cost=kind==='spin'&&!free?10:0;
-  check(before>=cost&&!(kind==='return'&&before<q.amount),'Koin simulasi tidak cukup.');
+  check(before>=cost&&!(['return','deduct'].includes(kind)&&before<q.amount),'Koin simulasi tidak cukup.');
   const delta=kind==='spin'?result.prize-cost:kind==='grant'?q.amount:-q.amount;
   w.balance+=delta;w.seq++;
   if(kind==='grant')w.distributed+=q.amount;
+  if(kind==='deduct')w.deducted=(w.deducted||0)+q.amount;
   if(kind==='return')w.returned+=q.amount;
   if(kind==='spin')w.free[q.game]=(w.free[q.game]||0)+result.freeAward-Number(free);
   verifyWallet(w);
   const entry={id,uid:target,actor,kind,amount:kind==='spin'?cost:q.amount,delta,before,after:w.balance,
    seq:w.seq,time,status:'confirmed',from:kind==='grant'?actor:target,
-   to:kind==='grant'?target:kind==='return'?ctx.adminUid:'slot-engine',
+   to:kind==='grant'?target:['return','deduct'].includes(kind)?ctx.adminUid:'slot-engine',
    spin:kind==='spin'?{id,game:q.game,free,remaining:w.free[q.game],...result}:null};
   tx.create(request,{actor,uid:target,fingerprint});
   tx.create(entries.doc(id),entry);

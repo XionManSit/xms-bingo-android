@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M02 · Papan bervariasi dan transaksi admin terisolasi
+
+evidence/v155-m02.txt mencatat 3125 kombinasi, 30 posisi bingkai, 29 permintaan Auth HTTP, 17 izin dan 32 penolakan RTDB. Balapan, pengembalian, pemulihan dan pengurangan diuji di Firestore. Fixture tiga Wild diikuti A seharusnya empat cocok, fixture diperbaiki lalu lulus. Fitur saldo online dikunci. Emulator tidak membuktikan konfigurasi App Check perangkat. Uji 30 menit dari versi lama hanya historis.
+
 ## M01 · Integrasi workflow beta privat dan kendali build
 
 Kedua HEAD sesuai, riwayat linear, working tree bersih saat mulai. [50125119780](https://github.com/XionManSit/xms-bingo-android/actions/runs/50125119780) sukses, 15 langkah, satu artefak. YAML dan bash -n valid. Belum ada APK baru. Pengujian soak lama 30 menit saja yang selesai. Branch beta dan produksi tidak disentuh.

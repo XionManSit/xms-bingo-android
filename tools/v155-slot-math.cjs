@@ -31,3 +31,32 @@ for(let i=0,choose=1;i<=15;i++){
 }
 assert(free*3<1);
 console.log(JSON.stringify({combinations:3125,lineHit:hit,scatter3plus:free,scatter4plus:bonus,expectedCoinsWithFree:(mean*3+bonus*20)/(1-free*3)}));
+const S=require('../functions/xms-spin155');
+const fs=require('node:fs');
+assert.deepEqual(fs.readFileSync('functions/xms-spin155.js'),fs.readFileSync('xms-spin155.js'));
+let phases=0;
+for(const [id,[c,h]] of Object.entries(S.sizes)){
+ const seen=new Set();
+ for(let phase=0;phase<h*(c-4);phase++){
+  phases++;
+  const cells=S.tracks(id,phase).flat();
+  assert.equal(new Set(cells).size,15);
+  for(const i of cells){assert(i>=0&&i<c*h);seen.add(i);}
+  const syms=Array(c*h).fill(4);
+  cells.forEach((v,i)=>syms[v]=i%5%3+1);
+  const r=()=>S.score(syms,id,phase);
+  assert.equal(r().prize,0);assert.equal(r().freeAward,0);assert.equal(r().tier,'');
+  syms[cells[1]]=0;syms[cells[2]]=1;syms[cells[3]]=3;syms[cells[4]]=2;
+  assert.equal(r().prize,10);assert.equal(r().tier,'Normal Win');
+  syms[cells[3]]=0;assert.equal(r().tier,'Big Win');
+  syms[cells[4]]=0;assert.equal(r().tier,'Mega Win');
+  for(let i=5;i<10;i++)syms[cells[i]]=1;
+  assert.equal(r().tier,'Super Win');
+  for(let i=10;i<13;i++)syms[cells[i]]=4;
+  assert.equal(r().freeAward,3);assert.equal(r().prize,120);
+  syms[cells[13]]=4;assert.equal(r().prize,140);
+ }
+ assert.equal(seen.size,c*h);
+ assert.throws(()=>S.score([],id));
+}
+console.log('PASS all board positions, tiers, bonus, server/client parity',phases,'frames');

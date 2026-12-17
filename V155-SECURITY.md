@@ -37,3 +37,7 @@ Koin hanya simulasi. Hak admin tidak memberi akses untuk menentukan simbol, pelu
 - Jalur identifikasi email lama untuk kompatibilitas login masih perlu peninjauan privasi sebelum rilis. Pengujian ini tidak mencakup audit independen, autentikasi akun riil, sesi multipemain internet langsung atau uji beban produksi.
 - Tidak ada taruhan, nilai tukar, hadiah koin, Bet atau RTP. Dasar pilihan alternatif arcade ada di [V155-AUDIT.md](V155-AUDIT.md). Klasifikasi dan kelayakan distribusi tetap memerlukan peninjauan pemilik.
 - Tanpa pemasangan Rules kandidat, fitur baru yang memerlukan akses ke xms155 mungkin ditolak di produksi. APK pengujian mempertahankan identitas aplikasi utama. Gunakan perangkat terisolasi untuk pengujian. Belum ada persetujuan mengubah produksi, menerbitkan APK atau menggabungkan ke main.
+
+## M02 · Kontrol akses
+
+Endpoint klien dikosongkan. Function menolak lingkungan selain trio emulator loopback demo jika XMS155_APPROVED tidak diaktifkan dan mewajibkan verifikasi App Check di luar emulator. Aktivasi klien memerlukan integrasi penyedia App Check yang sesuai serta layanan tepercaya yang disetujui. Tidak ada deployment atau perubahan skema aktif. Firebase Spark saja belum menyediakan layanan ini. Directory admin memakai orderByKey, halaman 12 ditambah 1 penanda atau lookup Auth email eksak dan indeks UID. Respons dibatasi ke username, UID, saldo dan status. Perubahan saldo memeriksa lagi profil, peran dan batas saldo dalam alur server. Perlu retest multi-perangkat dan review konfigurasi admin serta kebijakan sebelum penggunaan nyata.

@@ -45,6 +45,17 @@ const listener=app.listen(0,'127.0.0.1',async()=>{
   const wallet={kind:'wallet'},grant={kind:'grant',id:randomUUID(),uid:p.uid,amount:100};
   await send(null,wallet,401);await send({token:'invalid'},wallet,401);
   assert.equal((await send(p,wallet)).wallet.balance,0);
+  const search={kind:'directory',term:'pla',after:''};
+  await send(p,search,400);
+  const list=(await send(admin,search)).accounts;
+  assert.deepEqual(list,[{uid:p.uid,username:'player',balance:0,disabled:false}]);
+  assert.deepEqual((await send(admin,{...search,term:p.email})).accounts,list);
+  await send(admin,{...search,term:'../'},400);
+  for(let i=0;i<13;i++)await getDatabase().ref('config/users/test'+(10+i)).set({authUid:'fake'+i});
+  const pg=await send(admin,{...search,term:'test'});
+  assert.equal(pg.accounts.length,12);
+  const pg2=await send(admin,{...search,term:'test',after:pg.after});
+  assert.equal(pg2.accounts.length,1);assert(!pg.accounts.some(x=>x.uid===pg2.accounts[0].uid));
   await send(p,grant,400);
   await send(admin,grant);await send(admin,grant);
   assert.equal((await send(p,wallet)).wallet.balance,100);
@@ -67,6 +78,7 @@ const listener=app.listen(0,'127.0.0.1',async()=>{
   await send(admin,{...control,id:randomUUID(),paused:false});
   await send(admin,control); // An old acknowledgement cannot reactivate a pause.
   const result=await send(p,spin);
+  assert.equal(result.entry.spin.symbols.length,30);
   assert.deepEqual(await send(p,{kind:'reconcile',id:spin.id}),result);
   assert.equal((await send(admin,{kind:'inspect',uid:p.uid})).entries.length,3);
   await getFirestore().collection('slotRates155').doc(p.uid).set({start:Date.now(),count:90});
