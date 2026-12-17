@@ -18,16 +18,23 @@ fs.mkdirSync(out,{recursive:true});
   await p.goto(origin+'index.html');
   await p.locator('#splash').waitFor({state:'hidden',timeout:12500});
   const landing=p.frames().find(f=>f.url().includes('landing.html'));assert(landing);
+  await landing.evaluate(()=>{firebase.auth=()=>({currentUser:{uid:'u-test',email:'nara@example.invalid'}});});
   await p.evaluate(()=>{
    Object.assign(window,{getAuthUser:()=>({username:'Nara'}),xmsUid:()=> 'u-test',writes:[],
     xmsApi:async(m,key,data)=>{
      if(m!=='GET'){writes.push([m,key]);return;}
+     if(key.includes('emailIndex/'))return {uid:'u-test',username:'Nara'};
      if(key.startsWith('/statistik/'))return {main:12,menang:9};
      if(key.startsWith('/xms138/chat.json'))return {a:{time:Date.now(),name:'Aria',text:'Ayo coba tantangan baru!'}};
      if(key.startsWith('/xms155/balances/'))return {balance:15};
      return null;
     }});
   });
+  await p.evaluate(async()=>{
+   await XMSOnline.changed();
+   XMSWallet.request=async()=>({wallet:{balance:100,seq:0,free:{}},entries:[]});
+  });
+  await p.waitForFunction(()=>XMSOnline.allowed());
   await landing.evaluate(()=>renderTampilanUser({username:'Nara'}));
   const tab=k=>landing.locator('.arena-nav button[data-tab='+k+']').click();
   const back=async()=>{await p.evaluate(()=>XMS137.back());await p.waitForTimeout(140);};
@@ -48,11 +55,11 @@ fs.mkdirSync(out,{recursive:true});
   await landing.locator('dialog.u-dialog[open]').nth(1).waitFor();
   await back();assert.equal(await landing.locator('dialog.u-dialog[open]').count(),1);
   await back();assert.equal(await landing.locator('dialog.u-dialog[open]').count(),0);
-  await tab('games');await landing.locator('.lux-categories').getByText('Arcade').click();
+  await tab('games');await landing.locator('.lux-categories').getByText('Slot',{exact:true}).click();
   await landing.locator('.u-arcade button').first().scrollIntoViewIfNeeded();await shot('Katalog-arcade');
   for(const g of require('../xms-arcade155.js').games){
    await landing.locator('.u-arcade[data-game='+g.id+'] button').click();
-   await p.locator('.u-game[data-arcade='+g.id+']').waitFor();
+   await p.locator('.u-game[data-game='+g.id+']').waitFor();
    await p.getByText('Aturan',{exact:true}).click();
    await p.locator('.u-dialog[open]').waitFor();
    if(g.id==='golden')await shot('Aturan');
@@ -60,12 +67,16 @@ fs.mkdirSync(out,{recursive:true});
    await back();await p.locator('.u-game').waitFor({state:'detached'});
   }
   await back();await landing.locator('[data-arena-tab=home]').waitFor();
-  await landing.locator('.v134entry .a-pick').click();await p.locator('.a-choice.mega').waitFor();await shot('Pilih-tantangan');
-  await p.getByLabel('Kode tantangan').fill('BAD');await p.getByText('Buka tantangan',{exact:true}).click();
-  await p.locator('.u-dialog .u-notice.error').waitFor();await back();
+  await tab('rank');await landing.locator('.u-screen .u-title').waitFor();
+  await back();
+  assert.equal(await landing.locator('.v134entry .a-pick').count(),0);
+  assert.equal(await p.locator('[href*=offline]').count(),0);
   console.log('Mock writes',JSON.stringify(await p.evaluate(()=>writes)));assert.deepEqual(await p.evaluate(()=>writes.filter(([,k])=>k.includes('xms155')||k.includes('chat')||k==='/.json')),[]);
-  console.log('PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, invalid code. Zero ledger and chat writes.');
-  await p.goto(origin+'offline.html');await p.locator('#v134BotGame').waitFor();
+  console.log('PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, ranking, no legacy shortcut. Zero ledger and chat writes.');
+  await p.evaluate(()=>{
+   let seq=0;window.spinCount=()=>seq;
+   XMSWallet.change=async q=>({seq:++seq,uid:'u-test',after:100,spin:{game:q.game,prize:10,remaining:0,lines:[0],symbols:[1,1,1,2,3,0,1,2,3,4,4,1,0,2,3]}});
+  });
   await p.setViewportSize({width:844,height:390});
   const result=await p.evaluate(async()=>{
    const frames=[],dispatch=[],times=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -73,22 +84,22 @@ fs.mkdirSync(out,{recursive:true});
    function frame(t){if(previous)frames.push(t-previous);previous=t;raf=requestAnimationFrame(frame);}
    const start=performance.now();
    XMS144.setMode('balanced');
-   for(const g of XMSArcade.games){
-    const t=performance.now();XMSArcade.open(g.id,g.prefix+'004218');
+   for(const g of XMSSlots.games){
+    const t=performance.now();XMSSlots.open(g.id);
     const im=new Image();im.src='arc-'+g.id+'.webp';await im.decode();
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));times.push(performance.now()-t);
-    const btn=document.querySelector('.a-column');
+    const btn=document.querySelector('footer .gold');
     previous=0;raf=requestAnimationFrame(frame);
     for(let i=0;i<8;i++){
-     const before=performance.now();btn.click();dispatch.push(performance.now()-before);await wait(155);
+     if(btn.disabled)throw Error('Spin unavailable');const before=performance.now();btn.click();dispatch.push(performance.now()-before);await wait(365);
     }
     cancelAnimationFrame(raf);
     document.querySelector('.u-game').close();await wait(100);
    }
    const stats=arr=>{arr.sort((a,b)=>a-b);return {n:arr.length,median:arr[Math.floor(arr.length/2)],p95:arr[Math.floor(.95*arr.length)]}};
-   return {duration:Math.round(performance.now()-start),toAtlasAndTwoFrames:stats(times),clickDispatch:stats(dispatch),frameInterval:stats(frames),remainingBoards:document.querySelectorAll('.u-game,.u-game canvas').length};
+   return {spins:window.spinCount(),duration:Math.round(performance.now()-start),toAtlasAndTwoFrames:stats(times),clickDispatch:stats(dispatch),frameInterval:stats(frames),remainingBoards:document.querySelectorAll('.u-game,.u-game canvas').length};
   });
   console.log('Chromium',b.version(),JSON.stringify(result));
-  assert.equal(result.remainingBoards,0);assert.equal(result.clickDispatch.n,40);assert.deepEqual(errors,[]);
+  assert.equal(result.spins,40);assert.equal(result.remainingBoards,0);assert.equal(result.clickDispatch.n,40);assert.deepEqual(errors,[]);
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

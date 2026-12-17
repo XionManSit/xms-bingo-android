@@ -23,3 +23,17 @@ Tidak ada elemen dialog permainan atau kanvas di dalamnya yang tertinggal setela
 - Aset katalog memakai pemuatan gambar sesuai kebutuhan. Suara sintetis diproses lokal. Partikel berjalan singkat, konteks audio dan animasi arcade dihentikan saat halaman tersembunyi. Pilihan kualitas mencakup Hemat, Standar, Premium dan Otomatis. Mode pengurangan gerakan dan Hemat diuji untuk efek kemenangan.
 - Pembacaan konfigurasi antarmuka digabung selama 15 detik per UID. Uji empat sinyal online menghasilkan satu pembacaan chat, draf tetap, tanpa pengiriman berulang. Chat dan ranking masih membutuhkan jaringan.
 - Tidak ada layanan berbayar yang diaktifkan. Pengujian browser dan Firebase menggunakan data lokal. Eksekusi GitHub memakai runner Linux standar repositori publik. Penggunaan kuota Firebase Spark oleh pemain nyata bergantung pada lalu lintas setelah rilis.
+
+## Revisi · Chromium 156.0.8078.79
+tools/v155-shell.cjs mengukur 40 spin tiruan yang benar-benar diterima handler. Pengecekan penghitung diperlukan karena sebagian klik berjarak 155 ms dibuang debounce. Jarak sampel baru 365 ms, 844×390, Medium. Durasi 15462 ms.
+
+| Metrik | Sampel | Median ms | P95 ms |
+|---|---:|---:|---:|
+| Buka atlas dan dua frame | 5 | 30,7 | 42,7 |
+| Dispatch sinkron | 40 | 1,7 | 7,0 |
+| Interval requestAnimationFrame | 874 | 16,7 | 16,8 |
+
+Nol dialog game atau kanvas tersisa. Tidak mengukur respons cloud atau FPS GPU perangkat. Beban permainan dan jeda klik berbeda dari 09g sehingga tidak ada klaim percepatan.
+
+## Permintaan backend
+Satu spin sukses pada jalur normal tanpa retry menggunakan satu POST klien, transaksi batas per UID (1 baca, 1 tulis), transaksi Firestore (3 baca, 3 tulis), pemeriksaan Auth dan 6 pembacaan RTDB kecil untuk admin, indeks, blokir, dua profil dan jeda. Untuk 100 pemain × 20 spin/hari, perkiraan bawah 2.000 POST, 8.000 read dan 8.000 write Firestore serta 12.000 read RTDB. Belum termasuk buka dompet, sesi, log, retry, jaringan atau biaya komputasi. Biaya tidak dapat dipastikan tanpa region, tier, ukuran unduhan RTDB dan tarif aktual. 09g tidak mempunyai spin resmi untuk pembanding.

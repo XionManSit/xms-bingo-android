@@ -49,8 +49,65 @@ assert.equal(games.length,21);
    assert.equal(width>height,enable);
    assert.equal(metrics.width>metrics.height,enable);
    fs.writeFileSync('dist/'+(enable?'landscape':'portrait')+'.png',png);
+   // Dismiss the emulator first-use immersive prompt observed at 640x320.
+   if(enable&&width===640&&height===320)execFileSync('adb',['shell','input','tap','510','160']);
    console.log('PASS XmsNative.slotMode',enable,metrics,'screenshot',width,height);
   }
+  // Test-only synthetic network and user in the debug WebView. External requests
+  // remain blocked. No fixture, fake identity or response enters web-files.json.
+  await call('Network.enable');
+  await call('Network.emulateNetworkConditions',{offline:false,latency:1,downloadThroughput:-1,uploadThroughput:-1});
+  await evaluate(`(async()=>{
+   const l=frameWindow('frame-landing');
+   l.firebase.auth=()=>({currentUser:{uid:'demo',email:'demo@example.invalid'}});
+   window.xmsUid=()=> 'demo';
+   window.xmsApi=async(m,k)=>k.includes('emailIndex/')?{uid:'demo',username:'Demo'}:null;
+   XMSWallet.request=async()=>({wallet:{balance:100,seq:0,free:{}},entries:[]});
+   let seq=0;
+   XMSWallet.change=async q=>({seq:++seq,uid:'demo',after:100,spin:{game:q.game,prize:10,remaining:0,lines:[0],symbols:[1,1,1,2,3,0,1,2,3,4,4,1,0,2,3]}});
+   setAuthUser({username:'Demo'});l.renderTampilanUser({username:'Demo'});
+   return await XMSOnline.changed();
+  })()`);
+  await until('XMSOnline.allowed()');
+  function capture(name,landscape){
+   const png=execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:16000000});
+   assert.ok(png.length>4000);assert.equal(png.readUInt32BE(16)>png.readUInt32BE(20),landscape);
+   fs.writeFileSync('dist/'+name+'.png',png);
+  }
+  for(const g of require('../xms-arcade155.js').games){
+   await evaluate('XMSSlots.open("'+g.id+'");true');
+   await until("innerWidth>innerHeight&&!!document.querySelector('#arcade155 footer .gold:enabled')");
+   await evaluate("document.querySelector('#arcade155 footer .gold').click();true");
+   await until("!!document.querySelector('#arcade155.won')");
+   await sleep(800);
+   const metrics=await evaluate(`(()=>{
+    const v=document.querySelector('#arcade155'),cells=[...v.querySelectorAll('.a-cell')];
+    const rects=[...v.querySelectorAll('.a-cell,.a-glyph,button')].map(e=>e.getBoundingClientRect());
+    return {width:innerWidth,height:innerHeight,cells:cells.length,
+     minWidth:Math.min(...rects.map(r=>r.width)),minHeight:Math.min(...rects.map(r=>r.height)),
+     visible:rects.every(r=>r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1),
+     overflow:v.scrollHeight>v.clientHeight+1||v.scrollWidth>v.clientWidth+1};
+   })()`);
+   console.log('Synthetic slot',g.id,JSON.stringify(metrics));
+   capture('slot-'+g.id,true);
+   assert.equal(metrics.cells,15);
+   assert(metrics.minWidth>4&&metrics.minHeight>4&&metrics.visible&&!metrics.overflow);
+   await evaluate('XMS137.back().then(()=>true)');
+   await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
+  }
+  for(const id of games){
+   const page=['bingo75','multi'].includes(id)?id:'papan';
+   await evaluate(`(async()=>{
+    switchView('${page}');await xmsMuatFrame('${page}');
+    const f=frameWindow('frame-${page}');
+    if('${page}'==='papan')f.xmsPapanPilih('${id}');
+    return true;
+   })()`);
+   const selector=(page==='papan'?'#vMenu':'#home')+' .x142-cover';
+   await until(`(()=>{const f=frameWindow('frame-${page}'),img=f?.document.querySelector('${selector}');return img?.naturalHeight===324&&img.clientWidth>0&&img.src===f.XMSArt143['cover-${id}'];})()`);
+   await sleep(280);capture('lobby-'+id,false);
+  }
+  console.log('PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.');
   assert.deepEqual(networkErrors,[]);assert.deepEqual(errors,[]);
  }finally{ws.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

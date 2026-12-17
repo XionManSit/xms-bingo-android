@@ -35,3 +35,8 @@ Berikutnya Periksa hasil workflow pada SHA ini. Uji landscape plugin terpisah da
 SHA sebelumnya 1b1b89788025b947aaa2b8690fe7ec8bd978a7c8. Pemulihan satu dompet ke koleksi terisolasi beserta jurnal dan penanda permintaan. Bukti Chromium login dan lima slot di evidence/v155-browser.
 Berkas functions/integrity.js V155-RECOVERY.md tools/v155-slots.cjs evidence/v155-browser. Uji emulator gabungan lulus lagi termasuk pemeriksaan inkonsistensi saldo sesudah pemulihan, HTTP 16 permintaan dan RTDB 17 izin 32 penolakan. Belum ada restore penuh lintas layanan.
 Berikutnya Uji dampak performa, pemulihan dan alur 21 judul.
+
+## V155 R16 R24: uji lima slot dan 21 lobi pada WebView sintetis
+SHA sebelumnya 71e3db5a5dee50b1d762c5e2bcd83cd8002e9798. Tambahkan pengukuran dan screenshot Android dengan fixture hanya di harness. Arsip hasil debug pertama di TEST-REPORT.
+Berkas tools/v155-native-orientation.cjs tools/v155-shell.cjs tools/v155-games.cjs V155-PERFORMANCE.md. Chromium tools/v155-games.cjs lulus 21 lobi dan 18 start AI. tools/v155-shell.cjs lulus lima tab, QR, chat tiruan, dialog dan 40 spin sintetis. Metode di PERFORMANCE.
+Berikutnya Periksa hasil job Android dan bukti gambar pada SHA ini.

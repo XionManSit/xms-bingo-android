@@ -1,5 +1,6 @@
 # Bukti uji V155
 
+- Chromium tools/v155-games.cjs lulus 21 lobi dan 18 start AI. tools/v155-shell.cjs lulus lima tab, QR, chat tiruan, dialog dan 40 spin sintetis. Metode di PERFORMANCE.
 - Uji emulator gabungan lulus lagi termasuk pemeriksaan inkonsistensi saldo sesudah pemulihan, HTTP 16 permintaan dan RTDB 17 izin 32 penolakan. Belum ada restore penuh lintas layanan.
 - Validasi sintaks YAML dan node --check tools/v155-native-orientation.cjs lulus. Hasil Android belum diketahui.
 - Tiga uji emulator berurutan lulus. tools/v155-http.cjs 16 permintaan, total body JSON/teks 4804 byte, median respons 49 ms pada loopback. Belum termasuk overhead keluar Firebase atau transport cloud.
@@ -61,3 +62,6 @@ Lulus 6 aksi profil, 4 pintasan beranda, akses arena, pemilih 21 ranking, lapora
 
 ### 09g · Verifikasi simbol dan identitas APK sebelum rotasi
 API 35 mempertahankan UID paket, waktu instalasi pertama, direktori dan suara OFF. Sertifikat sama dan 97 berkas tertanam cocok. 105 simbol pada lima arcade, lima solusi, 21 papan lama dan 26 gambar Android. Chromium mencatat median klik 4,7 ms pada 40 sampel. Inspeksi PNG menunjukkan layar 320 × 640 meski emulator diminta berputar. AndroidManifest mengunci potret. Pertahankan pengaturan lama di luar arcade.
+
+## APK debug 1b1b897
+[Job 154480526583](https://github.com/XionManSit/xms-bingo-android/actions/runs/50103344280/job/154480526583) lulus. APK io.github.xionmansit.twa.test 1.55.0 code 15501, hash cocok untuk 98 aset. SHA-256 debug bf2d85ec367063bec781ff4a7cdbba6f4970d9215d4f7cf49f83252c3b648555. Instalasi dan pembukaan dengan jaringan eksternal diblokir, guest ditolak. Plugin landscape 640×320, kembali 320×592 di WebView dan PNG 320×640. Verifikasi SHA-256 ZIP bukti dan inspeksi gambar menunjukkan prompt fullscreen Android menutupi sebagian gambar landscape pertama. Uji ini belum menampilkan slot online. APK debug bukan kandidat upgrade.

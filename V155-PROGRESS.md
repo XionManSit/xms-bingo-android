@@ -1,5 +1,6 @@
 # Progres kandidat V155
 
+- Tambahkan pengukuran dan screenshot Android dengan fixture hanya di harness. Arsip hasil debug pertama di TEST-REPORT.
 - Pemulihan satu dompet ke koleksi terisolasi beserta jurnal dan penanda permintaan. Bukti Chromium login dan lima slot di evidence/v155-browser.
 - Tambahkan pemeriksaan khusus APK debug .test pada runner Android standar dengan SDK, tanpa kunci rilis. Artefak dibatasi ke bukti gambar dan metadata.
 - Integrasi handler Functions lokal memverifikasi identitas Firebase, peran, jeda, pembatasan, pengembalian dan akun dinonaktifkan.
