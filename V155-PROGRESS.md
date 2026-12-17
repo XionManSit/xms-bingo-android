@@ -26,3 +26,14 @@ Temuan dan batas. Pemeriksaan admin memakai fixture. Konfigurasi belum dapat dit
 Belum selesai. Tahap 4–10. Buat Rules dan ledger per UID, uji konkurensi di emulator. Lanjutkan arcade, aset, optimasi, regresi, Android dan paket.
 
 Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,admin.html,landing.html,sw.js,tools/v155-ui.cjs,web-files.json,xms-155.css,xms-social155.js
+
+## 04 · Ledger transaksi poin dan Rules
+Commit sebelumnya da2e6d3. Saldo awal kosong bernilai nol. Admin mengirim poin per UID dengan PATCH atomik beserta bukti yang tidak dapat ditimpa. Pengembalian ke admin tercatat di ledger.
+
+Uji. RTDB lokal lulus 17 operasi diizinkan, 32 ditolak, balapan dua penulis hanya satu berhasil. Rules dan ledger identik dengan salinan uji. Uji UI pengembalian dan empat jalur untuk dua penerima lulus.
+
+Temuan dan batas. Pemilih tombol konfirmasi pada uji semula ambigu. Diperbaiki dengan role button. Produksi tidak disentuh dan belum memiliki Rules V155.
+
+Belum selesai. Tahap 5–10. Buat lima arcade putar simbol sesuai keputusan di V155-AUDIT.md, uji pemecahan dan pemisahan saldo, lanjut aset, regresi dan build kandidat.
+
+Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,admin.html,database.rules.json,landing.html,sw.js,tools/v155-emulator.cjs,tools/v155-rules.cjs,tools/v155-ui.cjs,web-files.json,xms-155.css,xms-ledger155.js

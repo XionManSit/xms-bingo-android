@@ -25,6 +25,7 @@ fs.mkdirSync(out,{recursive:true});
     window.xmsApi=async(m,path,val)=>{
      if(m!=='GET'){sent.push([m,path,val]);return;}
      if(path.startsWith('/xms138/chat.json'))return {a:{name:'Ayu',time:20000,text:'Ayo main!'}};
+     if(path.includes('balances/'))return {balance:12,seq:1};
      if(path.startsWith('/statistik/'))return {main:19,menang:11};
      return path==='/statistik.json'?{Ayu:{main:14,menang:9}}:null;};
     renderTampilanUser({username:'Nara'});
@@ -40,6 +41,14 @@ fs.mkdirSync(out,{recursive:true});
      await p.locator('.u-idcard').waitFor();
      await p.getByText('Samudra',{exact:true}).click();
      assert.equal(await p.locator('.u-portrait').getAttribute('data-frame'),'aqua');
+     if(width===390){
+      await p.getByText('Kembalikan',{exact:true}).click();
+      await p.getByLabel('Jumlah poin').fill('3');await p.getByText('Tinjau',{exact:true}).click();
+      await p.getByRole('button',{name:'Konfirmasi',exact:true}).click();
+      await p.waitForFunction(()=>sent.length===2);
+      const op=await p.evaluate(()=>sent[1]);assert.equal(op[0],'PATCH');assert.equal(op[2]['xms155/balances/u155'].balance,9);
+      console.log('PASS return confirmation');
+     }
      await p.getByText('QR ID',{exact:true}).click();
      await p.locator('.u-qr').evaluate(img=>img.decode());if(width===390)await shot('profile-qr');
      await p.locator('.u-dialog header button').click();
@@ -59,13 +68,22 @@ fs.mkdirSync(out,{recursive:true});
   await p.setViewportSize({width:390,height:844});
   await p.goto(base+'admin.html');
   await p.evaluate(()=>{window.getAuthUser=()=>({username:'AdminDemo',role:'admin'});window._xmsAdminVerified=true;
-   window.xmsAdminTerverifikasi=async()=>true;window.xmsUid=()=> 'qaAdmin';window.xmsApi=async()=>null;syncAuthAdmin();});
+   window.xmsAdminTerverifikasi=async()=>true;window.xmsUid=()=> 'qaAdmin';window.calls=[];window.xmsApi=async(m,path,val)=>{
+    if(m==='PATCH'){calls.push(val);return;}
+    if(path.includes('config/users/'))return {authUid:path.includes('ayu')?'A':'B'};
+    return null;
+   };syncAuthAdmin();});
   await p.locator('#u-control').waitFor();
   await p.locator('#u-control .u-actions button').first().click();
   await p.locator('#u-control input.u-input').fill('Latihan terbuka');
   await shot('admin-settings');
   await p.locator('#u-control .u-actions button').nth(2).click();
   await p.getByText(/Belum ada peristiwa/).waitFor();console.log('PASS admin config and security');
+  await p.getByText('Bagikan poin',{exact:true}).click();
+  await p.locator('#u-control textarea').fill('ayu 10\nnara 25');await p.getByText('Tinjau pemberian').click();
+  await p.getByRole('button',{name:'Konfirmasi',exact:true}).click();await p.waitForFunction(()=>calls.length===1);
+  assert.equal(await p.evaluate(()=>Object.keys(calls[0]).length),4);
+  console.log('PASS batch of two issued with four paths in a single PATCH');
   // ADDITIONAL CHECKS
   assert.deepEqual(errors,[]);
  }finally{await b.close()}

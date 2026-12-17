@@ -989,7 +989,7 @@
         ],
         "$uid": {
           ".read": "auth != null && auth.uid == $uid",
-          ".write": "((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())) || (auth != null && auth.uid == $uid && (!newData.exists() || !data.exists() || data.child(\"time\").val() <= now - 5000))",
+          ".write": "(((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())) || (auth != null && auth.uid == $uid && (!newData.exists() || !data.exists() || data.child(\"time\").val() <= now - 5000))) && (!newData.exists() || root.child('xms155/config/chat').val() != false)",
           ".validate": "newData.child('name').isString() && newData.child('name').val() == root.child('xms134/identity/' + auth.uid).val() && newData.child('time').isNumber() && newData.child('time').val() == now && newData.child(\"text\").isString() && newData.child(\"text\").val().length > 0 && newData.child(\"text\").val().length <= 240 && !newData.child(\"text\").val().matches(/.*([hH][tT][tT][pP][sS]?:\\/\\/|[wW][wW][wW]\\.).*/)",
           "name": {
             ".validate": true
@@ -1225,6 +1225,108 @@
         "$receipt": {
           ".write": "(((auth != null && ((root.child('config/users/' + $u + '/authUid').val() == auth.uid || (!root.child('config/users/' + $u + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/users/' + $u + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + $u + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + $u + '/authUid').exists() && auth.token.email != null && auth.token.email_verified == true && root.child('config/hosts/' + $u + '/email').val() == auth.token.email)))) && newData.exists())) && !data.exists() && newData.exists()",
           ".validate": "((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())) || (newData.isNumber() && newData.parent().parent().parent().child('statistik').child($u).child('last139/id').val() == $receipt && newData.parent().parent().parent().child('statistik').child($u).child('hasilTercatat').child($receipt).val() == newData.val() && newData.parent().parent().parent().child('statistik').child($u).child('main').val() == (root.child('statistik').child($u).child('main').exists() ? root.child('statistik').child($u).child('main').val() : 0) + 1 && !root.child('statistik').child($u).child('hasilTercatat').child($receipt).exists())"
+        }
+      }
+    },
+    "xms155": {
+      "config": {
+        ".read": "auth != null",
+        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && newData.exists()",
+        ".validate": "newData.hasChildren(['pause','chat','notice']) && newData.child('pause').isBoolean() && newData.child('chat').isBoolean() && newData.child('notice').isString() && newData.child('notice').val().length <= 160",
+        "pause": {
+          ".validate": true
+        },
+        "chat": {
+          ".validate": true
+        },
+        "notice": {
+          ".validate": true
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "balances": {
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+        ".indexOn": [
+          "time"
+        ],
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || (auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()))",
+          ".write": "auth != null && newData.exists() && (((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && newData.child('kind').val() == 'issue' && $uid != auth.uid) || (auth.uid == $uid && newData.child('kind').val() == 'return'))",
+          ".validate": "newData.hasChildren(['uid','actor','name','kind','amount','balance','seq','id','time']) && newData.child('uid').val() == $uid && newData.child('actor').val() == auth.uid && newData.child('time').val() == now && newData.child('id').val().matches(/^[a-z0-9-]{36}$/) && newData.child('name').val().matches(/^[a-zA-Z0-9_-]{1,40}$/) && ((root.child('config/users').child(newData.child('name').val()).child('authUid').val() == $uid && root.child('config/users').child(newData.child('name').val()).child('nonaktif').val() != true) || (root.child('config/hosts').child(newData.child('name').val()).child('authUid').val() == $uid && root.child('config/hosts').child(newData.child('name').val()).child('nonaktif').val() != true)) && !root.child('xms155/entries').child(newData.child('id').val()).exists() && newData.child('balance').isNumber() && newData.child('balance').val() % 1 == 0 && newData.child('balance').val() <= 1000000000 && newData.child('balance').val() >= 0 && newData.child('amount').isNumber() && newData.child('amount').val() % 1 == 0 && newData.child('amount').val() <= 1000000000 && newData.child('amount').val() > 0 && newData.child('seq').isNumber() && newData.child('seq').val() % 1 == 0 && newData.child('seq').val() <= 1000000000 && newData.child('seq').val() == (data.exists() ? data.child('seq').val() + 1 : 1) && newData.child('balance').val() == (data.exists() ? data.child('balance').val() : 0) + (newData.child('kind').val() == 'issue' ? newData.child('amount').val() : 0 - newData.child('amount').val()) && newData.child('uid').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('uid').val() && newData.child('actor').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('actor').val() && newData.child('name').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('name').val() && newData.child('kind').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('kind').val() && newData.child('amount').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('amount').val() && newData.child('balance').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('balance').val() && newData.child('seq').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('seq').val() && newData.child('id').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('id').val() && newData.child('time').val() == newData.parent().parent().child('entries').child(newData.child('id').val()).child('time').val()",
+          "uid": {
+            ".validate": true
+          },
+          "actor": {
+            ".validate": true
+          },
+          "name": {
+            ".validate": true
+          },
+          "kind": {
+            ".validate": true
+          },
+          "amount": {
+            ".validate": true
+          },
+          "balance": {
+            ".validate": true
+          },
+          "seq": {
+            ".validate": true
+          },
+          "id": {
+            ".validate": true
+          },
+          "time": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "entries": {
+        ".indexOn": [
+          "uid",
+          "time"
+        ],
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && query.orderByChild == 'uid' && query.equalTo == auth.uid && query.limitToLast != null && query.limitToLast <= 40)",
+        "$tx": {
+          ".read": "auth != null && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || data.child('uid').val() == auth.uid)",
+          ".write": "auth != null && !data.exists() && newData.exists() && newData.child('id').val() == $tx && newData.child('actor').val() == auth.uid",
+          ".validate": "newData.hasChildren(['uid','actor','name','kind','amount','balance','seq','id','time']) && newData.child('uid').val().matches(/^[a-zA-Z0-9_-]{1,128}$/) && newData.child('uid').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('uid').val() && newData.child('actor').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('actor').val() && newData.child('name').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('name').val() && newData.child('kind').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('kind').val() && newData.child('amount').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('amount').val() && newData.child('balance').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('balance').val() && newData.child('seq').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('seq').val() && newData.child('id').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('id').val() && newData.child('time').val() == newData.parent().parent().child('balances').child(newData.child('uid').val()).child('time').val()",
+          "uid": {
+            ".validate": true
+          },
+          "actor": {
+            ".validate": true
+          },
+          "name": {
+            ".validate": true
+          },
+          "kind": {
+            ".validate": true
+          },
+          "amount": {
+            ".validate": true
+          },
+          "balance": {
+            ".validate": true
+          },
+          "seq": {
+            ".validate": true
+          },
+          "id": {
+            ".validate": true
+          },
+          "time": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       }
     }

@@ -1,0 +1,61 @@
+const {initializeTestEnvironment,assertFails,assertSucceeds}=require('@firebase/rules-unit-testing');
+const {ref,get,set,update,remove,orderByChild,query,equalTo,limitToLast}=require('firebase/database');
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),{batch,patch}=require('../xms-ledger155.js');
+let allow=0,deny=0;
+const yes=async p=>{let r=await assertSucceeds(p);allow++;return r;};
+const no=async p=>{await assertFails(p);deny++;};
+(async()=>{
+ const env=await initializeTestEnvironment({projectId:'demo-xms-v155',database:{host:'127.0.0.1',port:9000,rules:require('fs').readFileSync('database.rules.json','utf8')}});
+ try{
+  const fixture={config:{admin:{email:'admin@example.test'},users:{nara:{authUid:'p1'},ayu:{authUid:'p2'},blok:{authUid:'p3',nonaktif:true}}}};
+  await env.withSecurityRulesDisabled(async c=>set(ref(c.database()),fixture));
+  const db=(uid,mail,verified=true)=>env.authenticatedContext(uid,{email:mail||uid+'@example.test',email_verified:verified}).database();
+  const admin=db('boss','admin@example.test'),user=db('p1'),other=db('p2'),fake=db('fake','admin@example.test',false),anon=env.unauthenticatedContext().database();
+  const base='xms155/',bal=base+'balances/',log=base+'entries/';
+  const fetchBalance=async(id='p1')=>(await yes(get(ref(admin,bal+id)))).val();
+  const item=(uid,name,amount,head)=>({uid,name,amount,head,id:crypto.randomUUID()});
+  const changes=(...rows)=>patch('boss',rows,'issue');
+  const req=(client,updates)=>update(ref(client),updates);
+  assert.equal(await fetchBalance(),null);assert.throws(()=>batch('a -2'));assert.throws(()=>batch('a 2\nA 3'));
+  assert.equal(batch('nara 8\nayu,12').length,2);
+  const a=item('p1','nara',8),b=item('p2','ayu',12),grant=changes(a,b);
+  await no(get(ref(anon,bal+'p1')));await no(req(anon,grant));await no(req(fake,grant));
+  await no(req(user,grant));await no(req(other,grant));
+  await no(req(admin,changes(a,item('p3','blok',3))));
+  assert.equal(await fetchBalance(),null);
+  await no(req(admin,changes(a,item('p2','nara',2))));
+  await no(set(ref(admin,bal+'p1'),grant[bal+'p1']));
+  await no(set(ref(admin,log+a.id),grant[log+a.id]));
+  const corrupt=JSON.parse(JSON.stringify(grant));corrupt[bal+'p1'].balance+=1;
+  await no(req(admin,corrupt));
+  await yes(req(admin,grant));
+  assert.equal((await fetchBalance()).balance,8);assert.equal((await fetchBalance('p2')).balance,12);
+  console.log('PASS zero initial points and atomic multi-UID grant with rollback');
+  await no(req(admin,grant));
+  await no(remove(ref(admin,log+a.id)));await no(remove(ref(user,bal+'p1')));
+  await no(get(ref(other,bal+'p1')));await no(get(ref(user,log+b.id)));await no(get(ref(user,log)));
+  await yes(get(query(ref(user,log),orderByChild('uid'),equalTo('p1'),limitToLast(40))));
+  await no(get(query(ref(user,log),orderByChild('uid'),equalTo('p2'),limitToLast(40))));
+  const before=await fetchBalance(),back=amt=>patch('p1',[item('p1','nara',amt,before)],'return');
+  await no(req(other,back(2)));
+  for(const edits of [{amount:0},{balance:-1,amount:9},{balance:9,amount:-1},{amount:.5,balance:7.5},{kind:'issue',balance:10},{extra:true},{seq:4},{actor:'p2'},{time:1},{name:'ayu'}]){
+   const bad=back(2);Object.assign(bad[bal+'p1'],edits);await no(req(user,bad));
+  }
+  const race=await Promise.allSettled([req(user,back(3)),req(user,back(3))]);
+  assert.equal(race.filter(x=>x.status==='fulfilled').length,1);
+  assert.equal((await fetchBalance()).balance,5);
+  await no(req(admin,changes({...a,head:await fetchBalance()})));
+  await yes(req(user,patch('p1',[item('p1','nara',5,await fetchBalance())],'return')));
+  assert.equal((await fetchBalance()).balance,0);
+  assert.equal(Object.keys((await yes(get(ref(admin,log)))).val()).length,4);
+  console.log('PASS immutable history, race, return to admin, UID privacy and no negative values');
+  const cfg={pause:true,chat:false,notice:'Latihan'};
+  await no(set(ref(user,base+'config'),cfg));await no(set(ref(admin,base+'config'),{...cfg,odds:1}));
+  await yes(req(admin,{[base+'config']:cfg,'log/notice':{teks:'Konfigurasi',t:{'.sv':'timestamp'}}}));
+  await yes(set(ref(user,'xms134/identity/p1'),'nara'));
+  const msg={name:'nara',time:{'.sv':'timestamp'},text:'Halo'};
+  await no(set(ref(user,'xms138/chat/p1'),msg));
+  await yes(set(ref(admin,base+'config'),{...cfg,chat:true}));await yes(set(ref(user,'xms138/chat/p1'),msg));
+  console.log('PASS shared config and chat switch. RTDB assertions',allow,'allowed',deny,'denied, plus concurrent race');
+ }finally{await env.cleanup()}
+})().catch(e=>{console.error(e);process.exitCode=1});
