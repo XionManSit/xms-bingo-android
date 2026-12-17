@@ -47,18 +47,35 @@ fs.mkdirSync(out,{recursive:true});
   });
   await p.waitForFunction(()=>XMSOnline.allowed());
   assert(!await p.evaluate(()=>XMSOnline.allowed('admin')));
-  await p.evaluate(()=>XMS134.aiBoard());
+  await p.evaluate(()=>{
+   window.liveWorkers=0;
+   const WorkerImpl=window.Worker;
+   window.Worker=class extends WorkerImpl{
+    constructor(...args){super(...args);window.liveWorkers++;}
+    terminate(){window.liveWorkers--;super.terminate();}
+   };
+   XMS134.aiBoard();
+  });
   assert.equal(await p.locator('#v134BotGame option').count(),18);
   await p.selectOption('#v134BotGame','reversi');
   await p.click('#v134BotStart');
   await p.evaluate(()=>xmsGame132Action({type:'rev',i:19}));
   await p.waitForFunction(()=>document.querySelector('#v134BotInfo').textContent==='Giliran kamu');
+  assert.equal(await p.evaluate(()=>liveWorkers),0);
   await p.evaluate(()=>{openPapan();});
   await p.waitForFunction(()=>document.querySelector('#frame-papan').contentWindow.document.documentElement?.dataset.ui==='papan');
+  await p.evaluate(()=>{
+   frameWindow('frame-papan').xms134Room=()=>({game:'c4',type:'rooms-papan',code:'CF0101'});
+   localStorage.setItem('xms_last_papan','CF0101');
+  });
   await c.setOffline(true);
   await p.waitForFunction(()=>!XMSOnline.allowed()&&!document.getElementById('v134BotBoard')&&!document.querySelector('#frame-papan').hasAttribute('src'));
   await c.setOffline(false);
   await p.waitForFunction(()=>XMSOnline.allowed());
+  await p.locator('#resume155').click();
+  await p.locator('#xms134Modal').getByText('Lanjutkan CF0101',{exact:true}).click();
+  await p.locator('#xms134Modal').getByText(/Sesi sudah berakhir/).waitFor();
+  assert.equal(await p.locator('#frame-papan[src]').count(),0);
   await p.evaluate(()=>{clearAuthUser();});
   assert(!await p.evaluate(()=>XMSOnline.allowed()));
   assert.deepEqual(errors,[]);

@@ -1,0 +1,9 @@
+reversi moves 31 max ms 80 winner 1
+kotak moves 15 max ms 80 winner 1
+catur moves 36 max ms 82 winner unfinished
+PASS mate, legality and restricted search domain
+PASS c4 immediate win and block
+PASS gomo immediate win and block
+PASS chess perft 20, 400, 8902
+PASS routes, login, synthetic session, board gate, disconnect, reconnect, logout
+PASS 21 authenticated fixture lobbies and 18 bot starts. No multiplayer match result asserted.

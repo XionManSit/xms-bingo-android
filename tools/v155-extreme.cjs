@@ -32,3 +32,8 @@ for(const g of ['c4','gomo']){
  }
  console.log('PASS',g,'immediate win and block');
 }
+function perft(s,d){
+ return d===0?1:E.chLegal(s).reduce((n,m)=>n+perft(E.chApply(s,m),d-1),0);
+}
+assert.deepEqual([1,2,3].map(d=>perft(E.chessStart(),d)),[20,400,8902]);
+console.log('PASS chess perft 20, 400, 8902');

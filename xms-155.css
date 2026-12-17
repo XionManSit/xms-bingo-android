@@ -102,3 +102,4 @@ html[data-ui=admin] #admin .cc-overview{background:linear-gradient(135deg,#102b5
 html[data-ui=admin] #admin .cc-actions>:is(button,input,select){width:100%;min-width:0;margin:0;box-sizing:border-box}
 html[data-ui=admin] #admin :is(.u-panel,.u-panel>div,.cc-actions,.u-stack){min-width:0}
 @media(min-width:720px){.cc-metrics{grid-template-columns:repeat(4,1fr)}.cc-overview .cc-actions{grid-template-columns:repeat(5,1fr)}}
+#resume155{position:fixed;z-index:59900;top:36px;left:50%;transform:translateX(-50%);max-width:90vw;box-shadow:0 6px 18px #0006}

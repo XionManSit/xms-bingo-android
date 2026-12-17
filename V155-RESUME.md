@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M06 · Evaluasi Catur Extreme dan validasi sesi saat pulih
+
+Basis e831695d55fb499019b80899cbaa748294a96c52. Tambahkan evaluasi posisi, promosi, pertukaran dan pencarian tangkapan terbatas. Periksa penghentian worker. Ajukan pemulihan room hanya untuk UID sama dan validasi ulang sesudah pembacaan.
+
+Berkas papan.html, tools/v155-extreme.cjs, tools/v155-online.cjs, xms-134.js, xms-155.css, xms-extreme155.js, xms-game132.js, xms-online155.js, evidence/v155-m06.txt. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. Smoke 21/21 beserta skakmat. tools/v155-extreme.cjs perft 20/400/8902, langkah sah, mat, blokir dan menang instan. Chromium online dan games lulus 21 lobi, 18 bot, nol worker aktif sesudah berpikir, tawaran pemulihan dan penolakan sesi kedaluwarsa. Lihat evidence/v155-m06.txt.
+
+Kendala. Laga Catur melawan Hard belum selesai pada batas 72 langkah. Room hidup dua perangkat belum diuji pada revisi ini. Soak terpisah memakai sumber 3dd82c2.
+
+Berikutnya. Bangun Private Beta .test dengan penanda khusus dan periksa job serta tangkapan layar sebelum pengujian upgrade.
+
 ## M05 · Control Center lima menu dan distribusi koin bertahap
 
 Basis 1cf9b8dc33feebd5e7e58a4034e12468f34ace4c. Lima tab dengan SVG, statistik dan pintasan, profil dengan level dan EXP. Formulir distribusi tunggal dengan paginasi, pencarian, pratinjau, konfirmasi, penyimpanan ID per penerima, status dan pemulihan. Ledger lama dipisah dari koin akun.

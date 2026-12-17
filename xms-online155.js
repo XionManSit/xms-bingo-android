@@ -16,7 +16,7 @@ if(page!=='index'){
  }
  return;
 }
-let ticket,epoch=0,timer,busy,failures=0;
+let interrupted=null,ticket,epoch=0,timer,busy,failures=0;
 const landing=()=>document.getElementById('frame-landing')?.contentWindow;
 const profile=()=>window.getAuthUser?.()?.username;
 function allowed(route){
@@ -27,6 +27,13 @@ function lock(reason){
  ++epoch;clearTimeout(timer);busy=null;
  const was=ticket;ticket=null;document.documentElement.removeAttribute('data-online');
  if(was){
+  const view=window.xmsViewAktif;
+  if(['bingo75','multi','papan'].includes(view)){
+   const ref=window.frameWindow('frame-'+view)?.xms134Room?.();
+   if(ref?.code&&window.XMSRoom.valid(ref.code,ref.game))interrupted={...ref,uid:was.uid,name:was.name};
+  }
+  if(!profile()||window.xmsUid?.()!==was.uid)interrupted=null;
+  document.querySelector('#resume155')?.remove();
   window.dispatchEvent(new Event('xms-pause'));
   for(const doc of [document,landing()?.document])doc?.querySelectorAll('dialog.u-dialog[open]').forEach(v=>v.close());
   if(document.getElementById('v134BotBoard'))window.XMS134?.close();
@@ -73,7 +80,17 @@ function check(){
    const indicator=document.getElementById('network155');
    indicator.textContent='Online · '+Math.round(performance.now()-start)+' ms';
    timer=setTimeout(check,55000);
-   if(opening)window.dispatchEvent(new Event('xms-ready'));
+   if(opening){
+    window.dispatchEvent(new Event('xms-ready'));
+    const saved=interrupted;interrupted=null;
+    if(saved?.uid===uid&&saved.name===name){
+     const btn=XMS155.button('Lanjutkan room '+saved.code,async()=>{
+      if(!allowed()||uid!==xmsUid())throw Error('Masuk kembali.');
+      await XMS134.resume(saved.code);btn.remove();
+     });
+     btn.id='resume155';document.body.append(btn);
+    }
+   }
    return true;
   }catch{if(seq===epoch)fail();return false;}
   finally{if(seq===epoch)busy=null;}

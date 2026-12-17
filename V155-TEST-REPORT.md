@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M06 · Evaluasi Catur Extreme dan validasi sesi saat pulih
+
+Smoke 21/21 beserta skakmat. tools/v155-extreme.cjs perft 20/400/8902, langkah sah, mat, blokir dan menang instan. Chromium online dan games lulus 21 lobi, 18 bot, nol worker aktif sesudah berpikir, tawaran pemulihan dan penolakan sesi kedaluwarsa. Lihat evidence/v155-m06.txt. Laga Catur melawan Hard belum selesai pada batas 72 langkah. Room hidup dua perangkat belum diuji pada revisi ini. Soak terpisah memakai sumber 3dd82c2.
+
 ## M05 · Control Center lima menu dan distribusi koin bertahap
 
 Chromium lulus lima tema, lima tab 390×844 dan 820×1024, 55 handler lama, 19 sakelar, 7 konfirmasi dibatalkan, pengiriman satu, pengurangan beberapa, semua dua halaman, putus lalu ulang ID sama. Fixture pemain pertama gagal membuka AI karena sesi belum terverifikasi. Setelah memasang Auth sintetis lulus 6 kontrol profil, level 3 dari 510 EXP, 4 pintasan, ranking, laporan, 21 lobi dan 18 start AI. Lihat evidence/v155-m05.txt. Pengujian antarmuka sintetis. Total koin terkunci, foto penerima memakai inisial. Halaman akun lama masih memakai sejumlah pembacaan luas. Operasi aktual dan sistem berbayar tidak diaktifkan.

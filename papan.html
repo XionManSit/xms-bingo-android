@@ -255,10 +255,13 @@ async function gabungRoom(kd){
   }catch(e){pesanM('Gagal gabung: '+(e&&e.message||e));}
 }
 async function pulihkanRoom(k){
+  if(!parent.XMSOnline?.allowed()||!XMSRoom.board(k))return;
+  const actor=parent.xmsUid(),name=saya();
   try{
     var r=await api('GET','/rooms-papan/'+encodeURIComponent(k)+'.json');
     var u=saya();
-    if(!r||!r.pemain||!r.pemain[u]){try{localStorage.removeItem('xms_last_papan');}catch(e){}return;}
+    if(actor!==parent.xmsUid()||name!==u||!parent.XMSOnline.allowed()||kode)return;
+    if(!r||r.hostKeluar||r.status==='ditutup'||!XMSRoom.matches(k,r.game)||!r.pemain?.[u]){try{if(localStorage.getItem('xms_last_papan')===k)localStorage.removeItem('xms_last_papan');}catch(e){}return;}
     masukTampilan(k);
   }catch(e){}
 }
