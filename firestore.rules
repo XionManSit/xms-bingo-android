@@ -1,0 +1,7 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only trusted Admin SDK server operations. No direct mobile/web ledger access.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

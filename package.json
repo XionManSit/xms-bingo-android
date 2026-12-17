@@ -3,19 +3,20 @@
   "version": "1.55.0",
   "private": true,
   "scripts": {
-    "prepare:spark":"node tools/prepare-web154.cjs",
+    "prepare:spark": "node tools/prepare-web154.cjs",
     "prepare:embedded": "node prepare-android.cjs",
     "android:add": "npx cap add android",
     "android:sync": "npx cap sync android",
     "android:configure": "python3 configure-android.py"
   },
   "dependencies": {
-    "@capacitor/core": "8.0.0",
     "@capacitor/android": "8.0.0",
+    "@capacitor/core": "8.0.0",
     "firebase": "10.12.2"
   },
   "devDependencies": {
     "@capacitor/cli": "8.0.0",
+    "@firebase/rules-unit-testing": "3.0.4",
     "sharp": "0.35.5"
   },
   "engines": {

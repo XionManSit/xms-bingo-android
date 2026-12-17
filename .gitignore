@@ -12,3 +12,6 @@ local.properties
 web-spark/
 qa-screenshots/
 qa-v154/
+
+*-debug.log
+qa-v155/

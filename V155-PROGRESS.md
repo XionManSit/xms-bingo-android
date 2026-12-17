@@ -1,5 +1,6 @@
 # Progres kandidat V155
 
+- R08–10 implementasi server sebelum R07. Functions dan Firestore hanya kandidat. Putaran acak di server, jurnal atomik, pagar pembatalan untuk respons lambat, kontrol UID dan batas nominal.
 - R06 parsial. Worker lokal dengan iterative deepening, alpha-beta, pengurutan langkah dan tabel transposisi untuk Catur, Reversi dan Sambung Kotak. Papan lain tetap memakai mesin lama.
 - R03–05 parsial. Hapus halaman, fallback, shortcut dan menu latihan. Sesi Firebase dan indeks akun diverifikasi sebelum membuka game. Saat putus atau background, hentikan AI dan lepas iframe permainan. Tambah throttle formulir dan retry terbatas. Belum ada pemulihan pertandingan teruji.
 ## Gold Master · R01–02
