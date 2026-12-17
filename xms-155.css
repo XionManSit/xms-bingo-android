@@ -38,3 +38,32 @@ html[data-ui] :is(#areaBaru,#v134BotBoard)[data-game142]{position:relative;isola
 html[data-ui] :is(#areaBaru,#v134BotBoard)[data-game142]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#fff2,transparent 33%,transparent 79%,#ffca5915)}
 @media(prefers-reduced-motion:reduce){html[data-ui] *{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
 html[data-u-paused] *,html[data-u-paused] *::before,html[data-u-paused] *::after{animation-play-state:paused!important}
+
+.u-row,.u-badges,.u-metrics{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.u-row>*{min-width:0}.u-row>button,.u-row>input,.u-row h3,.u-player{flex:1}
+.u-input{width:100%;min-width:0;box-sizing:border-box;padding:10px;background:var(--u-surface);color:var(--u-fg)}
+.u-row>input{flex:5;min-width:130px}
+.u-feed{max-height:55vh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.u-panel :is(h2,h3),.u-row h3{margin:0}
+.u-home{margin-block:14px}.u-home .u-feed{max-height:175px}
+html[data-ui] .u-idcard{background:linear-gradient(106deg,#101433 10%,#121937bb 70%,#251643bb),url(lux-crest.webp) center/cover;color:white;border-color:#e6b86f}
+.u-idcard .u-row{flex-wrap:nowrap}.u-idcard .u-btn{flex:none}
+.u-idcard small{font-size:10px;letter-spacing:.1em;color:#ffda89}
+.u-player h3{font-size:1.2rem;overflow-wrap:anywhere}.u-player span{font-size:12px}
+.u-portrait{width:clamp(52px,16vw,74px);aspect-ratio:1;position:relative;display:grid;place-items:center;flex:none;border-radius:50%;overflow:hidden}
+.u-portrait::before{content:'';position:absolute;inset:-2px;background:conic-gradient(#ff8e31,#fff8be,#aa4d14,#fff3a2,#ff8e31)}
+.u-portrait[data-frame=aqua]::before{filter:hue-rotate(152deg)}
+.u-portrait[data-frame=orchid]::before{filter:hue-rotate(246deg)}
+html[data-v150-motion] .u-portrait::before{animation:u-revolve 5s linear 3}
+@keyframes u-revolve{to{transform:rotate(1turn)}}
+.u-portrait img{position:relative;width:88%;border-radius:50%;box-shadow:0 0 0 2px #101433}
+.u-badges span{padding:6px 11px;background:#282344;color:#ffdb91;font-size:13px;border-radius:22px;border:1px solid #bf8e52}
+.u-stat{display:grid;text-align:center;flex:1;padding:9px;background:#ffffff11;border:1px solid #ad9bdf55;border-radius:12px}
+.u-stat b{font-size:22px;color:#ffda89}
+.u-qr{max-width:100%;margin:auto;border-radius:14px}
+html[data-ui] .u-btn[aria-pressed=true]{border-color:#da993e;box-shadow:inset 0 -3px #eaaa46}
+.u-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:9px}
+html[data-ui=admin] #u-control{background:linear-gradient(110deg,#081431f5,#161b3cdd),url(lux-command.webp) center/cover;color:white}
+#u-control small{font-weight:700;color:#ffe393;letter-spacing:.14em}
+#u-control input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:10px}
+html[data-ui] #u-control.arena-admin-filtered{display:none!important}

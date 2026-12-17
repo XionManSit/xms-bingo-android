@@ -15,3 +15,14 @@ Temuan dan batas. Chat dan profil masih membuka fitur lama. Tombol Android belum
 Belum selesai. Tahap 3–10. Hubungkan profil, chat, teman dan kontrol admin ke tab baru, lalu implementasikan ledger.
 
 Berkas tahap ini — .xms-release.json,404.html,V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,admin.html,bingo75.html,configure-android.py,index.html,landing.html,multi.html,offline.html,package.json,papan.html,sw.js,tentang.html,tools/v155-files.cjs,tools/v155-ui.cjs,web-files.json,xms-134.js,xms-138.js,xms-140.js,xms-141-core.js,xms-141.js,xms-155.css,xms-155.js,xms-android137.js,xms-premium149.js
+
+## 03 · Profil digital, chat global dan kendali admin
+Commit sebelumnya 65d00ed. Memakai chat dan moderasi V154, pratinjau beranda, bingkai profil, QR nama publik, statistik, pengumuman, jeda arcade dan daftar peristiwa sensitif.
+
+Uji. Chromium terisolasi pada 320/390/800 lulus navigasi, QR terdekode, penggantian avatar, 1 permintaan saat ketuk ganda dan pemeriksaan admin dengan fixture.
+
+Temuan dan batas. Pemeriksaan admin memakai fixture. Konfigurasi belum dapat ditulis ke produksi. Identitas QR bersifat publik.
+
+Belum selesai. Tahap 4–10. Buat Rules dan ledger per UID, uji konkurensi di emulator. Lanjutkan arcade, aset, optimasi, regresi, Android dan paket.
+
+Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,admin.html,landing.html,sw.js,tools/v155-ui.cjs,web-files.json,xms-155.css,xms-social155.js

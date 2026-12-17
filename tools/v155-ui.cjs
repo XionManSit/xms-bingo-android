@@ -20,7 +20,13 @@ fs.mkdirSync(out,{recursive:true});
    await p.setViewportSize({width,height:width===800?1024:844});await p.goto(base+'landing.html');
    await p.evaluate(()=>{
     window.xmsUid=()=> 'u155';window.getAuthUser=()=>({username:'Nara'});
-    window.xmsApi=async(m,path)=>path==='/statistik.json'?{Ayu:{main:14,menang:9}}:null;
+    window.XMS134={identity:async()=>{}};
+    window.sent=[];
+    window.xmsApi=async(m,path,val)=>{
+     if(m!=='GET'){sent.push([m,path,val]);return;}
+     if(path.startsWith('/xms138/chat.json'))return {a:{name:'Ayu',time:20000,text:'Ayo main!'}};
+     if(path.startsWith('/statistik/'))return {main:19,menang:11};
+     return path==='/statistik.json'?{Ayu:{main:14,menang:9}}:null;};
     renderTampilanUser({username:'Nara'});
    });
    const tabs=p.locator('.arena-nav button');
@@ -30,6 +36,19 @@ fs.mkdirSync(out,{recursive:true});
     await nav.click();assert.equal(await nav.getAttribute('aria-current'),'page');
     assert.equal(await p.locator('.arena-nav [aria-current]').count(),1);
     assert.equal(await p.locator('.u-screen').isVisible(),!['home','games'].includes(k));
+    if(k==='profile'){
+     await p.locator('.u-idcard').waitFor();
+     await p.getByText('Samudra',{exact:true}).click();
+     assert.equal(await p.locator('.u-portrait').getAttribute('data-frame'),'aqua');
+     await p.getByText('QR ID',{exact:true}).click();
+     await p.locator('.u-qr').evaluate(img=>img.decode());if(width===390)await shot('profile-qr');
+     await p.locator('.u-dialog header button').click();
+    }
+    if(k==='chat'){
+     await p.locator('.u-screen .lux-chat').waitFor();
+     await p.locator('.u-screen input').fill('Halo arena');await p.locator('.u-screen .gold').dblclick();
+     assert.equal(await p.evaluate(()=>sent.length),1);
+    }
     if(width!==320)await shot(k+'-'+width);
     const layout=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
     assert.ok(layout[0]<=layout[1]+2,k+' overflow '+layout);
@@ -37,6 +56,16 @@ fs.mkdirSync(out,{recursive:true});
    await p.evaluate(()=>renderTampilanUser(null));assert.equal(await tabs.first().isVisible(),false);
    console.log('PASS',width,'five tabs, logout, width');
   }
+  await p.setViewportSize({width:390,height:844});
+  await p.goto(base+'admin.html');
+  await p.evaluate(()=>{window.getAuthUser=()=>({username:'AdminDemo',role:'admin'});window._xmsAdminVerified=true;
+   window.xmsAdminTerverifikasi=async()=>true;window.xmsUid=()=> 'qaAdmin';window.xmsApi=async()=>null;syncAuthAdmin();});
+  await p.locator('#u-control').waitFor();
+  await p.locator('#u-control .u-actions button').first().click();
+  await p.locator('#u-control input.u-input').fill('Latihan terbuka');
+  await shot('admin-settings');
+  await p.locator('#u-control .u-actions button').nth(2).click();
+  await p.getByText(/Belum ada peristiwa/).waitFor();console.log('PASS admin config and security');
   // ADDITIONAL CHECKS
   assert.deepEqual(errors,[]);
  }finally{await b.close()}
