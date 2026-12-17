@@ -1,5 +1,6 @@
 # Progres kandidat V155
 
+- Catatan lokal dibatasi 12 per perangkat dengan jeda 15 detik per halaman, kategori dan lokasi sumber tersaring. Statistik RTDB/slot hanya untuk permintaan sukses. Tutup dialog saat sesi berhenti. Perbaiki throttle agar login otomatis setelah daftar tidak diblokir oleh batas formulir yang sama.
 - Admin dapat menelusuri dompet per 25 UID, menyaring 30 transaksi dan menjeda per judul dengan konfirmasi serta audit idempotensi. Codebase Functions diisolasi sebagai xms155slots agar tidak menargetkan layanan lama saat peninjauan deployment.
 - Tambahkan pengukuran dan screenshot Android dengan fixture hanya di harness. Arsip hasil debug pertama di TEST-REPORT.
 - Pemulihan satu dompet ke koleksi terisolasi beserta jurnal dan penanda permintaan. Bukti Chromium login dan lima slot di evidence/v155-browser.

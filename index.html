@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" data-view="landing" data-ui="index">
-<head><script src="xms-online155.js?v=155"></script><script src="xms-platform145.js?v=145"></script>
+<head><script src="xms-online155.js?v=155"></script><script src="xms-health155.js?v=155"></script><script src="xms-platform145.js?v=145"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0330">
@@ -118,9 +118,12 @@ async function xmsRequest(method,path,body,extra){
  var controller=new AbortController(), timer=setTimeout(()=>controller.abort(),12000);
  try{
   if(method!=='GET')_readEpoch139++;
-  var r=await fetch(DB+xmsDenganToken(path,token),{method:method,headers:Object.assign({'Content-Type':'application/json'},extra||{}),body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:controller.signal});
+  var payload155=body===undefined?undefined:JSON.stringify(body);
+  var r=await fetch(DB+xmsDenganToken(path,token),{method:method,headers:Object.assign({'Content-Type':'application/json'},extra||{}),body:payload155,cache:'no-store',signal:controller.signal});
   if(!r.ok){var e=new Error(r.status===412?'Data sudah berubah. Coba lagi.':r.status===401||r.status===403?'Akses ditolak. Periksa sesi atau aturan database.':'HTTP '+r.status);e.status=r.status;throw e;}
-  var t=await r.text(); if(xmsUid()!==requestUid)throw Error('Sesi berubah. Coba lagi.'); if(window.XMS135){let d=window.XMS135.diag;d.ok++;d.ms=Math.round(performance.now()-_start135);d.last=Date.now();} var result=t?JSON.parse(t):null;if(method==='PUT'&&/^\/rooms(?:-multi|-papan)?\/[^/]+\.json$/.test(path))window.XMS138?.observe(path,result);return {data:result,etag:r.headers.get('ETag')};
+  var t=await r.text(); if(xmsUid()!==requestUid)throw Error('Sesi berubah. Coba lagi.'); if(window.XMS135){let d=window.XMS135.diag;d.ok++;d.ms=Math.round(performance.now()-_start135);d.last=Date.now();} var result=t?JSON.parse(t):null;
+  window.XMSHealth?.measure('rtdb',_start135,Number(method==='GET'),Number(method!=='GET'),new Blob([t,payload155||'']).size);
+  if(method==='PUT'&&/^\/rooms(?:-multi|-papan)?\/[^/]+\.json$/.test(path))window.XMS138?.observe(path,result);return {data:result,etag:r.headers.get('ETag')};
   }catch(e){if(window.XMSOnline?.allowed()&&(e.name==='AbortError'||e.name==='TypeError'||e.status===401))XMSOnline.fail();if(window.XMS135)window.XMS135.diag.fail++;if(e.name==='AbortError')throw new Error('Koneksi terlalu lama. Periksa hasil sebelum mencoba lagi.');throw e;}finally{clearTimeout(timer);}
 }
 var _reads139=new Map(),_readEpoch139=0;

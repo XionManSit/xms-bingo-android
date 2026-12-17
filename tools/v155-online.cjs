@@ -26,6 +26,15 @@ fs.mkdirSync(out,{recursive:true});
   await l.locator('#areaTombolLoginDaftar').waitFor();
   assert.equal(await l.locator('#areaTombolLoginDaftar button').count(),2);
   await shot('login');
+  assert(await l.evaluate(()=>authAllowed155('DaftarEmail')&&authAllowed155('MasukEmail')&&!authAllowed155('MasukEmail')));
+  assert(await p.evaluate(()=>{
+   localStorage.removeItem('xms155.local.errors');
+   const test=new TypeError('DO_NOT_STORE_TEST_TEXT');
+   test.stack='TypeError: DO_NOT_STORE_TEST_TEXT\n at here (https://localhost/xms-155.js?v=155:12:9)\n at https://test.invalid/token';
+   for(let i=0;i<5;i++)dispatchEvent(new ErrorEvent('error',{error:test}));
+   const data=localStorage.getItem('xms155.local.errors');
+   return JSON.parse(data).length===1&&data.includes('xms-155.js:12:9')&&!data.includes('DO_NOT_STORE')&&!data.includes('token');
+  }));
   assert(await p.evaluate(()=>{
    openPapan();XMS134.aiBoard();
    return !XMSOnline.allowed()&&!document.getElementById('frame-papan').hasAttribute('src')&&!document.getElementById('v134BotBoard');

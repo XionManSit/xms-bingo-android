@@ -28,6 +28,7 @@ function lock(reason){
  const was=ticket;ticket=null;document.documentElement.removeAttribute('data-online');
  if(was){
   window.dispatchEvent(new Event('xms-pause'));
+  for(const doc of [document,landing()?.document])doc?.querySelectorAll('dialog.u-dialog[open]').forEach(v=>v.close());
   if(document.getElementById('v134BotBoard'))window.XMS134?.close();
   if(protectedPages.includes(window.xmsViewAktif))window.switchView('landing');
   for(const id of protectedPages){

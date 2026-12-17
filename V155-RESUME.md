@@ -45,3 +45,8 @@ Berikutnya Periksa hasil job Android dan bukti gambar pada SHA ini.
 SHA sebelumnya a7b189d0c80e35316feee0885c23fabdedaa8e3f. Admin dapat menelusuri dompet per 25 UID, menyaring 30 transaksi dan menjeda per judul dengan konfirmasi serta audit idempotensi. Codebase Functions diisolasi sebagai xms155slots agar tidak menargetkan layanan lama saat peninjauan deployment.
 Berkas firebase.json functions/slots.js tools/v155-admin-controls.cjs tools/v155-http.cjs xms-wallet155.js. Gabungan emulator lulus termasuk 23 permintaan HTTP, penolakan pemain untuk kontrol admin, penegakan jeda dan replay kontrol. Chromium tools/v155-admin-controls.cjs lulus konfirmasi alokasi tiruan, 55 handler lama, 19 tombol game dan 7 pembatalan.
 Berikutnya Audit layanan dan biaya, diagnostik aman, pemulihan sesi.
+
+## V155 R18 R19 R23: diagnostik lokal terbatas dan batas formulir
+SHA sebelumnya d54d6c6377961fdbb3817e0e851a422df785d7a6. Catatan lokal dibatasi 12 per perangkat dengan jeda 15 detik per halaman, kategori dan lokasi sumber tersaring. Statistik RTDB/slot hanya untuk permintaan sukses. Tutup dialog saat sesi berhenti. Perbaiki throttle agar login otomatis setelah daftar tidak diblokir oleh batas formulir yang sama.
+Berkas xms-health155.js xms-wallet155.js xms-online155.js index.html landing.html admin.html bingo75.html multi.html papan.html sw.js web-files.json tools/v155-online.cjs. Chromium tools/v155-online.cjs lulus pemeriksaan redaksi, throttling, deep link dan reconnect. prepare:embedded memuat 99 berkas. Belum mengukur crash native atau upload laporan.
+Berikutnya Uji perangkat dan statistik latensi setara.
