@@ -171,9 +171,13 @@ jobs:
           test -f "$ANDROID_AVD_HOME/xms-v155.avd/config.ini"
           emulator -list-avds | tee dist/avd-list.txt
           grep -Fx xms-v155 dist/avd-list.txt
-          # Avoid the legacy indirect graphics path on headless Linux. Keep the
-          # guest on GLES for this WebView run, with enough RAM for all boards.
-          emulator -avd xms-v155 -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -cores 2 -memory 3072 -no-snapshot > dist/emulator.log 2>&1 &
+          # SwiftShader crashed inside the emulator host (SIGSEGV) in two different games.
+          # Use CPU rendering with Mesa on the runner, with guest GLES and offline checks unchanged.
+          emulator -help-gpu > dist/gpu-help.txt 2>&1 || true
+          export LP_NUM_THREADS=2
+          export GALLIUM_DRIVER=llvmpipe
+          ulimit -c 0
+          emulator -avd xms-v155 -no-window -no-audio -no-boot-anim -gpu lavapipe -feature -Vulkan -cores 2 -memory 3072 -no-snapshot > dist/emulator.log 2>&1 &
           EMU_PID=$!
           finish_emulator() {
             result=$?
@@ -338,7 +342,7 @@ jobs:
               console.log('PAINT board',g,d);
               // Give WebView a paint opportunity before replacing this board.
               await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
-              // Leave time for headless SwiftShader to drain the previous frame.
+              // Leave time for the renderer to drain the previous frame.
               await sleep(350);
               if(d==='normal'){
                console.log('CHECK artwork',g);

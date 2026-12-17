@@ -114,3 +114,14 @@ Temuan dan batas. Pengujian awal membaca kontrol game sebelum panel selesai memu
 Belum selesai. Periksa [uji gameplay khusus](https://github.com/XionManSit/xms-bingo-android/actions/runs/50078047548) dari 9c4a51e. Arsipkan bukti yang lolos dan finalisasi paket.
 
 Berkas tahap ini — README.md,V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,V155-UPGRADE.md,tools/v155-admin-controls.cjs,tools/v155-player-controls.cjs
+
+## 09d · Pindahkan pengujian emulator ke Mesa Lavapipe
+Commit sebelumnya 34ad885. Hanya pengaturan renderer CI dan penanda debug yang berubah. Komponen aplikasi dan APK bertanda tangan identik.
+
+Uji. [Uji kedua](https://github.com/XionManSit/xms-bingo-android/actions/runs/50078047548/job/154390918702) lulus 18 pembukaan judul dalam tiga kesulitan hingga Sambung Kotak. Emulator terhenti saat mulai Reversi. YAML, shell dan JavaScript uji terverifikasi untuk percobaan berikut.
+
+Temuan dan batas. Segmentation fault kedua terjadi di proses emulator Linux, bukan bukti kesalahan khusus Connect Four. Tidak ada kasus uji yang dinonaktifkan.
+
+Belum selesai. Periksa hasil debug dengan Lavapipe dari commit ini dan sertakan tangkapan layar Android setelah semua pengujian berhasil.
+
+Berkas tahap ini — .github/workflows/v155-gameplay.yml,V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,tools/v155-gameplay-retry.json

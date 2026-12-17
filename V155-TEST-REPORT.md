@@ -31,3 +31,6 @@ Upgrade 15401 ke 15501 pada API 35 mempertahankan UID, direktori data, waktu ins
 
 ### 09c · Uji tombol pemain, panel admin dan bukti upgrade
 Lulus 6 aksi profil, 4 pintasan beranda, akses arena, pemilih 21 ranking, laporan pemain, 6 tab admin dan 55 tombol admin lama termasuk 19 sakelar papan. Pengunduhan sintetis tercatat terpisah. Tujuh permintaan konfirmasi dibatalkan dalam simulasi. Pengujian awal membaca kontrol game sebelum panel selesai memuat. Fixture kini menunggu muatPemel. Pengujian lokal tidak menyentuh database produksi atau mengirim pesan sungguhan.
+
+### 09d · Pindahkan pengujian emulator ke Mesa Lavapipe
+[Uji kedua](https://github.com/XionManSit/xms-bingo-android/actions/runs/50078047548/job/154390918702) lulus 18 pembukaan judul dalam tiga kesulitan hingga Sambung Kotak. Emulator terhenti saat mulai Reversi. YAML, shell dan JavaScript uji terverifikasi untuk percobaan berikut. Segmentation fault kedua terjadi di proses emulator Linux, bukan bukti kesalahan khusus Connect Four. Tidak ada kasus uji yang dinonaktifkan.
