@@ -26,7 +26,7 @@ window.XMSArcadeFX=function(v,g){
   const o=audio.createOscillator(),a=audio.createGain(),t=audio.currentTime+delay;
   o.type=wave;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+len);
   a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(gain,t+.009);
-  a.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(a);a.connect(audio.destination);o.start(t);o.stop(t+len+.01);
+  a.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(a);a.connect(audio.destination);o.onended=()=>{o.disconnect();a.disconnect();};o.start(t);o.stop(t+len+.01);
  }
  function effectVolume(){return localStorage.getItem('xms_suara')==='OFF'?0:volume('fx',60);}
  function signal(bonus){
@@ -59,7 +59,7 @@ window.XMSArcadeFX=function(v,g){
   o.frequency.value=base*(bonus?bonusNotes[n]:melody[n]);
   if(bonus&&quality()!=='eco')tone(base*.5,base*.5,.43,.025*level,'sine');o.connect(a);a.connect(audio.destination);
   a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(.07*level+.0001,t+.08);
-  a.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.52);
+  a.gain.exponentialRampToValueAtTime(.0001,t+.5);o.onended=()=>{o.disconnect();a.disconnect();};o.start(t);o.stop(t+.52);
  }
  let musicTimer;
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),sky=document.createElement('div');
@@ -115,6 +115,7 @@ window.XMSArcadeFX=function(v,g){
    else frames++;
    last=t;
    if(frames<24&&t-start<1100){sample=requestAnimationFrame(frame);return;}
+   if(!frames)return;
    const avg=(t-start)/frames;
    slow=avg>27?slow+1:0;fast=avg<19?fast+1:0;
    if(slow>=2){limited=true;hold=t+30000;}
@@ -131,7 +132,7 @@ window.XMSArcadeFX=function(v,g){
   scene.skip();
   clearInterval(musicTimer);musicTimer=null;
   cancelAnimationFrame(sample);sample=0;
-  cancelAnimationFrame(raf);cancelAnimationFrame(drift);drift=0;
+  cancelAnimationFrame(raf);raf=0;cancelAnimationFrame(drift);drift=0;
   v.getAnimations({subtree:true}).forEach(a=>a.cancel());
   ctx?.clearRect(0,0,canvas.width,canvas.height);
   audio?.close().catch(()=>{});audio=null;
@@ -154,6 +155,7 @@ window.XMSArcadeFX=function(v,g){
    if(['pharaoh','dragon'].includes(g.id))notes.push(81);
    if(g.id==='dragon')notes.unshift(base*2.73);
    if(g.id==='double')notes.push(base*4.02);
+   let remaining=notes.length;
    notes.forEach((freq,n)=>{
     const o=audio.createOscillator(),a=audio.createGain(),t=audio.currentTime+n*.084;
     o.frequency.value=freq;o.type=voice;
@@ -161,13 +163,13 @@ window.XMSArcadeFX=function(v,g){
     if(g.id==='mega')o.frequency.exponentialRampToValueAtTime(freq*1.5,t+.24);o.connect(a);a.connect(pan);
     a.gain.setValueAtTime(.001,t);a.gain.exponentialRampToValueAtTime(.1*level,t+.009);
     a.gain.exponentialRampToValueAtTime(.0001,t+(done?.53:.18));
-    o.onended=()=>{o.disconnect();a.disconnect();};
+    o.onended=()=>{o.disconnect();a.disconnect();if(--remaining===0)pan.disconnect();};
     o.start(t);o.stop(t+.56);
    });
   }catch{}
  }
  function burst(i,win,m){
-  if(!ctx||m==='eco')return;
+  if(!ctx||m==='eco'||m==='off')return;
   cancelAnimationFrame(raf);
   if(!v.clientWidth||!v.clientHeight)return;
   const width=Math.min(v.clientWidth,m==='ultra'?1280:640),height=Math.round(v.clientHeight*width/v.clientWidth);
@@ -242,7 +244,7 @@ window.XMSArcadeFX=function(v,g){
     o.frequency.exponentialRampToValueAtTime(tone*(shape==='sine'?1.5:.5),t+.234);
     a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(.07*gain,t+.02);
     a.gain.exponentialRampToValueAtTime(.0001,t+.365);
-    o.connect(a);a.connect(audio.destination);o.start(t);o.stop(t+.38);
+    o.connect(a);a.connect(audio.destination);o.onended=()=>{o.disconnect();a.disconnect();};o.start(t);o.stop(t+.38);
    }
   },
   move(i,done){
