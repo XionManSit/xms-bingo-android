@@ -1,0 +1,14 @@
+# Kajian praimplementasi · 17 Desember 2026
+
+## Distribusi dan legalitas
+
+- [Permenkominfo 2/2024 tentang Klasifikasi Gim](https://peraturan.go.id/files/permenkominfo-no-2-tahun-2024.pdf), pasal 9–12, mengecualikan simulasi judi dari kelompok lebih muda. Pasal 13 huruf g membahas permainan untung-untungan tanpa pembayaran atau aset yang dapat ditukar pada kategori 18+. Pasal 14 melarang klasifikasi konten tertentu yang memfasilitasi pencairan atau melanggar hukum. Kategori usia tidak otomatis memberi izin. Fitur chat perlu penilaian tersendiri sesuai pasal 12 dan 13.
+- [UU 1/2024](https://peraturan.go.id/files/uu-no-1-tahun-2024.pdf), pasal 27 ayat (2), penjelasannya dan pasal 45 ayat (3) mengatur distribusi konten perjudian. [KUHP, UU 1/2023](https://peraturan.go.id/files/uu1-2023.pdf) pasal 426–427 mengatur penyediaan kesempatan dan permainan judi tanpa izin. Lihat juga [UU 1/2026](https://peraturan.go.id/files/uu-no-1-tahun-2026.pdf) mengenai penyesuaian pidana. Penilaian ini untuk desain produk dan tidak menggantikan pendapat hukum.
+- [Kebijakan Google Play](https://support.google.com/googleplay/android-developer/answer/9877032?hl=en) membatasi permainan uang nyata dan promosi judi. Ketentuan simulasi slot dalam bagian iklan perjudian berlaku dalam konteks iklan itu. [Families](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en) mengecualikan perjudian nyata maupun simulasi dari konten anak. Belum ada bukti kelayakan usia, klasifikasi, wilayah, dan persetujuan Play untuk menambahkan slot. Distribusi GitHub tidak menghapus kewajiban hukum.
+- Keputusan sesuai bagian C spesifikasi adalah teka-teki putar simbol gratis dengan target dan langkah terencana. Tanpa hasil acak bernilai, taruhan, pengali saldo, tabel pembayaran, jual beli, transfer, hadiah bernilai, penukaran atau iklan judi. Wild, kombo dan bonus hanya mekanik pemecahan teka-teki. Bet dan RTP tidak berlaku. Mode latihan tetap terbuka tanpa login. Poin apresiasi disimpan terpisah dan tidak memengaruhi papan. Penilaian produk secara keseluruhan dan klasifikasi IGRS perlu ditinjau lagi sebelum distribusi.
+
+## Arsitektur
+
+V154 resmi 86bcf9b. Shell index.html membungkus landing, admin, bingo75, multi dan papan. REST dengan token Firebase dan ETag tersedia di shell. Gunakan kembali identitas, menu, chat dan statistik. Papan lama, mesin, saldo, dan awalan room tetap terpisah dari arcade. Tambah cabang khusus pada Rules, uji akses melalui RTDB Emulator. Gunakan ledger per UID dengan prasyarat versi dan bukti histori. Spark tidak menjadikan perhitungan skor klien otoritatif. Skor latihan lokal tidak memberi hak ekonomi. APK Capacitor memakai www mandiri, Web Spark memakai cache setelah kunjungan pertama. Kunci rilis tetap di GitHub.
+
+Masalah awal mencakup empat tab, jalan pintas berulang, angka 21 yang disalin di beberapa layar, dan penanda rilis V154 yang masih aktif. Jangan gunakan alur publikasi main.
