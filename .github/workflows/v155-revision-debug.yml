@@ -1,0 +1,269 @@
+name: V155 revision debug and native orientation
+on:
+  push:
+    branches: [v155-ultimate-luxury-candidate]
+    paths: ['tools/v155-native-orientation.cjs', '.github/workflows/v155-revision-debug.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      XMS_VERSION_CODE: '15501'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Restore Gradle dependency cache
+        id: gradle-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: xms-v154-debug-gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package.json', 'package-lock.json') }}-maven-v1
+          restore-keys: |
+            xms-v154-debug-gradle-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install Android tools and emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          printf '%s\n' "$SDK/platform-tools" "$SDK/emulator" "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          mkdir -p dist
+          # Retry only interrupted/corrupt SDK downloads. Never bypass SDK
+          # installation or use an unverified alternate source.
+          for attempt in 1 2 3; do
+            log="dist/sdk-install-$attempt.txt"
+            if "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$log"; then
+              test -x "$SDK/emulator/emulator"
+              test -x "$SDK/platform-tools/adb"
+              test -f "$SDK/system-images/android-35/google_apis/x86_64/system.img"
+              test -f "$SDK/system-images/android-35/google_apis/x86_64/package.xml"
+              echo 'PASS Android SDK and emulator system image installed.'
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eqi 'Error on ZipFile|unknown archive|unexpected end|connection reset|timed out|checksum|HTTP (429|50[0234])' "$log"; then
+              exit 1
+            fi
+            echo "Retrying interrupted SDK package installation (attempt $attempt)"
+            # Remove temporary failed downloads only, not installed SDK packages.
+            if [[ -d "$SDK/.temp" ]]; then
+              find "$SDK/.temp" -mindepth 1 -maxdepth 1 -name 'PackageOperation*' -exec rm -rf -- {} +
+            fi
+            sleep $((15 * attempt))
+          done
+      - name: Build isolated debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/xms-python"
+          "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
+          npm run prepare:embedded
+          npx --no-install cap add android
+          npx --no-install cap sync android
+          # Enable CDP exclusively in this isolated debug build's generated config.
+          node -e 'const fs=require("node:fs"),p="android/app/src/main/assets/capacitor.config.json",c=JSON.parse(fs.readFileSync(p));c.android.webContentsDebuggingEnabled=true;fs.writeFileSync(p,JSON.stringify(c));'
+          "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
+          cd android
+          chmod +x gradlew
+          # A restored cache may already contain every required dependency. Prefer
+          # the normal repository metadata and avoid network calls if possible.
+          if [[ "${{ steps.gradle-cache.outputs.cache-matched-key }}" != '' ]]; then
+            if ./gradlew --offline --no-daemon assembleDebug 2>&1 | tee "$RUNNER_TEMP/xms-debug-offline.log"; then
+              mkdir -p ../dist
+              cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V155-debug.apk
+              exit 0
+            fi
+            # Only fall back online when Gradle explicitly reports a missing cache entry.
+            if ! grep -Eqi 'No cached version|not available for offline mode|not available in offline mode|not cached|no cached resource' "$RUNNER_TEMP/xms-debug-offline.log"; then
+              exit 1
+            fi
+          fi
+          # Retry only transient Maven rate limiting, never a compiler or test failure.
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/xms-debug-build-$attempt.log"
+            if ./gradlew --no-daemon assembleDebug 2>&1 | tee "$log"; then
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eq 'Received status code 429|Too Many Requests' "$log"; then
+              exit 1
+            fi
+            if [[ "$attempt" == 1 ]] && grep -Fq 'repo.maven.apache.org/maven2/' "$log"; then
+              # repo1.maven.org is the alternate HTTPS endpoint of Maven Central.
+              # Change only generated Gradle repository declarations, not dependency coordinates.
+              python3 - <<'PY'
+          from pathlib import Path
+          import re
+          roots = [Path('.'), Path('../node_modules/@capacitor/android')]
+          changed = 0
+          for root in roots:
+              for file in root.rglob('*'):
+                  if file.name not in ('build.gradle', 'settings.gradle', 'build.gradle.kts', 'settings.gradle.kts'):
+                      continue
+                  if 'build' in file.parts or '.gradle' in file.parts:
+                      continue
+                  source = file.read_text()
+                  out = re.sub(r'\bmavenCentral\s*\(\s*\)', 'maven { url = uri("https://repo1.maven.org/maven2/") }', source)
+                  if out != source:
+                      file.write_text(out)
+                      changed += 1
+          assert changed > 0, 'No generated Maven Central declarations found'
+          print('Switched generated Maven Central declarations:', changed)
+          PY
+            fi
+            sleep $((30 * attempt))
+          done
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/XMS-Bingo-V155-debug.apk
+      - name: Save Gradle dependencies after successful debug build
+        if: steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
+      - name: Verify APK contents and identity
+        run: |
+          set -euo pipefail
+          APK=dist/XMS-Bingo-V155-debug.apk
+          python3 verify-android.py "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK" > dist/signature.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > dist/package.txt
+          grep -F "name='io.github.xionmansit.twa.test' versionCode='15501' versionName='1.55.0'" dist/package.txt
+          sha256sum "$APK" > dist/SHA256SUMS.txt
+          git rev-parse HEAD > dist/V155-COMMIT.txt
+      - name: Android emulator offline installation and launch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/xms-avds"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/xms-android-user"
+          mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
+          adb start-server
+          printf 'no\n' | avdmanager create avd --force --name xms-v155 --path "$ANDROID_AVD_HOME/xms-v155.avd" --package 'system-images;android-35;google_apis;x86_64'
+          # Explicit shared directory for avdmanager and emulator, plus preflight.
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-v155.ini" && -f "$ANDROID_USER_HOME/avd/xms-v155.ini" ]]; then
+            cp "$ANDROID_USER_HOME/avd/xms-v155.ini" "$ANDROID_AVD_HOME/xms-v155.ini"
+          fi
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-v155.ini" && -f "$HOME/.android/avd/xms-v155.ini" ]]; then
+            cp "$HOME/.android/avd/xms-v155.ini" "$ANDROID_AVD_HOME/xms-v155.ini"
+          fi
+          ls -la "$ANDROID_AVD_HOME"
+          test -f "$ANDROID_AVD_HOME/xms-v155.ini"
+          test -f "$ANDROID_AVD_HOME/xms-v155.avd/config.ini"
+          emulator -list-avds | tee dist/avd-list.txt
+          grep -Fx xms-v155 dist/avd-list.txt
+          # SwiftShader crashed inside the emulator host (SIGSEGV) in two different games.
+          # Use CPU rendering with Mesa on the runner, with guest GLES and offline checks unchanged.
+          emulator -help-gpu > dist/gpu-help.txt 2>&1 || true
+          export LP_NUM_THREADS=2
+          export GALLIUM_DRIVER=llvmpipe
+          ulimit -c 0
+          emulator -avd xms-v155 -no-window -no-audio -no-boot-anim -gpu lavapipe -feature -Vulkan -cores 2 -memory 3072 -no-snapshot > dist/emulator.log 2>&1 &
+          EMU_PID=$!
+          finish_emulator() {
+            result=$?
+            if [[ "$result" != 0 ]]; then
+              if ! kill -0 "$EMU_PID" 2>/dev/null; then echo "::error::Android emulator process stopped"; fi
+              timeout 10 adb logcat -d -t 600 -v threadtime AndroidRuntime:E chromium:W WebViewFactory:I ActivityManager:W libc:F '*:S' > dist/android-failure.txt || true
+              timeout 10 adb shell dumpsys meminfo io.github.xionmansit.twa.test > dist/app-memory.txt || true
+              timeout 10 adb exec-out screencap -p > dist/last-screen.png || true
+            fi
+            kill "$EMU_PID" 2>/dev/null || true
+            tail -80 dist/emulator.log || true
+            exit "$result"
+          }
+          trap finish_emulator EXIT
+          booted=false
+          for attempt in $(seq 1 90); do
+            kill -0 "$EMU_PID" || { echo 'Emulator exited before boot'; exit 1; }
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then booted=true; break; fi
+            sleep 5
+          done
+          [[ "$booted" == true ]] || { adb devices -l; echo 'Emulator boot timeout'; exit 1; }
+          # Wait for binder services, then verify actual network isolation.
+          # Mobile-data settings can be subscription-specific on Android 35.
+          offline=false
+          for attempt in $(seq 1 30); do
+            kill -0 "$EMU_PID" || { echo 'Emulator exited during service startup'; exit 1; }
+            ready=true
+            for service in phone connectivity wifi; do
+              result="$(timeout 10 adb shell service check "$service" | tr -d '\r' || true)"
+              if [[ "$result" != "Service $service: found" ]]; then ready=false; fi
+              echo "Service readiness: $result"
+            done
+            if [[ "$ready" == true ]]; then
+              commands=true
+              timeout 10 adb shell cmd connectivity airplane-mode enable || commands=false
+              timeout 10 adb shell svc wifi disable || commands=false
+              timeout 10 adb shell svc data disable || commands=false
+              sleep 2
+              airplane="$(timeout 10 adb shell settings get global airplane_mode_on | tr -d '\r' || true)"
+              wifi="$(timeout 10 adb shell cmd wifi status | tr -d '\r' || true)"
+              mobile="$(timeout 10 adb shell settings get global mobile_data | tr -d '\r' || true)"
+              network="$(timeout 15 adb shell dumpsys connectivity | tr -d '\r' | grep -m1 'Active default network:' || true)"
+              echo "Offline preflight attempt $attempt: commands=$commands airplane=$airplane wifi=$wifi mobile_data=$mobile default=$network"
+              if [[ "$commands" == true && "$airplane" == 1 ]] &&
+                 grep -qi '^Wifi is disabled' <<< "$wifi" &&
+                 grep -Eq 'Active default network: (none|null)[[:space:]]*$' <<< "$network"; then
+                offline=true
+                break
+              fi
+            fi
+            sleep 3
+          done
+          [[ "$offline" == true ]] || { adb shell dumpsys connectivity > dist/connectivity-failed.txt; echo 'Offline isolation preflight failed'; exit 1; }
+          adb shell input keyevent 82
+          echo 'PASS Android services ready; airplane mode enabled, Wi-Fi disabled, data disable command successful and no active default network before APK installation.'
+          adb install dist/XMS-Bingo-V155-debug.apk
+          adb logcat -c
+          adb shell am start -W -n io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity > dist/launch.txt
+          grep -F 'Status: ok' dist/launch.txt
+          sleep 15
+          adb shell pidof io.github.xionmansit.twa.test
+          adb shell dumpsys activity activities > dist/activities.txt
+          grep -E 'mResumedActivity|topResumedActivity' dist/activities.txt | grep -F 'io.github.xionmansit.twa.test'
+          # UiAutomation dump can itself crash during Android startup, even
+          # when the app remains healthy. Do not launch that auxiliary process.
+          # Capture the foreground activity and screen; the mandatory CDP
+          # preflight below independently proves the installed WebView is alive.
+          adb exec-out screencap -p > dist/first-launch.png
+          adb shell dumpsys window windows > dist/window-state.txt
+          echo 'Foreground activity and screenshot captured; WebView verified through CDP.' | tee dist/accessibility-status.txt
+
+          # Verify guest denial and the orientation bridge independently of online gameplay.
+          PID="$(adb shell pidof io.github.xionmansit.twa.test | tr -d '\r' | awk '{print $1}')"
+          test -n "$PID"
+          adb forward tcp:9222 "localabstract:webview_devtools_remote_$PID"
+          node tools/v155-native-orientation.cjs | tee dist/rotation.txt
+          adb forward --remove tcp:9222
+          adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
+          if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: V155-orientation-evidence
+          path: |
+            dist/*.png
+            dist/rotation.txt
+            dist/package.txt
+            dist/SHA256SUMS.txt
+            dist/V155-COMMIT.txt
+          retention-days: 7

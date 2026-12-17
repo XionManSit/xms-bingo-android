@@ -25,3 +25,8 @@ Berikutnya Uji integrasi Auth + Functions dan native. Status R11–23 parsial. R
 SHA sebelumnya 24873da63adb5410e398242882ad4cf4136fa1ae. Integrasi handler Functions lokal memverifikasi identitas Firebase, peran, jeda, pembatasan, pengembalian dan akun dinonaktifkan.
 Berkas firebase.json tools/v155-http.cjs V155-AUDIT.md. Tiga uji emulator berurutan lulus. tools/v155-http.cjs 16 permintaan, total body JSON/teks 4804 byte, median respons 49 ms pada loopback. Belum termasuk overhead keluar Firebase atau transport cloud.
 Berikutnya R16 validasi native secara terisolasi.
+
+## V155 R16: cek orientasi dan penolakan tamu pada APK debug terisolasi
+SHA sebelumnya bbd95459d6a31105d35b6ad2475419e74bbc248d. Tambahkan pemeriksaan khusus APK debug .test pada runner Android standar dengan SDK, tanpa kunci rilis. Artefak dibatasi ke bukti gambar dan metadata.
+Berkas .github/workflows/v155-revision-debug.yml tools/v155-native-orientation.cjs. Validasi sintaks YAML dan node --check tools/v155-native-orientation.cjs lulus. Hasil Android belum diketahui.
+Berikutnya Periksa hasil workflow pada SHA ini. Uji landscape plugin terpisah dari slot online.
