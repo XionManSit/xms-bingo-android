@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M09a · Verifikasi Private Beta sinematik di Android
+
+Basis a0cdcb871d47e00cfeb71a4b4f5454e36300428c. Pemicu setelah perubahan JS, WebP, audio, CSS dan tes CDP. Skenario tetap diinjeksikan hanya dari perangkat uji setelah uji RNG asli selesai.
+
+Berkas tools/v155-beta-build.json. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU pemeriksaan lokal skrip Android dan sintaks tiga workflow. KUNING hasil Actions.
+
+Kendala. Tidak menggunakan APK 31a17e7 untuk menilai fitur sinematik. Tahap 10 ditahan.
+
+Berikutnya. Periksa lima dunia di Android beserta ringkasan, pemulihan, identitas, sertifikat, SHA-256 dan artefak, lanjutkan upgrade terpisah.
+
 ## M09 · Dunia bonus, sinematik lokal dan pemulihan Free Spin
 
 Basis 2ed92852bf62b869660889304cb96e5bf6222994. Sepuluh lingkungan 3D asli, 114 kotak, 50 simbol, musik, efek dan lima transisi dua arah. Status dan ringkasan hasil mengikuti skor. Latihan dipulihkan per game. Monitor admin dan ringkasan transaksi berada dalam transaksi atomik emulator. SPEC memuat tambahan final.

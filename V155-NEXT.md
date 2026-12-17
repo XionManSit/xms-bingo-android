@@ -1,5 +1,5 @@
-# V155 · Setelah M09
+# V155 · Setelah M09a
 
-Gunakan penanda Android baru untuk menguji 112 berkas termasuk adegan bonus. Setelah Private Beta lulus, uji upgrade V154 di AVD terpisah.
+Periksa lima dunia di Android beserta ringkasan, pemulihan, identitas, sertifikat, SHA-256 dan artefak, lanjutkan upgrade terpisah.
 
-KUNING verifikasi APK terbaru, kualitas speaker, konsumsi perangkat, sinkronisasi dua perangkat dan soak. TERKUNCI transaksi akun di Spark. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.
+Tidak menggunakan APK 31a17e7 untuk menilai fitur sinematik. Tahap 10 ditahan. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.

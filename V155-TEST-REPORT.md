@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M09a · Verifikasi Private Beta sinematik di Android
+
+HIJAU pemeriksaan lokal skrip Android dan sintaks tiga workflow. KUNING hasil Actions. Tidak menggunakan APK 31a17e7 untuk menilai fitur sinematik. Tahap 10 ditahan.
+
 ## M09 · Dunia bonus, sinematik lokal dan pemulihan Free Spin
 
 HIJAU 10 latar dan 50 item, 5 dunia dua arah, 15 presentasi tingkat tinggi, 30 keluaran tetap, 40 putaran kinerja dan 20 kombinasi layar, Lewati, hemat, mute, pemulihan, admin, ledger Firestore serta HTTP. Bukti evidence/v155-m09.txt. Blender tidak mendukung OIDN sehingga digunakan 12 sampel dan filter lokal. KUNING verifikasi APK terbaru, kualitas speaker, konsumsi perangkat, sinkronisasi dua perangkat dan soak. TERKUNCI transaksi akun di Spark.
