@@ -1,0 +1,8 @@
+PASS 200 complete grid games against independent server transitions
+PASS ranked ttt two users, concurrent retries, result, recovery, isolated standings
+PASS ranked c4 two users, concurrent retries, result, recovery, isolated standings
+PASS ranked gomo two users, concurrent retries, result, recovery, isolated standings
+PASS verified UI create, join, moves, resume, result and leaderboard via emulator
+PASS admin-only revoke, old auth token denied, single audit, rate alert without automatic block
+PASS Chromium -> local HTTP + emulators: zero, grant, 5 server spins, lost response, reload, 2 reconciliations, return, 7 entries {"calls":20,"bytes":14295,"medianMs":51,"p95Ms":83,"kinds":["wallet","resume","spin","reconcile","resume","spin","resume","spin","resume","spin","reconcile","wallet","resume","resume","spin","resume","spin","history","return","history"]}
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 52 body bytes 37504 median ms 27

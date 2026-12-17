@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M16 · R12 R17 R24–25 Peringkat dari langkah sah dan uji Android
+
+HIJAU 200 laga acak sesuai mesin lama, tiga laga dua pemain di emulator termasuk retry bersamaan, UI sampai menang, pemulihan dan peringkat. Android M14 lulus alur layar dan AI. MERAH 41,60 persen frame terlambat pada skenario campuran. KUNING perangkat, aktivasi App Check serta validasi judul lain.
+
 ## M15 · R11–12 R25 Pencabutan sesi admin dan audit terbatas
 
 HIJAU 52 permintaan HTTP terpisah dari 20 permintaan browser. Auth Emulator menolak token lama dan pencabutan oleh pemain. Uji panel membatalkan lalu mengonfirmasi setelah jeda pengaman, 55 kontrol dan 19 sakelar lama lulus. KUNING pemutusan akses serentak pada RTDB lama.

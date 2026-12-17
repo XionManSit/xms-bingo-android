@@ -14,6 +14,7 @@ const {getAuth}=serverRequire('firebase-admin/auth'),{getDatabase}=serverRequire
 const {getFirestore}=serverRequire('firebase-admin/firestore');
 app.use(express.json({verify(req,res,buf){req.rawBody=buf;}}));
 app.post('/slot155',slot155);
+app.post('/xms138Ranked',require('../functions').xms138Ranked);
 async function fixture(name){
  const email=name+'@example.invalid',password=randomUUID();
  const user=await getAuth().createUser({email,password,emailVerified:true});
@@ -42,6 +43,9 @@ const listener=app.listen(0,'127.0.0.1',async()=>{
    assert.equal(r.status,status,'Unexpected '+q.kind+' HTTP '+r.status);
    if(status===200)return JSON.parse(answer);
   }
+  if(process.argv.includes('--ranked'))await require('./v155-ranked.cjs')({
+   url:url.replace('slot155','xms138Ranked'),a:p,b:other,admin,fixture,db:getDatabase(),store:getFirestore()
+  });
   const wallet={kind:'wallet'},grant={kind:'grant',id:randomUUID(),uid:p.uid,amount:100};
   await send(null,wallet,401);await send({token:'invalid'},wallet,401);
   assert.equal((await send(p,wallet)).wallet.balance,0);

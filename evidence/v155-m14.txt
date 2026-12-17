@@ -1,0 +1,34 @@
+GitHub Actions 50154845988 · ARTIFACT 17163482201 · sha256 a199a1934acd87feb6a26144f5962111304be1f493013c776873cd80f9ddcf51
+4d2dd719f69e3b57c1dd66fd77d5ed6c8fc2794d
+5164100c5c5faea6a3d9ce76070c0db172329c0d19da0882acb4c7ab04aa36e6  dist/XMS-Bingo-V155-debug.apk
+PASS guest denial inside isolated WebView
+PASS XmsNative.slotMode true { width: 640, height: 320, ratio: 1 } screenshot 640 320
+PASS XmsNative.slotMode false { width: 320, height: 592, ratio: 1 } screenshot 320 640
+PASS synthetic account dragon 15
+PASS synthetic account pharaoh 20
+PASS synthetic account golden 25
+PASS synthetic account double 24
+PASS synthetic account mega 30
+PASS bonus dragon two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus pharaoh two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus golden two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus double two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus mega two transitions, audio events, restored Free 2, 3 × 10
+Synthetic slot dragon {"width":640,"height":320,"cells":15,"minWidth":40.75,"minHeight":38,"visible":true,"overflow":false}
+Synthetic slot pharaoh {"width":640,"height":320,"cells":20,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot golden {"width":640,"height":320,"cells":25,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+Synthetic slot double {"width":640,"height":320,"cells":24,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot mega {"width":640,"height":320,"cells":30,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+PASS native power and thermal flags {"lowMemory":false,"lowBattery":false,"saver":false,"hot":false}
+Frame sample eco {"mode":"eco","frames":230,"spins":4,"p50":16.7,"p95":16.8,"max":66.7,"fps":58}
+Frame sample auto {"mode":"eco","frames":229,"spins":4,"p50":16.7,"p95":16.8,"max":50,"fps":57}
+PASS 18 AI boards, two worker turns, disconnect, authorized reconnect without autoplay
+PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.
+Total frames rendered: 1630
+Janky frames: 678 (41.60%)
+Janky frames (legacy): 1276 (78.28%)
+50th percentile: 26ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 350ms
+           TOTAL PSS:   118976            TOTAL RSS:   259220       TOTAL SWAP PSS:      199

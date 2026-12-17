@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M16 · R12 R17 R24–25 Peringkat dari langkah sah dan uji Android
+
+Basis terverifikasi ca4f8302b006894b0beae31fa8b16443eef7d0cc. SHA checkpoint ini tersedia dari git log -1.
+
+Tiga papan kompetitif memakai langkah tervalidasi, hasil dan peringkat server terisolasi dengan pemulihan kode per akun. Pertahankan skor lama sebagai statistik santai. Simpan hasil pengukuran M14.
+
+Berkas perubahan termasuk V155-PERFORMANCE.md, V155-SECURITY.md, evidence/v155-m14.txt, evidence/v155-m16.txt, functions/index.js, functions/ranked.js, tools/v155-http.cjs, tools/v155-ranked-ui.cjs, tools/v155-ranked.cjs, xms-138-server.js, xms-138.js, xms-155.js.
+
+HIJAU 200 laga acak sesuai mesin lama, tiga laga dua pemain di emulator termasuk retry bersamaan, UI sampai menang, pemulihan dan peringkat. Android M14 lulus alur layar dan AI. MERAH 41,60 persen frame terlambat pada skenario campuran. KUNING perangkat, aktivasi App Check serta validasi judul lain.
+
+Lanjutan berikutnya. Uji ekspor dan pemulihan data tiga emulator. Perbaiki strategi lokal papan tersisa, lalu bangun APK sesudah perubahan runtime.
+
 ## M15 · R11–12 R25 Pencabutan sesi admin dan audit terbatas
 
 Basis terverifikasi 4d2dd719f69e3b57c1dd66fd77d5ed6c8fc2794d. SHA checkpoint ini tersedia dari git log -1.

@@ -64,9 +64,10 @@ async function active(user){
  const profiles=await Promise.all(['users','hosts'].map(async group=>
   (await db.ref('config/'+group+'/'+row.username).get()).val()));
  if(!profiles.some(p=>p?.authUid===user.uid)||profiles.some(p=>p?.nonaktif))throw Error();
+ return row.username;
 }
-async function rate(db,uid){
- const ref=db.collection('slotRates155').doc(uid);
+async function rate(db,uid,ranked=false){
+ const ref=db.collection(ranked?'verifiedRates155':'slotRates155').doc(uid);
  const allowed=await db.runTransaction(async tx=>{
   const now=Date.now(),data=(await tx.get(ref)).data();
   const current=data&&now-data.start<60000?data:{start:now,count:0};
@@ -81,7 +82,7 @@ async function rate(db,uid){
  });
  if(!allowed)throw new Invalid('Batas permintaan tercapai. Tunggu satu menit.');
 }
-exports.slot155=onRequest({region:'asia-southeast1',cors:allowedOrigins,maxInstances:3,timeoutSeconds:20},async(req,res)=>{
+const protectedEndpoint=handler=>onRequest({region:'asia-southeast1',cors:allowedOrigins,maxInstances:3,timeoutSeconds:20},async(req,res)=>{
  res.set('Cache-Control','no-store');
  if(req.method!=='POST'||!req.is('application/json')||req.rawBody.length>1024)return res.sendStatus(400);
  // Disabled outside isolated emulators until hosting and attestation are approved.
@@ -97,6 +98,14 @@ exports.slot155=onRequest({region:'asia-southeast1',cors:allowedOrigins,maxInsta
  let ctx;
  try{ctx=await identity(match[1]);}catch{return res.sendStatus(401);}
  try{
+  return await handler(ctx,req,res);
+ }catch(err){
+  if(err instanceof Invalid)return res.status(400).json({error:err.message});
+  return res.status(503).json({error:'Layanan tidak tersedia. Periksa riwayat.'});
+ }
+});
+
+exports.slot155=protectedEndpoint(async(ctx,req,res)=>{
   const db=getFirestore(),q=req.body;
   validate(ctx,q);
   await rate(db,ctx.uid);
@@ -108,8 +117,17 @@ exports.slot155=onRequest({region:'asia-southeast1',cors:allowedOrigins,maxInsta
   if(!ctx.admin||['grant','deduct'].includes(q.kind))await active(await getAuth().getUser(q.uid||ctx.uid));
   if(q.kind==='spin')ctx.paused=(await getDatabase().ref('xms155/config/pause').get()).val()===true;
   return res.json(await execute(db,ctx,q));
- }catch(err){
-  if(err instanceof Invalid)return res.status(400).json({error:err.message});
-  return res.status(503).json({error:'Layanan tidak tersedia. Periksa riwayat.'});
- }
+});
+const verified=require('./ranked');
+exports.xms138Ranked=protectedEndpoint(async(ctx,req,res)=>{
+ if(ctx.admin||!req.body||Object.keys(req.body).length!==1)throw new Invalid('Akses pemain diperlukan.');
+ const q=req.body.data,db=getFirestore();
+ verified.validate(q);
+ await rate(db,ctx.uid,true);
+ const root=getDatabase();
+ const [name,enabled,pause]=await Promise.all([active(await getAuth().getUser(ctx.uid)),
+  root.ref('xms138/serverConfig/ranked').get(),root.ref('xms155/config/pause').get()]);
+ if(enabled.val()!==true||pause.val()===true)throw new Invalid('Pertandingan terverifikasi sedang ditutup.');
+ const result=await verified.ranked(db,{uid:ctx.uid,name},q);
+ return res.json({result});
 });

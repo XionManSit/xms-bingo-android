@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M16 · R12 R17 R24–25 Peringkat dari langkah sah dan uji Android
+
+Tiga papan kompetitif memakai langkah tervalidasi, hasil dan peringkat server terisolasi dengan pemulihan kode per akun. Pertahankan skor lama sebagai statistik santai. Simpan hasil pengukuran M14.
+
+HIJAU 200 laga acak sesuai mesin lama, tiga laga dua pemain di emulator termasuk retry bersamaan, UI sampai menang, pemulihan dan peringkat. Android M14 lulus alur layar dan AI. MERAH 41,60 persen frame terlambat pada skenario campuran. KUNING perangkat, aktivasi App Check serta validasi judul lain.
+
 ## M15 · R11–12 R25 Pencabutan sesi admin dan audit terbatas
 
 Tambahkan kontrol admin, konfirmasi UID, reservasi idempoten, riwayat maksimal 30 peristiwa, indikator latensi dan peringatan laju tanpa memblokir otomatis. Tidak mengaktifkan server produksi.

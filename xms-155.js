@@ -99,7 +99,8 @@ if(logged){
  api.routes.chat=host=>host.append(button('Buka chat global',()=>w.parent.XMS138.chat()));
  api.routes.profile=host=>host.append(button('Profil & misi',()=>w.xmsBukaProfil()));
  api.routes.rank=async(host,current)=>{
-  host.append(button('Ranking per game',()=>w.parent.XMS134.rankings(),'gold'));
+  host.append(button('Pertandingan terverifikasi',()=>w.parent.XMS138.ranked(),'gold'),
+   button('Ranking per game',()=>w.parent.XMS134.rankings()),el('small','','Peringkat santai · statistik lama'));
   const list=el('div','u-stack');host.append(list);message(list,'Memuat peringkat…','loading');
   const rows=await w.parent.xmsApi('GET','/statistik.json?orderBy=%22menang%22&limitToLast=50');
   if(!current())return;

@@ -72,3 +72,9 @@ Selisih 37,0% pada sampel ini. Jika ada 1.000 sesi serupa sehari, estimasi 20.00
 XmsNative menyediakan empat indikator boolean untuk hemat daya, panas, baterai rendah dan perangkat RAM rendah. Tanpa nomor perangkat. Saat slot aktif periksa sekali saat buka dan maksimal sekali per 30 detik pada putaran. Mode Auto menurunkan efek sesudah dua sampel lambat dan baru menaikkan setelah lima sampel cepat serta jeda minimal 30 detik. Tiap sampel berhenti sesudah 24 interval atau 1,1 detik. Perangkat dengan hemat daya atau panas memprioritaskan efek ringan. Low mengelompokkan animasi per kolom. Kualitas sedang membatasi jumlah efek, resolusi partikel dan bayangan. Ranking tab meminta maksimal 50 baris terindeks menang. Tidak ada perubahan Rules.
 
 Chromium 40 putaran dengan pemeriksaan ketuk ganda, 1225 interval, median dan p95 16,7 ms, dispatch median 1,6 ms dan p95 6,1 ms. Pengukuran ini terpisah dari Android. Periksa run penanda M14 untuk sampel frame WebView tanpa rotasi dan tangkapan layar.
+
+## M14 · Android terisolasi
+
+[Run 50154845988](https://github.com/XionManSit/xms-bingo-android/actions/runs/50154845988) berhasil. SHA arsip dan hasil mentah di evidence/v155-m14.txt. Layar 640 × 320, kelima reel utuh. Kembali ke potret, 21 lobi, 18 halaman AI, dua giliran worker, putus sambung dan larangan Auto Spin sesudah reconnect diperiksa.
+
+Empat putaran sintetik per sampel, p50 16,7 ms, p95 16,8 ms di kedua mode. Low mencapai 58 callback per detik dan Auto 57 saat memilih Low. Pengukuran requestAnimationFrame tidak menjamin gambar tersaji pada layar dengan laju yang sama. Pengukuran gfxinfo menyeluruh mencatat 678 dari 1.630 frame terlambat (41,60 persen), p95 150 ms, PSS akhir 118.976 KiB. M10 mencatat 51,01 persen dan p95 300 ms dengan beban berbeda. Belum ada bukti perbaikan setara atau kelulusan 30 FPS pada perangkat rendah.
