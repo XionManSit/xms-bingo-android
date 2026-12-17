@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M15 · R11–12 R25 Pencabutan sesi admin dan audit terbatas
+
+HIJAU 52 permintaan HTTP terpisah dari 20 permintaan browser. Auth Emulator menolak token lama dan pencabutan oleh pemain. Uji panel membatalkan lalu mengonfirmasi setelah jeda pengaman, 55 kontrol dan 19 sakelar lama lulus. KUNING pemutusan akses serentak pada RTDB lama.
+
 ## M14 · R06 R14 R18 R22 Batasi efek dan ukur performa saat putaran
 
 HIJAU Chromium shell, 40 putaran, 40 ketukan kedua ditolak, audit 5 slot serta 5 bonus dan 15 presentasi. Sepuluh duel dua sisi melawan Hard selesai menang, semua aksi legal termasuk Catur pada 29 dan 62 ply. KUNING hasil Android, perangkat dan soak.

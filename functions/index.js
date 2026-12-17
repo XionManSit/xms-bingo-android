@@ -67,12 +67,19 @@ async function active(user){
 }
 async function rate(db,uid){
  const ref=db.collection('slotRates155').doc(uid);
- await db.runTransaction(async tx=>{
+ const allowed=await db.runTransaction(async tx=>{
   const now=Date.now(),data=(await tx.get(ref)).data();
   const current=data&&now-data.start<60000?data:{start:now,count:0};
-  if(current.count>=90)throw new Invalid('Batas permintaan tercapai. Tunggu satu menit.');
-  current.count++;tx.set(ref,current);
+  if(current.count>=90){
+   if(!current.warned){
+    tx.update(ref,{warned:true});
+    tx.create(db.collection('slotAudit155').doc(),{actor:uid,kind:'rate',time:now,status:'review'});
+   }
+   return false;
+  }
+  current.count++;tx.set(ref,current);return true;
  });
+ if(!allowed)throw new Invalid('Batas permintaan tercapai. Tunggu satu menit.');
 }
 exports.slot155=onRequest({region:'asia-southeast1',cors:allowedOrigins,maxInstances:3,timeoutSeconds:20},async(req,res)=>{
  res.set('Cache-Control','no-store');
@@ -93,6 +100,10 @@ exports.slot155=onRequest({region:'asia-southeast1',cors:allowedOrigins,maxInsta
   const db=getFirestore(),q=req.body;
   validate(ctx,q);
   await rate(db,ctx.uid);
+  if(q.kind==='revoke'){
+   await getAuth().getUser(q.uid);
+   ctx.revoke=uid=>getAuth().revokeRefreshTokens(uid);
+  }
   if(q.kind==='directory')return res.json(await directory(db,ctx,q));
   if(!ctx.admin||['grant','deduct'].includes(q.kind))await active(await getAuth().getUser(q.uid||ctx.uid));
   if(q.kind==='spin')ctx.paused=(await getDatabase().ref('xms155/config/pause').get()).val()===true;

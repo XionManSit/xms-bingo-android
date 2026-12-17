@@ -1,5 +1,5 @@
-# V155 · M14 · R06 R14 R18 R22 Batasi efek dan ukur performa saat putaran
+# V155 · M15 · R11–12 R25 Pencabutan sesi admin dan audit terbatas
 
-Periksa run Android M14, lanjutkan kontrol admin, data, pengujian akun dan beban. Ulangi build signed setelah revisi aplikasi.
+Periksa run Android 50154845988, uji hasil ranking di server terpisah dan lanjutkan gerbang data serta soak.
 
 Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

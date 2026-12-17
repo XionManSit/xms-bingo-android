@@ -28,7 +28,7 @@ if(P===w){
    const data=await response.json();
    if(!response.ok)throw Error(data.error||'Transaksi belum terverifikasi.');
    if(uid!==session()||generation!==P.XMSOnline.generation())throw Error('Sesi berubah.');
-   const read=['inspect','history','resume','wallet','accounts','directory','monitor'].includes(q.kind);
+   const read=['inspect','history','resume','wallet','accounts','directory','monitor','audit'].includes(q.kind);
    w.XMSHealth?.measure('slot',start,Number(read),Number(!read),new Blob([JSON.stringify(q),JSON.stringify(data)]).size);
    if(data.wallet&&q.kind!=='inspect')publish(uid,data.wallet);
    return data;
@@ -47,7 +47,7 @@ if(P===w){
    const data=await request({kind:'reconcile',id});
    if(data.cancelled||data.entry){
     if(localStorage.getItem(k)===id)localStorage.removeItem(k);
-    U.notify(data.cancelled?'Permintaan belum diproses dan telah dibatalkan.':'Hasil resmi tersedia di riwayat.');
+    U.notify(data.entry?.kind==='revoke'?'Status pencabutan sesi · '+data.entry.status:data.cancelled?'Permintaan belum diproses dan telah dibatalkan.':'Hasil resmi tersedia di riwayat.');
     return true;
    }
    throw Error('Rekonsiliasi belum selesai.');

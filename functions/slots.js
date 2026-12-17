@@ -9,7 +9,7 @@ function amount(n){return Number.isSafeInteger(n)&&n>=0&&n<=MAX;}
 const {draw,score}=require('./xms-spin155');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const schema={spin:['id','game'],grant:['id','uid','amount'],deduct:['id','uid','amount'],return:['id','amount'],
- reconcile:['id'],monitor:[],wallet:[],resume:['game'],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after'],directory:['term','after']};
+ reconcile:['id'],revoke:['id','uid'],audit:[],monitor:[],wallet:[],resume:['game'],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after'],directory:['term','after']};
 function validate(ctx,q){
  check(uid(ctx.uid)&&uid(ctx.adminUid)&&q&&Object.getPrototypeOf(q)===Object.prototype);
  check(typeof q.kind==='string'&&Object.hasOwn(schema,q.kind));
@@ -19,7 +19,7 @@ function validate(ctx,q){
  if(fields.includes('uid'))check(ctx.admin===true&&ctx.uid===ctx.adminUid&&uid(q.uid)&&q.uid!==ctx.uid);
  if(fields.includes('amount'))check(amount(q.amount)&&q.amount>0);
  if(fields.includes('game'))check(games.includes(q.game));
- if(['control','accounts','directory','monitor'].includes(q.kind))check(ctx.admin===true&&ctx.uid===ctx.adminUid);
+ if(['control','accounts','directory','monitor','audit','revoke'].includes(q.kind))check(ctx.admin===true&&ctx.uid===ctx.adminUid);
  if(q.kind==='control')check(typeof q.paused==='boolean');
  if(q.kind==='directory'){
   check(typeof q.term==='string'&&q.term.length<=160&&(!q.term||/^[a-zA-Z0-9_-]{1,40}$/.test(q.term)||/^[^ @/]+@[^ @/]+$/.test(q.term)));
@@ -40,6 +40,10 @@ async function execute(db,ctx,q){
  const entries=wallet.collection('entries');
  const settings=db.doc('slotControl155/current');
  const monitor=db.doc('slotMetrics155/current');
+ if(kind==='audit'){
+  const page=await db.collection('slotAudit155').orderBy('time','desc').limit(30).get();
+  return {events:page.docs.map(d=>d.data())};
+ }
  if(kind==='monitor')return {stats:(await monitor.get()).data()||{}};
  if(kind==='accounts'){
   const {FieldPath}=require('firebase-admin/firestore');
@@ -82,6 +86,35 @@ async function execute(db,ctx,q){
  if(kind==='control')data.push(q.paused);
  const fingerprint=hash(JSON.stringify(data));
  // Generate once per invocation. A Firestore retry cannot change a committed result.
+ if(kind==='revoke'){
+  check(typeof ctx.revoke==='function');
+  const audit=db.collection('slotAudit155').doc(id);
+  // Firebase Auth is a separate service. Record the intent first, issue the
+  // revocation once and never replay an ambiguous external side effect.
+  const reservation=await db.runTransaction(async tx=>{
+   const prior=(await tx.get(request)).data();
+   if(prior){
+    if(prior.cancelled)return {cancelled:true};
+    check(prior.actor===actor&&prior.fingerprint===fingerprint&&prior.control?.kind===kind,'ID sudah digunakan.');
+    return {entry:prior.control};
+   }
+   const entry={kind,id,actor,uid:target,time:Date.now(),status:'pending'};
+   tx.create(request,{actor,fingerprint,control:entry});
+   tx.create(audit,entry);
+   return {reserved:entry};
+  });
+  if(!reservation.reserved)return reservation;
+  const entry=reservation.reserved;
+  try{
+   await ctx.revoke(target);
+   entry.status='confirmed';
+  }catch{entry.status='review';}
+  const batch=db.batch();
+  batch.update(request,{control:entry});
+  batch.update(audit,{status:entry.status});
+  await batch.commit();
+  return {entry};
+ }
  const result=kind==='spin'?draw(q.game,randomInt):null;
  return db.runTransaction(async tx=>{
   const prior=(await tx.get(request)).data();

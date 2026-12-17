@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M15 · R11–12 R25 Pencabutan sesi admin dan audit terbatas
+
+Tambahkan kontrol admin, konfirmasi UID, reservasi idempoten, riwayat maksimal 30 peristiwa, indikator latensi dan peringatan laju tanpa memblokir otomatis. Tidak mengaktifkan server produksi.
+
+HIJAU 52 permintaan HTTP terpisah dari 20 permintaan browser. Auth Emulator menolak token lama dan pencabutan oleh pemain. Uji panel membatalkan lalu mengonfirmasi setelah jeda pengaman, 55 kontrol dan 19 sakelar lama lulus. KUNING pemutusan akses serentak pada RTDB lama.
+
 ## M14 · R06 R14 R18 R22 Batasi efek dan ukur performa saat putaran
 
 Kualitas adaptif berdasarkan waktu frame dan empat indikator Android. Batasi ranking, canvas, jumlah animasi dan listener. Tambahkan sampel WebView tanpa rotasi, uji worker, 18 papan AI dan putus sambung Android terisolasi.

@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M15 · R11–12 R25 Pencabutan sesi admin dan audit terbatas
+
+Basis terverifikasi 4d2dd719f69e3b57c1dd66fd77d5ed6c8fc2794d. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan kontrol admin, konfirmasi UID, reservasi idempoten, riwayat maksimal 30 peristiwa, indikator latensi dan peringatan laju tanpa memblokir otomatis. Tidak mengaktifkan server produksi.
+
+Berkas perubahan termasuk V155-SECURITY.md, evidence/v155-m15.txt, functions/index.js, functions/slots.js, tools/v155-admin-controls.cjs, tools/v155-http.cjs, xms-admin155.js, xms-wallet155.js.
+
+HIJAU 52 permintaan HTTP terpisah dari 20 permintaan browser. Auth Emulator menolak token lama dan pencabutan oleh pemain. Uji panel membatalkan lalu mengonfirmasi setelah jeda pengaman, 55 kontrol dan 19 sakelar lama lulus. KUNING pemutusan akses serentak pada RTDB lama.
+
+Lanjutan berikutnya. Periksa run Android 50154845988, uji hasil ranking di server terpisah dan lanjutkan gerbang data serta soak.
+
 ## M14 · R06 R14 R18 R22 Batasi efek dan ukur performa saat putaran
 
 Basis terverifikasi 65a7de9307301cd0f5e36ae5029c86994f3e931e. SHA checkpoint ini tersedia dari git log -1.

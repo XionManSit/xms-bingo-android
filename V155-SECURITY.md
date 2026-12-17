@@ -41,3 +41,9 @@ Koin hanya simulasi. Hak admin tidak memberi akses untuk menentukan simbol, pelu
 ## M02 · Kontrol akses
 
 Endpoint klien dikosongkan. Function menolak lingkungan selain trio emulator loopback demo jika XMS155_APPROVED tidak diaktifkan dan mewajibkan verifikasi App Check di luar emulator. Aktivasi klien memerlukan integrasi penyedia App Check yang sesuai serta layanan tepercaya yang disetujui. Tidak ada deployment atau perubahan skema aktif. Firebase Spark saja belum menyediakan layanan ini. Directory admin memakai orderByKey, halaman 12 ditambah 1 penanda atau lookup Auth email eksak dan indeks UID. Respons dibatasi ke username, UID, saldo dan status. Perubahan saldo memeriksa lagi profil, peran dan batas saldo dalam alur server. Perlu retest multi-perangkat dan review konfigurasi admin serta kebijakan sebelum penggunaan nyata.
+
+## M15 · pencabutan sesi
+
+Panel Sesi dan audit berada di Lainnya. Tombol hanya berfungsi dengan backend tepercaya. Otorisasi admin diverifikasi di server melalui ID token dan email admin terverifikasi. UID admin tidak dapat menjadi target. Audit hanya untuk admin, maksimum 30 peristiwa terakhir. Pembatas laju mencatat satu tanda pemeriksaan per jendela 60 detik dan tidak menonaktifkan akun. Tidak ada data perangkat atau token di audit.
+
+Auth dan Firestore tidak menyediakan transaksi lintas layanan. Reservasi permintaan dan audit pending dibuat secara atomik sebelum pemanggilan Auth. Status confirmed menandakan operasi berhasil di Auth. Status review atau pending memerlukan verifikasi operator. Permintaan dengan ID sama tidak menerbitkan pencabutan ulang. Uji Auth Emulator membuktikan penolakan token terdahulu di handler yang memeriksa revocation. Layanan lama yang tidak memeriksanya bisa menerima token sampai kedaluwarsa. Belum ada bukti pemutusan instan di RTDB atau akun nyata.

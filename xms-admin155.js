@@ -188,6 +188,40 @@ U.adminAction('Monitor RTP',async view=>{
    el('small','',(m?.rounds||0)+' putaran · '+(m?.free||0)+' gratis · biaya '+(m?.spent||0)+' · hadiah '+(m?.awards||0)));
  }
 },'koin');
+U.adminAction('Sesi dan audit',async view=>{
+ view.replaceChildren();
+ if(!wallet.available){
+  U.message(view,'Pencabutan sesi dan audit memerlukan layanan server tepercaya.');
+  return;
+ }
+ const target=field('UID sesi pemain'),status=el('p','u-state'),rows=el('div','u-stack');
+ async function load(){
+  const start=performance.now(),data=await wallet.request({kind:'audit'});
+  if(!view.isConnected||!session())return;
+  rows.replaceChildren(el('small','','Layanan merespons dalam '+Math.round(performance.now()-start)+' ms · hingga 30 peristiwa'));
+  for(const item of data.events){
+   const event=el('details','u-state');
+   const label=item.kind==='rate'?'Batas permintaan':item.kind==='revoke'?'Pencabutan sesi':
+    (item.paused?'Jeda ':'Buka ')+(item.game||'');
+   event.append(el('summary','',label+' · '+item.status),el('p','',new Date(item.time).toLocaleString('id-ID')+' · '+item.actor+
+    (item.uid?' → '+item.uid:'')),el('small','',item.id||'Tinjau aktivitas tanpa blokir otomatis'));
+   rows.append(event);
+  }
+ }
+ view.append(el('p','','Cabut sesi hanya setelah verifikasi. Pemain perlu masuk ulang. Pemutusan akses lama dapat menunggu kedaluwarsa token.'),
+  target,button('Cabut sesi',async()=>{
+   const actor=session(),uid=target.value.trim();
+   if(!actor||uid===actor||!/^[a-zA-Z0-9_-]{1,128}$/.test(uid))throw Error('Periksa UID pemain.');
+   if(!await confirmAction('Cabut sesi pemain','Semua sesi akun '+uid+' akan dicabut.'))return;
+   if(actor!==session()||uid!==target.value.trim()||!view.isConnected)return;
+   await wallet.recover();
+   const entry=await wallet.change({kind:'revoke',uid});
+   if(entry.uid!==uid||actor!==session())throw Error('Periksa audit sesi.');
+   status.textContent=entry.status==='confirmed'?'Pencabutan sesi tercatat.':'Status belum pasti. Periksa audit sebelum mengambil tindakan.';
+   await load();
+  }),status,button('Muat audit',load),rows);
+ await load();
+});
 const game=el('section','card u-panel');game.dataset.adminGroup='game';
 const slots=el('div','cc-actions');
 async function control(){

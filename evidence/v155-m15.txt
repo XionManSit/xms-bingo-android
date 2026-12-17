@@ -1,0 +1,8 @@
+PASS admin-only revoke, old auth token denied, single audit, rate alert without automatic block
+PASS Chromium -> local HTTP + emulators: zero, grant, 5 server spins, lost response, reload, 2 reconciliations, return, 7 entries {"calls":20,"bytes":14406,"medianMs":75,"p95Ms":254,"kinds":["wallet","resume","spin","reconcile","resume","spin","resume","spin","resume","spin","reconcile","wallet","resume","resume","spin","resume","spin","history","return","history"]}
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 52 body bytes 37613 median ms 46
+PASS single, multi-deduct, paginated all, ID recovery and wallet audit
+PASS synthetic session cancellation, confirmation and rate alert
+PASS five admin themes, phone and tablet layouts
+Admin controls 55 game toggles 19 cancelled approvals 7
+PASS dispatch and simulated results. Confirmation prompts declined. External requests denied.

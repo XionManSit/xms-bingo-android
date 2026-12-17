@@ -35,8 +35,8 @@ fs.mkdirSync(out,{recursive:true});
    XMSWallet.recover=async()=>false;
    XMSWallet.available=true;
    window.recips=['Nara','Ayu','Sena'].map((username,i)=>({username,uid:'qa'+username,balance:100+i,disabled:false}));
-   XMSWallet.change=async (q,id)=>{changes.push({...q,id});if(window.drop){window.drop=false;throw Error('uji putus');}return q;};
-   XMSWallet.request=async q=>q.kind==='directory'?{accounts:q.after?recips.slice(2):recips.slice(0,2),after:q.after?null:'ayu'}:
+   XMSWallet.change=async (q,id)=>{changes.push({...q,id});if(window.drop){window.drop=false;throw Error('uji putus');}return q.kind==='revoke'?{...q,status:'confirmed'}:q;};
+   XMSWallet.request=async q=>q.kind==='audit'?{events:[{actor:'qaNara',kind:'rate',time:100000000,status:'review'}]}:q.kind==='directory'?{accounts:q.after?recips.slice(2):recips.slice(0,2),after:q.after?null:'ayu'}:
     q.kind==='accounts'?{accounts:[{uid:'qaNara',balance:100}],disabled:{}}:{wallet:{balance:100,distributed:100,returned:0},entries:[]};
    switchView('admin');
   });
@@ -70,6 +70,16 @@ fs.mkdirSync(out,{recursive:true});
   await shot('admin-wallet');await click('Audit saldo');await click('Daftar dompet');await click('qaNara · 100');
   await a.getByText(/Diberikan 100/).waitFor();
   console.log('PASS single, multi-deduct, paginated all, ID recovery and wallet audit');
+  await tab('lain');await click('Sesi dan audit');
+  await a.getByText(/Batas permintaan · review/).waitFor();
+  await a.getByLabel('UID sesi pemain').fill('qaNara');
+  await click('Cabut sesi');await click('Tutup');
+  assert(!await p.evaluate(()=>changes.some(q=>q.kind==='revoke')));
+  await p.waitForTimeout(360);await click('Cabut sesi');await click('Konfirmasi');
+  await a.getByText('Pencabutan sesi tercatat.').waitFor();
+  assert.equal(await p.evaluate(()=>changes.filter(q=>q.kind==='revoke'&&q.uid==='qaNara').length),1);
+  await shot('admin-sessions');
+  console.log('PASS synthetic session cancellation, confirmation and rate alert');
   const names=await a.locator('[data-admin-tab]').evaluateAll(bs=>bs.map(b=>b.dataset.adminTab));
   for(const name of names){
    const btn=a.locator('[data-admin-tab='+name+']');await btn.click();
