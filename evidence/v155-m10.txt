@@ -1,0 +1,68 @@
+PASS guest denial inside isolated WebView
+PASS XmsNative.slotMode true { width: 640, height: 320, ratio: 1 } screenshot 640 320
+PASS XmsNative.slotMode false { width: 320, height: 592, ratio: 1 } screenshot 320 640
+PASS synthetic account dragon 15
+PASS synthetic account pharaoh 20
+PASS synthetic account golden 25
+PASS synthetic account double 24
+PASS synthetic account mega 30
+PASS bonus dragon two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus pharaoh two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus golden two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus double two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus mega two transitions, audio events, restored Free 2, 3 × 10
+Synthetic slot dragon {"width":640,"height":320,"cells":15,"minWidth":40.75,"minHeight":38,"visible":true,"overflow":false}
+Synthetic slot pharaoh {"width":640,"height":320,"cells":20,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot golden {"width":640,"height":320,"cells":25,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+Synthetic slot double {"width":640,"height":320,"cells":24,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot mega {"width":640,"height":320,"cells":30,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.
+Total frames rendered: 1237
+Janky frames: 631 (51.01%)
+Janky frames (legacy): 1015 (82.05%)
+50th percentile: 32ms
+90th percentile: 200ms
+95th percentile: 300ms
+99th percentile: 550ms
+           TOTAL PSS:   109529            TOTAL RSS:   266124       TOTAL SWAP PSS:      191
+ada6381aac7107b1051050736274b9af4e194aa903588cb047e331efed5104d6  dist/XMS-Bingo-V155-debug.apk
+3af9588fb838b20802cfb1e53b9aa943416e33fe
+8ce79de6c86de356ce239852ea959f0e03f84cd900cb051a777cb8b1d21e0410  bonus-double.png
+8e922b5cf5c12ef0da75f6d263faaf1d87081748967abb0b07c36b44a2ec62ae  bonus-dragon.png
+7f6fa32d9dabc2397dbd3eb221a7336aeea5c70f2db2b817a06e4590e3f0159b  bonus-golden.png
+f3e04b22d1854999d29acaf6e9129f5f2ed8ab34bb5df010c49e133274a63a4f  bonus-mega.png
+b882305fc4978bc1adb5aa6104897d9fa72ec7f981b0de74bbf397722f986acd  bonus-pharaoh.png
+3fe0435aa32f5c7a6385a9fecf9655d45775c9e1bc71a103f4aba3d49992c5fe  catalog-double.png
+66d0b6d9685f765c76929c8b7922cf2406f97b6fab19813c4ffe5d8bd8e11678  catalog-dragon.png
+d8b4b3972b9d8eb6127bcef50bc02eb9aff5c33d42155a8bd88d793a375f63cb  catalog-golden.png
+b3f4e5cd44508c0bdd5eed39d631c245832dc3ed0760f4827c79e598d73b07e0  catalog-mega.png
+489baf7e7a52edf0bcfe0b97b22ad9348e5319d7f5534ce1478834c7c6f738af  catalog-pharaoh.png
+b164498326d57ac745acaaf168dcce2e9c301b8b38cccfd7d4530dd9b00a8f98  first-launch.png
+168222a05614d7a8ce0625f7ec0e8126fd552371430377bd09d19800fe0c0da0  landscape.png
+5b6627eacf186d5513790ecc14e3bf744138f15e3eced04030ca67c5d42337b6  lobby-bingo75.png
+0d59793a97a3d3f46e96bf2e14b159a87280bd7d7c6ffd25216d62ed34839cf2  lobby-c4.png
+6ac2768bf3f9ee96feda95a400cd798e0b502f30c432fd3832e6ac6ca81f35d3  lobby-catur.png
+0cab31db3a1af8c5d978613df0890f3ced3c56ac4b80e6e0ab27a5d168709f6e  lobby-emo.png
+097f134aba9ab0c0ca9767bf7b6379285895405d490e8a400108c6ceff2a108f  lobby-gambar.png
+ffad650adf5e371fbdcaa04d698c0903a9b59d590b58b32ccd72e88a1732eaf4  lobby-gaple.png
+5f0f27c0c845af53959ad19048df29cda5d3893fe83113cea5b60250e8f9c160  lobby-gomo.png
+8b2f79694f2a2769c3e4619b04ef6f87c23f73e9c16335cb4ee9e787359ba607  lobby-kapal.png
+20670cc229ae4759d0e0ccb597cb0d89ce2692aeaf3dc361523c60fb5de9a578  lobby-kata.png
+60cfb06b72b3391fd96005026804dbad772dfe263ff47431ae2239b97fe1e1fe  lobby-kilat.png
+509e24d820b60f88dfeed5b4ffb43f9a192a51289133ed401b7ade70feb59277  lobby-kotak.png
+8b5a9c793a9bea6143f7a64bc6221ad94fc310bfe85960e63043117474ae8603  lobby-kuis.png
+b35e0390f6fe00f6ef35ce7dd84e8574e7509c6245089532ccc644d2871c13ce  lobby-ludo.png
+2ca1aa010ad7bad871746ddd1ab8dea8f2738dc7a86c8898fe56d08b2bed5a99  lobby-memory.png
+af2b9fbe92f7ce25669520f6b29ef716f85f321155480bacfe4056579ed18d3b  lobby-multi.png
+30def1cb44646b3cc72fdd5c10c642de7479995f76bc5274a77fbc402e509e19  lobby-reversi.png
+fd9e6f7e7225efbde9e561d0e1c562c17325f7889774142421849e494c188966  lobby-suit.png
+67d41078f7da89b36e875bdcb9dc25dfde0de040f79bdd9556321c4863912197  lobby-tebak.png
+fabb17edb722d5824eef4cdbd3148c8bc10e2421046d519f6f8a39a2f78a6036  lobby-ttt.png
+37897d745e2d32f9075c502277ccbe72c38a4d64a600c6cf4519c81d7b43e1b4  lobby-ular.png
+cb2afdef27294d1cde4915ef5e020c2586f402ae539c0398ea1f2d5af072dfda  lobby-warna.png
+55f20bbe4deca7087980417cfb0392792a35530fbde711fcbbef612f2fce34ea  portrait.png
+647ad9d8f54f4542108d5a34adbf3a6259bc0bd61e01f31ccafd1c2c4e035d61  slot-double.png
+a80f2a52130ac21ffee301a4c8c138fbc0426ea80f552ed885790d0a10c290cd  slot-dragon.png
+dbef04a688ddae6ca1de52285aee2f5265b8e55169e3d3a4188587aebb69e791  slot-golden.png
+e9968dc0e1366cf624bab3b04776fab7590961413b3ec6cff86a183ab01afa80  slot-mega.png
+4477f2c36d76e5a74ce78496c73fa8afba4576f2f4847a5e4648477ed59ebc96  slot-pharaoh.png

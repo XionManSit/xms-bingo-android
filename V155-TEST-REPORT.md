@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M11 · R28–29 Pisahkan verifikasi upgrade signed dari gameplay historis
+
+HIJAU identitas debug .test 15501, 39 PNG, tamu ditolak, 114 kotak, lima bonus, 21 lobi, Back dan dimensi layar. Chromium 40 spin dengan pengaman ketuk ganda, 30 hasil tetap, 100.000 kombinasi, aturan, audio, status suara OFF dan akses tamu lulus. MERAH performa Android p95 300 ms pada skenario campuran. KUNING upgrade signed dan pemeriksaan tambahan rekonsiliasi browser.
+
 ## M10 · R04–05 Hapus latihan slot dan wajibkan akun terverifikasi
 
 HIJAU Chromium dua opsi tamu dan penolakan rute, 21 lobi, 18 start AI, tiga Bingo, 20 kombinasi slot dan viewport, kontrol admin dan pemain. Uji dunia menemukan klik fixture terlalu cepat untuk pengaman ketuk ganda. Setelah menambahkan durasi minimum reel 490 ms yang bisa dilewati, lima dunia, pemulihan dan 15 presentasi lulus. KUNING regresi waktu, Android, soak dan upgrade. TERKUNCI endpoint akun di Spark.

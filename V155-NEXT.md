@@ -1,5 +1,5 @@
-# V155 · M10 · R04–05 Hapus latihan slot dan wajibkan akun terverifikasi
+# V155 · M11 · R28–29 Pisahkan verifikasi upgrade signed dari gameplay historis
 
-Periksa build M10, uji upgrade V154 signed secara terpisah, uji transaksi UI dengan emulator dan pastikan tidak ada fallback lokal. Lanjutkan gerbang tersisa.
+Verifikasi job signed, arsip bukti tanpa publikasi. Telusuri permintaan rekonsiliasi ganda saat reload, lanjutkan integrasi emulator, AI dan profil frame.
 
 Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

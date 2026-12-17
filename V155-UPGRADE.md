@@ -30,3 +30,9 @@ Chromium mempertahankan 12 entri penyimpanan setelah pergantian paket web. Pemul
 Pengujian hanya menjamin kondisi yang teramati. Tidak ada pengujian dengan akun pemain sungguhan, verifikasi migrasi setiap data cloud, pengujian perangkat fisik atau pengujian setiap versi Android. APK kandidat memakai paket serta sertifikat resmi. Memasangnya pada perangkat utama dapat memperbarui aplikasi lama dan membatasi pemasangan kembali V154. Gunakan perangkat uji terisolasi.
 
 **Catatan pemeriksaan visual.** c413f83 masih potret pada Android. Kandidat ini akan diganti setelah uji rotasi.
+
+## M11 · uji pembaruan kandidat online
+
+Pemicu tools/v155-signed-review.json menguji pemasangan di atas rilis V154 terverifikasi, dengan sertifikat asli yang tetap di GitHub Actions. Penanda historis tools/v155-native.json tetap menjalankan kedua rangkaian historis melalui dua workflow. Pekerjaan signed tidak memublikasikan APK maupun metadata pembaruan. Artefak APK hanya dalam bentuk terenkripsi. Persetujuan distribusi dan status tahap 10 terpisah.
+
+V154 memakai menu untuk mengubah suara. Tamu V155 tidak dapat membuka menu. Teks pasif pada panel Masuk dan Daftar membaca preferensi xms_suara ketika OFF. Pemeriksaan setelah update dan peluncuran ulang mensyaratkan teks itu. Pengujian tidak mengisi identitas Firebase, sehingga hanya membuktikan persistensi preferensi dan UID paket Android jika berhasil. UID Firebase, saldo dan akun perlu bukti tambahan dari lingkungan nonproduksi.

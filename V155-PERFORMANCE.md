@@ -51,3 +51,7 @@ node --expose-gc tools/v155-heap.cjs pada revisi 4af886f menjalankan 6 batch × 
 ## M04 · Layar baru dengan API sintetis
 
 Pada Chromium 156 di desktop, interval requestAnimationFrame untuk 40 spin sintetis pada 844 × 390 selama 15,483 detik memiliki median dan P95 16,7 ms. Median waktu buka atlas dan dua frame 40,9 ms, P95 58,8 ms. Tidak ada papan atau canvas tertinggal. Bukti di evidence/v155-m04.txt. Angka ini mencakup jeda ketukan, tidak menjamin FPS Android, baterai atau keluaran speaker.
+
+## M10 · Android dan Chromium
+
+Android Emulator API 35, Mesa Lavapipe, keseluruhan aktivitas termasuk peluncuran, pergantian orientasi dan tangkapan. Dari 1237 frame, 631 janky (51,01%). p50 32 ms, p95 300 ms. Satu sampel proses aplikasi mencatat PSS 109529 KiB dan RSS 266124 KiB. Perlu profil per layar dan perangkat fisik, angka ini belum memenuhi bukti performa. Chromium terpisah memakai 40 spin sintetis dan 40 ketuk ganda. 1216 interval RAF, median dan p95 16,7 ms, klik median 2 ms dan p95 8,1 ms. Papan tersisa nol. Angka desktop tidak mewakili perangkat Android.

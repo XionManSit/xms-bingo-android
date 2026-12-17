@@ -91,7 +91,13 @@ fs.mkdirSync(out,{recursive:true});
     const btn=document.querySelector('footer .gold');
     previous=0;raf=requestAnimationFrame(frame);
     for(let i=0;i<8;i++){
-     if(btn.disabled)throw Error('Spin unavailable');const before=performance.now();btn.click();dispatch.push(performance.now()-before);await wait(365);
+     if(btn.disabled)throw Error('Spin unavailable');
+     const seq=spinCount(),before=performance.now();
+     btn.click();dispatch.push(performance.now()-before);
+     if(!btn.disabled)throw Error('No in-flight lock');
+     btn.click(); // must be dropped while the first request is running
+     while(btn.disabled&&performance.now()-before<3000)await wait(20);
+     if(btn.disabled||spinCount()!==seq+1)throw Error('Spin completion or double submit');
     }
     cancelAnimationFrame(raf);
     document.querySelector('.u-game').close();await wait(100);

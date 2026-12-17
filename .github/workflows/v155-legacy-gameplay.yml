@@ -1,0 +1,12 @@
+name: V155 historical gameplay regression
+on:
+  push:
+    branches: [v155-ultimate-luxury-candidate]
+    paths: ['tools/v155-native.json']
+permissions:
+  contents: read
+jobs:
+  gameplay:
+    uses: ./.github/workflows/v155-gameplay.yml
+    with:
+      arcade_recheck: ${{ github.event.before == '8027b5587ededac9cb5a3c50c813eefc6ccfd38b' }}

@@ -2,7 +2,7 @@ name: V155 candidate verification
 on:
   push:
     branches: [v155-ultimate-luxury-candidate]
-    paths: ['tools/v155-native.json']
+    paths: ['tools/v155-native.json', 'tools/v155-signed-review.json']
 permissions:
   contents: read
 jobs:
@@ -14,6 +14,8 @@ jobs:
       XMS_VERSION_CODE: '15501'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -94,6 +96,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          git rev-parse HEAD > evidence/review-source.txt
+          cp dist/{signature.txt,package.txt,xms-update.json} evidence/
           sha256sum dist/XMS-Bingo-V155-release.apk > evidence/signed.sha256
           # Read the actual official release; do not create or modify releases.
           gh api "repos/$GH_REPO/releases/latest" > "$RUNNER_TEMP/xms-old-release.json"
@@ -200,12 +204,25 @@ jobs:
           print('\n'.join(result))
           PY
           python3 tools/v155-device-settings.py after | tee evidence/settings-after.txt
+          python3 tools/v155-device-settings.py after | tee evidence/settings-restart.txt
+          adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-runtime.log"
+          if grep -q 'FATAL EXCEPTION' "$RUNNER_TEMP/xms-runtime.log"; then exit 1; fi
           sha256sum --check evidence/signed.sha256
+          cat evidence/signed.sha256
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: V155-signed-upgrade-evidence
-          path: evidence/
+          path: |
+            evidence/baseline-*.txt
+            evidence/settings-*.txt
+            evidence/settings-*.png
+            evidence/upgrade-*.txt
+            evidence/review-source.txt
+            evidence/signed.sha256
+            evidence/signature.txt
+            evidence/package.txt
+            evidence/xms-update.json
           if-no-files-found: warn
           retention-days: 14
       - name: Seal tested candidate for local review
@@ -221,7 +238,3 @@ jobs:
           path: sealed/
           if-no-files-found: error
           retention-days: 7
-  gameplay:
-    uses: ./.github/workflows/v155-gameplay.yml
-    with:
-      arcade_recheck: ${{ github.event.before == '8027b5587ededac9cb5a3c50c813eefc6ccfd38b' }}

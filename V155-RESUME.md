@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M11 · R28–29 Pisahkan verifikasi upgrade signed dari gameplay historis
+
+Basis terverifikasi 3af9588fb838b20802cfb1e53b9aa943416e33fe. SHA checkpoint ini tersedia dari git log -1.
+
+Bukti [Android M10](https://github.com/XionManSit/xms-bingo-android/actions/runs/50151326463) dan metadata tersimpan di evidence/v155-m10.txt. ZIP 17159879835 cocok dengan digest 511d97624b8b351e50fcf88d8cdf4b9c5fb090380d1ba84bbfe530928edbe526. Verifikasi upgrade memakai preferensi nondefault pada layar masuk tanpa membuka menu tamu.
+
+Berkas perubahan termasuk .github/workflows/v155-candidate.yml, .github/workflows/v155-legacy-gameplay.yml, V155-PERFORMANCE.md, V155-UPGRADE.md, evidence/v155-m10.txt, tools/v155-device-settings.py, tools/v155-online.cjs, tools/v155-shell.cjs, tools/v155-signed-review.json.
+
+HIJAU identitas debug .test 15501, 39 PNG, tamu ditolak, 114 kotak, lima bonus, 21 lobi, Back dan dimensi layar. Chromium 40 spin dengan pengaman ketuk ganda, 30 hasil tetap, 100.000 kombinasi, aturan, audio, status suara OFF dan akses tamu lulus. MERAH performa Android p95 300 ms pada skenario campuran. KUNING upgrade signed dan pemeriksaan tambahan rekonsiliasi browser.
+
+Lanjutan berikutnya. Verifikasi job signed, arsip bukti tanpa publikasi. Telusuri permintaan rekonsiliasi ganda saat reload, lanjutkan integrasi emulator, AI dan profil frame.
+
 ## M10 · R04–05 Hapus latihan slot dan wajibkan akun terverifikasi
 
 Basis terverifikasi 2e19a88aac4e28cf56573ec1e031d4e886052c75. SHA checkpoint ini tersedia dari git log -1.

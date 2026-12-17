@@ -38,6 +38,11 @@ fs.mkdirSync(out,{recursive:true});
   }
   await c.setOffline(false);
   await shot('login');
+  assert(!await l.locator('#mute155').isVisible());
+  await l.evaluate(()=>{localStorage.setItem('xms_suara','OFF');renderTampilanUser(null);});
+  await l.locator('#mute155').waitFor();
+  assert.equal(await l.locator('#mute155').textContent(),'Suara dinonaktifkan');
+  await l.evaluate(()=>{localStorage.removeItem('xms_suara');renderTampilanUser(null);});
   assert(await l.evaluate(()=>authAllowed155('DaftarEmail')&&authAllowed155('MasukEmail')&&!authAllowed155('MasukEmail')));
   assert(await p.evaluate(()=>{
    localStorage.removeItem('xms155.local.errors');

@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M11 · R28–29 Pisahkan verifikasi upgrade signed dari gameplay historis
+
+Bukti [Android M10](https://github.com/XionManSit/xms-bingo-android/actions/runs/50151326463) dan metadata tersimpan di evidence/v155-m10.txt. ZIP 17159879835 cocok dengan digest 511d97624b8b351e50fcf88d8cdf4b9c5fb090380d1ba84bbfe530928edbe526. Verifikasi upgrade memakai preferensi nondefault pada layar masuk tanpa membuka menu tamu.
+
+HIJAU identitas debug .test 15501, 39 PNG, tamu ditolak, 114 kotak, lima bonus, 21 lobi, Back dan dimensi layar. Chromium 40 spin dengan pengaman ketuk ganda, 30 hasil tetap, 100.000 kombinasi, aturan, audio, status suara OFF dan akses tamu lulus. MERAH performa Android p95 300 ms pada skenario campuran. KUNING upgrade signed dan pemeriksaan tambahan rekonsiliasi browser.
+
 ## M10 · R04–05 Hapus latihan slot dan wajibkan akun terverifikasi
 
 Master R01–R30 kembali berlaku. Cache art3, 112 berkas APK, lima slot memakai jalur akun. Pertahankan uji 50 simbol, animasi dan bonus melalui fixture sintetis di luar APK. Uji Android baru memakai penanda beta terpisah.

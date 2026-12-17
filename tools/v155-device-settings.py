@@ -63,11 +63,17 @@ def main(stage):
     offline()
     adb('shell', 'am', 'start', '-W', '-n', PACKAGE+'/.MainActivity')
     time.sleep(4)
-    control(r'[^\w]*Menu', tap=True)
-    control(r'Tampilan\s*&\s*pengaturan', tap=True)
     if stage == 'before':
+        control(r'[^\w]*Menu', tap=True)
+        control(r'Tampilan\s*&\s*pengaturan', tap=True)
         control(r'[^\w]*Suara:\s*ON', tap=True)
-    control(r'[^\w]*Suara:\s*OFF')
+        control(r'[^\w]*Suara:\s*OFF')
+    else:
+        # V155 guest has no settings menu. The non-interactive muted hint
+        # reads the same V154 preference on a cold start.
+        control(r'Masuk')
+        control(r'Daftar')
+        control(r'Suara dinonaktifkan')
     offline()
     Path('evidence/settings-'+stage+'.png').write_bytes(adb('exec-out', 'screencap', '-p'))
     print('PASS offline Android sound '+('changed ON to OFF in V154' if stage=='before'
