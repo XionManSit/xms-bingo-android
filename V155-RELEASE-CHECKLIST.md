@@ -38,3 +38,10 @@
 - [ ] End-to-end Auth + Functions, biaya, rate limit, pemulihan, admin, penolakan lintas akun dan validasi hasil ranking di backend.
 - [ ] Migrasikan tes historis yang masih mengharapkan halaman offline dan puzzle. Jangan menganggap workflow 09g sebagai bukti baru.
 - [ ] Uji native landscape, insets, Back, layar kecil, aktivitas dibuat ulang, profil performa dan jaringan, upgrade V154 dengan sertifikat asli.
+
+## Pembaruan M13
+
+- [x] M11 uji pemasangan signed dari 15401, data paket, sertifikat dan suara setelah restart.
+- [x] M12 lima hasil dari handler server dan ledger emulator terhubung ke Chromium.
+- [x] M13 uji keputusan worker dan isolasi informasi untuk empat strategi baru serta minimax Tic Tac Toe.
+- [ ] Verifikasi ulang build setelah perubahan runtime, migrasi akun, ranking tepercaya, perangkat fisik dan seluruh gerbang yang masih terbuka.

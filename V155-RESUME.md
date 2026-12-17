@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M13 · R06 R24 R29 Strategi tanpa informasi tersembunyi dan bukti upgrade
+
+Basis terverifikasi 485374fac06ec11021401c5c2a2fb99cba7254bb. SHA checkpoint ini tersedia dari git log -1.
+
+Pindahkan empat strategi dan Tic Tac Toe ke worker. Batasi informasi, riwayat langkah dan pembatalan. Simpan bukti M11, tanpa memakai APK tersebut sebagai versi akhir.
+
+Berkas perubahan termasuk V155-AI.md, V155-RELEASE-CHECKLIST.md, V155-UPGRADE.md, evidence/v155-m11.txt, evidence/v155-m13.txt, tools/v155-games.cjs, tools/v155-visible-ai.cjs, xms-134.js, xms-bot135.js, xms-extreme155.js.
+
+HIJAU 320 pertandingan strategi baru melawan bot Hard, 569 jalur Tic Tac Toe, 21 simulasi mesin, 21 lobi, 18 start AI dan empat keputusan worker di Chromium. APK signed M11 berhasil upgrade di AVD dan mempertahankan suara, sertifikat dan UID paket. KUNING migrasi Firebase serta laga Catur melampaui 72 ply. Lihat V155-AI.md dan V155-UPGRADE.md.
+
+Lanjutan berikutnya. Optimalkan frame dan bacaan ranking, lanjutkan pemeriksaan data, uji ulang paket yang terdampak. Soak Node belum selesai.
+
 ## M12 · R08–10 R18–19 Pulihkan spin per judul dan pisahkan sesi
 
 Basis terverifikasi b8aabed83695ef2de73d0c7c4671ae12788573ca. SHA checkpoint ini tersedia dari git log -1.

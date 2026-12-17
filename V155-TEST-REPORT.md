@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M13 · R06 R24 R29 Strategi tanpa informasi tersembunyi dan bukti upgrade
+
+HIJAU 320 pertandingan strategi baru melawan bot Hard, 569 jalur Tic Tac Toe, 21 simulasi mesin, 21 lobi, 18 start AI dan empat keputusan worker di Chromium. APK signed M11 berhasil upgrade di AVD dan mempertahankan suara, sertifikat dan UID paket. KUNING migrasi Firebase serta laga Catur melampaui 72 ply. Lihat V155-AI.md dan V155-UPGRADE.md.
+
 ## M12 · R08–10 R18–19 Pulihkan spin per judul dan pisahkan sesi
 
 HIJAU emulator gabungan, RTDB 17 izin dan 32 penolakan, transaksi bersamaan, pemulihan lewat 31 entri, referensi rusak ditolak. Chromium dengan Auth Emulator, handler HTTP, RTDB dan Firestore mencatat dua rekonsiliasi sesudah perbaikan, lima hasil resmi sintetis dan tujuh entri. Lihat evidence/v155-m12.txt. KUNING verifikasi pada perangkat dan multi-sesi.

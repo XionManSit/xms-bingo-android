@@ -33,9 +33,32 @@ else if(g==='kuis'||g==='emo'){let q=s.questions[s.round];if(a.type!=='answer'||
 else if(g==='kata'){let v=String(a.text||'').trim().toUpperCase();if(a.type!=='word'||!/^[A-Z]{5}$/.test(v)||s.tries.some(t=>t.v===v))fail();s.tries.push({v,c:wordClue(v,s.word)});if(v===s.word)s.winner=0;else{let options=words.filter(w=>!s.botTries.some(t=>t.v===w)&&(d==='easy'||s.botTries.every(t=>wordClue(t.v,w)===t.c)));let w=pick(options.length?options:words);if(d==='hard'&&s.botTries.length>1&&options.length)w=options[0];s.botTries.push({v:w,c:wordClue(w,s.word)});if(w===s.word)s.winner=1;else if(s.tries.length===6)s.winner=-1;}if(s.winner!==undefined)s.log='Kata: '+s.word;}
 else if(g==='gambar'){if(s.phase==='guess'){if(a.type!=='guess'||!String(a.text||'').trim())fail();s.score[0]+=Number(String(a.text).trim().toLowerCase()===s.word);s.log='Gambar bot: '+s.word;s.phase='draw';s.word=pick(Object.keys(drawings));}else{if(a.type!=='draw'||!Array.isArray(a.strokes)||!a.strokes.length)fail();let correct=Math.random()<chance(d);s.score[1]+=Number(correct);s.log=correct?'Bot menebak benar (simulasi).':'Bot belum berhasil menebak (simulasi).';s.round++;if(s.round===3)finishScore(s);else{s.phase='guess';s.word=pick(Object.keys(drawings));}}}
 else fail();return s;}
-function memoryNext(raw){let s=copy(raw);if(s.g!=='memory'||s.open.length!==2||s.winner!==undefined)return s;let matched=s.b[s.open[0]]===s.b[s.open[1]];s.open=[];if(matched)return s;let free=range(16).filter(i=>!s.taken.includes(i));if(free.length<2){finishScore(s);return s;}let pair=null;if(Math.random()<chance(s.d)){for(let i of free){let j=free.find(k=>k!==i&&s.seen[k]!==undefined&&s.seen[k]===s.seen[i]);if(j!==undefined&&s.seen[i]!==undefined){pair=[i,j];break;}}}if(!pair)pair=shuf(free).slice(0,2);pair.forEach(i=>s.seen[i]=s.b[i]);s.log='Bot membuka '+pair.map(i=>s.b[i]+1).join(' dan ');if(s.b[pair[0]]===s.b[pair[1]]){s.taken.push(...pair);s.score[1]++;}if(s.taken.length===16)finishScore(s);return s;}
+function memoryNext(raw){let s=copy(raw);if(s.g!=='memory'||s.open.length!==2||s.winner!==undefined)return s;let matched=s.b[s.open[0]]===s.b[s.open[1]];s.open=[];if(matched)return s;let free=range(16).filter(i=>!s.taken.includes(i));if(free.length<2){finishScore(s);return s;}let pair=null;if(s.d==='hard'||Math.random()<chance(s.d)){for(let i of free){let j=free.find(k=>k!==i&&s.seen[k]!==undefined&&s.seen[k]===s.seen[i]);if(j!==undefined&&s.seen[i]!==undefined){pair=[i,j];break;}}}if(!pair&&s.d==='hard'){
+ const unknown=shuf(free.filter(i=>s.seen[i]===undefined));
+ const i=unknown.shift()??free[0];
+ const shown=s.b[i];
+ const j=free.find(k=>k!==i&&s.seen[k]===shown)??unknown[0]??free.find(k=>k!==i);
+ pair=[i,j];
+}
+if(!pair)pair=shuf(free).slice(0,2);pair.forEach(i=>s.seen[i]=s.b[i]);s.log='Bot membuka '+pair.map(i=>s.b[i]+1).join(' dan ');if(s.b[pair[0]]===s.b[pair[1]]){s.taken.push(...pair);s.score[1]++;}if(s.taken.length===16)finishScore(s);return s;}
 function chooseExisting(g,s,opts,d){if(!opts.length)return null;if(d==='easy')return pick(opts);let E=root.XMS132;if(g==='ttt')return root.XMS134.tttBest(s);let score=a=>{if(g==='ludo')return a.type==='piece'?(s.p[s.turn][a.i]<0?20:s.p[s.turn][a.i]+s.die===57?100:s.p[s.turn][a.i]):0;if(g==='gaple')return a.type==='tile'?Math.floor(s.hands[s.turn][a.i]/7)+s.hands[s.turn][a.i]%7:0;if(g==='warna')return a.type==='card'?(['D','S','R'].includes(s.hands[s.turn][a.i].v)?8:s.hands[s.turn][a.i].c===-1?2:4):0;if(g==='kapal'){let hit=s.shots[s.turn].filter(i=>s.fleet[1-s.turn].includes(i));return hit.some(i=>Math.abs(i-a.i)===7||Math.floor(i/7)===Math.floor(a.i/7)&&Math.abs(i-a.i)===1)?5:(a.i%2===0?1:0);}if(g==='kotak'){let n=E.move(g,s,s.turn,2,a);return n.boxes.filter(x=>x===s.turn).length*10-n.edges.filter(x=>x!==-1).length;}if(g==='reversi'){let n=E.move(g,s,s.turn,2,a);return ([0,7,56,63].includes(a.i)?40:0)+n.b.split(String(s.turn)).length;}if(g==='catur'){let val={p:1,n:3,b:3,r:5,q:9,k:0},n=E.move(g,s,s.turn,2,a);if(n.winner===s.turn)return 1000;if(n.winner===1-s.turn)return -1000;let material=Array.from(n.chess.b).reduce((v,p)=>v+(val[p.toLowerCase()]||0)*(p===p.toLowerCase()?1:-1),0);return material*(s.turn===1?1:-1)+(a.t%16>=2&&a.t%16<=5?.1:0);}return 0;};if(d==='normal'&&Math.random()<.35)return pick(opts);let rated=opts.map(a=>({a,v:score(a)})),best=Math.max(...rated.map(x=>x.v));return pick(rated.filter(x=>x.v===best)).a;}
-const pure={gridStep,gridMoves,drop,extra,levels,start,action,memoryNext,wordClue,lines,bingoWin,bingoLines,boardBot,chooseExisting};if(typeof module!=='undefined'&&module.exports){module.exports=pure;return;}
+// Serialize only the acting player's observation, never the opponent's hand,
+// unused deck or any unobserved ship. Dice are rolled by the engine alone.
+function visibleState(g,s,options){
+ const p=s.turn;
+ if(g==='kapal'){
+  const shots=s.shots[p].slice();
+  return {shots,hits:shots.filter(i=>s.fleet[1-p].includes(i)),options};
+ }
+ if(g==='gaple'||g==='warna'){
+  const hand=s.hands[p].slice(),other=s.hands[1-p].length;
+  return g==='gaple'?{hand,other,chain:s.chain,options}:{hand,other,options};
+ }
+ if(g==='ludo')return {p:s.p,die:s.die,turn:p,options};
+ if(['c4','gomo','reversi','kotak','catur','ttt'].includes(g))return s;
+ throw Error('Papan tidak didukung.');
+}
+const pure={visibleState,gridStep,gridMoves,drop,extra,levels,start,action,memoryNext,wordClue,lines,bingoWin,bingoLines,boardBot,chooseExisting};if(typeof module!=='undefined'&&module.exports){module.exports=pure;return;}
 let active=null,timeout=null;function stop(){clearTimeout(timeout);active=null;}
 function render(el,s,on){active=s;clearTimeout(timeout);let h='',g=s.g,done=s.winner!==undefined;const btn=(t,a,disabled=false)=>'<button type="button" '+(disabled||done?'disabled ':'')+'data-bot="'+encodeURIComponent(JSON.stringify(a))+'">'+t+'</button>';const grid=(arr,n)=>'<div class="v135grid" style="--cols:'+n+'">'+arr.join('')+'</div>';h='<p role="status">'+(done?(s.winner===0?'Kamu menang!':s.winner===1?'Bot menang.':'Seri.'):'AI Papan • '+s.d)+' | Kamu '+s.score[0]+' : '+s.score[1]+' Bot</p><p>'+s.log+'</p>';
 if(['bingo75','multi','kilat'].includes(g)){if(g==='multi')h+='<p>Garis kamu: '+Math.min(5,bingoLines(s.cards[0],s.marked[0]))+'/5 · Bot: '+Math.min(5,bingoLines(s.cards[1],s.marked[1]))+'/5</p>';h+=btn('Panggil angka berikutnya',{type:'call'})+(s.called.length?'<div class="x142-called" aria-label="Angka terakhir">'+s.called.at(-1)+'</div>':'')+'<p>Keluar: '+s.called.join(', ')+'</p>'+grid(s.cards[0].map(n=>btn(n===0?'★':s.marked[0].includes(n)?'✓ '+n:n,{type:'mark',i:n},n===0||!s.called.includes(n)||s.marked[0].includes(n))),Math.sqrt(s.cards[0].length));}

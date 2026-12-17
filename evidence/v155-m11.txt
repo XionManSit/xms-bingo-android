@@ -1,0 +1,31 @@
+b8aabed83695ef2de73d0c7c4671ae12788573ca
+fd300cdc5d0dd2213e3dfcc9951e128b3dbb545c48028b42235671bb950c8641  dist/XMS-Bingo-V155-release.apk
+v15401
+XMS-Bingo-update.apk
+Found control: [^\w]*Menu
+Found control: Tampilan\s*&\s*pengaturan
+Found control: [^\w]*Suara:\s*ON
+Found control: [^\w]*Suara:\s*OFF
+PASS offline Android sound changed ON to OFF in V154
+Found control: Masuk
+Found control: Daftar
+Found control: Suara dinonaktifkan
+PASS offline Android sound remained OFF after signed upgrade to V155
+Found control: Masuk
+Found control: Daftar
+Found control: Suara dinonaktifkan
+PASS offline Android sound remained OFF after signed upgrade to V155
+uid: preserved
+firstInstallTime: preserved
+dataDir: preserved
+versionCode: updated
+PASS in-place installation; package UID, first install time and data directory preserved. WebView sound is checked separately. No Firebase data migration test.
+{
+  "schema": 1,
+  "versionCode": 15501,
+  "versionName": "1.55.0",
+  "packageName": "io.github.xionmansit.twa",
+  "certificateSha256": "2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87",
+  "size": 10424358,
+  "sha256": "fd300cdc5d0dd2213e3dfcc9951e128b3dbb545c48028b42235671bb950c8641"
+}

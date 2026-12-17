@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M13 · R06 R24 R29 Strategi tanpa informasi tersembunyi dan bukti upgrade
+
+Pindahkan empat strategi dan Tic Tac Toe ke worker. Batasi informasi, riwayat langkah dan pembatalan. Simpan bukti M11, tanpa memakai APK tersebut sebagai versi akhir.
+
+HIJAU 320 pertandingan strategi baru melawan bot Hard, 569 jalur Tic Tac Toe, 21 simulasi mesin, 21 lobi, 18 start AI dan empat keputusan worker di Chromium. APK signed M11 berhasil upgrade di AVD dan mempertahankan suara, sertifikat dan UID paket. KUNING migrasi Firebase serta laga Catur melampaui 72 ply. Lihat V155-AI.md dan V155-UPGRADE.md.
+
 ## M12 · R08–10 R18–19 Pulihkan spin per judul dan pisahkan sesi
 
 Abaikan kegagalan RTDB dari sesi sebelum verifikasi baru. Tambahkan referensi hasil atomik per game, validasi integritas dan uji browser dengan tiga emulator. Akses layanan di luar emulator tetap terkunci.

@@ -48,12 +48,37 @@ fs.mkdirSync(out,{recursive:true});
    await p.selectOption('#v134BotGame',id);await p.click('#v134BotStart');
    await p.waitForFunction(id=>document.getElementById('v134BotBoard').dataset.game142===id,id);
    assert(await p.locator('#v134BotBoard').evaluate(e=>e.childElementCount>0&&e.getBoundingClientRect().height>0),id);
+   if(id==='ttt'){
+    await p.locator('#v134BotBoard [data-i="4"]').click();
+    await p.waitForFunction(()=>document.querySelectorAll('#aiHistory155 li').length===2);
+    assert.equal(await p.locator('#v134BotBoard [data-i]').filter({hasText:'O'}).count(),1);
+   }
    if(['c4','gomo'].includes(id)){
     await p.locator('#v134BotBoard [data-bot]').first().click();
     await p.waitForFunction(()=>!document.querySelector('#v134BotBoard').inert&&/[🔴⚪]/u.test(document.querySelector('#v134BotBoard').innerText));
    }
+   if(['c4','gomo'].includes(id))assert.equal(await p.locator('#aiHistory155 li').count(),2);
    await shot('ai-'+id);
   }
+  for(const g of ['ludo','gaple','warna','kapal']){
+   assert(await p.evaluate(async g=>{
+    const s=XMS132.init(g,['A','B']);s.turn=1;
+    if(g==='ludo')s.die=6;
+    const options=XMS134.botActions(g,s,true);
+    const state=XMSBot135.visibleState(g,s,options);
+    const worker=new Worker('xms-extreme155.js');
+    try{
+     const a=await new Promise((accept,reject)=>{
+      const timer=setTimeout(()=>reject(Error('Worker timeout')),3000);
+      worker.onmessage=e=>{clearTimeout(timer);accept(e.data.action);};
+      worker.onerror=()=>reject(Error('Worker error'));
+      worker.postMessage({g,state,budget:200});
+     });
+     return !!XMS132.move(g,s,1,2,a);
+    }finally{worker.terminate();}
+   },g),g);
+  }
+  console.log('PASS Tic Tac Toe, grid history and four legal worker decisions');
   assert.deepEqual(errors,[]);
   console.log('PASS 21 authenticated fixture lobbies and 18 bot starts. No multiplayer match result asserted.');
  }finally{await b.close();}

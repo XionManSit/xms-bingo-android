@@ -1,0 +1,61 @@
+PASS ludo {"wins":54,"losses":26,"draws":0,"actions":12762,"maxMs":2}
+PASS kapal {"wins":57,"losses":23,"draws":0,"actions":2286,"maxMs":13}
+PASS gaple {"wins":44,"losses":35,"draws":1,"actions":1034,"maxMs":1}
+PASS warna {"wins":41,"losses":39,"draws":0,"actions":1946,"maxMs":1}
+PASS Tic Tac Toe vs every legal player continuation 569
+reversi moves 30 max ms 81 winner 1
+kotak moves 15 max ms 80 winner 1
+catur moves 36 max ms 81 winner unfinished
+PASS mate, legality and restricted search domain
+PASS c4 immediate win and block
+PASS gomo immediate win and block
+PASS chess perft 20, 400, 8902
+PASS local action / invalid action: bingo75
+PASS local action / invalid action: multi
+PASS local action / invalid action: ular
+PASS local action / invalid action: c4
+PASS local action / invalid action: memory
+PASS local action / invalid action: tebak
+PASS local action / invalid action: kuis
+PASS local action / invalid action: kata
+PASS local action / invalid action: gomo
+PASS local action / invalid action: kilat
+PASS local action / invalid action: emo
+PASS local action / invalid action: gambar
+PASS engine transition: ludo
+PASS engine transition: gaple
+PASS engine transition: warna
+PASS engine transition: kapal
+PASS engine transition: kotak
+PASS engine transition: reversi
+PASS engine transition: catur
+PASS Tic Tac Toe win and bot
+PASS Suit scoring and invalid moves
+PASS 21 game directory session guards: reused room code, expired listing, wrong game/type and valid host transfer
+PASS 60 distinct embedded premium SVG game sprites, stable cache and original WebP fallback (source test; browser rendering separately).
+PASS invitation HTML uses escaped attributes and event listeners, not inline data-derived JavaScript
+PASS login identifier migration (5 parser cases and profile repair guard; not full authentication flow)
+PASS Bingo Multi five-line offline win threshold
+PASS complete local match: bingo75 (61 transitions)
+PASS complete local match: multi (40 transitions)
+PASS complete local match: ular (63 transitions)
+PASS complete local match: c4 (6 transitions)
+PASS complete local match: memory (23 transitions)
+PASS complete local match: tebak (4 transitions)
+PASS complete local match: kuis (10 transitions)
+PASS complete local match: kata (1 transitions)
+PASS complete local match: gomo (22 transitions)
+PASS complete local match: kilat (8 transitions)
+PASS complete local match: emo (10 transitions)
+PASS complete local match: gambar (6 transitions)
+PASS complete local match: ludo (267 transitions)
+PASS complete local match: gaple (19 transitions)
+PASS complete local match: warna (21 transitions)
+PASS complete local match: kapal (42 transitions)
+PASS complete local match: kotak (24 transitions)
+PASS complete local match: reversi (60 transitions)
+PASS complete local chess checkmate
+PASS complete local match simulations 21/21 (deterministic engine paths; not browser multiplayer).
+PASS legacy login verification guidance (6 helper cases; not end-to-end authentication)
+PASS Tic Tac Toe, grid history and four legal worker decisions
+PASS 21 authenticated fixture lobbies and 18 bot starts. No multiplayer match result asserted.

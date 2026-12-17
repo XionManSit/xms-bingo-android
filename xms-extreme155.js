@@ -1,4 +1,4 @@
-// Perfect information games only. Search uses the same transitions as the board.
+// Tree search uses the board transitions. Private-information policies receive observations only.
 'use strict';
 const node=typeof module!=='undefined';
 if(!node)importScripts('xms-game132.js','xms-bot135.js');
@@ -156,5 +156,82 @@ function search(g,state,budget=240){
  }catch(err){if(err!==expired)throw err;}
  return {action:best,depth,nodes,ms:Math.round(performance.now()-start)};
 }
-if(node)module.exports={search,moves};
-else self.onmessage=({data})=>self.postMessage(search(data.g,data.state,data.budget));
+// Forecast from legal actions and the player's own visible state.
+function policy(g,s){
+ const start=performance.now(),opts=s.options;
+ if(!opts?.length)throw Error('No legal move');
+ let best=-Infinity,action;
+ const rate=(a,score)=>{if(score>best){best=score;action=a;}};
+ if(g==='kapal'){
+  // Sum the possible placements consistent with observed misses. Favor
+  // uninterrupted lines of confirmed hits, including both possible ends.
+  const hit=new Set(s.hits),miss=new Set(s.shots.filter(x=>!hit.has(x)));
+  const heat=new Float64Array(49);
+  for(const n of [2,3])for(const step of [1,7])for(let i=0;i<49;i++){
+   const end=i+(n-1)*step;
+   if(end>=49||step===1&&end%7<i%7)continue;
+   const cells=Array.from({length:n},(_,k)=>i+k*step);
+   if(cells.some(x=>miss.has(x)))continue;
+   const seen=cells.filter(x=>hit.has(x)).length;
+   for(const x of cells)heat[x]+=[1,14,80][Math.min(2,seen)];
+  }
+  for(const a of opts)rate(a,heat[a.i]+(a.i%2===0?.25:0));
+ }else if(g==='ludo'){
+  const safe=[0,8,13,21,26,34,39,47],loc=(j,p)=>(p+13*j)%52;
+  const enemy=s.p[1-s.turn].filter(p=>p>=0&&p<52);
+  for(const a of opts){
+   if(a.type==='roll'){rate(a,0);continue;}
+   const from=s.p[s.turn][a.i],to=from<0?0:from+s.die,x=loc(s.turn,to);
+   const sheltered=to>=52||safe.includes(x);
+   let score=to===57?260:to>=52?48:from<0?38:to*.55;
+   if(sheltered)score+=12;
+   else for(const e of enemy){
+    const d=(x+52-loc(1-s.turn,e))%52;
+    if(!d)score+=100+e;
+    else if(d<=6&&e+d<52)score-=(to+15)/6;
+   }
+   rate(a,score);
+  }
+ }else if(g==='gaple'){
+  const pair=t=>[Math.floor(t/7),t%7];
+  for(const a of opts){
+   if(a.type!=='tile'){rate(a,0);continue;}
+   const [x,y]=pair(s.hand[a.i]);
+   let l=s.chain[0]?.[0],r=s.chain.at(-1)?.[1];
+   if(!s.chain.length){l=x;r=y;}
+   else if(a.end==='L')l=l===x?y:x;
+   else r=r===y?x:y;
+   const rest=s.hand.filter((_,i)=>i!==a.i).map(pair);
+   const follow=rest.filter(t=>t.includes(l)||t.includes(r)).length;
+   const exposed=[...s.chain,...s.hand.map(pair)];
+   const known=n=>exposed.filter(t=>t.includes(n)).length;
+   const block=known(l)+known(r)+(l===r?3:0);
+   rate(a,(x+y)*2+follow*9+(x===y?7:0)+block*(s.other<=2?5:1));
+  }
+ }else if(g==='warna'){
+  for(const a of opts){
+   if(a.type!=='card'){rate(a,0);continue;}
+   const c=s.hand[a.i],rest=s.hand.filter((_,i)=>i!==a.i);
+   for(const color of c.c<0?[0,1,2,3]:[c.c]){
+    const follow=rest.filter(t=>t.c===color||t.c===-1||t.v===c.v).length;
+    const chain=['R','S','D'].includes(c.v);
+    rate(c.c<0?{...a,color}:a,follow*12+(chain?(s.other<=2?70:20):0)+
+     (c.v==='D'?8:0)-(c.c<0&&rest.length>1?18:0)+(chain&&follow?20:0));
+   }
+  }
+ }else throw Error('Unsupported policy');
+ return {action,ms:Math.round(performance.now()-start),nodes:opts.length,depth:1};
+}
+
+function decide(g,state,budget){
+ if(g==='ttt'){
+  if(!node&&!self.XMS134)importScripts('xms-134.js');
+  const ttt=node?require('./xms-134'):self.XMS134;
+  if(!Array.isArray(state)||state.length!==9||ttt.tttWin(state))throw Error('Invalid board');
+  return {action:{type:'place',i:ttt.tttBest(state)}};
+ }
+ if(['ludo','gaple','warna','kapal'].includes(g))return policy(g,state);
+ return search(g,state,budget);
+}
+if(node)module.exports={search,moves,decide};
+else self.onmessage=({data})=>self.postMessage(decide(data.g,data.state,data.budget));
