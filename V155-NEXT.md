@@ -1,5 +1,5 @@
-# Tindak lanjut setelah tahap 04
+# Tindak lanjut setelah tahap 05
 
-Tahap 5–10. Buat lima arcade putar simbol sesuai keputusan di V155-AUDIT.md, uji pemecahan dan pemisahan saldo, lanjut aset, regresi dan build kandidat.
+06 Render simbol dan ilustrasi, efek lokal lalu periksa visual. 07 optimasi dan keamanan. 08 regresi. 09 Android. 10 paket.
 
 Lihat git log -1 untuk SHA checkpoint dan V155-PROGRESS.md untuk batas yang tersisa. Jangan mengubah main atau Firebase produksi.

@@ -260,7 +260,7 @@ function init(){
   const catalog=one('.arena-catalog');
   if(catalog){
    const nav=node('nav','lux-categories');nav.setAttribute('aria-label','Kategori permainan');
-   const categories={Semua:'',Bingo:'bingo75 multi kilat',Papan:'catur ludo c4 ttt gomo ular reversi kotak kapal',Kartu:'warna memory gaple','Teka-teki':'tebak emo kuis gambar kata suit'};
+   const categories={Semua:'',Bingo:'bingo75 multi kilat',Papan:'catur ludo c4 ttt gomo ular reversi kotak kapal',Kartu:'warna memory gaple','Teka-teki':'tebak emo kuis gambar kata suit',Arcade:'golden double dragon pharaoh mega'};
    for(const [label,list] of Object.entries(categories)){
     const b=node('button','',label);b.type='button';b.setAttribute('aria-pressed',String(!list));
     b.onclick=()=>{

@@ -37,3 +37,14 @@ Temuan dan batas. Pemilih tombol konfirmasi pada uji semula ambigu. Diperbaiki d
 Belum selesai. Tahap 5–10. Buat lima arcade putar simbol sesuai keputusan di V155-AUDIT.md, uji pemecahan dan pemisahan saldo, lanjut aset, regresi dan build kandidat.
 
 Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-RELEASE-CHECKLIST.md,V155-TEST-REPORT.md,admin.html,database.rules.json,landing.html,sw.js,tools/v155-emulator.cjs,tools/v155-rules.cjs,tools/v155-ui.cjs,web-files.json,xms-155.css,xms-ledger155.js
+
+## 05 · Lima teka-teki putar dan kode tantangan
+Commit sebelumnya 3125b36. Katalog 26 permainan. Lima mode latihan tanpa taruhan dengan pola, ukuran dan efek antar kolom berbeda. Kode acak lokal untuk susunan yang bisa diulang. Tidak ada perubahan ke room 21 game online. Rekor langkah lokal terpisah dari ledger.
+
+Uji. node tools/v155-arcade.cjs lulus 5.000 susunan, keunikan prefiks dan replay. Chromium tools/v155-arcade-ui.cjs lulus filter 26/5, kode, aturan, petunjuk, ulang, solusi, papan baru dan keluar pada lima game 844×390.
+
+Temuan dan batas. Simbol sementara untuk uji mekanik. Kode papan dapat dibagikan, tidak memesan room online. Format arcade gratis sesuai audit. RTP, Bet, saldo game dan hadiah tidak berlaku.
+
+Belum selesai. 06 Render simbol dan ilustrasi, efek lokal lalu periksa visual. 07 optimasi dan keamanan. 08 regresi. 09 Android. 10 paket.
+
+Berkas tahap ini — V155-NEXT.md,V155-PROGRESS.md,V155-TEST-REPORT.md,index.html,landing.html,manifest.json,offline.html,sw.js,tools/v155-arcade-ui.cjs,tools/v155-arcade.cjs,web-files.json,xms-134.js,xms-154.js,xms-arcade155.css,xms-arcade155.js,xms-premium149.js,xms-redesign.js

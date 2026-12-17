@@ -10,3 +10,6 @@ Chromium terisolasi pada 320/390/800 lulus navigasi, QR terdekode, penggantian a
 
 ### 04 · Ledger transaksi poin dan Rules
 RTDB lokal lulus 17 operasi diizinkan, 32 ditolak, balapan dua penulis hanya satu berhasil. Rules dan ledger identik dengan salinan uji. Uji UI pengembalian dan empat jalur untuk dua penerima lulus. Pemilih tombol konfirmasi pada uji semula ambigu. Diperbaiki dengan role button. Produksi tidak disentuh dan belum memiliki Rules V155.
+
+### 05 · Lima teka-teki putar dan kode tantangan
+node tools/v155-arcade.cjs lulus 5.000 susunan, keunikan prefiks dan replay. Chromium tools/v155-arcade-ui.cjs lulus filter 26/5, kode, aturan, petunjuk, ulang, solusi, papan baru dan keluar pada lima game 844×390. Simbol sementara untuk uji mekanik. Kode papan dapat dibagikan, tidak memesan room online. Format arcade gratis sesuai audit. RTP, Bet, saldo game dan hadiah tidak berlaku.
