@@ -20,7 +20,7 @@ const scenes=[
  [/chat|pesan|bantuan|tiket|undangan/i,'chat'],
  [/admin|keamanan|blokir|privasi|cadangan|backup|hapus|akun/i,'command'],
  [/profil|avatar|level|toko|personalisasi/i,'crest'],
- [/latihan|bot/i,'bot'],[/room|klub|komunitas|teman|favorit|replay/i,'club']
+ [/AI Papan|bot/i,'bot'],[/room|klub|komunitas|teman|favorit|replay/i,'club']
 ];
 function scene(title){return scenes.find(([re])=>re.test(title))?.[1]||'gate';}
 function feature(host,key,caption){
@@ -37,7 +37,7 @@ function section(host,title){
  const header=one('header',host);
  if(!header)return;
  // Keep practice controls within reach on compact screens.
- if(!/latihan lokal/i.test(title)){
+ if(!/AI Papan/i.test(title)){
   const badge=picture('lux-'+key+'.webp','lux-insignia');
   badge.width=42;badge.height=42;header.prepend(badge);
  }
@@ -307,7 +307,7 @@ function init(){
   }
  }
  if(page==='tentang')feature(one('.w'),'club');
- if(page==='offline')feature(one('.offline-home'),'bot');
+
 }
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(window);

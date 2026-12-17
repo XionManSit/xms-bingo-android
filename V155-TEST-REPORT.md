@@ -1,5 +1,6 @@
 # Bukti uji V155
 
+- R03–05. npm run prepare:embedded dan prepare:spark masing-masing 96 berkas. Smoke 21/21 tetap lulus. Chromium tools/v155-online.cjs dengan profil dan API sintetis lulus pengalihan lima URL, dua tombol utama, penolakan tamu, 18 pilihan AI tanpa Bingo, buka papan, putus, reconnect dan logout. Tidak memanggil produksi. Uji ini tidak mengukur autentikasi Firebase nyata, Rules atau Android.
 ## Revisi · R01–02
 git fsck --full lulus. git diff --name-only ad53042 62de4be hanya enam Markdown. Node 24, tools/v153-game-smoke.cjs lulus 21/21 simulasi deterministik dan 6 kasus helper. Belum menguji alur aplikasi baru.
 

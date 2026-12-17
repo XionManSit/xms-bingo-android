@@ -70,3 +70,6 @@ html[data-ui] #u-control.arena-admin-filtered{display:none!important}
 .u-ledger{display:grid;gap:4px;border-bottom:1px solid #798bc444;padding:10px 0;overflow-wrap:anywhere}
 .u-ledger small{font-size:12px;color:inherit;opacity:.85}
 .u-body textarea,#u-control textarea{resize:vertical;width:100%;min-height:86px}
+html[data-ui=index]:not([data-online]) #menuMelayangSatu,
+html[data-ui=landing]:has(#areaLoggedIn.hidden) #barisBantuan{display:none!important}
+#session155 button{width:auto;padding:.6rem 1rem;background:#ffd782;color:#281c29;border-radius:10px}

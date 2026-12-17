@@ -59,12 +59,13 @@ function how(g){
  el('p','','Coba selesaikan dengan sesedikit mungkin langkah. Bagikan kode untuk memainkan susunan yang sama. Kode acak lokal menentukan susunan awal. Tanpa taruhan, biaya atau hadiah. Rekor langkah hanya di perangkat ini.'));
 }
 function open(id,code){
+ if(!w.top.XMSOnline?.allowed())return;
  const type=games.find(t=>t.id===id);
  if(!type||d.querySelector('dialog.u-game[open]'))return;
  let game=puzzle(code||codeFor(type));
  if(game.g!==type)throw Error('Kode tidak sesuai permainan.');
  const g=game.g,k=key(),v=el('dialog','u-game'),header=el('header'),info=el('small'),board=el('div','a-board'),footer=el('footer'),status=el('div','a-status');
- v.id='arcade155';v.style.setProperty('--accent',g.color);v.style.setProperty('--cols',g.cols);v.style.setProperty('--rows',g.h);v.dataset.arcade=id;
+ w.addEventListener('xms-pause',()=>v.close(),{once:true});v.id='arcade155';v.style.setProperty('--accent',g.color);v.style.setProperty('--cols',g.cols);v.style.setProperty('--rows',g.h);v.dataset.arcade=id;
  v.setAttribute('aria-label',g.title);status.setAttribute('role','status');
  const challenge=button(game.code,async b=>{
   try{await navigator.clipboard.writeText(game.code);status.textContent='Kode disalin';}
@@ -128,7 +129,8 @@ function open(id,code){
  },{once:true});
 }
 function choose(){
- const {body,v}=dialog('Arcade · latihan gratis');
+ if(!w.top.XMSOnline?.allowed())return;
+ const {body,v}=dialog('Arcade');
  const input=el('input','u-input');input.placeholder='Kode tantangan, misalnya GF004218';input.maxLength=8;
  input.setAttribute('aria-label','Kode tantangan');
  body.append(input,button('Buka tantangan',()=>{

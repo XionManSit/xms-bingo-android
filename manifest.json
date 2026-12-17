@@ -1,7 +1,7 @@
 {
   "name": "XMS Bingo",
   "short_name": "XMS Bingo",
-  "description": "5 arcade lokal dan 21 permainan online dengan grafis asli, latihan bot, kompetisi santai dan komunitas.",
+  "description": "26 permainan online, AI papan dan komunitas.",
   "lang": "id",
   "start_url": "index.html",
   "scope": ".",
@@ -10,7 +10,7 @@
     "fullscreen",
     "standalone"
   ],
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
   "icons": [

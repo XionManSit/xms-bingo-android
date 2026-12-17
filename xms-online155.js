@@ -1,0 +1,98 @@
+// Keep authorization in Firebase Rules / server. A restored profile alone never unlocks playback.
+(()=>{
+'use strict';
+const page=document.documentElement.dataset.ui;
+const protectedPages=['bingo75','multi','papan','admin'];
+if(page!=='index'){
+ let valid=false;
+ try{
+  valid=parent!==window && parent.document.getElementById('frame-'+page)?.contentWindow===window &&
+   (page==='landing'||parent.XMSOnline?.allowed(page));
+ }catch{}
+ if(!valid){
+  document.documentElement.hidden=true;
+  window.stop();
+  location.replace('index.html');
+ }
+ return;
+}
+let ticket,epoch=0,timer,busy,failures=0;
+const landing=()=>document.getElementById('frame-landing')?.contentWindow;
+const profile=()=>window.getAuthUser?.()?.username;
+function allowed(route){
+ return !!ticket && navigator.onLine && !document.hidden && Date.now()<ticket.until &&
+  ticket.uid===window.xmsUid?.() && ticket.name===profile() && (route!=='admin'||ticket.admin);
+}
+function lock(reason){
+ ++epoch;clearTimeout(timer);busy=null;
+ const was=ticket;ticket=null;document.documentElement.removeAttribute('data-online');
+ if(was){
+  window.dispatchEvent(new Event('xms-pause'));
+  if(document.getElementById('v134BotBoard'))window.XMS134?.close();
+  if(protectedPages.includes(window.xmsViewAktif))window.switchView('landing');
+  for(const id of protectedPages){
+   const frame=document.getElementById('frame-'+id);
+   if(frame?.hasAttribute('src')){
+    frame.removeAttribute('src');delete window._janjiFrame[id];
+   }
+  }
+ }
+ const indicator=document.getElementById('network155');
+ if(indicator)indicator.textContent=reason?'Jaringan terputus':'Perlu verifikasi';
+ const status=document.getElementById('session155');
+ if(status){status.hidden=!reason;status.firstElementChild.textContent=reason||'';}
+}
+function fail(){
+ lock('Sesi atau jaringan terputus. Permainan dihentikan.');
+ if(!document.hidden&&navigator.onLine&&profile()&&failures<4)
+  timer=setTimeout(check,1000*2**failures++);
+}
+function check(){
+ if(document.hidden||!navigator.onLine||!profile()||!window.xmsUid?.()){
+  lock(!navigator.onLine?'Periksa koneksi internet.':'');return Promise.resolve(false);
+ }
+ if(busy)return busy;
+ clearTimeout(timer);
+ const seq=++epoch,uid=xmsUid(),name=profile(),start=performance.now();
+ busy=(async()=>{
+  try{
+   const w=landing(),user=w.firebase.auth().currentUser;
+   if(!user?.email||user.uid!==uid)throw Error();
+   const admin=name==='admin';
+   const verify=admin?xmsAdminTerverifikasi():xmsApi('GET','/config/emailIndex/'+w.xmsEmailKey(user.email)+'.json')
+    .then(row=>row?.username===name && (row.uid===uid||(!row.uid&&user.emailVerified)));
+   let timeout;
+   const ok=await Promise.race([verify,new Promise(resolve=>{timeout=setTimeout(()=>resolve(false),8000);})])
+    .finally(()=>clearTimeout(timeout));
+   if(seq!==epoch)return false;
+   if(!ok||uid!==xmsUid()||name!==profile()||!navigator.onLine||document.hidden)throw Error();
+   const opening=!ticket;document.documentElement.setAttribute('data-online','');
+   ticket={uid,name,admin,until:Date.now()+65000};
+   failures=0;document.getElementById('session155').hidden=true;
+   const indicator=document.getElementById('network155');
+   indicator.textContent='Online · '+Math.round(performance.now()-start)+' ms';
+   timer=setTimeout(check,55000);
+   if(opening)window.dispatchEvent(new Event('xms-ready'));
+   return true;
+  }catch{if(seq===epoch)fail();return false;}
+  finally{if(seq===epoch)busy=null;}
+ })();
+ return busy;
+}
+function changed(){
+ if(ticket&&(ticket.uid!==window.xmsUid?.()||ticket.name!==profile()))lock();
+ failures=0;return check();
+}
+window.XMSOnline=Object.freeze({allowed,changed,check,fail,lock});
+window.addEventListener('offline',()=>lock('Koneksi putus. Permainan dihentikan.'));
+window.addEventListener('online',changed);
+window.addEventListener('storage',e=>{if(e.key==='xms_auth')changed();});
+window.addEventListener('pagehide',()=>lock());
+window.addEventListener('pageshow',changed);
+document.addEventListener('visibilitychange',()=>document.hidden?lock():changed());
+document.addEventListener('DOMContentLoaded',()=>{
+ document.getElementById('retry155').onclick=changed;
+ document.getElementById('frame-landing').addEventListener('load',changed);
+ changed();
+});
+})();

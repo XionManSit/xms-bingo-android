@@ -1,0 +1,54 @@
+// Chromium, embedded files only. Synthetic profile and stubbed API after signed-out checks.
+const assert=require('node:assert/strict'),{chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
+const app=path.resolve(__dirname,'../www'),out=path.resolve(process.argv[2]||'qa-v155','Shell');
+const origin='https://localhost/',files=new Set(fs.readdirSync(app));
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.XMS_CHROMIUM_PATH,args:['--host-resolver-rules=MAP * ~NOTFOUND']});
+ try{
+  const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844},locale:'id-ID'});
+  await c.route('**/*',r=>{
+   const url=new URL(r.request().url()),file=url.pathname.slice(1);
+   return url.origin+'/'===origin&&files.has(file)?r.fulfill({path:path.join(app,file)}):r.abort();
+  });
+  const p=await c.newPage(),errors=[];
+  p.on('pageerror',e=>errors.push(e.message.slice(0,128)));p.on('dialog',evt=>evt.dismiss());
+  p.setDefaultTimeout(6500);
+  const shot=name=>p.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});
+  for(const name of ['bingo75','papan','multi','admin','landing']){
+   await p.goto(origin+name+'.html').catch(e=>{if(!/ABORTED|interrupted/.test(e.message))throw e;});
+   await p.waitForURL(origin+'index.html');
+  }
+  assert(!files.has('offline.html')&&!files.has('xms-offline137.js'));
+  await p.locator('#splash').waitFor({state:'hidden',timeout:12500});
+  const l=p.frames().find(f=>f.url().includes('landing.html'));
+  assert(l);
+  await l.locator('#areaTombolLoginDaftar').waitFor();
+  assert.equal(await l.locator('#areaTombolLoginDaftar button').count(),2);
+  await shot('login');
+  assert(await p.evaluate(()=>{
+   openPapan();XMS134.aiBoard();
+   return !XMSOnline.allowed()&&!document.getElementById('frame-papan').hasAttribute('src')&&!document.getElementById('v134BotBoard');
+  }));
+  await l.evaluate(()=>{firebase.auth=()=>({currentUser:{uid:'demo',email:'demo@example.invalid'}});});
+  await p.evaluate(()=>{
+   window.xmsUid=()=> 'demo';
+   window.xmsApi=async(m,k)=>k.includes('emailIndex/')?{uid:'demo',username:'Demo'}:null;
+   setAuthUser({username:'Demo'});
+  });
+  await p.waitForFunction(()=>XMSOnline.allowed());
+  assert(!await p.evaluate(()=>XMSOnline.allowed('admin')));
+  await p.evaluate(()=>XMS134.aiBoard());
+  assert.equal(await p.locator('#v134BotGame option').count(),18);
+  await p.evaluate(()=>{openPapan();});
+  await p.waitForFunction(()=>document.querySelector('#frame-papan').contentWindow.document.documentElement?.dataset.ui==='papan');
+  await c.setOffline(true);
+  await p.waitForFunction(()=>!XMSOnline.allowed()&&!document.getElementById('v134BotBoard')&&!document.querySelector('#frame-papan').hasAttribute('src'));
+  await c.setOffline(false);
+  await p.waitForFunction(()=>XMSOnline.allowed());
+  await p.evaluate(()=>{clearAuthUser();});
+  assert(!await p.evaluate(()=>XMSOnline.allowed()));
+  assert.deepEqual(errors,[]);
+  console.log('PASS routes, login, synthetic session, board gate, disconnect, reconnect, logout');
+ }finally{await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
