@@ -1,0 +1,2 @@
+PASS Bingo 75 via Auth and RTDB emulator: host, pending approval, five draws, reconnect and winner (SSE)
+PASS Bingo Multiplayer via Auth and RTDB emulator: two players, ready, alternating draws, reconnect and five-line proof (SSE)

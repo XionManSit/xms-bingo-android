@@ -1,0 +1,14 @@
+Workflow: https://github.com/XionManSit/xms-bingo-android/actions/runs/50338544441
+Source: 4ff244de97fada663ee470808f4cf885e557d760
+Run conclusion: success
+Signed candidate APK SHA-256: 09b9c89ee8be3ca1c9f45dad4c539984f4295220b332468ae04ac320cc5c0bd1
+Encrypted candidate ZIP SHA-256: cd73075d32f0912a19017464b4722658c035c97e2d32b42260bb3578b422b5e9
+Encrypted artifact: https://github.com/XionManSit/xms-bingo-android/actions/runs/50338544441/artifacts/17245647898
+
+PASS APK matches all 113 embedded assets.
+PASS Original package and signing certificate match V154, versionCode 15401 to 15601.
+PASS Offline emulator isolation verified twice before installation.
+PASS In-place install retained Android package UID, firstInstallTime and dataDir.
+PASS V154 sound switched OFF; V156 kept sound OFF after upgrade and restart.
+PASS Offline runtime and application exit history gate.
+Scope: offline Android emulator; no Firebase-account, ledger, V155 upgrade or physical-device validation.

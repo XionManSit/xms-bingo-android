@@ -4,6 +4,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
 
 - [x] Basis V155 dan bukti tersimpan
 - [ ] 13 game end-to-end; enam AI; Bingo tanpa bot
+  - Bingo 75 dan Bingo Multiplayer selesai dan tersambung kembali melalui polling serta SSE di Firebase Emulator. [Polling](evidence/v156-bingo-rooms.txt) · [SSE](evidence/v156-bingo-sse.txt)
 - [ ] Lima slot simulasi dan paytable transparan
 - [ ] Auth, Rules, ledger, EXP, anti-duplikasi, backend tepercaya
 - [ ] Backup lokal terenkripsi, restore terisolasi dan retensi
@@ -14,6 +15,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
 - [ ] FPS stabil, RAM, baterai, jaringan, soak
 - [ ] Spark Rp0 dan kuota seluruh layanan
 - [ ] HP fisik, rotasi, touch, haptic, reconnect
-- [ ] APK signed, SHA256, upgrade V154/V155 yang relevan, data utuh
+- [ ] APK signed, SHA-256, upgrade V154/V155 yang relevan, data utuh
+  - APK signed dan upgrade offline V154 lulus. Uji UID akun, ledger dan HP fisik masih terbuka. [Bukti signed](evidence/v156-signed-upgrade.txt)
 - [ ] Privasi, klasifikasi dan distribusi
 - [ ] Persetujuan eksplisit pemilik sebelum produksi/rilis

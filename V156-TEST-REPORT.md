@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06f · Signed V156 dan upgrade V154 lulus
+
+Package, 113 aset, SHA-256, UID Android, waktu pemasangan, direktori data, suara OFF dan restart lulus. Bukti di evidence/v156-signed-upgrade.txt dan evidence/v156-bingo-sse.txt.
+
 ## T06e · Workflow signed privat dan upgrade offline
 
 Struktur YAML dan sintaks keenam langkah shell lulus. Sertifikat pengiriman yang sudah ada berhasil mengenkripsi data sintetis. Status build dan pemasangan native menunggu hasil Actions.

@@ -85,3 +85,5 @@ Ekspor konsisten yang memuat spin harus menyertakan `slotReceipts156` sebagai `s
 ### Pertandingan Bingo dengan Firebase Emulator
 
 Dua konteks Chromium terpisah per judul memainkan room dengan token Auth Emulator dan permintaan REST ke RTDB Emulator memakai Rules repo. Bingo 75 menyelesaikan pembuatan room, persetujuan peserta, lima undian pada kartu uji, sambung ulang ke room yang sama dan penetapan pemenang. Bingo Multiplayer menyelesaikan Ready, pengambilan angka bergiliran, sambung ulang dan penyimpanan bukti lima garis. Pengujian memakai polling bawaan dengan SSE diblokir, dan seluruh akun serta room bersifat sintetis. Uji dua HP dan pengiriman SSE masih terbuka. [Bukti pertandingan](evidence/v156-bingo-rooms.txt)
+
+Varian `--sse` menjalankan ulang kedua pertandingan menggunakan EventSource native Chromium yang meneruskan stream RTDB Emulator melalui relay loopback. Kedua room menerima event sebelum dan setelah koneksi ulang, lalu menuntaskan hasil yang sama seperti jalur polling. [Bukti SSE](evidence/v156-bingo-sse.txt)

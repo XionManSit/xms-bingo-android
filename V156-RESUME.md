@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06f · Signed V156 dan upgrade V154 lulus
+
+Basis terverifikasi 4ff244de97fada663ee470808f4cf885e557d760. SHA checkpoint ini tersedia dari git log -1.
+
+Actions 50338544441 membangun APK dengan signer asli, menyegel kandidat dan menjalankan upgrade V154 ke V156 di AVD offline. Kedua Bingo juga lulus varian SSE.
+
+Berkas perubahan termasuk V156-API.md, V156-RELEASE-CHECKLIST.md, V156-TRANSITION.md, evidence/v156-bingo-sse.txt, evidence/v156-signed-upgrade.txt, tools/v156-bingo-rooms.cjs.
+
+Package, 113 aset, SHA-256, UID Android, waktu pemasangan, direktori data, suara OFF dan restart lulus. Bukti di evidence/v156-signed-upgrade.txt dan evidence/v156-bingo-sse.txt.
+
+Lanjutan berikutnya. Lanjutkan verifikasi akun/ledger sintetis, soak V156, HP fisik dan backend tepercaya dalam target Rp0. Tahan publikasi hingga gerbang wajib disetujui.
+
 ## T06e · Workflow signed privat dan upgrade offline
 
 Basis terverifikasi 478361138a45d8e5063785ab1d8c0a0f8388436a. SHA checkpoint ini tersedia dari git log -1.

@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
 const fs = require('node:fs');
+const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const sdk = require('node:module').createRequire(require.resolve('../functions/slots'));
@@ -20,7 +21,32 @@ const app = initializeApp({ projectId, databaseURL: 'https://' + namespace + '.f
 const auth = getAuth(app);
 const db = getDatabase(app);
 const staticRoot = path.resolve(__dirname, '../www');
-const appOrigin = 'https://localhost';
+let appOrigin = 'https://localhost';
+const streamMode = process.argv.includes('--sse');
+const transport = streamMode ? 'SSE' : 'polling';
+
+async function localStreamRelay() {
+  const relay = http.createServer((req, res) => {
+    const url = new URL(req.url, appOrigin);
+    if (req.method !== 'GET' || !/^\/qa-stream\/rooms(?:-multi)?\/[A-Z0-9]+\.json$/.test(url.pathname)) {
+      res.writeHead(404).end();
+      return;
+    }
+    const upstream = new URL(url.pathname.slice('/qa-stream'.length) + url.search,
+      'http://' + process.env.FIREBASE_DATABASE_EMULATOR_HOST);
+    upstream.searchParams.set('ns', namespace);
+    const connection = http.get(upstream, { headers: { accept: 'text/event-stream' } }, response => {
+      res.writeHead(response.statusCode, { 'content-type': response.headers['content-type'] || 'text/event-stream' });
+      res.flushHeaders();
+      response.pipe(res);
+    });
+    connection.on('error', () => res.destroy());
+    res.on('close', () => connection.destroy());
+  });
+  await new Promise(resolve => relay.listen(0, '127.0.0.1', resolve));
+  appOrigin = 'http://127.0.0.1:' + relay.address().port;
+  return relay;
+}
 
 async function account(name) {
   const email = name + '@example.invalid';
@@ -42,6 +68,23 @@ async function account(name) {
 async function browserPlayer(browser, account) {
   const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
   const denied = [];
+  if (streamMode) await context.addInitScript(() => {
+    const NativeEventSource = window.EventSource;
+    window.qaRoomEvents = 0;
+    window.EventSource = class extends NativeEventSource {
+      constructor(url, options) {
+        const original = new URL(url);
+        if (!original.hostname.endsWith('.firebasedatabase.app') ||
+            !/^\/rooms(?:-multi)?\/[A-Z0-9]+\.json$/.test(original.pathname)) {
+          super(original.href, options);
+          return;
+        }
+        const local = new URL('/qa-stream' + original.pathname + original.search, location.origin);
+        super(local.href, options);
+        for (const event of ['put', 'patch']) this.addEventListener(event, () => { window.qaRoomEvents++; });
+      }
+    };
+  });
   await context.route('**/*', async route => {
     const request = route.request();
     const url = new URL(request.url());
@@ -49,8 +92,10 @@ async function browserPlayer(browser, account) {
     if (url.origin === appOrigin && /^[\w-][\w.-]*$/.test(file) && fs.existsSync(path.join(staticRoot, file))) {
       return route.fulfill({ path: path.join(staticRoot, file) });
     }
-    // Forward only Firebase database REST traffic to the demo emulator. Disable
-    // SSE here to exercise the shipped polling fallback in both browser sessions.
+    if (streamMode && url.origin === appOrigin && url.pathname.startsWith('/qa-stream/') &&
+        request.resourceType() === 'eventsource') return route.continue();
+    // Forward only Firebase database REST traffic to the demo emulator. When
+    // requested, native EventSource above tests the separate streaming path.
     if (!url.hostname.endsWith('.firebasedatabase.app') || !url.pathname.endsWith('.json') ||
         request.resourceType() === 'eventsource') return route.abort();
     const cors = { 'access-control-allow-origin': appOrigin,
@@ -118,6 +163,14 @@ async function reconnect(player, game, code) {
   return open(player, game);
 }
 
+async function pollFallback(frame) {
+  if (!streamMode) await frame.evaluate(() => pollOnce());
+}
+
+async function verifyStream(frame) {
+  if (streamMode) await frame.waitForFunction(() => window.qaRoomEvents > 0);
+}
+
 async function classic(host, player) {
   const code = 'BG6156';
   const root = db.ref('rooms/' + code);
@@ -134,26 +187,30 @@ async function classic(host, player) {
   await h.evaluate(name => setujui(name), player.name);
   const card = (await read()).pemain?.[player.name]?.kartu;
   assert.equal(card?.length, 25, host.denied.join(', '));
-  await p.evaluate(() => pollOnce());
+  await pollFallback(p);
+  await verifyStream(p);
   for (const [index, number] of card.slice(0, 5).entries()) {
-    await h.evaluate(number => {
+    await h.evaluate(({ number, prior }) => {
       const random = Math.random;
       // Choose the next fixture ball through the normal spin path.
       Math.random = () => {
-        const prior = _roomCache75?.riwayat || [];
         const pool = Array.from({ length: 75 }, (_, i) => i + 1).filter(n => !prior.includes(n));
         return (pool.indexOf(number) + 0.5) / pool.length;
       };
       terakhirSpin = 0;
       return spin().finally(() => { Math.random = random; });
-    }, number);
+    }, { number, prior: card.slice(0, index) });
     assert.deepEqual((await read()).riwayat, card.slice(0, index + 1), host.denied.join(', '));
-    await p.evaluate(() => pollOnce());
-    await h.evaluate(() => pollOnce());
-    if (index === 1) p = await reconnect(player, 'bingo75', code);
+    await pollFallback(p);
+    await pollFallback(h);
+    if (index === 1) {
+      p = await reconnect(player, 'bingo75', code);
+      await verifyStream(p);
+    }
   }
   await until(read, value => value?.pemenang === player.name, 'Bingo 75 winner not recorded');
-  console.log('PASS Bingo 75 via Auth and RTDB emulator: host, pending approval, five draws, reconnect and winner');
+  await verifyStream(h);
+  console.log('PASS Bingo 75 via Auth and RTDB emulator: host, pending approval, five draws, reconnect and winner (' + transport + ')');
 }
 
 async function multi(north, south) {
@@ -172,29 +229,38 @@ async function multi(north, south) {
     south.denied.join(', '));
   await a.evaluate(() => tekanReady());
   await b.evaluate(() => tekanReady());
-  await a.evaluate(() => pollOnce());
+  await pollFallback(a);
+  await verifyStream(a);
+  await verifyStream(b);
   let state = await until(read, value => value?.status === 'main', 'Multiplayer did not start');
   for (let number = 1; number <= 25 && !state.pemenang; number++) {
     const frame = state.giliran === north.name ? a : b;
     await frame.evaluate(number => pilihAngka(number), number);
     const moved = await read();
+    // An SSE-delivered claim can close the room between this read and the
+    // next player's action. The last draw must remain unchanged in that case.
+    if (moved.pemenang && moved.riwayat.length === number - 1) break;
     assert.equal(moved.riwayat?.length, number, [...north.denied, ...south.denied].join(', '));
     assert.equal(moved.riwayat.at(-1), number);
-    await a.evaluate(() => pollOnce());
-    await b.evaluate(() => pollOnce());
-    if (number === 2) b = await reconnect(south, 'multi', code);
+    await pollFallback(a);
+    await pollFallback(b);
+    if (number === 2) {
+      b = await reconnect(south, 'multi', code);
+      await verifyStream(b);
+    }
     state = await read();
   }
   state = await until(read, value => value?.pemenang, 'Multiplayer winner not recorded');
   assert.equal(Object.keys(state.buktiBingo || {}).length, 5);
   assert.equal(new Set(state.riwayat).size, state.riwayat.length);
-  console.log('PASS Bingo Multiplayer via Auth and RTDB emulator: two players, ready, alternating draws, reconnect and five-line proof');
+  console.log('PASS Bingo Multiplayer via Auth and RTDB emulator: two players, ready, alternating draws, reconnect and five-line proof (' + transport + ')');
 }
 
 (async () => {
   const accounts = await Promise.all(['bingohost', 'bingoplayer', 'multinorth', 'multisouth'].map(account));
   const browser = await chromium.launch({ executablePath: process.env.XMS_CHROMIUM_PATH,
-    args: ['--host-resolver-rules=MAP * ~NOTFOUND'] });
+    args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
+  const relay = streamMode ? await localStreamRelay() : null;
   try {
     const players = await Promise.all(accounts.map(account => browserPlayer(browser, account)));
     await classic(players[0], players[1]);
@@ -202,5 +268,6 @@ async function multi(north, south) {
     for (const player of players) assert.deepEqual(player.errors, []);
   } finally {
     await browser.close();
+    relay?.close();
   }
 })().catch(error => { console.error(error.stack); process.exitCode = 1; }).finally(() => deleteApp(app));

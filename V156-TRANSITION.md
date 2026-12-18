@@ -42,3 +42,7 @@ Gradle `assembleDebug` berhasil dari checkpoint `aa1444567f93c17b47e808b4438265c
 ### Build signed kandidat melalui runner
 
 Workflow `.github/workflows/v156-signed-upgrade.yml` hanya berjalan dari branch kandidat pada repo ini. Ia memeriksa metadata sebelum memakai konfigurasi signing GitHub yang sudah ada. Workflow mengemas APK signed sebagai CMS terenkripsi dengan sertifikat pengiriman kandidat yang sudah ada. Hasil QA terpisah berisi checksum, paket, sertifikat dan bukti uji offline. Jalur upgrade memverifikasi baseline V154 terpaku, lalu menguji pemasangan V156 di atas V154, UID Android, direktori data, waktu pemasangan dan preferensi suara di AVD. Tidak ada aksi pembuatan rilis. Hasil workflow dan data akun Firebase perlu diverifikasi secara terpisah.
+
+### Hasil signed dan upgrade V154 ke V156
+
+Actions 50338544441 berstatus sukses pada commit sumber `4ff244d`. Verifikasi APK mencocokkan sertifikat asli, package, 113 aset, dan SHA-256. AVD offline mempertahankan UID Android, direktori data, waktu pemasangan, serta suara OFF setelah upgrade dan buka ulang. Artefak kandidat signed tersedia dalam arsip terenkripsi untuk sertifikat pengiriman yang ada. Uji ini belum mencakup UID akun, ledger, data pemain, jalur upgrade V155, atau HP fisik. [Bukti signed dan upgrade](evidence/v156-signed-upgrade.txt)

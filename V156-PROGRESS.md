@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06f · Signed V156 dan upgrade V154 lulus
+
+Actions 50338544441 membangun APK dengan signer asli, menyegel kandidat dan menjalankan upgrade V154 ke V156 di AVD offline. Kedua Bingo juga lulus varian SSE.
+
+Package, 113 aset, SHA-256, UID Android, waktu pemasangan, direktori data, suara OFF dan restart lulus. Bukti di evidence/v156-signed-upgrade.txt dan evidence/v156-bingo-sse.txt.
+
 ## T06e · Workflow signed privat dan upgrade offline
 
 Runner standar GitHub dibatasi ke branch kandidat. APK ditandatangani dengan konfigurasi signing yang sudah ada, dienkripsi untuk penerima yang sudah ditetapkan, dan diuji di AVD offline.
