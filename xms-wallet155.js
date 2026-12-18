@@ -25,9 +25,10 @@ if(P===w){
    // Save a pending ID only once all preconditions pass and before the first byte is sent.
    prepare?.();
    const response=await fetch(endpoint,{method:'POST',body:JSON.stringify(q),signal:ctrl.signal,
-    redirect:'error',cache:'no-store',credentials:'omit',headers:{Authorization:'Bearer '+auth.token,'X-Firebase-AppCheck':proof,'Content-Type':'application/json'}});
+    redirect:'error',cache:'no-store',credentials:'omit',headers:{Authorization:'Bearer '+auth.token,'X-XMS-Version':'15501','X-Firebase-AppCheck':proof,'Content-Type':'application/json'}});
    if(uid!==session()||generation!==P.XMSOnline.generation())throw Error('Sesi berubah.');
    if(response.status===401){w.XMSOnline.fail();throw Error('Periksa sesi.');}
+   if(response.status===426){await w.XMSOnline.check();throw Error('Periksa pembaruan aplikasi.');}
    const data=await response.json();
    if(!response.ok)throw Error(data.error||'Transaksi belum terverifikasi.');
    if(uid!==session()||generation!==P.XMSOnline.generation())throw Error('Sesi berubah.');

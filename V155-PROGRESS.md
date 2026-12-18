@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M35 · R05 R11 R21 R25 Force Update dan audit admin
+
+Cek versi saat validasi sesi. Hentikan permainan dan tawarkan pembaruan melalui pemeriksa resmi. Simpan konfigurasi dan audit atomik. Tolak transaksi versi tidak didukung saat kebijakan aktif. Perbaiki tata letak dialog ponsel.
+
+HIJAU Chromium dan emulator. 21 izin dan 47 penolakan dalam rangkaian Rules, HTTP 426, pembatalan dan rollback admin, migrasi akun sintetis dan penutupan reel. Lihat evidence/v155-m35.txt. KUNING pengujian Android, rilis tujuan nyata dan layanan lama.
+
 ## M34 · R06 R16 R24 Verifikasi Android M33 dan 18 pertandingan AI
 
 Verifikasi a4fe7fe, SHA arsip 17197428348, 57 PNG, geometri, gerak reel dan penolakan tamu. Simpan bukti 18 pertandingan penuh Chromium dengan logika M32 yang tidak berubah.

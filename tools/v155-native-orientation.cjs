@@ -250,6 +250,18 @@ assert.equal(games.length,21);
    await gameScreen('lobby-'+id);
   }
   assert.equal(screens.size,39);
+  // Supply the RTDB policy only in this isolated WebView test.
+  assert.equal(await evaluate(`(async()=>{
+   const api=window.xmsApi;
+   window.qaMin=15502;
+   window.xmsApi=(m,k,...args)=>k==='/xms155/update.json'?Promise.resolve({minCode:qaMin}):api(m,k,...args);
+   return XMSOnline.check();
+  })()`),false);
+  await until("!XMSOnline.allowed()&&document.querySelector('#force155')?.open&&innerHeight>innerWidth");
+  await sleep(450);capture('force-update',false);
+  assert.equal(await evaluate('window.qaMin=0;XMSOnline.check()'),true);
+  await until("XMSOnline.allowed()&&!document.querySelector('#force155')");
+  console.log('PASS native WebView Force Update lock and admin rollback');
   console.log('PASS 39 distinct Android captures, 18 bot boards and 21 lobbies');
   console.log('PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.');
   assert.deepEqual(networkErrors,[]);assert.deepEqual(errors,[]);

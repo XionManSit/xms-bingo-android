@@ -1,4 +1,8 @@
 # XMS Bingo V155 · Ultimate Luxury Gaming & Admin Control Center Edition
+## Arahan lanjutan pemilik setelah M33
+
+Bangun Private Beta signed secara privat dan uji upgrade terpisah V154 ke V155. Sediakan APK, SHA-256 dan changelog bagi pemilik. Tambahkan Force Update dengan kontrol admin, pengujian dan pemulihan. Arahan ini mengizinkan pembuatan paket uji. Larangan publikasi, perubahan Firebase produksi dan merge main tetap berlaku.
+
 
 ## Keputusan pemilik setelah M09a
 

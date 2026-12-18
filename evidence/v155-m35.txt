@@ -1,0 +1,12 @@
+M35 · npm run prepare:embedded · demo-xms-v155, Chromium, no external service
+PASS zero initial points and atomic multi-UID grant with rollback
+PASS immutable history, race, return to admin, UID privacy and no negative values
+PASS Force Update private atomic audit, admin role, revision, bounds and rollback
+PASS shared config and chat switch. RTDB assertions 21 allowed 47 denied, plus concurrent race
+PASS HTTP 426 for outdated builds or unsupported version, current version, malformed config and rollback
+PASS Reversi, interrupted TTT worker, one legal reply, account clearing and closed private dialog
+PASS routes, login, synthetic session, board gate, disconnect, reconnect, logout
+PASS minimum, session lock, reel cleanup, Escape, simulated native offer, rollback without autoplay, malformed config
+PASS admin cancellation, unavailable release refusal, confirmed activation, audit and deactivation
+PASS V154 registration to V155 reload twice, Firebase UID, profile, role, device ID, mute, statistics and inventory, separate slot 0 -> 25, replay once
+PASS V155 no denied database requests. Legacy clock HTTP 400 1

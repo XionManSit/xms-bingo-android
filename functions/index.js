@@ -98,6 +98,16 @@ const protectedEndpoint=handler=>onRequest({region:'asia-southeast1',cors:allowe
  let ctx;
  try{ctx=await identity(match[1]);}catch{return res.sendStatus(401);}
  try{
+  // This is a compatibility check, not identity or binary attestation.
+  // Only approved builds are accepted while enforcement is enabled.
+  const policy=(await getDatabase().ref('xms155/update').get()).val();
+  if(policy!==null){
+   const {minCode}=policy;
+   if(!Number.isInteger(minCode)||minCode<0||minCode>2100000000)return res.sendStatus(503);
+   if(minCode>0&&(req.get('X-XMS-Version')!=='15501'||minCode>15501)){
+    return res.status(426).json({error:'Pembaruan wajib. Periksa versi aplikasi.'});
+   }
+  }
   return await handler(ctx,req,res);
  }catch(err){
   if(err instanceof Invalid)return res.status(400).json({error:err.message});

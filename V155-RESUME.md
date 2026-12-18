@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M35 · R05 R11 R21 R25 Force Update dan audit admin
+
+Basis terverifikasi 66755bc50bc26d0baf7656a09248c729370effc8. SHA checkpoint ini tersedia dari git log -1.
+
+Cek versi saat validasi sesi. Hentikan permainan dan tawarkan pembaruan melalui pemeriksa resmi. Simpan konfigurasi dan audit atomik. Tolak transaksi versi tidak didukung saat kebijakan aktif. Perbaiki tata letak dialog ponsel.
+
+Berkas perubahan termasuk V155-AUDIT.md, V155-FORCE-UPDATE.md, V155-SPEC.md, database.rules.json, evidence/v155-m35.txt, functions/index.js, sw.js, tools/v155-emulator.cjs, tools/v155-http.cjs, tools/v155-native-orientation.cjs, tools/v155-rules.cjs, tools/v155-update.cjs, xms-138-server.js, xms-155.css, xms-online155.js, xms-social155.js, xms-wallet155.js.
+
+HIJAU Chromium dan emulator. 21 izin dan 47 penolakan dalam rangkaian Rules, HTTP 426, pembatalan dan rollback admin, migrasi akun sintetis dan penutupan reel. Lihat evidence/v155-m35.txt. KUNING pengujian Android, rilis tujuan nyata dan layanan lama.
+
+Lanjutan berikutnya. Uji reel saat jawaban lambat dan validasi WebView Android baru. Bangun paket privat dan ulangi gerbang signed V154. Layanan produksi tidak berubah.
+
 ## M34 · R06 R16 R24 Verifikasi Android M33 dan 18 pertandingan AI
 
 Basis terverifikasi a4fe7fe69c182ff6df5c37e534078b0444490d62. SHA checkpoint ini tersedia dari git log -1.

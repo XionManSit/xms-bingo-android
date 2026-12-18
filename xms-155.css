@@ -149,3 +149,11 @@ html[data-ui=index] #v134BotBoard[data-game142] :is(.ng-note,.ng-grid){margin-bl
  html[data-ui=index] #v134BotBoard:is([data-game142=catur],[data-game142=reversi]) .ng-head{display:none}
  html[data-ui=index] #v134BotBoard:is([data-game142=catur],[data-game142=reversi]) .ng-grid{max-width:min(100%,max(200px,100dvh - 144px))!important}
 }
+
+/* A full-width legacy admin button must leave space for the confirmation title. */
+html[data-ui] dialog.u-dialog>header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+html[data-ui] dialog.u-dialog>header h2{margin:0;min-width:0;overflow-wrap:break-word}
+html[data-ui] dialog.u-dialog>header button{width:auto!important;min-width:64px}
+#force155 .u-body{gap:12px;overflow:auto;max-height:80dvh}
+#force155 :is(h2,p){margin:0}
+#force155 [role=status]:empty{display:none}

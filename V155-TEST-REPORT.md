@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M35 · R05 R11 R21 R25 Force Update dan audit admin
+
+HIJAU Chromium dan emulator. 21 izin dan 47 penolakan dalam rangkaian Rules, HTTP 426, pembatalan dan rollback admin, migrasi akun sintetis dan penutupan reel. Lihat evidence/v155-m35.txt. KUNING pengujian Android, rilis tujuan nyata dan layanan lama.
+
 ## M34 · R06 R16 R24 Verifikasi Android M33 dan 18 pertandingan AI
 
 HIJAU lima slot sintetis, 21 lobi dan 18 papan unik pada Android, 18 hasil AI di Chromium. MERAH target Low belum tercapai, kompositor sekitar 27 FPS. Soak browser M32 tidak lengkap.

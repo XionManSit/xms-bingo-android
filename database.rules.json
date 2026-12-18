@@ -1229,6 +1229,54 @@
       }
     },
     "xms155": {
+      "update": {
+        ".read": "auth != null",
+        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && newData.exists()",
+        ".validate": "newData.hasChildren(['minCode','seq','id','time']) && newData.child('minCode').isNumber() && newData.child('minCode').val() % 1 == 0 && newData.child('minCode').val() >= 0 && newData.child('minCode').val() <= 2100000000 && newData.child('time').val() == now && newData.child('seq').val() == (data.exists() ? data.child('seq').val() + 1 : 1) && newData.child('id').val().matches(/^[a-f0-9-]{36}$/) && !root.child('xms155/updateAudit').child(newData.child('id').val()).exists() && newData.child('minCode').val() == newData.parent().child('updateAudit').child(newData.child('id').val()).child('minCode').val() && newData.child('seq').val() == newData.parent().child('updateAudit').child(newData.child('id').val()).child('seq').val() && newData.child('id').val() == newData.parent().child('updateAudit').child(newData.child('id').val()).child('id').val() && newData.child('time').val() == newData.parent().child('updateAudit').child(newData.child('id').val()).child('time').val()",
+        "minCode": {
+          ".validate": true
+        },
+        "seq": {
+          ".validate": true
+        },
+        "id": {
+          ".validate": true
+        },
+        "time": {
+          ".validate": true
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "updateAudit": {
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+        ".indexOn": [
+          "seq"
+        ],
+        "$id": {
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['minCode','seq','id','time','actor']) && newData.child('id').val() == $id && newData.child('actor').val() == auth.uid && newData.child('minCode').val() == newData.parent().parent().child('update').child('minCode').val() && newData.child('seq').val() == newData.parent().parent().child('update').child('seq').val() && newData.child('id').val() == newData.parent().parent().child('update').child('id').val() && newData.child('time').val() == newData.parent().parent().child('update').child('time').val()",
+          "minCode": {
+            ".validate": true
+          },
+          "seq": {
+            ".validate": true
+          },
+          "id": {
+            ".validate": true
+          },
+          "time": {
+            ".validate": true
+          },
+          "actor": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
       "config": {
         ".read": "auth != null",
         ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && newData.exists()",

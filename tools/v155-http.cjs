@@ -47,6 +47,22 @@ const listener=app.listen(0,'127.0.0.1',async()=>{
    assert.equal(r.status,status,'Unexpected '+q.kind+' HTTP '+r.status);
    if(status===200)return JSON.parse(answer);
   }
+  if(process.argv.includes('--update')){
+   const gate=getDatabase().ref('xms155/update');
+   const check=async(route,code,status)=>{
+    const r=await fetch(url.replace('slot155',route),{method:'POST',headers:{'Content-Type':'application/json',
+     Authorization:'Bearer '+p.token,...(code?{'X-XMS-Version':code}:{})},body:JSON.stringify({kind:'wallet'})});
+    assert.equal(r.status,status);
+   };
+   await gate.set({minCode:15502});
+   for(const route of ['slot155','xms138Ranked'])for(const code of ['15501','15502','999999'])await check(route,code,426);
+   await gate.set({minCode:15501});
+   await check('slot155',null,426);await check('slot155','15401',426);await check('slot155','15501',200);
+   await gate.set({minCode:-1});await check('slot155','15501',503);
+   await gate.set({minCode:0});await check('slot155',null,200);
+   console.log('PASS HTTP 426 for outdated builds or unsupported version, current version, malformed config and rollback');
+   return;
+  }
   if(process.argv.includes('--sessions')){
    await require('./v155-sessions.cjs')({url,admin,first:p,other,send,store:getFirestore()});
    return;

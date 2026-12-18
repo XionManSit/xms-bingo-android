@@ -168,6 +168,40 @@ function adminPanel(){
    try{await fn(current);}catch(e){message(current,e.message,'error');}
   });buttons.append(btn);
  };
+ U.adminAction('Force Update',async view=>{
+  const owner=uid(),before=await data('GET','/xms155/update.json');
+  const input=field('Kode versi minimum',10);
+  input.inputMode='numeric';input.value=String(before?.minCode||0);
+  const status=el('small');
+  status.setAttribute('role','status');
+  const refresh=()=>{status.textContent=before?.minCode?'Aktif · minimal '+before.minCode:'Tidak aktif';};
+  refresh();
+  async function save(code){
+   if(!/^(0|[1-9][0-9]{0,9})$/.test(code)||Number(code)>2100000000)throw Error('Masukkan kode versi yang valid.');
+   const minCode=Number(code);
+   if((before?.minCode||0)===minCode)throw Error('Batas versi belum berubah.');
+   if(minCode>15501){
+    const plugin=P.Capacitor?.Plugins?.XmsUpdater;
+    if(!plugin)throw Error('Gunakan aplikasi Android resmi untuk memeriksa rilis baru.');
+    const offer=await plugin.checkUpdate({manual:true});
+    if(offer.status!=='available'||!Number.isInteger(offer.versionCode)||offer.versionCode<minCode)
+     throw Error('Versi minimum belum tersedia dalam rilis resmi.');
+   }
+   if(!await U.confirmAction('Konfirmasi Force Update',minCode?
+    'Pemain di bawah kode '+minCode+' harus memperbarui aplikasi. Permainan mereka akan berhenti.':'Matikan kewajiban memperbarui aplikasi?'))return;
+   await admin();
+   if(!view.isConnected||owner!==uid()||!P.XMSOnline.allowed('admin'))throw Error('Periksa kembali sesi admin.');
+   const id=crypto.randomUUID(),rule={minCode,id,time:{'.sv':'timestamp'},seq:(before?.seq||0)+1};
+   try{
+    await data('PATCH','/.json',{'xms155/update':rule,['xms155/updateAudit/'+id]:{...rule,actor:owner}});
+   }catch{throw Error('Periksa kembali kebijakan terbaru sebelum mencoba lagi.');}
+   if(!view.isConnected||owner!==uid())return;
+   view.replaceChildren(el('p','',minCode?'Pembaruan wajib aktif · minimal '+minCode:'Pembaruan wajib dinonaktifkan.'));
+  }
+  view.replaceChildren(status,el('label','','Kode versi minimum'),input,
+   el('small','','Versi saat ini 15501. Pilih kode yang sudah tersedia untuk pemain. Versi lama yang belum mendukung kebijakan ini mungkin tidak menampilkan peringatan.'),
+   button('Terapkan batas versi',()=>save(input.value.trim()),'gold'),button('Nonaktifkan',()=>save('0')));
+ });
  U.adminAction('Konfigurasi',async view=>{
   const s=await readSettings(),text=field('Pengumuman untuk beranda',160);text.value=s.notice;
   const pause=el('input'),chat=el('input');pause.type=chat.type='checkbox';pause.checked=s.pause;chat.checked=s.chat;

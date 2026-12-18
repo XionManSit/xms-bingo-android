@@ -23,7 +23,42 @@ function allowed(route){
  return !!ticket && navigator.onLine && !document.hidden && Date.now()<ticket.until &&
   ticket.uid===window.xmsUid?.() && ticket.name===profile() && (route!=='admin'||ticket.admin);
 }
+const build=15501;
+function requireUpdate(minCode){
+ lock();
+ const {el,button}=window.XMS155;
+ const modal=el('dialog','u-dialog'),body=el('section','u-body'),notes=el('p');
+ modal.id='force155';modal.setAttribute('aria-label','Pembaruan wajib');
+ notes.setAttribute('role','status');
+ const owner=xmsUid();
+ const update=button('Perbarui aplikasi',async()=>{
+  notes.textContent='Memeriksa rilis resmi…';
+  const plugin=window.Capacitor?.Plugins?.XmsUpdater;
+  try{
+   if(!plugin){
+    await navigator.serviceWorker?.getRegistration().then(reg=>reg?.update());
+    notes.textContent='Muat ulang setelah versi web baru tersedia. Untuk APK, gunakan rilis resmi.';
+    return;
+   }
+   const offer=await plugin.checkUpdate({manual:true});
+   if(!modal.open||xmsUid()!==owner||!navigator.onLine)return;
+   if(offer.status!=='available'||!Number.isSafeInteger(offer.versionCode)||offer.versionCode<minCode){
+    notes.textContent='Versi yang diperlukan belum tersedia. Hubungi admin atau periksa lagi nanti.';return;
+   }
+   notes.textContent='Konfirmasikan pembaruan di Android.';
+   await plugin.downloadUpdate();
+  }catch{notes.textContent='Pembaruan belum berhasil. Periksa jaringan, lalu coba lagi.';}
+ },'gold');
+ body.append(el('h2','','Pembaruan wajib'),el('p','','Versi terpasang 1.55.0 ('+build+'). Untuk bermain, gunakan versi dengan kode minimal '+minCode+'.'),
+  notes,update,button('Periksa lagi',changed),button('Keluar akun',async()=>{
+   modal.close();await window.keluarAkunShell();await changed();
+  }));
+ modal.append(body);modal.addEventListener('cancel',e=>e.preventDefault());
+ modal.addEventListener('close',()=>modal.remove(),{once:true});
+ document.body.append(modal);modal.showModal();
+}
 function lock(reason){
+ document.getElementById('force155')?.remove();
  ++generation;++epoch;clearTimeout(timer);busy=null;
  const was=ticket;ticket=null;document.documentElement.removeAttribute('data-online');
  if(was){
@@ -73,10 +108,18 @@ function check(){
    const verify=admin?xmsAdminTerverifikasi():xmsApi('GET','/config/emailIndex/'+w.xmsEmailKey(user.email)+'.json')
     .then(row=>row?.username===name && (row.uid===uid||(!row.uid&&user.emailVerified)));
    let timeout;
-   const ok=await Promise.race([verify,new Promise(resolve=>{timeout=setTimeout(()=>resolve(false),8000);})])
+   // Fetch once per session refresh, alongside the identity check. Verified
+   // admins retain the control panel so they can roll back a bad minimum.
+   const policy=admin?null:xmsApi('GET','/xms155/update.json');
+   const [ok,rule]=await Promise.race([Promise.all([verify,policy]),
+    new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error()),8000);})])
     .finally(()=>clearTimeout(timeout));
    if(seq!==epoch)return false;
    if(!ok||uid!==xmsUid()||name!==profile()||!navigator.onLine||document.hidden)throw Error();
+   const min=rule===null?0:rule.minCode;
+   if(!Number.isInteger(min)||min<0||min>2100000000)throw Error();
+   if(min>build){requireUpdate(min);return false;}
+   document.getElementById('force155')?.remove();
    const opening=!ticket;if(opening)generation++;document.documentElement.setAttribute('data-online','');
    ticket={uid,name,admin,until:Date.now()+65000};
    failures=0;document.getElementById('session155').hidden=true;

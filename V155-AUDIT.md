@@ -73,3 +73,7 @@ Jalankan dari root setelah npm run prepare:embedded, dengan Chromium, Playwright
 ## M23–26 · kelanjutan M22
 
 Bukti upgrade signed M22 dan 60 menit disimpan di M23. R29 menambah migrasi V154 dari tag terverifikasi dalam satu konteks Chromium. Uji tidak menyentuh produksi. Perubahan M25 menyatukan ukuran petak, membatasi lapisan animasi dan menambah pengukuran frame. M26 menyimpan status sementara AI di memori setelah putus jaringan. Dialog sesi sebelumnya ditutup, peran dan sesi diverifikasi sebelum lanjut. Tidak ada koleksi, izin atau perubahan aset biner baru. APK M22 mendahului kedua perubahan runtime.
+
+## M35 · dampak Force Update
+
+Perubahan [pembaruan wajib](V155-FORCE-UPDATE.md) meliputi guard, dua pemanggil transaksi, kontrol admin, dua handler Functions dan dua lokasi RTDB baru. Regenerasi Rules melalui tools/v155-rules.cjs. Konfigurasi dan audit tidak menyentuh data V154 atau saldo. Tidak ada URL dari panel. Periksa izin baca kebijakan dan dukungan versi server sebelum rollout. Tanpa deployment, status tetap terisolasi.

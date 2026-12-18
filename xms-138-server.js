@@ -26,8 +26,9 @@ async function ranked(ui){
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),11000);
   try{
    const res=await fetch(endpoint,{method:'POST',cache:'no-store',redirect:'error',credentials:'omit',signal:ctrl.signal,
-    headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,'X-Firebase-AppCheck':proof},
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,'X-XMS-Version':'15501','X-Firebase-AppCheck':proof},
     body:JSON.stringify({data})});
+   if(res.status===426&&live())await root.XMSOnline.check();
    if(!res.ok)throw Error('Periksa sesi, room dan giliran.');
    const {result}=await res.json();
    if(live()&&ui.still(current))done(result);

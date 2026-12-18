@@ -16,7 +16,29 @@ const binding=['users','hosts'].map(k=>{
 }).join(' || ');
 const settings=['pause','chat','notice'];
 const bounds=k=>"newData.child('"+k+"').isNumber() && "+n(k)+" % 1 == 0 && "+n(k)+" <= 1000000000";
+// A minimum version change and its audit row must commit together.
+// Keep admin identity outside the player-readable document.
+const policy=['minCode','seq','id','time'];
+const audit="newData.parent().child('updateAudit').child("+id+")";
+const current="newData.parent().parent().child('update')";
+const samePolicy=peer=>policy.map(k=>n(k)+" == "+peer+".child('"+k+"').val()").join(' && ');
 r.xms155={
+ update:{
+  '.read':auth,'.write':admin+' && newData.exists()',
+  '.validate':[has(policy),"newData.child('minCode').isNumber()",n('minCode')+' % 1 == 0',
+   n('minCode')+' >= 0',n('minCode')+' <= 2100000000',n('time')+' == now',
+   n('seq')+" == (data.exists() ? data.child('seq').val() + 1 : 1)",
+   id+".matches(/^[a-f0-9-]{36}$/)","!root.child('xms155/updateAudit').child("+id+").exists()",
+   samePolicy(audit)].join(' && '),...closed(policy)
+ },
+ updateAudit:{
+  '.read':admin,'.indexOn':['seq'],
+  '$id':{
+   '.write':admin+" && !data.exists() && newData.exists()",
+   '.validate':[has([...policy,'actor']),id+' == $id',n('actor')+' == auth.uid',samePolicy(current)].join(' && '),
+   ...closed([...policy,'actor'])
+  }
+ },
  config:{
   '.read':auth,'.write':admin+' && newData.exists()',
   '.validate':has(settings)+" && newData.child('pause').isBoolean() && newData.child('chat').isBoolean() && newData.child('notice').isString() && "+n('notice')+".length <= 160",
