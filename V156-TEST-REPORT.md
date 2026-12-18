@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03g · Pulihkan tingkat dan langkah AI setelah reconnect
+
+HIJAU tidak ada autoplay. Tingkat Normal dan riwayat dua langkah sama setelah pemulihan. KUNING restart Android, perubahan perangkat dan akun nyata.
+
 ## T03f · Enam pertandingan AI V156 mencapai hasil
 
 HIJAU enam pertandingan Extreme selesai, tanpa error halaman atau worker tersisa. Catur p95 279 ms pada host pengujian. Tidak ada peringkat atau EXP resmi.

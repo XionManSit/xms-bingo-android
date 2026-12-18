@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03g · Pulihkan tingkat dan langkah AI setelah reconnect
+
+Basis terverifikasi 103492deeb42fe16aaf59c55754293ce45b6da5d. SHA checkpoint ini tersedia dari git log -1.
+
+Jalankan uji Catur Normal yang benar-benar memutus koneksi peramban. Catat perilaku saat sesi dipulihkan dan pengguna memilih Lanjutkan.
+
+Berkas perubahan termasuk V156-AI.md, evidence/v156-ai-resume.txt, tools/v156-catalog-ui.cjs.
+
+HIJAU tidak ada autoplay. Tingkat Normal dan riwayat dua langkah sama setelah pemulihan. KUNING restart Android, perubahan perangkat dan akun nyata.
+
+Lanjutan berikutnya. Lanjutkan room multiplayer dengan dua identitas sintetis dan matematika slot V156. Google tetap di luar cakupan.
+
 ## T03f · Enam pertandingan AI V156 mencapai hasil
 
 Basis terverifikasi 2bdec20f0a133939d83b0990b454d019e3c04f00. SHA checkpoint ini tersedia dari git log -1.

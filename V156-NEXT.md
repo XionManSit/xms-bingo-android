@@ -1,5 +1,5 @@
-# V156 · T03f · Enam pertandingan AI V156 mencapai hasil
+# V156 · T03g · Pulihkan tingkat dan langkah AI setelah reconnect
 
-Uji pemulihan setelah koneksi terputus dengan tingkat terpilih. Lanjut multiplayer kandidat dan rancangan matematika slot.
+Lanjutkan room multiplayer dengan dua identitas sintetis dan matematika slot V156. Google tetap di luar cakupan.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

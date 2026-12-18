@@ -108,6 +108,31 @@ const origin = 'https://localhost/';
       }
       console.log('PASS UI starts 24 board and level combinations and completes 4 Catur bot replies');
     }
+    if (process.argv.includes('--resume-ai')) {
+      await page.selectOption('#v134BotGame', 'catur');
+      await page.selectOption('#v156Difficulty', 'normal');
+      await page.click('#v134BotStart');
+      await page.waitForFunction(() => document.querySelector('#v134BotBoard').dataset.game142 === 'catur');
+      await page.evaluate(async () => {
+        const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu','Bot']))[0];
+        await xmsGame132Action(first);
+      });
+      await page.waitForFunction(() => document.querySelectorAll('#aiHistory155 li').length === 2);
+      const history = await page.locator('#aiHistory155 li').allTextContents();
+      await context.setOffline(true);
+      await page.waitForFunction(() => !XMSOnline.allowed() && !document.querySelector('#v134BotBoard'));
+      await context.setOffline(false);
+      await page.evaluate(() => XMSOnline.changed());
+      await page.waitForFunction(() => XMSOnline.allowed());
+      assert.equal(await page.locator('#v134BotBoard').count(), 0);
+      await page.evaluate(() => XMS134.aiBoard());
+      await page.locator('#v155ContinueAI').click();
+      await page.waitForFunction(() => document.querySelectorAll('#aiHistory155 li').length === 2);
+      assert.equal(await page.locator('#v134BotGame').inputValue(), 'catur');
+      assert.equal(await page.locator('#v156Difficulty').inputValue(), 'normal');
+      assert.deepEqual(await page.locator('#aiHistory155 li').allTextContents(), history);
+      console.log('PASS resumed Catur with Normal level and exact move history, no autoplay after reconnect');
+    }
     assert.deepEqual(errors, []);
     console.log('PASS embedded catalog 13 cards, 5 locked slots, guest rejection and 6 board/AI options');
     console.log('PASS prefixed and numeric room for Catur, inactive and conflicting room rejection, no writes');

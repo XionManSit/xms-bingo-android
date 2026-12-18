@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03g · Pulihkan tingkat dan langkah AI setelah reconnect
+
+Jalankan uji Catur Normal yang benar-benar memutus koneksi peramban. Catat perilaku saat sesi dipulihkan dan pengguna memilih Lanjutkan.
+
+HIJAU tidak ada autoplay. Tingkat Normal dan riwayat dua langkah sama setelah pemulihan. KUNING restart Android, perubahan perangkat dan akun nyata.
+
 ## T03f · Enam pertandingan AI V156 mencapai hasil
 
 Jalankan harness pertandingan pada aset kandidat V156. Pertahankan aturan dan sumber acak mesin serta catat jumlah langkah, waktu worker dan penutupan worker.
