@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M43 · R26 Periksa kesinambungan rekaman dan status sesi
+
+Basis terverifikasi c54f1b66bf63e24c43c9c0d8c0ecbe17780cbe69. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan pemeriksaan data kontinu, durasi, jumlah putaran, platform dan pencatatan aktivitas. Lokasi sesi, perintah dan batas interpretasi tercatat di V155-SOAK.md.
+
+Berkas perubahan termasuk V155-SOAK.md, tools/v155-soak-report.cjs.
+
+HIJAU pembaca menerima data 3 jam M33 dan menolak durasi kurang, data terpotong, gabungan log dan platform berbeda. Ketiga log aktif terdeteksi belum selesai. KUNING Android 50237577989.
+
+Lanjutan berikutnya. Periksa status setiap sesi menggunakan V155-SOAK.md. Bukti signed M39 dan M40 tetap berlaku untuk runtime ini. Lanjutkan pemeriksaan bukti hingga selesai atau terkena kendala nyata.
+
 ## M42 · R06 R26 Pembanding AI V154 dan sampel durasi awal
 
 Basis terverifikasi 448d5f59fb95c39af6ba51590b533b6ea72063f6. SHA checkpoint ini tersedia dari git log -1.

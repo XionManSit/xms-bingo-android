@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M43 · R26 Periksa kesinambungan rekaman dan status sesi
+
+Tambahkan pemeriksaan data kontinu, durasi, jumlah putaran, platform dan pencatatan aktivitas. Lokasi sesi, perintah dan batas interpretasi tercatat di V155-SOAK.md.
+
+HIJAU pembaca menerima data 3 jam M33 dan menolak durasi kurang, data terpotong, gabungan log dan platform berbeda. Ketiga log aktif terdeteksi belum selesai. KUNING Android 50237577989.
+
 ## M42 · R06 R26 Pembanding AI V154 dan sampel durasi awal
 
 Bandingkan delapan judul tambahan terhadap implementasi asli v15401. Simpan sampel 30 menit pertama M33 dan Node. Tidak ada perubahan runtime setelah APK signed M39.
