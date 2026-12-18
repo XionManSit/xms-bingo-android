@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04b · Uji matematika lima prototipe slot
+
+Basis terverifikasi aeea6e7c6581f88055d630c54ce16f8326c225b5. SHA checkpoint ini tersedia dari git log -1.
+
+Simulasi satu payline mencatat RTP, frekuensi hadiah dan bonus per tema. Model dipisah dari kode runtime dan wallet.
+
+Berkas perubahan termasuk V156-SLOT.md, evidence/v156-slot-math.txt, tools/v156-slot-math.cjs.
+
+Lulus 1,5 juta putaran kalibrasi dan lima juta putaran validasi. RTP sampel 94,676%–96,821%. Bukti di evidence/v156-slot-math.txt.
+
+Lanjutan berikutnya. Tetapkan paytable, volatilitas dan mekanisme Scatter/Free Spin. Verifikasi RNG tepercaya, pemulihan dan settlement sebelum membuka slot.
+
 ## T03h · Dua pemain emulator dan penyelesaian EXP V156
 
 Basis terverifikasi 80ad304f50be44f7bed467a3df45f6d59a930be6. SHA checkpoint ini tersedia dari git log -1.

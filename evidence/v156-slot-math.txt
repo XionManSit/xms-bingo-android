@@ -1,0 +1,6 @@
+{"game":"zeus","scale":7716,"training":300000,"validation":1000000,"trainingRtpPct":94.978,"validationRtpPct":96.037,"hitPct":2.649,"netWinPct":2.649,"maxPayout":3086,"bonusPct":4.003}
+{"game":"aztec","scale":8249,"training":300000,"validation":1000000,"trainingRtpPct":94.992,"validationRtpPct":95.946,"hitPct":2.712,"netWinPct":2.712,"maxPayout":825,"bonusPct":6.04}
+{"game":"kipas","scale":7577,"training":300000,"validation":1000000,"trainingRtpPct":95.003,"validationRtpPct":94.676,"hitPct":2.903,"netWinPct":2.903,"maxPayout":758,"bonusPct":2.009}
+{"game":"naga","scale":7694,"training":300000,"validation":1000000,"trainingRtpPct":94.993,"validationRtpPct":96.215,"hitPct":2.901,"netWinPct":2.901,"maxPayout":769,"bonusPct":5.768}
+{"game":"phoenix","scale":8594,"training":300000,"validation":1000000,"trainingRtpPct":95.023,"validationRtpPct":96.821,"hitPct":2.625,"netWinPct":2.625,"maxPayout":859,"bonusPct":5.015}
+PASS provisional slot study, five independent holdout runs; no online balances or wallet calls

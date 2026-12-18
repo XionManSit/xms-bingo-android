@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04b · Uji matematika lima prototipe slot
+
+Lulus 1,5 juta putaran kalibrasi dan lima juta putaran validasi. RTP sampel 94,676%–96,821%. Bukti di evidence/v156-slot-math.txt.
+
 ## T03h · Dua pemain emulator dan penyelesaian EXP V156
 
 Emulator Auth/RTDB/Firestore lulus untuk Catur dan 24 langkah Sambung Kotak, sambung ulang, pengulangan permintaan dan isolasi EXP. Regresi ledger EXP lulus. Bukti di evidence/v156-ranked.txt.

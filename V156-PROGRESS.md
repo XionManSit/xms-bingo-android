@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04b · Uji matematika lima prototipe slot
+
+Simulasi satu payline mencatat RTP, frekuensi hadiah dan bonus per tema. Model dipisah dari kode runtime dan wallet.
+
+Lulus 1,5 juta putaran kalibrasi dan lima juta putaran validasi. RTP sampel 94,676%–96,821%. Bukti di evidence/v156-slot-math.txt.
+
 ## T03h · Dua pemain emulator dan penyelesaian EXP V156
 
 Layanan multiplayer internal Catur dan Sambung Kotak menetapkan peserta serta memvalidasi langkah di server. Hasil dan EXP ditulis atomik ke namespace V156.
