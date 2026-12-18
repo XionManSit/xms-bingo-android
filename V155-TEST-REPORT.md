@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M27 · R18 R25 R26 Ukuran respons dan beban ledger
+
+HIJAU 320 permintaan logika, 270 entri, 50 replay, 910 read dan 1.080 write. Seluruh saldo dan agregat cocok. Payload ranking turun dari 141.783 ke 4.901 byte per tampilan. KUNING biaya dan kapasitas nyata. Lihat V155-FIREBASE.md.
+
 ## M26 · R06 R19 R24 Pemulihan papan dan riwayat AI
 
 HIJAU putus saat worker Tic Tac Toe berpikir, satu balasan setelah lanjut, giliran dan riwayat Reversi, logout, 18 start AI, 21 lobi dan simulasi mesin, dua kuis penuh dan uji pointer. KUNING penghentian proses Android dan perangkat fisik.

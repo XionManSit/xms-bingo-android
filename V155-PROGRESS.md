@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M27 · R18 R25 R26 Ukuran respons dan beban ledger
+
+Uji query identik di emulator 09g dan M26 dengan 1.500 akun. Uji beban inti ledger dan audit 10 pemain paralel dengan pengukuran baca tulis.
+
+HIJAU 320 permintaan logika, 270 entri, 50 replay, 910 read dan 1.080 write. Seluruh saldo dan agregat cocok. Payload ranking turun dari 141.783 ke 4.901 byte per tampilan. KUNING biaya dan kapasitas nyata. Lihat V155-FIREBASE.md.
+
 ## M26 · R06 R19 R24 Pemulihan papan dan riwayat AI
 
 Jeda AI ketika sesi perlu diperiksa. Tawarkan lanjutkan hanya untuk akun yang sama selama lima menit. Tutup dialog privat. Jalankan Android debug dengan pengukuran HWUI dari M25.

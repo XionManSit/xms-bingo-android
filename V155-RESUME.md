@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M27 · R18 R25 R26 Ukuran respons dan beban ledger
+
+Basis terverifikasi 6589956bfa38dff307c9b0f0c01e6152de6ce904. SHA checkpoint ini tersedia dari git log -1.
+
+Uji query identik di emulator 09g dan M26 dengan 1.500 akun. Uji beban inti ledger dan audit 10 pemain paralel dengan pengukuran baca tulis.
+
+Berkas perubahan termasuk V155-FIREBASE.md, evidence/v155-m27.txt, tools/v155-firebase-usage.cjs, tools/v155-load.cjs.
+
+HIJAU 320 permintaan logika, 270 entri, 50 replay, 910 read dan 1.080 write. Seluruh saldo dan agregat cocok. Payload ranking turun dari 141.783 ke 4.901 byte per tampilan. KUNING biaya dan kapasitas nyata. Lihat V155-FIREBASE.md.
+
+Lanjutan berikutnya. Periksa Android M26 dan kuatkan kontrol sesi dan integritas aplikasi di lingkungan terisolasi sebelum mengulang signed.
+
 ## M26 · R06 R19 R24 Pemulihan papan dan riwayat AI
 
 Basis terverifikasi 0aa86ba4925d5885f51a13011d945a9abc2be33f. SHA checkpoint ini tersedia dari git log -1.

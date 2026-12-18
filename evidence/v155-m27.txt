@@ -1,0 +1,5 @@
+PASS ledger load 10 users, 250 spins, 50 replay acknowledgements, 270 entries, all wallet and aggregate audits
+{"invocations":320,"attempts":320,"reads":910,"stagedWrites":1080,"committedWrites":1080,"bytes":193634,"acknowledgedReplays":50,"elapsedMs":21177,"p50ms":30,"p95ms":217,"maxms":478,"peakRssKiB":166016}
+{"version":"09g","requests":20,"returned":1500,"writes":0,"listeners":0,"bytes":2835660,"perOpen":141783,"p50ms":16.1,"p95ms":59.68,"GBper30000Opens":4.25349}
+{"version":"M26","requests":20,"returned":50,"writes":0,"listeners":0,"bytes":98020,"perOpen":4901,"p50ms":16.46,"p95ms":31.53,"GBper30000Opens":0.14703}
+PASS same top 15 on 1500 distinct scores, alternating order, excluding warmup
