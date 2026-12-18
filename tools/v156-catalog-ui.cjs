@@ -8,6 +8,53 @@ const { catalog } = require('../functions/catalog156');
 const root = path.resolve(__dirname, '../www');
 const files = new Set(fs.readdirSync(root));
 const origin = 'https://localhost/';
+const soakArg = process.argv.indexOf('--soak-seconds');
+const soakSeconds = soakArg < 0 ? 0 : Number(process.argv[soakArg + 1]);
+if (soakArg >= 0) assert(Number.isInteger(soakSeconds) && soakSeconds >= 60 && soakSeconds <= 10800);
+
+async function soakAI(context, page, boards, errors) {
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Performance.enable');
+  await cdp.send('HeapProfiler.collectGarbage');
+  const snapshot = async () => {
+    const { metrics } = await cdp.send('Performance.getMetrics');
+    return Object.fromEntries(metrics.filter(({ name }) =>
+      ['JSHeapUsedSize', 'JSEventListeners', 'Nodes', 'TaskDuration'].includes(name))
+      .map(({ name, value }) => [name, value]));
+  };
+  const baseline = await snapshot();
+  const start = performance.now();
+  let opened = 0;
+  let caturReplies = 0;
+  while (performance.now() - start < soakSeconds * 1000) {
+    const game = boards[opened % boards.length];
+    await page.evaluate(() => { XMS134.close(); XMS134.aiBoard(); });
+    await page.selectOption('#v134BotGame', game);
+    await page.selectOption('#v156Difficulty', 'extreme');
+    await page.click('#v134BotStart');
+    await page.waitForFunction(id => document.querySelector('#v134BotBoard').dataset.game142 === id &&
+      document.querySelector('#v134BotBoard').childElementCount > 0, game);
+    if (game === 'catur') {
+      await page.evaluate(async () => {
+        const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu','Bot']))[0];
+        await xmsGame132Action(first);
+      });
+      await page.waitForFunction(() => document.querySelectorAll('#aiHistory155 li').length >= 2);
+      caturReplies++;
+    }
+    await page.evaluate(() => XMS134.close());
+    assert.equal(await page.locator('#v134BotBoard').count(), 0);
+    assert.equal(await page.evaluate(() => XMSOnline.allowed()), true);
+    assert.deepEqual(errors, []);
+    opened++;
+  }
+  await cdp.send('HeapProfiler.collectGarbage');
+  const end = await snapshot();
+  assert(opened >= boards.length && caturReplies > 0);
+  console.log(JSON.stringify({ seconds: Math.round((performance.now() - start) / 1000),
+    opened, caturReplies, baseline, end, errors: errors.length }));
+  console.log('PASS Chromium AI cycling with no uncaught errors and no orphan board');
+}
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.XMS_CHROMIUM_PATH,
@@ -23,6 +70,7 @@ const origin = 'https://localhost/';
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.name + ' ' + error.message));
+    page.on('crash', () => errors.push('Chromium page crash'));
     page.on('dialog', dialog => dialog.dismiss());
     await page.goto(origin + 'index.html');
     await page.locator('#splash').waitFor({ state: 'hidden', timeout: 16000 });
@@ -168,6 +216,7 @@ const origin = 'https://localhost/';
       assert.deepEqual(await page.locator('#aiHistory155 li').allTextContents(), history);
       console.log('PASS resumed Catur with Normal level and exact move history, no autoplay after reconnect');
     }
+    if (soakSeconds) await soakAI(context, page, boards, errors);
     assert.deepEqual(errors, []);
     console.log('PASS embedded catalog 13 cards, 5 locked slots, guest rejection and 6 board/AI options');
     console.log('PASS prefixed and numeric room for Catur, inactive and conflicting room rejection, no writes');

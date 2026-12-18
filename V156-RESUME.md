@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06i · Smoke ketahanan AI dan gerbang biaya
+
+Basis terverifikasi 2057536e9d6d7a710c81c8fe5d77c934a7452ea1. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan pengukuran siklus AI di Chromium. Kajian Rp0 mencatat batas Spark dan kebutuhan Blaze pada jalur Functions yang ada.
+
+Berkas perubahan termasuk V156-COST.md, V156-RELEASE-CHECKLIST.md, evidence/v156-soak-smoke.txt, tools/v156-catalog-ui.cjs.
+
+61 detik, 289 papan Extreme, 49 balasan Catur, nol error dan tidak ada papan yatim. Heap dan listener dicatat dua kali. Bukti di evidence/v156-soak-smoke.txt.
+
+Lanjutan berikutnya. Soak jangka panjang dan HP fisik tetap terbuka. Jangan aktifkan slot/ranking resmi sampai backend tepercaya dengan biaya Rp0 terverifikasi. Publikasi memerlukan persetujuan pemilik.
+
 ## T06h · Pemulihan tautan akun lama V156
 
 Basis terverifikasi 097fd1fb1eb3c0b1d6789c33a0682c5bf9284bab. SHA checkpoint ini tersedia dari git log -1.

@@ -1,0 +1,4 @@
+{"seconds":61,"opened":289,"caturReplies":49,"baseline":{"JSEventListeners":369,"Nodes":1955,"TaskDuration":0.065977,"JSHeapUsedSize":8394340},"end":{"JSEventListeners":406,"Nodes":2190,"TaskDuration":25.161449,"JSHeapUsedSize":9022500},"errors":0}
+PASS Chromium AI cycling with no uncaught errors and no orphan board
+PASS embedded catalog 13 cards, 5 locked slots, guest rejection and 6 board/AI options
+PASS prefixed and numeric room for Catur, inactive and conflicting room rejection, no writes

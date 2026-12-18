@@ -1,5 +1,5 @@
-# V156 · T06h · Pemulihan tautan akun lama V156
+# V156 · T06i · Smoke ketahanan AI dan gerbang biaya
 
-Lanjutkan ledger penuh, soak dan HP fisik. Kelayakan backend resmi dalam target Rp0 dan persetujuan pemilik masih menjadi gerbang rilis.
+Soak jangka panjang dan HP fisik tetap terbuka. Jangan aktifkan slot/ranking resmi sampai backend tepercaya dengan biaya Rp0 terverifikasi. Publikasi memerlukan persetujuan pemilik.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

@@ -14,6 +14,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
 - [ ] Admin dan fitur sosial
 - [ ] FPS stabil, RAM, baterai, jaringan, soak
 - [ ] Spark Rp0 dan kuota seluruh layanan
+  - Firebase mendokumentasikan batas 100 koneksi RTDB serentak di Spark dan Blaze untuk deployment Cloud Functions. Perhitungan akses transaksi dan gerbang backend dicatat di [kajian Rp0](V156-COST.md).
 - [ ] HP fisik, rotasi, touch, haptic, reconnect
 - [ ] APK signed, SHA-256, upgrade V154/V155 yang relevan, data utuh
   - APK signed dan upgrade offline V154 lulus. Uji UID akun, ledger dan HP fisik masih terbuka. [Bukti signed](evidence/v156-signed-upgrade.txt)

@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06i · Smoke ketahanan AI dan gerbang biaya
+
+Tambahkan pengukuran siklus AI di Chromium. Kajian Rp0 mencatat batas Spark dan kebutuhan Blaze pada jalur Functions yang ada.
+
+61 detik, 289 papan Extreme, 49 balasan Catur, nol error dan tidak ada papan yatim. Heap dan listener dicatat dua kali. Bukti di evidence/v156-soak-smoke.txt.
+
 ## T06h · Pemulihan tautan akun lama V156
 
 Tambahkan skenario akun terverifikasi dengan profil warisan tanpa UID dan tanpa indeks, diuji melalui formulir login V156 dan Rules emulator asli.

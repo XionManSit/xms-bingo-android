@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06i · Smoke ketahanan AI dan gerbang biaya
+
+61 detik, 289 papan Extreme, 49 balasan Catur, nol error dan tidak ada papan yatim. Heap dan listener dicatat dua kali. Bukti di evidence/v156-soak-smoke.txt.
+
 ## T06h · Pemulihan tautan akun lama V156
 
 Login username memperbaiki UID dan indeks. Nama profil, statistik, saldo lama, dan satu akun tetap terjaga. Bukti di evidence/v156-legacy-link.txt.
