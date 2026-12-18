@@ -1,0 +1,7 @@
+PASS audit of coin snapshot from Firestore: 2 wallets, 3 entries, 7 altered snapshots denied
+PASS account lock and global pause, stale revision refused, replay retained, admin unlock restores transactions
+PASS player return to configured operator, 4 retries, 4 denials, no spendable operator credit
+PASS grant draft without balance mutation, 4 confirmations converge, 8 denials, atomic V156 ledger and audit
+PASS atomic demo coin ledger and official result, 4 retries, competing requests, UID isolation, lock and archive audit
+PASS pending Free Spin fixture consumed once with receipt, balance and remaining state; V155 and EXP untouched
+PASS wallet headroom refusal preserves pending Free Spin and leaves no receipt

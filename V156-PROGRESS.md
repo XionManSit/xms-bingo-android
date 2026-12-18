@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04f · Penyelesaian slot atomik di emulator
+
+Layanan internal menulis saldo, hasil, ledger dan status Free Spin secara atomik. Rekonsiliasi dibatasi UID dan audit merekonstruksi urutan dari tanda terima.
+
+Firestore Emulator lulus empat retry, dua permintaan berbeda bersamaan, isolasi UID, kontrol jeda, Free Spin tertunda, batas saldo, arsip dan regresi grant/return. Bukti di evidence/v156-slot-settle.txt.
+
 ## T04e · Model slot bersama dan RNG kandidat
 
 Simulasi dan mesin internal kini memakai model yang sama. RNG resmi kandidat memakai crypto.randomInt. Batas teoritis per putaran 3.839 koin virtual.

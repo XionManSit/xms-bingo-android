@@ -3,8 +3,8 @@
 const { createHash } = require('node:crypto');
 const { verifySession } = require('./session156');
 const { assertCoinWritable } = require('./coin-restrictions156');
+const { readWallet: balance, MAX_BALANCE } = require('./coin-wallet156');
 
-const MAX_BALANCE = 1_000_000_000;
 const LIMIT = 12;
 const TTL = 300_000;
 const uid = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(value) && !/^__.*__$/.test(value);
@@ -60,13 +60,6 @@ async function resolveRecipients({ auth, config }, rows, actor, now) {
     seen.add(row.uid);
   }
   return resolved;
-}
-
-function balance(snapshot) {
-  const wallet = snapshot.exists ? snapshot.data() : { units: 0, seq: 0 };
-  requireValid(Number.isSafeInteger(wallet.units) && wallet.units >= 0 && wallet.units <= MAX_BALANCE &&
-    Number.isSafeInteger(wallet.seq) && wallet.seq >= 0 && wallet.seq < Number.MAX_SAFE_INTEGER, 'invalid wallet');
-  return wallet;
 }
 
 function walletRefs(db, rows) {

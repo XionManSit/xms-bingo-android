@@ -75,3 +75,9 @@ Layanan internal V156 menerima aktor hasil verifikasi sesi server untuk Catur da
 Dua sesi Firebase Emulator menyelesaikan kedua permainan, termasuk sambung ulang dengan sesi baru pada Catur. Bukti dan regresi EXP tersedia di [hasil emulator](evidence/v156-ranked.txt).
 
 Bingo 75 dan Bingo Multiplayer menunggu sesi online sebelum membuka iframe. Uji Chromium atas aset Android memutus koneksi pada kedua halaman, memeriksa kembalinya lobby dan memastikan iframe tidak diluncurkan kembali otomatis setelah koneksi pulih. Kontrak menolak AI untuk keduanya. Uji ini memakai sesi sintetis dan mencakup gerbang halaman. Penyelesaian room aktif pada dua perangkat masih perlu diuji. [Bukti gerbang Bingo](evidence/v156-bingo-gate.txt)
+
+## Penyelesaian slot privat kandidat
+
+Layanan internal menerima ID permintaan UUID, tema, dan versi model. UID berasal dari sesi pemain. RNG, biaya, hasil, hadiah serta sisa Free Spin berasal dari server. Firestore menyimpan saldo, entri ledger, status tema, dan tanda terima dalam satu transaksi. Sembilan simbol hasil disimpan sebagai daftar datar untuk kompatibilitas Firestore. Pemakaian ulang ID pada tema yang sama mengembalikan hasil semula. Tema yang berbeda dengan ID sama ditolak. Pencarian tanda terima dibatasi ke UID sesi. Pembatasan koin diperiksa di dalam transaksi. Saldo mendekati batas menolak putaran sebelum pengundian untuk menjaga distribusi hasil.
+
+Ekspor konsisten yang memuat spin harus menyertakan `slotReceipts156` sebagai `slotReceipts`. Audit mencocokkan tanda terima, urutan ledger, biaya, hadiah, saldo, serta rantai status Free Spin dan carry antarhasil. Firestore Emulator menguji transaksi dengan stub Auth dan profil sintetis, termasuk fixture Free Spin tertunda. Layanan masih belum terhubung ke endpoint kandidat atau aplikasi. [Bukti transaksi](evidence/v156-slot-settle.txt)

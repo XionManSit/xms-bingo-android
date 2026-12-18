@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04f · Penyelesaian slot atomik di emulator
+
+Basis terverifikasi 8805120cd36be47a60af31c506e6ca0d9c8b0048. SHA checkpoint ini tersedia dari git log -1.
+
+Layanan internal menulis saldo, hasil, ledger dan status Free Spin secara atomik. Rekonsiliasi dibatasi UID dan audit merekonstruksi urutan dari tanda terima.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-slot-settle.txt, functions/coin-audit156.js, functions/coin-grants156.js, functions/coin-wallet156.js, functions/slot-settle156.js, tools/v156-coin-grants.cjs.
+
+Firestore Emulator lulus empat retry, dua permintaan berbeda bersamaan, isolasi UID, kontrol jeda, Free Spin tertunda, batas saldo, arsip dan regresi grant/return. Bukti di evidence/v156-slot-settle.txt.
+
+Lanjutan berikutnya. Integrasi privat dan target biaya Rp0 masih perlu verifikasi. Pertahankan fitur terkunci. Lanjutkan identitas APK kandidat serta kesiapan upgrade dan Force Update.
+
 ## T04e · Model slot bersama dan RNG kandidat
 
 Basis terverifikasi 5d20ce57095152e70583688b5d7d0eeb589499e4. SHA checkpoint ini tersedia dari git log -1.

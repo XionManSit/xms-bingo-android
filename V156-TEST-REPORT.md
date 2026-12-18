@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04f · Penyelesaian slot atomik di emulator
+
+Firestore Emulator lulus empat retry, dua permintaan berbeda bersamaan, isolasi UID, kontrol jeda, Free Spin tertunda, batas saldo, arsip dan regresi grant/return. Bukti di evidence/v156-slot-settle.txt.
+
 ## T04e · Model slot bersama dan RNG kandidat
 
 Statistik dasar lima tema dan seluruh hasil Free Spin tereproduksi. Bukti di evidence/v156-slot-model.txt.
