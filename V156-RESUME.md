@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01a · Aturan EXP dan jenjang
+
+Basis terverifikasi cb3dad36d3bc9cf9434a3961a1a1c80c3f842d6a. SHA checkpoint ini tersedia dari git log -1.
+
+Terapkan perhitungan EXP dalam unit seperempat poin dan batas jenjang. Pertahankan pengecekan judul, mode, tingkat dan hasil. Belum ada endpoint, penulisan saldo EXP atau perubahan aset APK.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-experience.txt, functions/experience156.js, tools/v156-experience.cjs.
+
+HIJAU 116 kombinasi sah, 57 penolakan, seluruh 100 level dan tujuh level tidak valid. KUNING transaksi resmi, duplikasi hasil, impor nilai lama dan kurva level.
+
+Lanjutan berikutnya. Lanjut tahap 1 pada pencatatan hasil dan ledger atomik dengan data sintetis. Kontrak cadangan masih perlu implementasi dan uji terisolasi.
+
 ## T00 · Bekukan basis dan petakan 150 poin
 
 Basis terverifikasi 7abf8cec828e3249e9021572daacd3783bb158e0. SHA checkpoint ini tersedia dari git log -1.

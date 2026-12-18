@@ -1,5 +1,5 @@
-# V156 · T00 · Bekukan basis dan petakan 150 poin
+# V156 · T01a · Aturan EXP dan jenjang
 
-Mulai tahap 1. Terapkan aturan EXP murni, dokumentasikan otorisasi UID dan jalur resmi, uji input sah dan pertahankan layanan sensitif terkunci.
+Lanjut tahap 1 pada pencatatan hasil dan ledger atomik dengan data sintetis. Kontrak cadangan masih perlu implementasi dan uji terisolasi.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

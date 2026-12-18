@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01a · Aturan EXP dan jenjang
+
+HIJAU 116 kombinasi sah, 57 penolakan, seluruh 100 level dan tujuh level tidak valid. KUNING transaksi resmi, duplikasi hasil, impor nilai lama dan kurva level.
+
 ## T00 · Bekukan basis dan petakan 150 poin
 
 HIJAU dua SHA-256 ZIP GitHub, kedua SHA APK V155, 10.805 detik Android dan 10.833 detik Chromium. KUNING HP fisik, biaya, migrasi gabungan dan backend V156.
