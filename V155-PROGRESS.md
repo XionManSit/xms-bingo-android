@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M44 · R26 Pertahankan sampel dan pindahkan durasi Chromium ke CI
+
+Simpan rekaman terputus. Pindahkan uji durasi ke workflow yang memeriksa 112 hash dari APK bertanda tangan sebelum memulai sesi peramban. Tidak mengubah APK atau mengulang build Android.
+
+HIJAU hash lokal, YAML, Bash. KUNING dua log Chromium berakhir tanpa penanda selesai pada 3.612 dan 2.252 detik. Uji CPU melewati satu jam dan Android M41 masih berlangsung.
+
 ## M43 · R26 Periksa kesinambungan rekaman dan status sesi
 
 Tambahkan pemeriksaan data kontinu, durasi, jumlah putaran, platform dan pencatatan aktivitas. Lokasi sesi, perintah dan batas interpretasi tercatat di V155-SOAK.md.

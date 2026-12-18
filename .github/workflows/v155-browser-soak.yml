@@ -1,0 +1,44 @@
+name: V155 isolated browser endurance
+on:
+  push:
+    branches: [v155-ultimate-luxury-candidate]
+    paths: ['tools/v155-browser-soak.json']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    if: github.repository == 'XionManSit/xms-bingo-android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 202
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare embedded client and verify the reviewed asset hashes
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-fund --no-audit playwright@1.56.1
+          npm run prepare:embedded
+          sha256sum --check tools/v155-reviewed-assets.sha256
+          git rev-parse HEAD > web-soak-source.txt
+          google-chrome --version >> web-soak-source.txt
+      - name: Measure continuous simulated play without external requests
+        run: |
+          set -euo pipefail
+          export XMS_CHROMIUM_PATH="$(command -v google-chrome)"
+          test -x "$XMS_CHROMIUM_PATH"
+          node tools/v155-browser-soak.cjs 180 | tee web-soak.jsonl
+          node tools/v155-soak-report.cjs web 180 web-soak.jsonl | tee web-soak-summary.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: V155-web-soak-evidence
+          path: |
+            web-soak.jsonl
+            web-soak-source.txt
+            web-soak-summary.json
+            tools/v155-reviewed-assets.sha256
+          retention-days: 14

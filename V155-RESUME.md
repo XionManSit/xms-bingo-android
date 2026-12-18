@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M44 · R26 Pertahankan sampel dan pindahkan durasi Chromium ke CI
+
+Basis terverifikasi a17974e31370f071b1c13e0b62f4a97336299eaa. SHA checkpoint ini tersedia dari git log -1.
+
+Simpan rekaman terputus. Pindahkan uji durasi ke workflow yang memeriksa 112 hash dari APK bertanda tangan sebelum memulai sesi peramban. Tidak mengubah APK atau mengulang build Android.
+
+Berkas perubahan termasuk .github/workflows/v155-browser-soak.yml, V155-SOAK.md, evidence/v155-m44-interrupted-web180.jsonl, evidence/v155-m44-interrupted-web60-final.jsonl, tools/v155-browser-soak.json, tools/v155-reviewed-assets.sha256.
+
+HIJAU hash lokal, YAML, Bash. KUNING dua log Chromium berakhir tanpa penanda selesai pada 3.612 dan 2.252 detik. Uji CPU melewati satu jam dan Android M41 masih berlangsung.
+
+Lanjutan berikutnya. Verifikasi workflow Chromium M44 dan Android 50237577989. Gunakan laporan kontinu. Periksa cpu1440.jsonl tanpa memulai ulang.
+
 ## M43 · R26 Periksa kesinambungan rekaman dan status sesi
 
 Basis terverifikasi c54f1b66bf63e24c43c9c0d8c0ecbe17780cbe69. SHA checkpoint ini tersedia dari git log -1.
