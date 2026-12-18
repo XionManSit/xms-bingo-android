@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06e · Workflow signed privat dan upgrade offline
+
+Basis terverifikasi 478361138a45d8e5063785ab1d8c0a0f8388436a. SHA checkpoint ini tersedia dari git log -1.
+
+Runner standar GitHub dibatasi ke branch kandidat. APK ditandatangani dengan konfigurasi signing yang sudah ada, dienkripsi untuk penerima yang sudah ditetapkan, dan diuji di AVD offline.
+
+Berkas perubahan termasuk .github/workflows/v156-signed-upgrade.yml, V156-TRANSITION.md, tools/v155-device-settings.py.
+
+Struktur YAML dan sintaks keenam langkah shell lulus. Sertifikat pengiriman yang sudah ada berhasil mengenkripsi data sintetis. Status build dan pemasangan native menunggu hasil Actions.
+
+Lanjutan berikutnya. Pantau Actions dan verifikasi SHA-256, paket, sertifikat, pemasangan V154 ke V156 dan preferensi suara. Uji UID akun serta data pemain tetap terpisah.
+
 ## T06d · Retensi preferensi dari aset APK V154 ke V156
 
 Basis terverifikasi afbbc37a10a7d3d76365c12c18d2cb85d1dbb2f5. SHA checkpoint ini tersedia dari git log -1.

@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06e · Workflow signed privat dan upgrade offline
+
+Runner standar GitHub dibatasi ke branch kandidat. APK ditandatangani dengan konfigurasi signing yang sudah ada, dienkripsi untuk penerima yang sudah ditetapkan, dan diuji di AVD offline.
+
+Struktur YAML dan sintaks keenam langkah shell lulus. Sertifikat pengiriman yang sudah ada berhasil mengenkripsi data sintetis. Status build dan pemasangan native menunggu hasil Actions.
+
 ## T06d · Retensi preferensi dari aset APK V154 ke V156
 
 Chromium mengganti aset nyata dari APK V154 ke aset APK V156 debug pada origin yang sama, dengan jaringan eksternal diblokir.

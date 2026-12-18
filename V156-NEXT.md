@@ -1,5 +1,5 @@
-# V156 · T06d · Retensi preferensi dari aset APK V154 ke V156
+# V156 · T06e · Workflow signed privat dan upgrade offline
 
-APK kandidat sertifikat asli, pemasangan Android, UID, ledger dan data pemain saat upgrade masih harus diuji. Lanjutkan pengujian SSE Bingo, soak, dan kelayakan Rp0.
+Pantau Actions dan verifikasi SHA-256, paket, sertifikat, pemasangan V154 ke V156 dan preferensi suara. Uji UID akun serta data pemain tetap terpisah.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

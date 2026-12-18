@@ -1,0 +1,193 @@
+name: V156 private signed upgrade verification
+on:
+  push:
+    branches: [v156-ultimate-smart-candidate]
+    paths: ['.github/workflows/v156-signed-upgrade.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v156-private-signed-upgrade
+  cancel-in-progress: false
+jobs:
+  android:
+    if: github.ref == 'refs/heads/v156-ultimate-smart-candidate' && github.repository == 'XionManSit/xms-bingo-android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      XMS_VERSION_CODE: '15601'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify private candidate metadata
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          expected = {'versionName': '1.56.0', 'versionCode': 15601, 'publish': False}
+          assert json.loads(Path('.xms-release.json').read_text()) == expected
+          PYTHON
+      - name: Install SDK and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$SDKMANAGER" ]]; then
+            SDKMANAGER=$(find "$SDK/cmdline-tools" -type f -name sdkmanager -print -quit)
+          fi
+          if [[ -z "$SDKMANAGER" || ! -x "$SDKMANAGER" ]]; then
+            echo 'Android sdkmanager not found'; exit 1
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          dirname "$SDKMANAGER" >> "$GITHUB_PATH"
+          "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;35.0.0' 'build-tools;36.0.0'
+      - name: Install dependencies and prepare embedded web assets
+        run: |
+          npm install --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/xms-python"
+          "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
+          npm run prepare:embedded
+          npx --no-install cap add android
+          npx --no-install cap sync android
+      - name: Configure and build signed candidate APK
+        env:
+          XMS_KEYSTORE_BASE64: ${{ secrets.XMS_KEYSTORE_BASE64 }}
+          XMS_STORE_PASSWORD: ${{ secrets.XMS_STORE_PASSWORD }}
+          XMS_KEY_ALIAS: ${{ secrets.XMS_KEY_ALIAS }}
+          XMS_KEY_PASSWORD: ${{ secrets.XMS_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for var in XMS_KEYSTORE_BASE64 XMS_STORE_PASSWORD XMS_KEY_ALIAS XMS_KEY_PASSWORD; do
+            if [[ -z "${!var:-}" ]]; then echo "Missing secret: $var"; exit 1; fi
+          done
+          umask 077
+          export XMS_KEYSTORE="$RUNNER_TEMP/xms-release.keystore"
+          trap 'rm -f "$XMS_KEYSTORE"' EXIT
+          printf '%s' "$XMS_KEYSTORE_BASE64" | base64 --decode > "$XMS_KEYSTORE"
+          unset XMS_KEYSTORE_BASE64
+          "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleRelease
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V156-candidate.apk
+      - name: Verify signed APK and seal it for the existing private recipient
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence sealed
+          APK=dist/XMS-Bingo-V156-candidate.apk
+          python3 verify-android.py "$APK" | tee evidence/embedded-assets.txt
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$APK" > evidence/signature.txt
+          "$TOOLS/aapt" dump badging "$APK" > evidence/package.txt
+          grep -F "name='io.github.xionmansit.twa' versionCode='15601' versionName='1.56.0'" evidence/package.txt
+          grep -Fi "2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87" evidence/signature.txt
+          sha256sum "$APK" > evidence/signed.sha256
+          git rev-parse HEAD > evidence/review-source.txt
+          openssl cms -encrypt -binary -aes256 -in "$APK" -outform DER -out sealed/candidate.cms tools/v155-delivery.pem
+          cp evidence/{review-source.txt,signed.sha256} sealed/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: V156-encrypted-signed-candidate
+          path: sealed/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify offline upgrade from pinned official V154
+        shell: bash
+        run: |
+          set -euo pipefail
+          OLD="$RUNNER_TEMP/xms-old.apk"
+          curl -fsSL --retry 3 https://github.com/XionManSit/xms-bingo-android/releases/download/v15401/XMS-Bingo-update.apk -o "$OLD"
+          python3 tools/v156-upgrade-check.py --build-tools "$ANDROID_HOME/build-tools/36.0.0" "$OLD" dist/XMS-Bingo-V156-candidate.apk | tee evidence/upgrade-preflight.txt
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/upgrade-sdk-$attempt.txt"
+            if sdkmanager --sdk_root="$ANDROID_HOME" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$log"; then
+              test -x "$ANDROID_HOME/emulator/emulator"
+              test -f "$ANDROID_HOME/system-images/android-35/google_apis/x86_64/system.img"
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eqi 'Error on ZipFile|unknown archive|unexpected end|connection reset|timed out|checksum|HTTP (429|50[0234])' "$log"; then
+              exit 1
+            fi
+            sleep $((15 * attempt))
+          done
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/xms-upgrade-avds"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/xms-upgrade-user"
+          mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
+          printf 'no\n' | avdmanager create avd --force --name xms-upgrade --path "$ANDROID_AVD_HOME/xms-upgrade.avd" --package 'system-images;android-35;google_apis;x86_64'
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-upgrade.ini" && -f "$ANDROID_USER_HOME/avd/xms-upgrade.ini" ]]; then cp "$ANDROID_USER_HOME/avd/xms-upgrade.ini" "$ANDROID_AVD_HOME/xms-upgrade.ini"; fi
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-upgrade.ini" && -f "$HOME/.android/avd/xms-upgrade.ini" ]]; then cp "$HOME/.android/avd/xms-upgrade.ini" "$ANDROID_AVD_HOME/xms-upgrade.ini"; fi
+          test -f "$ANDROID_AVD_HOME/xms-upgrade.ini"
+          emulator -avd xms-upgrade -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -memory 3072 -no-snapshot > "$RUNNER_TEMP/xms-upgrade-emulator.log" 2>&1 &
+          EMU_PID=$!
+          trap 'kill "$EMU_PID" 2>/dev/null || true; rm -f "$OLD"' EXIT
+          adb start-server
+          booted=false
+          for attempt in $(seq 1 90); do
+            kill -0 "$EMU_PID" || exit 1
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then booted=true; break; fi
+            sleep 5
+          done
+          [[ "$booted" == true ]]
+          adb shell input keyevent 82
+          adb shell wm size 1080x2160
+          adb shell wm density 360
+          sleep 3
+          PKG=io.github.xionmansit.twa
+          timeout 200 python3 tools/v155-device-settings.py isolate | tee evidence/upgrade-isolation.txt
+          # Neither app is installed during boot. Start the measurement before installing V154.
+          adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-boot.log"
+          echo "Pre-install exceptions: $(grep -c 'FATAL EXCEPTION' "$RUNNER_TEMP/xms-boot.log" || true)" | tee evidence/upgrade-runtime.txt
+          adb logcat -c
+          adb install "$OLD" | tee evidence/baseline-install.txt
+          grep -Fx Success evidence/baseline-install.txt
+          adb shell dumpsys package "$PKG" > "$RUNNER_TEMP/xms-before-upgrade.txt"
+          python3 tools/v155-device-settings.py before | tee evidence/settings-before.txt
+          adb install -r dist/XMS-Bingo-V156-candidate.apk | tee evidence/upgrade-install.txt
+          grep -Fx Success evidence/upgrade-install.txt
+          adb shell dumpsys package "$PKG" > "$RUNNER_TEMP/xms-after-upgrade.txt"
+          python3 - <<'PY'
+          import re, os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP']); old=(p/'xms-before-upgrade.txt').read_text(); new=(p/'xms-after-upgrade.txt').read_text()
+          fields = {'uid': r'(?:userId|appId)=(\d+)', 'firstInstallTime': r'firstInstallTime=([^\r\n]+)', 'dataDir': r'dataDir=([^\r\n]+)'}
+          result=[]
+          for name, pattern in fields.items():
+              a=re.search(pattern,old); b=re.search(pattern,new)
+              assert a and b and a[1].strip()==b[1].strip(), 'Upgrade changed '+name
+              result.append(name + ': preserved')
+          assert re.search(r'versionCode=(\d+)',new)[1] == os.environ['XMS_VERSION_CODE']
+          result.append('versionCode: updated')
+          result.append('PASS in-place installation; package UID, first install time and data directory preserved. WebView sound is checked separately. No Firebase data migration test.')
+          Path('evidence/upgrade-verification.txt').write_text('\n'.join(result)+'\n')
+          print('\n'.join(result))
+          PY
+          python3 tools/v155-device-settings.py after | tee evidence/settings-after.txt
+          python3 tools/v155-device-settings.py after | tee evidence/settings-restart.txt
+          adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-runtime.log"
+          adb shell dumpsys activity exit-info "$PKG" > "$RUNNER_TEMP/xms-exit.txt"
+          python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/xms-runtime.log" "$RUNNER_TEMP/xms-exit.txt" | tee -a evidence/upgrade-runtime.txt
+          sha256sum --check evidence/signed.sha256
+          cat evidence/signed.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: V156-signed-upgrade-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 14

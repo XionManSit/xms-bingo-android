@@ -38,3 +38,7 @@ Gradle `assembleDebug` berhasil dari checkpoint `aa1444567f93c17b47e808b4438265c
 ### Retensi preferensi saat berganti aset
 
 `tools/v156-webview-migration.cjs` membuka aset asli dari APK V154 resmi di Chromium, menyimpan lima preferensi dan ID perangkat sintetis, lalu memuat aset APK V156 debug pada origin yang sama. Lima preferensi dan ID tetap tersedia, ekspor pengaturan V154 bisa dipulihkan, dan tamu tetap terkunci. Semua jaringan eksternal diblokir. Cakupan ini belum memverifikasi pemasangan Android, sertifikat upgrade, UID Firebase, ledger atau data akun di perangkat. [Bukti migrasi aset](evidence/v156-webview-migration.txt)
+
+### Build signed kandidat melalui runner
+
+Workflow `.github/workflows/v156-signed-upgrade.yml` hanya berjalan dari branch kandidat pada repo ini. Ia memeriksa metadata sebelum memakai konfigurasi signing GitHub yang sudah ada. Workflow mengemas APK signed sebagai CMS terenkripsi dengan sertifikat pengiriman kandidat yang sudah ada. Hasil QA terpisah berisi checksum, paket, sertifikat dan bukti uji offline. Jalur upgrade memverifikasi baseline V154 terpaku, lalu menguji pemasangan V156 di atas V154, UID Android, direktori data, waktu pemasangan dan preferensi suara di AVD. Tidak ada aksi pembuatan rilis. Hasil workflow dan data akun Firebase perlu diverifikasi secara terpisah.

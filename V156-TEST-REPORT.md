@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06e · Workflow signed privat dan upgrade offline
+
+Struktur YAML dan sintaks keenam langkah shell lulus. Sertifikat pengiriman yang sudah ada berhasil mengenkripsi data sintetis. Status build dan pemasangan native menunggu hasil Actions.
+
 ## T06d · Retensi preferensi dari aset APK V154 ke V156
 
 Lima preferensi dan ID perangkat sintetis bertahan. Ekspor V154 dapat dipulihkan. Gerbang tamu tetap terkunci. Bukti di evidence/v156-webview-migration.txt.
