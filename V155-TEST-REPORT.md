@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M20 · R24 R28–29 Validasi menu dan uji upgrade V154
+
+HIJAU https://github.com/XionManSit/xms-bingo-android/actions/runs/50201580274 debug M19, 55 kontrol, 19 sakelar, 12 pintasan dan aksi, 5 tema, 3 papan Bingo, 3 lebar layar, dua UID dan empat jalur PATCH sintetis. Uji awal tertahan karena emailIndex tidak disimulasikan. Setelah koreksi, lulus. Lihat evidence/v155-m20.txt. KUNING migrasi akun, performa perangkat dan soak. TERKUNCI server tepercaya. Uji kontrol memakai data sintetis, tanpa operasi produksi.
+
 ## M19 · R05 R06 R22 R28 Auth UI, bot dan uji Android
 
 HIJAU Auth dan RTDB Emulator, 8 POST Auth dan nol respons RTDB gagal, 21 simulasi, 21 lobi, 18 bot, 4 keputusan worker, 20 soal × 4 urutan, 6 pola dan 11 kata. Bukti evidence/v155-m19.txt. KUNING uji perangkat, performa Android terbaru, coretan bebas dan sinkronisasi penuh. TERKUNCI backend resmi.

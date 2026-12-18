@@ -1,0 +1,45 @@
+PASS single, multi-deduct, paginated all, ID recovery and wallet audit
+PASS synthetic session cancellation, confirmation and rate alert
+PASS five admin themes, phone and tablet layouts
+Admin controls 55 game toggles 19 cancelled approvals 7
+PASS dispatch and simulated results. Confirmation prompts declined. External requests denied.
+PASS player action Teman
+PASS player action Avatar klasik
+PASS player action Misi & EXP
+PASS player action Statistik
+PASS player action Riwayat main
+PASS player action Privasi
+PASS home Kompetisi
+PASS home AI Papan
+PASS home Personalisasi
+PASS home Bantuan
+PASS arena, ranking selector and safety panel
+PASS admin read control 0 Ringkasan statistik · sampel maksimal 100 akun
+PASS admin read control 1 Room · maksimum 100 per kategori
+PASS admin read control 2 Detail pemain
+PASS admin read control 3 50 aktivitas admin terbaru
+PASS admin read control 4 Cadangan pengaturan aplikasi
+PASS admin read control 5 Estimasi jumlah entri
+PASS shortcut 6 Laporan pemain
+PASS shortcut 7 Tiket bantuan
+PASS shortcut 8 Turnamen
+PASS shortcut 9 Kompetisi & komunitas
+PASS shortcut 10 Penghapusan akun
+PASS shortcut 11 Diagnostik
+PASS security and moderation
+PASS synthetic board and marked row bingo75 [25,6,true]
+PASS synthetic board and marked row multi [25,5,true]
+PASS synthetic board and marked row kilat [9,4,true]
+PASS 320 five tabs, logout, width
+PASS reconnect read once, no write, draft retained
+PASS return confirmation
+PASS 390 five tabs, logout, width
+PASS 800 five tabs, logout, width
+PASS admin config and security
+PASS batch of two issued with four paths in a single PATCH
+PASS ledger, theoretical RTP, locked monitor, audited settings
+PASS moderation handoff
+PASS syntax .github/workflows/v155-candidate.yml
+PASS syntax .github/workflows/v155-revision-debug.yml
+PASS syntax .github/workflows/v155-legacy-gameplay.yml
+PASS syntax .github/workflows/v155-gameplay.yml

@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M20 · R24 R28–29 Validasi menu dan uji upgrade V154
+
+Basis 1fa93d3e53db4ce30ce8c2224d0db98256d81892. Perbarui v155-ui untuk shell tertanam, emailIndex sintetis, lima tab, ledger, monitor terkunci, pengumuman dan moderasi. Tambah bukti navigasi. Jalankan upgrade signed tanpa publikasi dengan aset M19 yang sama.
+
+Berkas tools/v155-signed-review.json, tools/v155-ui.cjs, evidence/v155-m20.txt. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU https://github.com/XionManSit/xms-bingo-android/actions/runs/50201580274 debug M19, 55 kontrol, 19 sakelar, 12 pintasan dan aksi, 5 tema, 3 papan Bingo, 3 lebar layar, dua UID dan empat jalur PATCH sintetis. Uji awal tertahan karena emailIndex tidak disimulasikan. Setelah koreksi, lulus. Lihat evidence/v155-m20.txt.
+
+Kendala. KUNING migrasi akun, performa perangkat dan soak. TERKUNCI server tepercaya. Uji kontrol memakai data sintetis, tanpa operasi produksi.
+
+Berikutnya. Periksa SHA-256, isi APK, frame Android dan verifikasi upgrade. Kemas sumber, Web Spark, Rules, panduan, galeri dan laporan. Pantau soak.
+
 ## M19 · R05 R06 R22 R28 Auth UI, bot dan uji Android
 
 Basis 1a79a2c489cf24b4fe3f09d38dbdf83df1279cfb. Perbaiki tiga HTTP 400 pada jam REST dengan menghapus polling. Uji autentikasi lewat tombol asli. Kuis dan Emoji memilih jawaban secara mandiri. Gambar menilai bentuk enam pola dan Kata memakai umpan balik sendiri. Pemicu satu build debug terisolasi untuk M18 dan M19.
