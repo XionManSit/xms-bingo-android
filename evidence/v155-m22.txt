@@ -1,0 +1,17 @@
+M21 50203145306 FAILED after second launch. No post-run AndroidRuntime log artifact. Failure NOT attributed.
+PASS two consecutive emulator isolation checks before installation
+uid: preserved
+firstInstallTime: preserved
+dataDir: preserved
+versionCode: updated
+PASS in-place installation; package UID, first install time and data directory preserved. WebView sound is checked separately. No Firebase data migration test.
+PASS offline Android sound remained OFF after signed upgrade to V155
+PASS offline Android sound changed ON to OFF in V154
+PASS offline Android sound remained OFF after signed upgrade to V155
+PASS two independent Auth tokens, concurrent returns, one spin receipt, two matching sessions, isolated third UID
+PASS both revoked sessions rejected, new login retained balance and last result, old request replay made no extra entry
+PASS offline gate unit tests including 7 rejections
+PASS syntax .github/workflows/v155-candidate.yml
+PASS syntax .github/workflows/v155-revision-debug.yml
+PASS syntax .github/workflows/v155-legacy-gameplay.yml
+PASS syntax .github/workflows/v155-gameplay.yml

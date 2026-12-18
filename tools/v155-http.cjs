@@ -15,19 +15,23 @@ const {getFirestore}=serverRequire('firebase-admin/firestore');
 app.use(express.json({verify(req,res,buf){req.rawBody=buf;}}));
 app.post('/slot155',slot155);
 app.post('/xms138Ranked',require('../functions').xms138Ranked);
-async function fixture(name){
- const email=name+'@example.invalid',password=randomUUID();
- const user=await getAuth().createUser({email,password,emailVerified:true});
+async function login(email,password){
  const response=await fetch('http://'+process.env.FIREBASE_AUTH_EMULATOR_HOST+'/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo',{
   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})
  });
  const {idToken}=await response.json();assert.ok(idToken);
+ return idToken;
+}
+async function fixture(name){
+ const email=name+'@example.invalid',password=randomUUID();
+ const user=await getAuth().createUser({email,password,emailVerified:true});
+ const idToken=await login(email,password);
  const uid=user.uid;
  await getDatabase().ref('config').update({
   ['users/'+name]:{authUid:uid,email},
   ['emailIndex/'+name+'_at_example,invalid']:{username:name,uid}
  });
- return {uid,token:idToken,email};
+ return {uid,token:idToken,email,renew:async()=>({uid,token:await login(email,password)})};
 }
 const listener=app.listen(0,'127.0.0.1',async()=>{
  try{
@@ -42,6 +46,10 @@ const listener=app.listen(0,'127.0.0.1',async()=>{
    calls++;bytes+=Buffer.byteLength(answer)+Buffer.byteLength(body);latencies.push(performance.now()-start);
    assert.equal(r.status,status,'Unexpected '+q.kind+' HTTP '+r.status);
    if(status===200)return JSON.parse(answer);
+  }
+  if(process.argv.includes('--sessions')){
+   await require('./v155-sessions.cjs')({url,admin,first:p,other,send,store:getFirestore()});
+   return;
   }
   if(process.argv.includes('--ranked'))await require('./v155-ranked.cjs')({
    url:url.replace('slot155','xms138Ranked'),a:p,b:other,admin,fixture,db:getDatabase(),store:getFirestore()

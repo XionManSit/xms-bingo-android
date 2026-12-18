@@ -171,6 +171,10 @@ jobs:
           sleep 3
           PKG=io.github.xionmansit.twa
           timeout 200 python3 tools/v155-device-settings.py isolate | tee evidence/upgrade-isolation.txt
+          # Neither app is installed during boot. Start the measurement before installing V154.
+          adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-boot.log"
+          echo "Pre-install exceptions: $(grep -c 'FATAL EXCEPTION' "$RUNNER_TEMP/xms-boot.log" || true)" | tee evidence/upgrade-runtime.txt
+          adb logcat -c
           adb install "$OLD" | tee evidence/baseline-install.txt
           grep -Fx Success evidence/baseline-install.txt
           adb shell dumpsys package "$PKG" > "$RUNNER_TEMP/xms-before-upgrade.txt"
@@ -197,7 +201,8 @@ jobs:
           python3 tools/v155-device-settings.py after | tee evidence/settings-after.txt
           python3 tools/v155-device-settings.py after | tee evidence/settings-restart.txt
           adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-runtime.log"
-          if grep -q 'FATAL EXCEPTION' "$RUNNER_TEMP/xms-runtime.log"; then exit 1; fi
+          adb shell dumpsys activity exit-info "$PKG" > "$RUNNER_TEMP/xms-exit.txt"
+          python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/xms-runtime.log" "$RUNNER_TEMP/xms-exit.txt" | tee -a evidence/upgrade-runtime.txt
           sha256sum --check evidence/signed.sha256
           cat evidence/signed.sha256
       - uses: actions/upload-artifact@v4

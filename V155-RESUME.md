@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M22 · R11 R25 R29 Dua sesi dan pemeriksaan crash selama upgrade
+
+Basis 4fbaf9a8ac1921a8313f090fab03f00d5264b1f9. Dua token berbeda untuk UID sama diuji di emulator. Log AVD saat boot dipisahkan sebelum instalasi. Semua FATAL EXCEPTION setelah awal pemasangan V154 tetap menggagalkan workflow. Tambah pemeriksaan exit-info crash Java, native dan ANR serta ringkasan tanpa log pribadi.
+
+Berkas .github/workflows/v155-candidate.yml, tools/v155-http.cjs, tools/v155-signed-review.json, evidence/v155-m22.txt, tools/v155-runtime-gate.py, tools/v155-runtime-test.py, tools/v155-sessions.cjs. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU dua sesi dan UID ketiga, dua pengembalian konkuren, satu putaran identik, isolasi, cabut kedua sesi, login ulang dan pemulihan. Tujuh kasus negatif pemeriksaan Android lulus. MERAH Actions 50203145306 setelah pemasangan sukses dan dua kali verifikasi preferensi. Log eksepsi awal tidak tersedia. evidence/v155-m22.txt.
+
+Kendala. MERAH jank Android. KUNING migrasi profil, durasi soak, perangkat dan performa. TERKUNCI produksi dan server.
+
+Berikutnya. Periksa hasil run baru dan ringkasan exit-info. Kemas artefak dan galeri dengan bukti yang terverifikasi.
+
 ## M21 · R10 R20 R29 Integritas cadangan dan isolasi AVD
 
 Basis adc4c975bf7c4531360821a4439329425c1dad2d. Tambahkan checksum transaksi dan pemulihan bonus. Deteksi referensi terbaru hilang, fase berubah meski hadiah sama, identitas, hasil dan transaksi tanpa pasangan. M20 terhenti pada pemeriksaan jaringan sebelum V154 dibuka. Tunggu layanan AVD lalu verifikasi dua kali sebelum instalasi. Ulangi tes upgrade dengan aset M19.

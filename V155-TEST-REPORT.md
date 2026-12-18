@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M22 · R11 R25 R29 Dua sesi dan pemeriksaan crash selama upgrade
+
+HIJAU dua sesi dan UID ketiga, dua pengembalian konkuren, satu putaran identik, isolasi, cabut kedua sesi, login ulang dan pemulihan. Tujuh kasus negatif pemeriksaan Android lulus. MERAH Actions 50203145306 setelah pemasangan sukses dan dua kali verifikasi preferensi. Log eksepsi awal tidak tersedia. evidence/v155-m22.txt. MERAH jank Android. KUNING migrasi profil, durasi soak, perangkat dan performa. TERKUNCI produksi dan server.
+
 ## M21 · R10 R20 R29 Integritas cadangan dan isolasi AVD
 
 HIJAU 18 kerusakan sintetis terdeteksi, ekspor dan impor Auth + RTDB + Firestore, 52 permintaan HTTP, 20 panggilan browser, 5 spin, 2 rekonsiliasi dan pengujian penolakan. Unit isolasi 5 penolakan, 2 percobaan transisi dan 4 YAML lulus. evidence/v155-m21.txt. MERAH run 50202442295 sebelum peluncuran. MERAH 694/1750 frame tersendat di AVD. KUNING pemulihan akun di APK, soak, perangkat fisik, backend dan App Check. TERKUNCI produksi.
