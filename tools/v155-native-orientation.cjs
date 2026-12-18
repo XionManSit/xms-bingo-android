@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
+const presentation=require('./v155-presentation.cjs');
 const metrics=require('./v155-frames.cjs');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const games=Object.keys(require('../xms-room133.js').prefixes);
@@ -154,7 +155,10 @@ assert.equal(games.length,21);
    await until("innerWidth>innerHeight&&!!document.querySelector('#arcade155 footer .gold:enabled')");
    await sleep(550);
    const before=frameStats();
-   const sample=await evaluate(`(async()=>{
+   const started=presentation.begin();
+   let sample,layers;
+   try{
+    sample=await evaluate(`(async()=>{
     const v=document.querySelector('#arcade155'),btn=v.querySelector('footer .gold');
     const frames=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
     const initial=(await XMSWallet.request()).wallet.seq;
@@ -175,6 +179,8 @@ assert.equal(games.length,21);
     return {mode:v.dataset.detail,frames:frames.length,spins:(await XMSWallet.request()).wallet.seq-initial,
      p50:at(.5),p95:at(.95),max:at(.999),fps:Math.round(1000*frames.length/frames.reduce((a,b)=>a+b,0))};
    })()`);
+   }finally{layers=presentation.end(started);}
+   sample.presented=layers.length?layers:'unavailable';
    const after=frameStats();
    Object.assign(sample,metrics.delta(before,after));
    console.log('Frame sample',mode,JSON.stringify(sample));

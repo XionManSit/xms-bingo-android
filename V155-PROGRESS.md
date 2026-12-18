@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M29 · R14 R22 R28 Efek ringan lintas papan dan metrik kompositor
+
+Terapkan pilihan grafis Low pada katalog dan papan, pulihkan Medium di iframe dan ukur lapisan kompositor paket debug bila tersedia.
+
+HIJAU Chromium 21 lobi, 18 layar AI, tiga kartu Bingo, 40 spin, p95 RAF 16,8 ms, nol papan sisa. Unit pengukuran HWUI dan TimeStats lulus. KUNING Android dan pengujian ketahanan panjang.
+
 ## M28a · R12 R19 R22 R26 Kode validasi aplikasi dan bukti emulator
 
 Commit 26405cb berisi catatan M28. Commit ini menyertakan seluruh implementasi, uji Chromium dan bukti Android yang dirujuk pada M28.

@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M29 · R14 R22 R28 Efek ringan lintas papan dan metrik kompositor
+
+Basis terverifikasi 0ae103425b578e31f33f595e99349d0de57ea320. SHA checkpoint ini tersedia dari git log -1.
+
+Terapkan pilihan grafis Low pada katalog dan papan, pulihkan Medium di iframe dan ukur lapisan kompositor paket debug bila tersedia.
+
+Berkas perubahan termasuk V155-PERFORMANCE.md, evidence/v155-m29.txt, sw.js, tools/v155-beta-build.json, tools/v155-games.cjs, tools/v155-native-orientation.cjs, tools/v155-presentation.cjs, xms-155.css, xms-motion144.js.
+
+HIJAU Chromium 21 lobi, 18 layar AI, tiga kartu Bingo, 40 spin, p95 RAF 16,8 ms, nol papan sisa. Unit pengukuran HWUI dan TimeStats lulus. KUNING Android dan pengujian ketahanan panjang.
+
+Lanjutan berikutnya. Periksa run debug M29, log kompositor dan screenshot. Lanjutkan signed dan upgrade untuk aset terakhir. Selesaikan galeri dan laporan.
+
 ## M28a · R12 R19 R22 R26 Kode validasi aplikasi dan bukti emulator
 
 Basis terverifikasi 26405cba43946930d1b7110db5dfd55cca7e4815. SHA checkpoint ini tersedia dari git log -1.

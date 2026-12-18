@@ -103,3 +103,19 @@ html[data-ui=admin] #admin .cc-actions>:is(button,input,select){width:100%;min-w
 html[data-ui=admin] #admin :is(.u-panel,.u-panel>div,.cc-actions,.u-stack){min-width:0}
 @media(min-width:720px){.cc-metrics{grid-template-columns:repeat(4,1fr)}.cc-overview .cc-actions{grid-template-columns:repeat(5,1fr)}}
 #resume155{position:fixed;z-index:59900;top:36px;left:50%;transform:translateX(-50%);max-width:90vw;box-shadow:0 6px 18px #0006}
+
+/* Low and reduced motion keep the board and labels intact without painting
+   a stack of large blurred shadows behind each piece. */
+html:is([data-motion155=eco],[data-motion155=off])[data-ui]{
+ --u-shadow:0 1px 2px #0003;
+ --lux-shadow:0 1px 3px #0004;
+}
+html:is([data-motion155=eco],[data-motion155=off])[data-ui] :is(
+ .arena-game,.arena-feature,.x142-banner,.v134board button,
+ #v134BotBoard .v135grid>*,#v134BotBoard .ng-grid>*,
+ #v134BotBoard .ng-wrap,.lux-bingo b,.x142-picker .compact
+):not(:focus-visible,.selected,.active,[aria-selected=true],[aria-pressed=true]){box-shadow:none!important;text-shadow:none!important}
+html:is([data-motion155=eco],[data-motion155=off])[data-ui] :is(
+ .x142-banner .x142-cover,.v150-hero-art,.v150-comp-hero img,.v150-avatar
+),html:is([data-motion155=eco],[data-motion155=off])[data-ui] .x142-banner::before{animation:none!important}
+html:is([data-motion155=eco],[data-motion155=off])[data-ui] #bgParticles{display:none!important}

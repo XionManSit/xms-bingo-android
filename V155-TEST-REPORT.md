@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M29 · R14 R22 R28 Efek ringan lintas papan dan metrik kompositor
+
+HIJAU Chromium 21 lobi, 18 layar AI, tiga kartu Bingo, 40 spin, p95 RAF 16,8 ms, nol papan sisa. Unit pengukuran HWUI dan TimeStats lulus. KUNING Android dan pengujian ketahanan panjang.
+
 ## M28a · R12 R19 R22 R26 Kode validasi aplikasi dan bukti emulator
 
 Bukti terkait pada evidence/v155-m28.txt, V155-PERFORMANCE.md dan V155-SECURITY.md. Tidak ada hasil baru yang dihitung ganda.

@@ -106,3 +106,7 @@ Skrip Android mengukur selisih penghitung HWUI dan menambahkan distribusi durasi
 [Run 50206968955](https://github.com/XionManSit/xms-bingo-android/actions/runs/50206968955) lulus pemeriksaan fungsional. Metrik keseluruhan 684/1.641 frame terlambat (41,68 persen), p95 150 ms, PSS akhir 105.718 KiB. Angka terlambat absolut lebih kecil dibanding M19, persentase lebih tinggi. Belum ada perbaikan p95. Gfxinfo mencatat 672 kejadian lambat pada penerbitan perintah gambar selama keseluruhan skenario.
 
 Dalam dua sampel masing-masing empat spin, Low dan Auto sama-sama menghasilkan 60 callback per detik. HWUI hanya mencatat delapan frame per sampel dan semuanya ditandai terlambat, p95 34,44 dan 33,48 ms. Selisih ini memerlukan pengukuran tampilan di kompositor dan HP fisik. Jangan menganggap frekuensi callback sebagai FPS layar. [Bukti](evidence/v155-m28.txt).
+
+## M29 · kualitas papan dan waktu presentasi
+
+Low mengurangi bayangan pada kartu, papan dan petak. Interaksi fokus dan penanda seleksi dipertahankan. Uji penyimpanan lintas iframe memastikan kembali ke Medium. Tes Android menambahkan sampel TimeStats SurfaceFlinger di AVD khusus pengujian. Filter nama paket debug dan simpan hanya ringkasan jumlah frame, rerata FPS dan bucket interval jika tersedia. Tidak ada perubahan ke gfxinfo kumulatif. Label unavailable berarti kompositor tidak menghasilkan data yang bisa dipakai. Periode pengukuran juga mencakup jeda setelah putaran, sehingga rata-rata periode tidak mengukur FPS saat animasi aktif saja.

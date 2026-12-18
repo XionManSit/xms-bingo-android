@@ -1,0 +1,10 @@
+PASS Android framestats deltas, reused records, incomplete GPU and counter reset
+PASS compositor histograms, filtering and unavailable counters
+PASS Low across 21 lobbies, 18 boards and restoring Medium in the landing frame
+PASS Tic Tac Toe, grid history and four legal worker decisions
+PASS 21 authenticated fixture lobbies and 18 bot starts. No multiplayer match result asserted.
+PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, ranking, no legacy shortcut. Zero ledger and chat writes.
+Chromium 156.0.8078.79 {"spins":40,"duration":21892,"toAtlasAndTwoFrames":{"n":5,"median":90.40000000596046,"p95":150.39999999850988},"clickDispatch":{"n":40,"median":3.7000000029802322,"p95":8},"frameInterval":{"n":1163,"median":16.69999999999891,"p95":16.80000000000291},"remainingBoards":0}
+PASS synthetic board and marked row bingo75 [25,6,true]
+PASS synthetic board and marked row multi [25,5,true]
+PASS synthetic board and marked row kilat [9,4,true]

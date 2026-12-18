@@ -25,6 +25,9 @@ fs.mkdirSync(out,{recursive:true});
   });
   await p.waitForFunction(()=>XMSOnline.allowed());
   await l.evaluate(()=>renderTampilanUser({username:'Demo'}));
+  await p.evaluate(()=>XMS144.setMode('eco'));
+  await p.waitForFunction(()=>document.documentElement.dataset.motion155==='eco'&&
+   frameWindow('frame-landing').document.documentElement.dataset.motion155==='eco');
   const ids=Object.keys(require('../xms-room133.js').prefixes);
   assert.equal(ids.length,21);
   for(const id of ids){
@@ -94,6 +97,10 @@ fs.mkdirSync(out,{recursive:true});
     }finally{worker.terminate();}
    },g),g);
   }
+  await p.evaluate(()=>XMS144.setMode('balanced'));
+  await p.waitForFunction(()=>document.documentElement.dataset.motion155==='balanced'&&
+   frameWindow('frame-landing').document.documentElement.dataset.motion155==='balanced');
+  console.log('PASS Low across 21 lobbies, 18 boards and restoring Medium in the landing frame');
   console.log('PASS Tic Tac Toe, grid history and four legal worker decisions');
   assert.deepEqual(errors,[]);
   console.log('PASS 21 authenticated fixture lobbies and 18 bot starts. No multiplayer match result asserted.');
