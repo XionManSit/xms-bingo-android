@@ -21,3 +21,9 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
   - APK signed dan upgrade offline V154 lulus. Uji UID akun, ledger dan HP fisik masih terbuka. [Bukti signed](evidence/v156-signed-upgrade.txt)
 - [ ] Privasi, klasifikasi dan distribusi
 - [ ] Persetujuan eksplisit pemilik sebelum produksi/rilis
+
+### Tinjauan distribusi kandidat
+
+Pengisian kuesioner rating konten Google Play harus mengungkap simulasi slot apabila fitur itu disertakan dalam paket distribusi. Klasifikasi akhir bergantung pada jawaban dan otoritas rating untuk wilayah distribusi. [Kuesioner rating dan panduan klasifikasi](https://support.google.com/googleplay/android-developer/answer/9859655?hl=en)
+
+Kandidat dirancang tanpa pembelian, jual beli, transfer antarpemain atau penarikan koin simulasi. Larangan publikasi menunggu verifikasi seluruh alur dan persetujuan pemilik. Kebijakan Google Play tentang iklan perjudian menetapkan batasan tambahan untuk aplikasi dengan simulasi kasino. Pemeriksaan wilayah, kelayakan kanal distribusi dan rating resmi masih terbuka. [Kebijakan permainan uang asli dan iklan perjudian](https://support.google.com/googleplay/android-developer/answer/9877032?hl=en)

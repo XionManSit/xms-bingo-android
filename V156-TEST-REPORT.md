@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06k · Audit bukti dan kebijakan distribusi
+
+Bukti yang sudah ada dipetakan ke butir spesifikasi. Rujukan resmi ditinjau. Rating, kelayakan wilayah dan publikasi masih menunggu verifikasi dan persetujuan.
+
 ## T05b · Koreksi identitas visual kandidat
 
 Kedua tema, indikator online, label V156 dan jumlah katalog 13 lulus di Chromium. Force Update dan rollback admin juga lulus. Bukti di evidence/v156-visual-qa.txt.

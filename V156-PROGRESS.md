@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06k · Audit bukti dan kebijakan distribusi
+
+Perbarui matriks berdasarkan bukti checkout untuk backup, slot, koneksi, tema, Force Update, dan upgrade. Catat kebijakan Google Play mengenai rating konten dan iklan perjudian.
+
+Bukti yang sudah ada dipetakan ke butir spesifikasi. Rujukan resmi ditinjau. Rating, kelayakan wilayah dan publikasi masih menunggu verifikasi dan persetujuan.
+
 ## T05b · Koreksi identitas visual kandidat
 
 Hapus teks lama 26 game dan V155 dari layar kandidat. Tombol Arena dan navigasi aktif memakai aksen palet V156. Artefak tangkapan sintetis tersedia di workspace.

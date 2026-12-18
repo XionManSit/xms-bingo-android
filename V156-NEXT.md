@@ -1,5 +1,5 @@
-# V156 · T05b · Koreksi identitas visual kandidat
+# V156 · T06k · Audit bukti dan kebijakan distribusi
 
-Verifikasi artefak signed dari sumber T05b, upgrade offline, dan hasil soak. HP fisik, pengukuran performa Android dan backend Rp0 masih menjadi gerbang rilis.
+Lanjutkan hasil uji papan, run signed terbaru, soak dan QA fisik. Fitur sensitif tetap terkunci selama target Rp0 belum terverifikasi.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

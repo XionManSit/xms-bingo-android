@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06k · Audit bukti dan kebijakan distribusi
+
+Basis terverifikasi 8c6a4acfb3dc89736ed8046563aeca3bdab4b8ce. SHA checkpoint ini tersedia dari git log -1.
+
+Perbarui matriks berdasarkan bukti checkout untuk backup, slot, koneksi, tema, Force Update, dan upgrade. Catat kebijakan Google Play mengenai rating konten dan iklan perjudian.
+
+Berkas perubahan termasuk V156-MATRIX.md, V156-RELEASE-CHECKLIST.md.
+
+Bukti yang sudah ada dipetakan ke butir spesifikasi. Rujukan resmi ditinjau. Rating, kelayakan wilayah dan publikasi masih menunggu verifikasi dan persetujuan.
+
+Lanjutan berikutnya. Lanjutkan hasil uji papan, run signed terbaru, soak dan QA fisik. Fitur sensitif tetap terkunci selama target Rp0 belum terverifikasi.
+
 ## T05b · Koreksi identitas visual kandidat
 
 Basis terverifikasi f5dfd90db46d597ed31a5fabb4bcd9cebcea334e. SHA checkpoint ini tersedia dari git log -1.
