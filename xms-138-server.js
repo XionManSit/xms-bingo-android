@@ -21,12 +21,12 @@ async function ranked(ui){
  async function request(data,done){
   const current=screen;
   if(!live()||!ui.still(current))return;
-  const [token,proof]=await Promise.all([root.xmsToken(),auth.appCheck().getToken()]);
-  if(!live()||!ui.still(current)||!token||!proof?.token)return;
+  const [token,proof]=await Promise.all([root.xmsToken(),root.XMSOnline.proof()]);
+  if(!live()||!ui.still(current)||!token||!proof)return;
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),11000);
   try{
    const res=await fetch(endpoint,{method:'POST',cache:'no-store',redirect:'error',credentials:'omit',signal:ctrl.signal,
-    headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,'X-Firebase-AppCheck':proof.token},
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,'X-Firebase-AppCheck':proof},
     body:JSON.stringify({data})});
    if(!res.ok)throw Error('Periksa sesi, room dan giliran.');
    const {result}=await res.json();

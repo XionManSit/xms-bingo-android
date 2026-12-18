@@ -104,7 +104,24 @@ function changed(){
  if(ticket&&(ticket.uid!==window.xmsUid?.()||ticket.name!==profile()))lock();
  failures=0;return check();
 }
-window.XMSOnline=Object.freeze({allowed,changed,check,fail,lock,generation:()=>generation});
+// Only request an attestation for an enabled trusted service. Do not persist
+// proofs, return raw provider errors, or send an old proof after a session change.
+async function proof(){
+ const actor=window.xmsUid?.(),version=generation;
+ if(!actor||!allowed())throw Error('Periksa sesi.');
+ const sdk=landing()?.firebase;
+ if(typeof sdk?.appCheck!=='function')throw Error('Verifikasi aplikasi belum tersedia.');
+ let timeout;
+ try{
+  const {token}=await Promise.race([sdk.appCheck().getToken(),
+   new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error()),8000);})]);
+  if(typeof token!=='string'||!token||token.length>8192||/\s/.test(token)||
+     version!==generation||window.xmsUid()!==actor||!allowed())throw Error();
+  return token;
+ }catch{throw Error('Verifikasi aplikasi gagal. Periksa koneksi dan sesi.');}
+ finally{clearTimeout(timeout);}
+}
+window.XMSOnline=Object.freeze({proof,allowed,changed,check,fail,lock,generation:()=>generation});
 window.addEventListener('offline',()=>lock('Koneksi putus. Permainan dihentikan.'));
 window.addEventListener('online',changed);
 window.addEventListener('storage',e=>{if(e.key==='xms_auth')changed();});

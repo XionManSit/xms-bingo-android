@@ -1,6 +1,18 @@
 # V155 Gold Master
 
-## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak WebView sintetis
+## M28a · R12 R19 R22 R26 Kode validasi aplikasi dan bukti emulator
+
+Basis terverifikasi 26405cba43946930d1b7110db5dfd55cca7e4815. SHA checkpoint ini tersedia dari git log -1.
+
+Commit 26405cb berisi catatan M28. Commit ini menyertakan seluruh implementasi, uji Chromium dan bukti Android yang dirujuk pada M28.
+
+Berkas perubahan termasuk V155-NEXT.md, V155-PERFORMANCE.md, V155-PROGRESS.md, V155-RESUME.md, V155-SECURITY.md, V155-TEST-REPORT.md, evidence/v155-m28.txt, sw.js, tools/v155-browser-soak.cjs, tools/v155-slot-ui.cjs, tools/v155-wallet-browser.cjs, xms-138-server.js, xms-online155.js, xms-wallet155.js.
+
+Bukti terkait pada evidence/v155-m28.txt, V155-PERFORMANCE.md dan V155-SECURITY.md. Tidak ada hasil baru yang dihitung ganda.
+
+Lanjutan berikutnya. Ukur waktu penyajian frame melalui kompositor bila tersedia. Jalankan build debug dan signed setelah optimasi. Verifikasi durasi aktual Chromium dan Node.
+
+## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak Chromium sintetis
 
 Basis terverifikasi 9c3c2e23413bcb3d07ea886f7fbc45dca8afc963. SHA checkpoint ini tersedia dari git log -1.
 

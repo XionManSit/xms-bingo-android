@@ -1,6 +1,12 @@
 # Progres kandidat V155
 
-## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak WebView sintetis
+## M28a · R12 R19 R22 R26 Kode validasi aplikasi dan bukti emulator
+
+Commit 26405cb berisi catatan M28. Commit ini menyertakan seluruh implementasi, uji Chromium dan bukti Android yang dirujuk pada M28.
+
+Bukti terkait pada evidence/v155-m28.txt, V155-PERFORMANCE.md dan V155-SECURITY.md. Tidak ada hasil baru yang dihitung ganda.
+
+## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak Chromium sintetis
 
 Wajibkan bukti App Check sebelum mengirim permintaan ledger dan ranking. Tutup akses jika tidak tersedia. Siapkan uji ketahanan Chromium lima judul serta bukti layar transaksi simulator.
 

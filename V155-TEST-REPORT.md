@@ -1,6 +1,10 @@
 # Bukti uji V155
 
-## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak WebView sintetis
+## M28a · R12 R19 R22 R26 Kode validasi aplikasi dan bukti emulator
+
+Bukti terkait pada evidence/v155-m28.txt, V155-PERFORMANCE.md dan V155-SECURITY.md. Tidak ada hasil baru yang dihitung ganda.
+
+## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak Chromium sintetis
 
 HIJAU kegagalan bukti tanpa transaksi, 52 panggilan HTTP, 20 dari browser, lima hasil, dua rekonsiliasi, tujuh entri dan pencabutan dua sesi. MERAH p95 campuran Android M26 tetap 150 ms. KUNING soak yang sedang berjalan. TERKUNCI penyedia nyata.
 

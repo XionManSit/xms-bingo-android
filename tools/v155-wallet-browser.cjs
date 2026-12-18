@@ -16,6 +16,7 @@ module.exports=async function browserWallet({url,fixture,admin,send}){
    const req=route.request(),u=new URL(req.url()),name=u.pathname.slice(1);
    if(u.origin!==origin)return route.abort();
    if(name==='slot155'){
+    assert.equal(req.headers()['x-firebase-appcheck'],'demo-proof');
     const start=performance.now(),body=req.postData(),q=JSON.parse(body);
     const response=await fetch(url,{method:'POST',body,headers:{authorization:req.headers().authorization,'content-type':'application/json'}});
     const text=await response.text();
@@ -38,16 +39,20 @@ module.exports=async function browserWallet({url,fixture,admin,send}){
   });
   const p=await context.newPage();p.setDefaultTimeout(10500);
   p.on('pageerror',e=>errors.push(e.name));
+  const screenshot=async name=>{
+   if(process.env.XMS_EVIDENCE)await p.screenshot({path:path.join(process.env.XMS_EVIDENCE,'ledger-'+name+'.png'),animations:'disabled'});
+  };
   async function enter(){
    await p.goto(origin+'/index.html');
    await p.locator('#splash').waitFor({state:'hidden',timeout:18000});
    await p.evaluate(async({uid,email,token})=>{
     const l=frameWindow('frame-landing');
+    l.firebase.appCheck=()=>({getToken:async()=>({token:'demo-proof'})});
     const auth={currentUser:{uid,email,getIdToken:async()=>token}};l.firebase.auth=()=>auth;
     window.xmsApi=async(m,k)=>k.includes('emailIndex/')?{uid,username:'browser'}:null;
     setAuthUser({username:'browser'});l.renderTampilanUser({username:'browser'});
     await XMSOnline.changed();
-   },player);
+   },{uid:player.uid,email:player.email,token:player.token});
    await p.waitForFunction(()=>XMSOnline.allowed());
    await p.waitForFunction(()=>!localStorage.getItem('slot155.pending.'+xmsUid()));
    await p.waitForFunction(()=>frameWindow('frame-landing').document.body.textContent.includes('Koin slot · '));
@@ -58,9 +63,25 @@ module.exports=async function browserWallet({url,fixture,admin,send}){
    await p.waitForFunction(()=>document.querySelector('#arcade155 footer .gold:enabled'));
   };
   const close=async()=>{await p.evaluate(()=>XMS137.back());await v.waitFor({state:'detached'});};
-  await enter();await open('dragon');
+  await enter();
+  const count=requests.length;
+  const proofChecks=await p.evaluate(async()=>{
+   const sdk=frameWindow('frame-landing').firebase,original=sdk.appCheck,results=[];
+   try{
+    for(const invalid of [undefined,()=>({getToken:async()=>({token:''})}),()=>({getToken:async()=>{throw Error('provider detail');}})]){
+     sdk.appCheck=invalid;
+     try{await XMSWallet.change({kind:'spin',game:'dragon'});results.push(false);}
+     catch(e){results.push(/^Verifikasi aplikasi/.test(e.message)&&!localStorage.getItem('slot155.pending.'+xmsUid()));}
+    }
+   }finally{sdk.appCheck=original;}
+   return results;
+  });
+  assert.deepEqual(proofChecks,[true,true,true]);assert.equal(requests.length,count);
+  console.log('PASS no wallet request and no pending spin for absent, empty or failing App Check provider');
+  await open('dragon');
   await spin.click();
   await v.getByText(/Koin simulasi tidak cukup/).waitFor();
+  await screenshot('zero');
   assert.equal(submitted,0);assert(await spin.isDisabled());
   await close();
   await send(admin,{kind:'grant',uid:player.uid,amount:500,id:crypto.randomUUID()});
@@ -70,12 +91,15 @@ module.exports=async function browserWallet({url,fixture,admin,send}){
    const before=await inspect();
    await p.waitForTimeout(800);
    drop=g.id==='golden';
+   if(g.id==='dragon')await screenshot('grant');
    await spin.click();
    if(g.id==='golden'){
     await v.getByText(/Periksa riwayat sebelum/).waitFor();
+    await screenshot('interrupted');
     assert(await spin.isDisabled());await enter();await open(g.id);
     assert.match(await v.locator('.a-status').innerText(),/Hasil terakhir/);
    }else await p.waitForFunction(()=>document.querySelector('.a-status')?.textContent.includes('Hadiah'));
+   await screenshot(g.id);
    const after=await inspect(),r=after.entries[0];
    assert.equal(r.spin.game,g.id);assert.equal(r.seq,before.wallet.seq+1);
    assert.equal(after.wallet.balance,before.wallet.balance-10+r.spin.prize);
@@ -90,6 +114,8 @@ module.exports=async function browserWallet({url,fixture,admin,send}){
   await dialog.getByText('Kembalikan ke admin').click();
   await p.getByText('Konfirmasi',{exact:true}).click();
   await dialog.locator('details[data-kind=return]').waitFor();
+  await dialog.locator('details[data-kind=return] summary').first().click();
+  await screenshot('return');
   const final=await inspect();
   assert.equal(final.entries.length,7);
   assert.equal(final.entries[0].to,admin.uid);assert.equal(final.entries[0].delta,-25);

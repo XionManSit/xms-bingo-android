@@ -36,7 +36,7 @@ fs.mkdirSync(out,{recursive:true});
   await p.goto(origin+'index.html');
   await p.locator('#splash').waitFor({state:'hidden',timeout:12500});
   const l=p.frames().find(f=>f.url().includes('landing.html'));
-  await l.evaluate(()=>{firebase.auth=()=>({currentUser:{uid:'demo',email:'demo@example.invalid'}});});
+  await l.evaluate(()=>{firebase.appCheck=()=>({getToken:async()=>({token:'demo-proof'})});firebase.auth=()=>({currentUser:{uid:'demo',email:'demo@example.invalid'}});});
   await p.evaluate(()=>{
    window.xmsUid=()=> 'demo';
    window.xmsToken=async()=>({uid:'demo',token:'synthetic'});

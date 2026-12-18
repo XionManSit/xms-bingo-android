@@ -100,3 +100,9 @@ Satu ResizeObserver menghitung ukuran sel dan atlas bersamaan. Tidak ada alokasi
 Uji pertama menghitung jumlah pemanggilan Element.animate di Medium sehingga gagal ketika enam kolom menggantikan 30 animasi Mega. Tes baru menghitung elemen yang benar-benar dicakup, memeriksa setiap kolom dan semua petak di Medium, dan mempertahankan batas satu animasi per petak di Ultra. Uji audio terpisah memeriksa mute dan pembersihan node. Keluaran JS 40 putaran dibandingkan sampel M18 tidak menunjukkan perbaikan p95 yang terukur. P95 klik sampel ini 12,9 ms.
 
 Skrip Android mengukur selisih penghitung HWUI dan menambahkan distribusi durasi dari IntendedVsync sampai FrameCompleted untuk rekaman baru yang tersedia di buffer framestats. SwapBuffers hingga GpuCompleted juga dicatat bila valid. Interval ini juga meliputi antrean. Frame yang tertimpa di buffer tidak diperkirakan. Pertahankan pengukuran keseluruhan dan p95, termasuk navigasi dan rotasi.
+
+## M28 · pengukuran Android M26
+
+[Run 50206968955](https://github.com/XionManSit/xms-bingo-android/actions/runs/50206968955) lulus pemeriksaan fungsional. Metrik keseluruhan 684/1.641 frame terlambat (41,68 persen), p95 150 ms, PSS akhir 105.718 KiB. Angka terlambat absolut lebih kecil dibanding M19, persentase lebih tinggi. Belum ada perbaikan p95. Gfxinfo mencatat 672 kejadian lambat pada penerbitan perintah gambar selama keseluruhan skenario.
+
+Dalam dua sampel masing-masing empat spin, Low dan Auto sama-sama menghasilkan 60 callback per detik. HWUI hanya mencatat delapan frame per sampel dan semuanya ditandai terlambat, p95 34,44 dan 33,48 ms. Selisih ini memerlukan pengukuran tampilan di kompositor dan HP fisik. Jangan menganggap frekuensi callback sebagai FPS layar. [Bukti](evidence/v155-m28.txt).

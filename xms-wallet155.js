@@ -15,14 +15,17 @@ if(P===w){
   revision=wallet.seq;
   w.dispatchEvent(new CustomEvent('slot-balance',{detail:wallet}));
  };
- async function request(q){
+ async function request(q,prepare){
   if(!endpoint)throw Error('Layanan koin belum aktif. Spin terkunci hingga server tersedia.');
-  const uid=session(),generation=P.XMSOnline.generation(),auth=await w.xmsToken(true);
+  const uid=session(),generation=P.XMSOnline.generation();
+  const [auth,proof]=await Promise.all([w.xmsToken(true),P.XMSOnline.proof()]);
   if(auth.uid!==uid||!auth.token||uid!==session()||generation!==P.XMSOnline.generation())throw Error('Sesi berubah.');
   const start=performance.now(),ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),11000);
   try{
+   // Save a pending ID only once all preconditions pass and before the first byte is sent.
+   prepare?.();
    const response=await fetch(endpoint,{method:'POST',body:JSON.stringify(q),signal:ctrl.signal,
-    redirect:'error',cache:'no-store',credentials:'omit',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json'}});
+    redirect:'error',cache:'no-store',credentials:'omit',headers:{Authorization:'Bearer '+auth.token,'X-Firebase-AppCheck':proof,'Content-Type':'application/json'}});
    if(uid!==session()||generation!==P.XMSOnline.generation())throw Error('Sesi berubah.');
    if(response.status===401){w.XMSOnline.fail();throw Error('Periksa sesi.');}
    const data=await response.json();
@@ -58,10 +61,13 @@ if(P===w){
   if(active||(localStorage.getItem(k)&&localStorage.getItem(k)!==fixedId))throw Error('Periksa riwayat untuk menyelesaikan permintaan sebelumnya.');
   if(!endpoint)throw Error('Layanan koin belum aktif.');
   const id=fixedId||crypto.randomUUID();
-  localStorage.setItem(k,id);
   active=true;
   try{
-   const {entry,cancelled}=await request({...q,id});
+   const {entry,cancelled}=await request({...q,id},()=>{
+    const prior=localStorage.getItem(k);
+    if(prior&&prior!==id)throw Error('Periksa transaksi sebelumnya.');
+    localStorage.setItem(k,id);
+   });
    if(cancelled&&fixedId===id){
     if(localStorage.getItem(k)===id)localStorage.removeItem(k);
     return {cancelled:true};

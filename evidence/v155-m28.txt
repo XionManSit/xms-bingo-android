@@ -1,0 +1,47 @@
+PASS 26 catalog cards, 5 slots x 4 viewports, Back, response loss reconciliation, Auto Stop and disconnect
+PASS Chromium -> local HTTP + emulators: zero, grant, 5 server spins, lost response, reload, 2 reconciliations, return, 7 entries {"calls":20,"bytes":15905,"medianMs":93,"p95Ms":180,"kinds":["wallet","resume","spin","reconcile","resume","spin","resume","spin","resume","spin","reconcile","wallet","resume","resume","spin","resume","spin","history","return","history"]}
+PASS Reversi, interrupted TTT worker, one legal reply, account clearing and closed private dialog
+PASS admin-only revoke, old auth token denied, single audit, rate alert without automatic block
+PASS both revoked sessions rejected, new login retained balance and last result, old request replay made no extra entry
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 52 body bytes 40703 median ms 54
+PASS no wallet request and no pending spin for absent, empty or failing App Check provider
+PASS ranked c4 two users, concurrent retries, result, recovery, isolated standings
+PASS ranked gomo two users, concurrent retries, result, recovery, isolated standings
+PASS ranked ttt two users, concurrent retries, result, recovery, isolated standings
+PASS routes, login, synthetic session, board gate, disconnect, reconnect, logout
+PASS two independent Auth tokens, concurrent returns, one spin receipt, two matching sessions, isolated third UID
+PASS verified UI create, join, moves, resume, result and leaderboard via emulator
+M26 50206968955 · artifact 17187287069 · SHA256 08ce38d3ef68a36a01711de5e832100346e75b62e7edfec975d42f51353708cd
+6589956bfa38dff307c9b0f0c01e6152de6ce904
+fcadb8c0d9de6ea40290f97ec4f52a78bd6823769938392f04f0f61cd19bcc56  dist/XMS-Bingo-V155-debug.apk
+PASS guest denial inside isolated WebView
+PASS XmsNative.slotMode true { width: 640, height: 320, ratio: 1 } screenshot 640 320
+PASS XmsNative.slotMode false { width: 320, height: 592, ratio: 1 } screenshot 320 640
+PASS synthetic account dragon 15
+PASS synthetic account pharaoh 20
+PASS synthetic account golden 25
+PASS synthetic account double 24
+PASS synthetic account mega 30
+PASS bonus dragon two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus pharaoh two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus golden two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus double two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus mega two transitions, audio events, restored Free 2, 3 × 10
+Synthetic slot dragon {"width":640,"height":320,"cells":15,"minWidth":40.75,"minHeight":38,"visible":true,"overflow":false}
+Synthetic slot pharaoh {"width":640,"height":320,"cells":20,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot golden {"width":640,"height":320,"cells":25,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+Synthetic slot double {"width":640,"height":320,"cells":24,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot mega {"width":640,"height":320,"cells":30,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+PASS native power and thermal flags {"lowMemory":false,"lowBattery":false,"saver":false,"hot":false}
+Frame sample eco {"mode":"eco","frames":241,"spins":4,"p50":16.7,"p95":16.7,"max":16.8,"fps":60,"androidFrames":8,"androidJanky":8,"hwuiMs":{"count":8,"p50":16.81,"p95":34.44,"max":34.44},"swapToGpuMs":{"count":8,"p50":3.28,"p95":17.02,"max":17.02}}
+Frame sample auto {"mode":"eco","frames":240,"spins":4,"p50":16.7,"p95":16.8,"max":16.8,"fps":60,"androidFrames":8,"androidJanky":8,"hwuiMs":{"count":8,"p50":16.81,"p95":33.48,"max":33.48},"swapToGpuMs":{"count":8,"p50":3.79,"p95":13.41,"max":13.41}}
+PASS 18 AI boards, two worker turns, disconnect, authorized reconnect without autoplay
+PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.
+Total frames rendered: 1641
+Janky frames: 684 (41.68%)
+Janky frames (legacy): 1282 (78.12%)
+50th percentile: 26ms
+90th percentile: 129ms
+95th percentile: 150ms
+99th percentile: 300ms
+           TOTAL PSS:   105718            TOTAL RSS:   256792       TOTAL SWAP PSS:      184
