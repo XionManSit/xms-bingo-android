@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03a · Kontrak katalog 13 judul dan mode
+
+HIJAU kontrak 13 judul, 6 AI dengan empat tingkat, 2 Bingo manusia dan 5 tema slot. Regresi EXP 116 kasus sah dan 57 penolakan lulus. KUNING integrasi UI, lintas perangkat dan permainan end-to-end.
+
 ## T01g · Operasi backup Sheets sintetis
 
 HIJAU mock Apps Script dan round-trip AES-GCM lokal. Pemilik melaporkan testKoneksi lama berhasil di Google. Fungsi baru belum dieksekusi pada Google.

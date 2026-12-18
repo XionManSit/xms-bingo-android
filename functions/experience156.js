@@ -1,5 +1,7 @@
 'use strict';
 
+const { permitsMode } = require('./catalog156');
+
 const experienceByGame = Object.freeze({
   bingo75: Object.freeze({ win: 100, loss: 15 }),
   multi: Object.freeze({ win: 100, loss: 15 }),
@@ -12,7 +14,6 @@ const experienceByGame = Object.freeze({
 });
 
 const aiMultiplier = Object.freeze({ easy: 1, normal: 2, hard: 3, extreme: 4 });
-const boardGames = new Set(['ular', 'ludo', 'gaple', 'kapal', 'kotak', 'catur']);
 
 // Calculate from normalized, validated outcomes supplied by the server.
 // This module does not accept client results or write balances.
@@ -20,15 +21,8 @@ function awardUnits({ game, mode, difficulty, outcome }) {
   if (typeof game !== 'string' || !Object.hasOwn(experienceByGame, game)) {
     throw new RangeError('Game is not eligible for EXP');
   }
-  let multiplier;
-  if (mode === 'multi' && difficulty === undefined) {
-    multiplier = 4;
-  } else if (mode === 'ai' && boardGames.has(game) &&
-             typeof difficulty === 'string' && Object.hasOwn(aiMultiplier, difficulty)) {
-    multiplier = aiMultiplier[difficulty];
-  } else {
-    throw new RangeError('Game mode is not eligible for EXP');
-  }
+  if (!permitsMode(game, mode, difficulty)) throw new RangeError('Game mode is not eligible for EXP');
+  const multiplier = mode === 'ai' ? aiMultiplier[difficulty] : 4;
   if (outcome === 'quit') return 0;
   const points = experienceByGame[game];
   if (typeof outcome !== 'string' || !Object.hasOwn(points, outcome)) {

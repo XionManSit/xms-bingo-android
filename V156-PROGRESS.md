@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03a · Kontrak katalog 13 judul dan mode
+
+Tentukan ID dan kategori 13 judul. Gunakan kontrak yang sama dalam pemeriksaan EXP dan pertahankan pengenal V155.
+
+HIJAU kontrak 13 judul, 6 AI dengan empat tingkat, 2 Bingo manusia dan 5 tema slot. Regresi EXP 116 kasus sah dan 57 penolakan lulus. KUNING integrasi UI, lintas perangkat dan permainan end-to-end.
+
 ## T01g · Operasi backup Sheets sintetis
 
 Perluas adapter yang sudah ada dengan otorisasi operator, setup tabel, antrean manual, pemicu tunggal per jam, pratinjau restore, dan retensi 30 hari opsional.

@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03a · Kontrak katalog 13 judul dan mode
+
+Basis terverifikasi 9394af171bf06635fef9c89f335ec0f529df1cc4. SHA checkpoint ini tersedia dari git log -1.
+
+Tentukan ID dan kategori 13 judul. Gunakan kontrak yang sama dalam pemeriksaan EXP dan pertahankan pengenal V155.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-catalog.txt, functions/catalog156.js, functions/experience156.js, tools/v156-catalog.cjs.
+
+HIJAU kontrak 13 judul, 6 AI dengan empat tingkat, 2 Bingo manusia dan 5 tema slot. Regresi EXP 116 kasus sah dan 57 penolakan lulus. KUNING integrasi UI, lintas perangkat dan permainan end-to-end.
+
+Lanjutan berikutnya. Sambungkan katalog V156 ke kandidat UI tanpa mengubah data historis. Uji peluncuran room dan permainan terpilih. Validasi layanan resmi tetap terbuka.
+
 ## T01g · Operasi backup Sheets sintetis
 
 Basis terverifikasi a98dbadd491f7e3ae9782f6f6f1cfdcfe7e53516. SHA checkpoint ini tersedia dari git log -1.
