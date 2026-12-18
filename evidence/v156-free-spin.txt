@@ -1,0 +1,2 @@
+PASS five distinct slot bonus transformations, scatter preservation, 8 rejections, no wallet writes
+PASS 60 Scatter and Free Spin state combinations, no retrigger, 10 malformed inputs rejected

@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04c · Aturan kandidat Scatter dan Free Spin
+
+Basis terverifikasi 92c17ff33e1ee37797a84f83d9a4a8624b1d8ccc. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan transisi internal 3–5 putaran gratis dengan batas lima dan tanpa pemicu ulang. Peluang Scatter dicatat berdasarkan asumsi model T04b.
+
+Berkas perubahan termasuk V156-SLOT.md, evidence/v156-free-spin.txt, functions/slot-free156.js, tools/v156-slot-bonus.cjs.
+
+Lulus 60 kombinasi jumlah Scatter dan sisa putaran, 10 input cacat dan regresi lima bonus. Bukti di evidence/v156-free-spin.txt.
+
+Lanjutan berikutnya. Masukkan pembayaran putaran gratis ke simulasi RTP dan tetapkan tabel hadiah serta batas volatilitas. Sebelum aktivasi, satukan saldo, hasil, sisa dan idempotensi pada transaksi server. Uji dua Bingo sampai selesai serta gerbang Android signed.
+
 ## T03j · Gerbang sesi dan jaringan dua Bingo
 
 Basis terverifikasi 4738458f96b16f50a9be0d0c4bff01d442dacf78. SHA checkpoint ini tersedia dari git log -1.

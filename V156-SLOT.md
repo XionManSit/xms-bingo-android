@@ -25,3 +25,9 @@ Jalankan `node tools/v156-slot-math.cjs`. Model uji memakai kotak 3 × 3, satu p
 | Phoenix | 96,821% | 2,625% | 5,015% | 859 |
 
 Hasil ini menggambarkan model satu payline. Frekuensi hadiah rendah dan pembayaran Zeus paling tinggi pada sampel ini. Naga membawa keadaan Wild antarputaran, sehingga frekuensi bonusnya mencakup putaran lanjutan. Paytable final memerlukan keputusan tentang volatilitas, batas hadiah, payline tambahan serta Scatter dan Free Spin. Sampler ber-seed dipakai khusus untuk reproduksi tes lokal. Katalog tetap terkunci sambil menunggu RNG resmi, penyelesaian atomik dan pengujian ledger. [Bukti simulasi](evidence/v156-slot-math.txt)
+
+## Aturan kandidat Scatter dan Free Spin T04c
+
+Pada putaran berbiaya virtual, tiga Scatter di mana pun pada kotak 3 × 3 memberi tiga putaran gratis, empat memberi empat, dan lima atau lebih memberi lima. Putaran gratis memakai satu sisa dan tidak menambah sisa baru. Dengan sembilan petak independen dan peluang Scatter 3% per petak dari model T04b, peluang pemicu pada putaran berbiaya virtual adalah 0,197959%, dihitung dari distribusi binomial. Rata-rata anugerah adalah sekitar 0,006032 putaran gratis per putaran berbiaya virtual. Bonus tema T04a mempertahankan Scatter pada petak aslinya.
+
+Fungsi internal menghitung perubahan keadaan untuk satu hasil. Aktivasi memerlukan perhitungan ulang RTP yang memasukkan hadiah putaran gratis serta transaksi yang menyimpan sisa, hasil dan saldo secara atomik. Resume perlu mengambil sisa resmi tanpa memulai putaran otomatis. Bukti lokal mencakup seluruh kombinasi jumlah Scatter dan sisa 0–5, termasuk batas maksimum dan pencegahan pemicu ulang. [Hasil uji](evidence/v156-free-spin.txt)

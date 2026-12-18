@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04c · Aturan kandidat Scatter dan Free Spin
+
+Tambahkan transisi internal 3–5 putaran gratis dengan batas lima dan tanpa pemicu ulang. Peluang Scatter dicatat berdasarkan asumsi model T04b.
+
+Lulus 60 kombinasi jumlah Scatter dan sisa putaran, 10 input cacat dan regresi lima bonus. Bukti di evidence/v156-free-spin.txt.
+
 ## T03j · Gerbang sesi dan jaringan dua Bingo
 
 Tambahkan cakupan Chromium untuk Bingo 75 dan Bingo Multiplayer pada aset Android. Kedua rute menunggu sesi online dan mode AI ditolak.

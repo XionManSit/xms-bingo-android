@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04c · Aturan kandidat Scatter dan Free Spin
+
+Lulus 60 kombinasi jumlah Scatter dan sisa putaran, 10 input cacat dan regresi lima bonus. Bukti di evidence/v156-free-spin.txt.
+
 ## T03j · Gerbang sesi dan jaringan dua Bingo
 
 Kedua halaman ditolak untuk tamu, dibuka dengan sesi sintetis, dilepas saat koneksi putus, serta tidak terbuka otomatis saat koneksi pulih. Bukti di evidence/v156-bingo-gate.txt.

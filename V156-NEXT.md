@@ -1,5 +1,5 @@
-# V156 · T03j · Gerbang sesi dan jaringan dua Bingo
+# V156 · T04c · Aturan kandidat Scatter dan Free Spin
 
-Uji room Bingo aktif sampai selesai dan pulih pada dua perangkat. Lanjutkan paytable/Free Spin, backend tepercaya Rp0 dan gerbang Android signed.
+Masukkan pembayaran putaran gratis ke simulasi RTP dan tetapkan tabel hadiah serta batas volatilitas. Sebelum aktivasi, satukan saldo, hasil, sisa dan idempotensi pada transaksi server. Uji dua Bingo sampai selesai serta gerbang Android signed.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
