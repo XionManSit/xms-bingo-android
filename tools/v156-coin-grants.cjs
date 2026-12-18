@@ -150,13 +150,13 @@ async function run() {
   assert.equal(await findSlot156(services, 'alice', initial.requestId), null);
 
   const funding = randomUUID();
-  await preview(funding, [{ username: 'alice', amount: 40 }]);
+  await preview(funding, [{ username: 'alice', amount: 60 }]);
   await confirm(funding);
   const committed = await Promise.all(Array.from({ length: 4 }, () => play(initial)));
   for (const result of committed) assert.deepEqual(result, committed[0]);
   const { entry, round } = committed[0];
   assert.equal(entry.cost, 10);
-  assert.equal(entry.after, 45 - 10 + round.payout);
+  assert.equal(entry.after, 65 - 10 + round.payout);
   assert.deepEqual(await read('alice'), { seq: 5, units: entry.after });
   assert.equal((await db.collection('slotReceipts156').get()).size, 1);
   assert.deepEqual(await findSlot156(services, 'alice', initial.requestId), committed[0]);
@@ -171,7 +171,10 @@ async function run() {
 
   const different = await Promise.all([play(cmd('phoenix')), play(cmd('kipas'))]);
   assert.deepEqual(different.map(value => value.entry.seq).sort(), [6, 7]);
-  assert.equal((await db.collection('slotReceipts156').get()).size, 3);
+  const themeRounds = [committed[0], ...different, await play(cmd('aztec')), await play(cmd('naga'))];
+  assert.deepEqual(themeRounds.map(value => value.entry.game).sort(), ['aztec', 'kipas', 'naga', 'phoenix', 'zeus']);
+  assert(themeRounds.every(({ entry, round }) => entry.cost === 10 && round.symbols.length === 9));
+  assert.equal((await db.collection('slotReceipts156').get()).size, 5);
   const exported = {
     ...snapshot,
     wallets: await Promise.all(['alice', 'bobby'].map(async uid => ({
@@ -182,7 +185,7 @@ async function run() {
     grantAudit: await capture(db.collection('coinGrantAudit156')),
     slotReceipts: await capture(db.collection('slotReceipts156')),
   };
-  assert.deepEqual(auditCoins156(exported), { wallets: 2, ledgerEntries: 9 });
+  assert.deepEqual(auditCoins156(exported), { wallets: 2, ledgerEntries: 11 });
   for (const alter of [
     copy => { copy.slotReceipts[0].value.round.payout++; },
     copy => { copy.slotReceipts.pop(); },
@@ -192,6 +195,30 @@ async function run() {
     assert.throws(() => auditCoins156(changed), /Coin integrity/);
   }
   console.log('PASS atomic demo coin ledger and official result, 4 retries, competing requests, UID isolation, lock and archive audit');
+  console.log('PASS one paid candidate round for each of the five themes and 11 audited ledger entries');
+
+  const { initializeTestEnvironment, assertFails } = require('@firebase/rules-unit-testing');
+  const { doc, getDoc, setDoc } = require('firebase/firestore');
+  const [host, port] = process.env.FIRESTORE_EMULATOR_HOST.split(':');
+  const rules = require('node:fs').readFileSync('firestore.rules', 'utf8');
+  const env = await initializeTestEnvironment({ projectId: 'demo-xms-v156',
+    firestore: { host, port: Number(port), rules } });
+  try {
+    const clients = [env.unauthenticatedContext(), env.authenticatedContext('alice'),
+      env.authenticatedContext('carla'), env.authenticatedContext('owner', { admin: true })];
+    for (const client of clients) {
+      const firestore = client.firestore();
+      for (const path of ['coins156/alice', 'coins156/alice/slotState/zeus',
+        'coins156/alice/entries/' + entry.id, 'slotReceipts156/' + entry.id]) {
+        const ref = doc(firestore, path);
+        await assertFails(getDoc(ref));
+        await assertFails(setDoc(ref, { candidate: true }));
+      }
+    }
+    console.log('PASS 32 direct client reads and writes denied for wallet, slot state, ledger and receipt');
+  } finally {
+    await env.cleanup();
+  }
 
   // An isolated emulator fixture creates pending free spins without depending on the random trigger.
   const state = db.collection('coins156').doc('bobby').collection('slotState').doc('naga');
@@ -204,14 +231,14 @@ async function run() {
   assert.equal(free.entry.after, free.entry.before + free.round.payout);
   assert.equal(free.round.free.remaining, 1);
   assert.equal((await state.get()).get('freeRemaining'), 1);
-  assert.equal((await db.collection('slotReceipts156').get()).size, 4);
+  assert.equal((await db.collection('slotReceipts156').get()).size, 6);
   assert.deepEqual(await read('bobby'), { seq: 3, units: free.entry.after });
   const capped = { seq: 3, units: 1_000_000_000 };
   await db.collection('coins156').doc('bobby').set(capped);
   await assert.rejects(play(cmd('naga'), 'bobby'), /Slot wallet limit/);
   assert.deepEqual(await read('bobby'), capped);
   assert.equal((await state.get()).get('freeRemaining'), 1);
-  assert.equal((await db.collection('slotReceipts156').get()).size, 4);
+  assert.equal((await db.collection('slotReceipts156').get()).size, 6);
   assert.equal((await db.collection('slotWallets155').get()).size, 0);
   assert.equal((await db.collection('experience156').get()).size, 0);
   console.log('PASS pending Free Spin fixture consumed once with receipt, balance and remaining state; V155 and EXP untouched');

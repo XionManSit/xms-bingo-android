@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04g · Lima tema slot dan isolasi ledger
+
+Lima tema berbiaya virtual memakai mesin kandidat serta ledger yang sama. Audit menguji grant, return dan spin di emulator.
+
+Kelima tema lulus satu putaran resmi internal per tema, 11 entri direkonsiliasi, 32 akses Firestore langsung ditolak. Bukti di evidence/v156-slot-five.txt.
+
 ## T06j · Retensi dan rekonsiliasi ledger lama
 
 Migrasi aset V154 ke V156 diuji lagi dengan dua entri ledger lama dan saldo yang cocok, memakai satu akun sintetis.

@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04g · Lima tema slot dan isolasi ledger
+
+Kelima tema lulus satu putaran resmi internal per tema, 11 entri direkonsiliasi, 32 akses Firestore langsung ditolak. Bukti di evidence/v156-slot-five.txt.
+
 ## T06j · Retensi dan rekonsiliasi ledger lama
 
 UID yang sama membaca pemberian 50, pengembalian 5, saldo 45, profil dan statistik tidak berubah. Bukti di evidence/v156-legacy-ledger.txt.

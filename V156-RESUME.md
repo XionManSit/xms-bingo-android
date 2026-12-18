@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04g · Lima tema slot dan isolasi ledger
+
+Basis terverifikasi 384781c2555188a0b748f4ac4967ba9454a7f79c. SHA checkpoint ini tersedia dari git log -1.
+
+Lima tema berbiaya virtual memakai mesin kandidat serta ledger yang sama. Audit menguji grant, return dan spin di emulator.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-slot-five.txt, tools/v156-coin-grants.cjs.
+
+Kelima tema lulus satu putaran resmi internal per tema, 11 entri direkonsiliasi, 32 akses Firestore langsung ditolak. Bukti di evidence/v156-slot-five.txt.
+
+Lanjutan berikutnya. Pertahankan slot terkunci sambil menunggu backend tepercaya dengan Rp0. Soak 30 menit dan QA perangkat tetap berlanjut.
+
 ## T06j · Retensi dan rekonsiliasi ledger lama
 
 Basis terverifikasi b9c006ac8ade7af9e3ebc04424d082b5934a63fb. SHA checkpoint ini tersedia dari git log -1.
