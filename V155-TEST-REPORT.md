@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M23 · R22 R26 R28–29 Bukti signed M22 dan soak satu jam
+
+HIJAU upgrade signed AVD 15401 ke 15501, suara dan UID Android bertahan, nol crash dan ANR pada jendela uji. Validasi 60 sampel Node selama 3.600 detik. MERAH 694 dari 1.750 frame Android terlambat. KUNING profil Firebase dan perangkat fisik.
+
 ## M22 · R11 R25 R29 Dua sesi dan pemeriksaan crash selama upgrade
 
 HIJAU dua sesi dan UID ketiga, dua pengembalian konkuren, satu putaran identik, isolasi, cabut kedua sesi, login ulang dan pemulihan. Tujuh kasus negatif pemeriksaan Android lulus. MERAH Actions 50203145306 setelah pemasangan sukses dan dua kali verifikasi preferensi. Log eksepsi awal tidak tersedia. evidence/v155-m22.txt. MERAH jank Android. KUNING migrasi profil, durasi soak, perangkat dan performa. TERKUNCI produksi dan server.

@@ -40,3 +40,9 @@ V154 memakai menu untuk mengubah suara. Tamu V155 tidak dapat membuka menu. Teks
 ## Bukti M11 · pembaruan Android lulus sebagian
 
 [Run signed 50152621167](https://github.com/XionManSit/xms-bingo-android/actions/runs/50152621167) berhasil pada b8aabed83695ef2de73d0c7c4671ae12788573ca. Bukti 17162895875 diperiksa ulang dengan SHA-256 3bc3545f883e0a269057368e2c14b128bff7531f676714739a5cc740b53431ee. Lihat [hasil](evidence/v155-m11.txt). Rilis resmi V154 15401 dan APK uji V155 15501 cocok pada io.github.xionmansit.twa dan sertifikat 2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87. APK hasil build 10.424.358 byte, SHA-256 fd300cdc5d0dd2213e3dfcc9951e128b3dbb545c48028b42235671bb950c8641. UID paket Android, waktu instalasi pertama, direktori dan suara OFF bertahan sesudah instalasi dan peluncuran ulang. Belum ada bukti kontinuitas akun Firebase. Build ini mendahului M12 dan M13. Jangan distribusikan.
+
+## M23 · hasil signed M22
+
+[Run 50203888208](https://github.com/XionManSit/xms-bingo-android/actions/runs/50203888208) pada ee2a9cbc8cf3641a29cf6a3014ba50315a6fffaa lulus. Paket io.github.xionmansit.twa, versi 1.55.0 (15501), sertifikat V154 dan V155 identik. SHA-256 APK signed `03f74775e5767183cb20af40d05688094368866818d4075dd225077819e46f26`. Arsip bukti telah diverifikasi independen terhadap digest GitHub. Hash APK berasal dari runner yang memeriksa berkas sebelum penyegelan. Artefak uji terenkripsi 17185614124 disimpan terbatas 7 hari. Tidak ada distribusi.
+
+Upgrade dari V154 (15401) mempertahankan UID Android, direktori, waktu pemasangan dan preferensi suara OFF dua kali setelah peluncuran. Nol eksepsi Android, crash aplikasi atau ANR pada jendela uji ini. [Bukti](evidence/v155-m23.txt). Hasil sebelumnya tetap di riwayat. Identitas Firebase dan poin tidak diuji dalam AVD terisolasi ini.

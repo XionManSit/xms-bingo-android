@@ -45,3 +45,12 @@
 - [x] M12 lima hasil dari handler server dan ledger emulator terhubung ke Chromium.
 - [x] M13 uji keputusan worker dan isolasi informasi untuk empat strategi baru serta minimax Tic Tac Toe.
 - [ ] Verifikasi ulang build setelah perubahan runtime, migrasi akun, ranking tepercaya, perangkat fisik dan seluruh gerbang yang masih terbuka.
+
+## M23 · verifikasi M22
+
+- [x] SHA-256 arsip debug M19 dan bukti signed M22 cocok dengan GitHub.
+- [x] Uji upgrade AVD V154 ke M22 lulus, termasuk pemeriksaan crash dan ANR.
+- [x] Satu jam simulasi lokal Node untuk lima mesin slot dan Reversi.
+- [ ] FPS aktual, coretan bebas, uji perangkat dan sesi panjang dengan WebView.
+- [ ] Migrasi profil Firebase beserta statistik, poin lama, preferensi dan isolasi slot.
+- [ ] Ulangi signed dan upgrade jika aplikasi berubah setelah M22.

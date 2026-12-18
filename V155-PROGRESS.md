@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M23 · R22 R26 R28–29 Bukti signed M22 dan soak satu jam
+
+Sinkronkan ee2a9cb. Audit arsip Actions 50203888208 dan 50201580274. Pertahankan kode M19 yang sudah menggantikan eksperimen AI lokal M17.
+
+HIJAU upgrade signed AVD 15401 ke 15501, suara dan UID Android bertahan, nol crash dan ANR pada jendela uji. Validasi 60 sampel Node selama 3.600 detik. MERAH 694 dari 1.750 frame Android terlambat. KUNING profil Firebase dan perangkat fisik.
+
 ## M22 · R11 R25 R29 Dua sesi dan pemeriksaan crash selama upgrade
 
 Basis 4fbaf9a8ac1921a8313f090fab03f00d5264b1f9. Dua token berbeda untuk UID sama diuji di emulator. Log AVD saat boot dipisahkan sebelum instalasi. Semua FATAL EXCEPTION setelah awal pemasangan V154 tetap menggagalkan workflow. Tambah pemeriksaan exit-info crash Java, native dan ANR serta ringkasan tanpa log pribadi.

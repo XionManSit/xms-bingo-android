@@ -1,0 +1,65 @@
+M22 50203888208 · evidence 17185288800 SHA256 a9a9afd7f188b50b85b96fd39c42a5396e04e60dc6428842f71a6e5c599ea06f
+ee2a9cbc8cf3641a29cf6a3014ba50315a6fffaa
+03f74775e5767183cb20af40d05688094368866818d4075dd225077819e46f26  dist/XMS-Bingo-V155-release.apk
+package: name='io.github.xionmansit.twa' versionCode='15501' versionName='1.55.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+baseline-signature.txt:Signer #1 certificate SHA-256 digest: 2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87
+signature.txt:Signer #1 certificate SHA-256 digest: 2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+uid: preserved
+firstInstallTime: preserved
+dataDir: preserved
+versionCode: updated
+PASS in-place installation; package UID, first install time and data directory preserved. WebView sound is checked separately. No Firebase data migration test.
+PASS two consecutive emulator isolation checks before installation
+Pre-install exceptions: 0
+Android runtime exceptions 0 app crash or ANR records 0
+PASS runtime and app exit history during offline upgrade
+Found control: [^\w]*Menu
+Found control: Tampilan\s*&\s*pengaturan
+Found control: [^\w]*Suara:\s*ON
+Found control: [^\w]*Suara:\s*OFF
+PASS offline Android sound changed ON to OFF in V154
+Found control: Masuk
+Found control: Daftar
+Found control: Suara dinonaktifkan
+PASS offline Android sound remained OFF after signed upgrade to V155
+Found control: Masuk
+Found control: Daftar
+Found control: Suara dinonaktifkan
+PASS offline Android sound remained OFF after signed upgrade to V155
+M19 50201580274 · evidence 17185381105 SHA256 8269e4e3043b38e277b73bd41419918c6f0653923029aab90a5d0c3323d820fc
+1fa93d3e53db4ce30ce8c2224d0db98256d81892
+PASS guest denial inside isolated WebView
+PASS XmsNative.slotMode true { width: 640, height: 320, ratio: 1 } screenshot 640 320
+PASS XmsNative.slotMode false { width: 320, height: 592, ratio: 1 } screenshot 320 640
+PASS synthetic account dragon 15
+PASS synthetic account pharaoh 20
+PASS synthetic account golden 25
+PASS synthetic account double 24
+PASS synthetic account mega 30
+PASS bonus dragon two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus pharaoh two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus golden two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus double two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus mega two transitions, audio events, restored Free 2, 3 × 10
+Synthetic slot dragon {"width":640,"height":320,"cells":15,"minWidth":40.75,"minHeight":38,"visible":true,"overflow":false}
+Synthetic slot pharaoh {"width":640,"height":320,"cells":20,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot golden {"width":640,"height":320,"cells":25,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+Synthetic slot double {"width":640,"height":320,"cells":24,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot mega {"width":640,"height":320,"cells":30,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+PASS native power and thermal flags {"lowMemory":false,"lowBattery":false,"saver":false,"hot":false}
+Frame sample eco {"mode":"eco","frames":240,"spins":4,"p50":16.7,"p95":16.8,"max":16.8,"fps":60,"androidFrames":44,"androidJanky":12}
+Frame sample auto {"mode":"eco","frames":237,"spins":4,"p50":16.7,"p95":16.7,"max":33.4,"fps":59,"androidFrames":42,"androidJanky":12}
+PASS 18 AI boards, two worker turns, disconnect, authorized reconnect without autoplay
+PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.
+Total frames rendered: 1750
+Janky frames: 694 (39.66%)
+Janky frames (legacy): 1395 (79.71%)
+50th percentile: 25ms
+90th percentile: 133ms
+95th percentile: 150ms
+99th percentile: 350ms
+           TOTAL PSS:   110252            TOTAL RSS:   263596       TOTAL SWAP PSS:      186

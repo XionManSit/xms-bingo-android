@@ -1,5 +1,5 @@
-# V155 · Setelah M22
+# V155 · M23 · R22 R26 R28–29 Bukti signed M22 dan soak satu jam
 
-Periksa hasil run baru dan ringkasan exit-info. Kemas artefak dan galeri dengan bukti yang terverifikasi.
+Uji migrasi V154 pada Auth dan RTDB terisolasi. Profilkan putaran, lanjutkan AI, keamanan dan pengukuran tiga jam. Lihat V155-UPGRADE.md.
 
-MERAH jank Android. KUNING migrasi profil, durasi soak, perangkat dan performa. TERKUNCI produksi dan server. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.
+Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

@@ -86,3 +86,9 @@ Sinkronisasi sampai 0b1aee2 memuat 10 commit baru. Uji pertama menemukan satu na
 Hasil ulang Chromium di evidence/v155-m18.txt. Tiga putaran memakai 30 osilator, 30 gain dan 6 panner dengan nol koneksi tersisa setelah selesai. Sesudah musik, mute dan keluar, dua konteks tertutup dan nol node tertunda. Lima dunia dua arah dan pengaturan mute lulus. Sampel desktop 40 spin menghasilkan 1.194 interval, p50 16,7 ms dan p95 16,8 ms. Bukti Android M14 masih berlaku sebagai pembanding. Sampel tambahan gfxinfo Android sekarang memakai selisih penghitung sebelum dan sesudah putaran tanpa menghapus pengukuran keseluruhan.
 
 Soak dengan kode 3dd82c2 dari sesi awal menyelesaikan 1 dan 3 jam. Mesin lama belum mencakup 10 item. Uji terpisah kode 0b1aee2 berjalan lokal dengan RNG baru di lima judul dan Reversi. Periksa status complete pada log masing-masing sebelum memberikan penilaian. CPU, RSS dan heap Node tidak mewakili WebView.
+
+## M23 · hasil 60 menit dan perangkat M19
+
+[Log Node](evidence/v155-soak-60m.jsonl) berisi 60 sampel berurutan dalam 3.600 detik. Mesin yang diuji tidak berubah antara M17 dan M22. Sebanyak 3.595 keputusan Reversi menyelesaikan 60 laga. RNG melakukan 71.900 undian per judul, 359.500 total. Pencarian terlama 107 ms. RSS rerata 95.699.906 byte, puncak 115.933.184 byte. Waktu CPU pengguna 97,2 detik dan sistem 1,44 detik. RSS naik lalu mendatar pada sampel akhir. Ini belum membuktikan bebas kebocoran memori. Sesi terpisah tiga jam sedang diukur. Pengukuran Node tidak mencakup WebView, radio atau daya.
+
+[Android M19](evidence/v155-m23.txt) mencatat 694/1.750 frame terlambat, p95 150 ms dan PSS akhir 110.252 KiB. Low 12/44 dan Auto 12/42 frame Android terlambat selama sampel putaran. RAF 60 dan 59 Hz hanya mengukur callback JS. Nilai ini tidak cukup untuk meluluskan target perangkat.
