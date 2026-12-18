@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M39a · R18 R24 R30 Cakupan judul, changelog dan biaya versi
+
+HIJAU 54 gambar Android unik untuk lobi, AI, slot, simbol dan bonus. Dalam 30 sampel paralel, Force Update menambah satu GET dan 90 B isi respons per validasi. Uji APK dan soak masih terpisah.
+
 ## M39 · R16 R21 R28 R29 Verifikasi M36 dan mulai build signed privat
 
 HIJAU Android M36 50234922369. KUNING signed menunggu. MERAH 28,55 FPS Low dan 27,89 Auto. Startup dan p95 gabungan lebih lambat. Lihat evidence/v155-m39.txt.

@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M39a · R18 R24 R30 Cakupan judul, changelog dan biaya versi
+
+Basis terverifikasi b054fbcd779896082ac9e3acf2bc27ca6678cff5. SHA checkpoint ini tersedia dari git log -1.
+
+Periksa silang 26 judul dengan bukti M32 sampai M39. Pisahkan klaim tampilan, putaran, pertandingan dan hasil resmi. Sertakan panduan pemilihan paket dan tinjauan awal distribusi.
+
+Berkas perubahan termasuk V155-CHANGELOG.md, V155-FIREBASE.md, V155-GAMES.md, V155-REVIEW.md, evidence/v155-policy-usage.txt, tools/v155-coverage.cjs, tools/v155-policy-usage.cjs.
+
+HIJAU 54 gambar Android unik untuk lobi, AI, slot, simbol dan bonus. Dalam 30 sampel paralel, Force Update menambah satu GET dan 90 B isi respons per validasi. Uji APK dan soak masih terpisah.
+
+Lanjutan berikutnya. Lihat run signed 50235842672 pada b054fbc. Cocokkan SHA dan bukti upgrade. Pantau sesi Chromium 180 menit M33, 60 menit M36 dan Node 24 jam jika tersedia.
+
 ## M39 · R16 R21 R28 R29 Verifikasi M36 dan mulai build signed privat
 
 Basis terverifikasi 58157ef32e4b4347ad7fcebc187b5d55e7136288. SHA checkpoint ini tersedia dari git log -1.

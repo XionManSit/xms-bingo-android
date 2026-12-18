@@ -24,3 +24,14 @@ Jalankan `node tools/v155-load.cjs` pada emulator Firestore kosong di proyek dem
 Pencatatan di batas transaksi mengukur 910 pembacaan dan 1.080 penulisan dokumen berhasil. Tidak ada retry internal pada sampel ini. Permintaan dan jawaban JSON berjumlah 193.634 byte. Tidak ada listener. Per 100 sesi beban yang identik, perkirakan 91.000 pembacaan dan 108.000 penulisan inti. Tambahkan biaya otorisasi, pembatas laju, audit, transport, RTDB, komputasi dan penyimpanan saat menyusun anggaran layanan. Pengujian ledger tidak memanggil HTTP. Bukti HTTP sebelumnya diuji terpisah. Tidak ada layanan spin sebanding pada 09g.
 
 [Data mentah](evidence/v155-m27.txt). Emulator tidak membuktikan kapasitas produksi. Dokumen agregat bersama perlu dipantau sebelum meningkatkan skala.
+
+## R18 · biaya pemeriksaan Force Update
+
+[Uji tambahan](evidence/v155-policy-usage.txt) memakai Auth dan RTDB Emulator, pengguna yang sama, 30 validasi berpasangan dengan urutan bergantian setelah pemanasan. Jalankan node tools/v155-policy-usage.cjs pada demo-xms-v155 yang kosong. Durasi mencakup pembacaan paralel. Pengukuran hanya mencakup validasi pemain aktif.
+
+| Pemeriksaan | GET | Tulis | Listener | B per validasi | p50 ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Identitas | 30 | 0 | 0 | 56 | 12,93 | 34,54 |
+| Identitas dan batas versi | 60 | 0 | 0 | 146 | 15,25 | 57,02 |
+
+Tambahan 90 B isi respons dan satu pembacaan setiap validasi. Contoh 1.000 sesi per hari selama 30 hari, masing-masing 60 menit tanpa gangguan dengan pemeriksaan awal dan interval 55 detik, menghasilkan sekitar 66 pemeriksaan per sesi atau 1.980.000 GET tambahan. Total tambahan 178,2 MB. Pada asumsi marginal hipotetis Rp15.000 per GB yang sama, selisih Rp2.673 sebelum kuota. Belum mencakup protokol, TLS, penulisan kebijakan admin, koneksi ulang, validasi endpoint server dan aktivitas lain. Setiap panggilan handler tepercaya membutuhkan pembacaan tambahan agar kebijakan diperiksa sebelum transaksi. Tidak ada polling per frame atau pengiriman proses AI.

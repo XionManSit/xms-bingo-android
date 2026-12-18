@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M39a · R18 R24 R30 Cakupan judul, changelog dan biaya versi
+
+Periksa silang 26 judul dengan bukti M32 sampai M39. Pisahkan klaim tampilan, putaran, pertandingan dan hasil resmi. Sertakan panduan pemilihan paket dan tinjauan awal distribusi.
+
+HIJAU 54 gambar Android unik untuk lobi, AI, slot, simbol dan bonus. Dalam 30 sampel paralel, Force Update menambah satu GET dan 90 B isi respons per validasi. Uji APK dan soak masih terpisah.
+
 ## M39 · R16 R21 R28 R29 Verifikasi M36 dan mulai build signed privat
 
 Aset runtime M36 tidak berubah pada M37 dan M38. Verifikasi SHA-256 ZIP, 58 gambar, 39 tampilan unik, kondisi layar kecil, lima reel, tombol Back, Force Update dan rollback pada WebView AVD. Mulai signed 15501 dan uji V154 15401 dalam isolasi.

@@ -1,0 +1,3 @@
+Guard {"policy":false,"checks":30,"requests":30,"writes":0,"listeners":0,"bytesPerCheck":56,"p50ms":12.93,"p95ms":34.54}
+Guard {"policy":true,"checks":30,"requests":60,"writes":0,"listeners":0,"bytesPerCheck":146,"p50ms":15.25,"p95ms":57.02}
+PASS policy read and identical identity, parallel reads, 30 checks each excluding warmup
