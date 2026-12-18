@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M32 · R07 R14 R22 Pulihkan gerak reel dan ukur posisi simbol
+
+MERAH sebelum perbaikan semua kolom Low diam. HIJAU 27 kolom, lima judul, empat mode, 20 jawaban lambat, empat ukuran layar, Stop dan rekonsiliasi. KUNING uji Android serta soak versi bergerak.
+
 ## M31 · R12 R17 R24 Enam papan dengan hasil terverifikasi
 
 HIJAU tiga pertandingan tambahan lengkap di Auth, RTDB dan Firestore Emulator, termasuk giliran berulang serta replay. Enam judul terverifikasi di emulator. KUNING judul lainnya, persetujuan penyedia dan perangkat.

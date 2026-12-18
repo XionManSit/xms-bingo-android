@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M32 · R07 R14 R22 Pulihkan gerak reel dan ukur posisi simbol
+
+Basis terverifikasi 7220ef8a66c96345ab4141785f658aa3e51695ee. SHA checkpoint ini tersedia dari git log -1.
+
+Gaya hemat data lama mengunci semua animasi CSS. Izinkan reel mematuhi kualitas yang dipilih dan preferensi pengurangan gerak. Periksa posisi di Chromium serta pada build debug Android.
+
+Berkas perubahan termasuk V155-PERFORMANCE.md, evidence/v155-m32.txt, sw.js, tools/v155-beta-build.json, tools/v155-browser-soak.cjs, tools/v155-native-orientation.cjs, tools/v155-reel-motion.cjs, xms-arcade155.css, xms-hemat.js.
+
+MERAH sebelum perbaikan semua kolom Low diam. HIJAU 27 kolom, lima judul, empat mode, 20 jawaban lambat, empat ukuran layar, Stop dan rekonsiliasi. KUNING uji Android serta soak versi bergerak.
+
+Lanjutan berikutnya. Periksa run Android M32 dan gerakan aktual. Lanjutkan signed dan uji upgrade bila lulus pemeriksaan build dan fungsional, tanpa publikasi. Lengkapi status setiap gerbang.
+
 ## M31 · R12 R17 R24 Enam papan dengan hasil terverifikasi
 
 Basis terverifikasi b918ce19982ab1d479aa04e7d435b90b96d618d9. SHA checkpoint ini tersedia dari git log -1.

@@ -32,8 +32,9 @@ const mime={html:'text/html',css:'text/css',js:'application/javascript',webp:'im
    const result=await Promise.race([p.evaluate(async mode=>{
     XMS144.setMode(mode);
     const frames=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
-    let last=0,raf=0,plays=0;
-    function frame(t){if(last)frames.push(t-last);last=t;raf=requestAnimationFrame(frame);}
+    let last=0,raf=0,plays=0,icon=null;
+    const changes=[],positions=new Set();
+    function frame(t){if(icon)positions.add(icon.getBoundingClientRect().top.toFixed(2));if(last)frames.push(t-last);last=t;raf=requestAnimationFrame(frame);}
     try{
      for(const {id} of XMSSlots.games){
       XMSSlots.open(id);
@@ -44,8 +45,10 @@ const mime={html:'text/html',css:'text/css',js:'application/javascript',webp:'im
       last=0;raf=requestAnimationFrame(frame);
       for(let i=0;i<10;i++){
        const before=(await XMSWallet.request()).wallet.seq,t=performance.now();
+       if(i===0){positions.clear();icon=v.querySelector('.a-column .a-cell:first-child i');}
        btn.click();btn.click();
        while(btn.disabled&&performance.now()-t<4000)await wait(30);
+       if(i===0){icon=null;changes.push(positions.size);}
        if(btn.disabled||!XMSOnline.allowed()||(await XMSWallet.request()).wallet.seq!==before+1)throw Error('Unexpected spin count');
        if(!v.querySelector('.a-status').textContent.includes('Hadiah'))throw Error('Result missing');
        plays++;await wait(420);
@@ -56,9 +59,9 @@ const mime={html:'text/html',css:'text/css',js:'application/javascript',webp:'im
     }finally{cancelAnimationFrame(raf);}
     frames.sort((a,b)=>a-b);
     const at=q=>Number(frames[Math.ceil(frames.length*q)-1].toFixed(2));
-    return {plays,n:frames.length,p50:at(.5),p95:at(.95),max:at(1)};
+    return {plays,minPositions:Math.min(...changes),n:frames.length,p50:at(.5),p95:at(.95),max:at(1)};
    },mode),new Promise((_,reject)=>setTimeout(()=>reject(Error('Cycle stalled')),120000).unref())]);
-   assert.equal(result.plays,50);assert.deepEqual(errors,[]);spins+=result.plays;cycle++;
+   assert.equal(result.plays,50);assert(result.minPositions>=3,'Static reel');assert.deepEqual(errors,[]);spins+=result.plays;cycle++;
    const fields=(await dev.send('Performance.getMetrics')).metrics;
    const get=name=>fields.find(v=>v.name===name)?.value;
    elapsed=Math.floor((performance.now()-start)/1000);

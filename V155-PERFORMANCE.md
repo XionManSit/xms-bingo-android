@@ -110,3 +110,11 @@ Dalam dua sampel masing-masing empat spin, Low dan Auto sama-sama menghasilkan 6
 ## M29 · kualitas papan dan waktu presentasi
 
 Low mengurangi bayangan pada kartu, papan dan petak. Interaksi fokus dan penanda seleksi dipertahankan. Uji penyimpanan lintas iframe memastikan kembali ke Medium. Tes Android menambahkan sampel TimeStats SurfaceFlinger di AVD khusus pengujian. Filter nama paket debug dan simpan hanya ringkasan jumlah frame, rerata FPS dan bucket interval jika tersedia. Tidak ada perubahan ke gfxinfo kumulatif. Label unavailable berarti kompositor tidak menghasilkan data yang bisa dipakai. Periode pengukuran juga mencakup jeda setelah putaran, sehingga rata-rata periode tidak mengukur FPS saat animasi aktif saja.
+
+## M32 · koreksi gerak reel
+
+M29 mencatat enam frame kompositor selama empat putaran per mode. P95 campuran 300 ms, 665/1.361 frame terlambat. Uji baru menahan jawaban 710 ms dan mengamati koordinat simbol secara langsung selama 475 ms. Sebelum perbaikan seluruh 27 kolom Low hanya memiliki satu posisi. Gaya lama dari xms-hemat.js memaksa animation none pada setiap elemen. Karena itu sampel sebelumnya tidak membuktikan gerakan reel walaupun fungsi, skor, suara dan callback JS lulus.
+
+Batasi larangan animasi lama ke luar dialog slot. Pengaturan pengurangan gerak tetap diutamakan. Setelah perbaikan semua kolom Low bergerak delapan posisi, Medium 28–30 dan Ultra 29–30. Mode pengurangan gerak mempertahankan satu posisi. Uji mencakup 20 jawaban tertunda dan ketuk ganda. Gerak juga menjadi syarat dalam pengukuran Android. [Bukti](evidence/v155-m32.txt).
+
+Soak Chromium sebelum perbaikan tetap berguna untuk stabilitas transaksi tiruan dan siklus buka-tutup. Pisahkan dari uji satu jam setelah perbaikan yang memeriksa posisi pada putaran pertama setiap judul per siklus.

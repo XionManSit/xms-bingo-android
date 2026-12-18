@@ -1,0 +1,31 @@
+M29 50208622675 · artifact 17188136261 · sha256 611f21843bdba52bdbe4acf48aaef0733471f5a913d134d6a48d68920cad597b
+03ed6bd93c09a5a356a46fc557cf596bb5e03e57
+bbc8299534af10124e5e8701d9c9da94919c39ff9d1be257ea449fa919a28be3  dist/XMS-Bingo-V155-debug.apk
+Starting: Intent { cmp=io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity
+TotalTime: 5455
+WaitTime: 5456
+Complete
+Frame sample eco {"mode":"eco","frames":240,"spins":4,"p50":16.7,"p95":16.8,"max":16.8,"fps":60,"presented":[{"frames":6,"averageFPS":1.967}],"androidFrames":8,"androidJanky":8,"hwuiMs":{"count":8,"p50":33.49,"p95":66.8,"max":66.8},"swapToGpuMs":{"count":8,"p50":15.13,"p95":16.61,"max":16.61}}
+Frame sample auto {"mode":"eco","frames":239,"spins":4,"p50":16.7,"p95":16.8,"max":16.8,"fps":60,"presented":[{"frames":6,"averageFPS":1.935}],"androidFrames":8,"androidJanky":8,"hwuiMs":{"count":8,"p50":33.52,"p95":33.58,"max":33.58},"swapToGpuMs":{"count":8,"p50":15.24,"p95":17.63,"max":17.63}}
+PASS 18 AI boards, two worker turns, disconnect, authorized reconnect without autoplay
+PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.
+Total frames rendered: 1361
+Janky frames: 665 (48.86%)
+Janky frames (legacy): 1146 (84.20%)
+50th percentile: 32ms
+90th percentile: 200ms
+95th percentile: 300ms
+99th percentile: 550ms
+           TOTAL PSS:   108657            TOTAL RSS:   261816       TOTAL SWAP PSS:      191
+Chromium before change (failure)
+Positions eco columns 27 min 1 max 1
+Chromium after change
+Positions eco columns 27 min 8 max 8
+Positions balanced columns 27 min 28 max 30
+Positions ultra columns 27 min 29 max 30
+Positions off columns 27 min 1 max 1
+PASS 20 delayed replies, double clicks, position changes and reduced motion
+PASS 26 catalog cards, 5 slots x 4 viewports, Back, response loss reconciliation, Auto Stop and disconnect

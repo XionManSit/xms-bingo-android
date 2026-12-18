@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M32 · R07 R14 R22 Pulihkan gerak reel dan ukur posisi simbol
+
+Gaya hemat data lama mengunci semua animasi CSS. Izinkan reel mematuhi kualitas yang dipilih dan preferensi pengurangan gerak. Periksa posisi di Chromium serta pada build debug Android.
+
+MERAH sebelum perbaikan semua kolom Low diam. HIJAU 27 kolom, lima judul, empat mode, 20 jawaban lambat, empat ukuran layar, Stop dan rekonsiliasi. KUNING uji Android serta soak versi bergerak.
+
 ## M31 · R12 R17 R24 Enam papan dengan hasil terverifikasi
 
 Gunakan transisi mesin lokal untuk verifikasi langkah Catur, Reversi dan Sambung Kotak di server. Tambah aksesibilitas dan geometri. Simpan aktor tiap langkah sesuai giliran aktual.

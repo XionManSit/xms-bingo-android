@@ -173,8 +173,8 @@ html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
 /* Group reel movement by column on constrained devices. */
 @media (prefers-reduced-motion:no-preference){
  #arcade155[data-detail=eco] .rolling i{animation:none}
- #arcade155[data-detail=eco] .rolling .a-column{animation:slotLow155 .245s steps(7,end) 2}
- @keyframes slotLow155{from{transform:translate3d(0,-4%,0)}to{transform:translate3d(0,0,0)}}
+ #arcade155[data-detail=eco] .rolling .a-column{animation:slotLow155 .245s steps(8,end) 2}
+ @keyframes slotLow155{from{transform:translate3d(0,-8%,0)}to{transform:translate3d(0,0,0)}}
 }
 #arcade155[data-detail=eco] :is(.a-board,.a-column,.a-cell,.a-win){box-shadow:none!important;filter:none!important}
 #arcade155[data-detail=eco] .a-sky{transition:none}

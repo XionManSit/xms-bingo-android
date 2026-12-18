@@ -162,21 +162,26 @@ assert.equal(games.length,21);
     const v=document.querySelector('#arcade155'),btn=v.querySelector('footer .gold');
     const frames=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
     const initial=(await XMSWallet.request()).wallet.seq;
-    let last,raf;
-    function tick(t){if(last)frames.push(t-last);last=t;raf=requestAnimationFrame(tick);}
+    const reel=v.querySelector('.a-column .a-cell:first-child i'),positions=new Set();
+    let last,raf,measure=false;
+    function tick(t){
+     if(last)frames.push(t-last);
+     if(measure)positions.add(reel.getBoundingClientRect().top.toFixed(2));
+     last=t;raf=requestAnimationFrame(tick);
+    }
     raf=requestAnimationFrame(tick);
     try{
      for(let i=0;i<4;i++){
-      btn.click();btn.click();
+      measure=i===0;btn.click();btn.click();
       const start=performance.now();
       while(btn.disabled&&performance.now()-start<2500)await wait(50);
-      if(btn.disabled)throw Error('Spin timeout');
+      measure=false;if(btn.disabled)throw Error('Spin timeout');
       await wait(500);
      }
     }finally{cancelAnimationFrame(raf);}
     frames.sort((a,b)=>a-b);
     const at=q=>Math.round(frames[Math.floor(frames.length*q)]*10)/10;
-    return {mode:v.dataset.detail,frames:frames.length,spins:(await XMSWallet.request()).wallet.seq-initial,
+    return {mode:v.dataset.detail,positions:positions.size,frames:frames.length,spins:(await XMSWallet.request()).wallet.seq-initial,
      p50:at(.5),p95:at(.95),max:at(.999),fps:Math.round(1000*frames.length/frames.reduce((a,b)=>a+b,0))};
    })()`);
    }finally{layers=presentation.end(started);}
@@ -184,6 +189,7 @@ assert.equal(games.length,21);
    const after=frameStats();
    Object.assign(sample,metrics.delta(before,after));
    console.log('Frame sample',mode,JSON.stringify(sample));
+   assert(sample.positions>=3,'Reels did not move during the first spin');
    assert.equal(sample.spins,4);assert(sample.frames>0);
    if(mode==='eco')assert.equal(sample.mode,'eco');
    await evaluate('XMS137.back().then(()=>true)');await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
