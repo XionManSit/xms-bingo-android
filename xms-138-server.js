@@ -4,6 +4,11 @@ async function ranked(ui){
  const actor=root.xmsUid(),epoch=root.XMSOnline.generation();
  const live=()=>actor&&root.xmsUid()===actor&&root.XMSOnline.allowed()&&root.XMSOnline.generation()===epoch;
  if(!live())throw Error('Periksa sesi.');
+ if(root.XMSCatalog156){
+  ui.show('Pertandingan terverifikasi');
+  ui.text('Layanan V156 masih dalam pengujian. Pertandingan santai tersedia dari katalog.');
+  return;
+ }
  const titles={ttt:'Tic Tac Toe',c4:'Connect Four',gomo:'Gomoku',reversi:'Reversi',kotak:'Sambung Kotak',catur:'Catur'};
  let screen=ui.show('Pertandingan terverifikasi');
  ui.text('Memeriksa layanan…');

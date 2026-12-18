@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03i · Kunci jalur ranking V155 pada kandidat V156
+
+Build 113 aset dan uji Chromium lulus. Menu ranking tidak meminta konfigurasi lama. Katalog 13 kartu, lima slot terkunci dan room Catur tetap lulus. Bukti di evidence/v156-rank-gate.txt.
+
 ## T04b · Uji matematika lima prototipe slot
 
 Lulus 1,5 juta putaran kalibrasi dan lima juta putaran validasi. RTP sampel 94,676%–96,821%. Bukti di evidence/v156-slot-math.txt.

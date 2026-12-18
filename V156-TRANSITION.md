@@ -18,3 +18,7 @@ Tahap 1 memiliki uji Auth dan RTDB sintetis baru, audit satu cakupan arsip koin 
 ## Penghentian integrasi Google
 
 Pemilik mengeluarkan Google Sheets dan Apps Script dari cakupan V156 setelah uji manual. Bukti foto dari pemilik menunjukkan arsip sintetis tersimpan dan Smart Restore menampilkan SHA-256 cocok. Uji duplikasi live dan trigger tidak diperlukan lagi. Tidak ada proyek atau data Google yang dihapus. Adapter terakhir dapat ditelusuri di Git pada 9508a84. Prosedur cadangan lokal terenkripsi dan Firebase tetap berlaku.
+
+## Jalur ranking kandidat
+
+Katalog tertanam V156 menahan menu pertandingan terverifikasi selama layanan internal belum terhubung. Menu tidak meminta konfigurasi ranking V155. Jalur pertandingan santai yang diterima katalog tetap tersedia. [Bukti Chromium](evidence/v156-rank-gate.txt)

@@ -1,0 +1,4 @@
+PASS V156 verified ranking entry stays closed and makes no legacy backend config request
+PASS embedded catalog 13 cards, 5 locked slots, guest rejection and 6 board/AI options
+PASS prefixed and numeric room for Catur, inactive and conflicting room rejection, no writes
+Embedded www: 113 files. Local Firebase SDK and 60 V154 bitmaps included.

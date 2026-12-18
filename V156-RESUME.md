@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03i · Kunci jalur ranking V155 pada kandidat V156
+
+Basis terverifikasi 42553e1112c60cb1f6187864abb8b633534e7d0a. SHA checkpoint ini tersedia dari git log -1.
+
+Menu ranking kandidat tidak lagi membuka jalur backend ranking lama. Cache diperbarui. Room santai yang diterima katalog tetap tersedia.
+
+Berkas perubahan termasuk V156-MATRIX.md, V156-RELEASE-CHECKLIST.md, V156-TRANSITION.md, evidence/v156-rank-gate.txt, index.html, sw.js, tools/v156-catalog-ui.cjs, xms-138-server.js.
+
+Build 113 aset dan uji Chromium lulus. Menu ranking tidak meminta konfigurasi lama. Katalog 13 kartu, lima slot terkunci dan room Catur tetap lulus. Bukti di evidence/v156-rank-gate.txt.
+
+Lanjutan berikutnya. Uji cakupan dua Bingo manusia dan pemulihan pertandingan. Lanjutkan aturan paytable/Free Spin dan verifikasi jalur tepercaya Rp0 sebelum mengaktifkan ranking atau saldo resmi.
+
 ## T04b · Uji matematika lima prototipe slot
 
 Basis terverifikasi aeea6e7c6581f88055d630c54ce16f8326c225b5. SHA checkpoint ini tersedia dari git log -1.

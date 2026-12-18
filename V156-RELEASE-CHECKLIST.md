@@ -9,6 +9,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
 - [ ] Backup lokal terenkripsi, restore terisolasi dan retensi
 - [ ] Dua tema seluruh layar, kontras dan aksesibilitas
 - [ ] Recovery AI/multiplayer/transaksi
+  - Catur Normal pulih di Chromium. Hasil dan EXP Catur serta Sambung Kotak lulus pada layanan internal emulator. Uji pemulihan Android dan endpoint aktif masih terbuka.
 - [ ] Admin dan fitur sosial
 - [ ] FPS stabil, RAM, baterai, jaringan, soak
 - [ ] Spark Rp0 dan kuota seluruh layanan

@@ -42,9 +42,11 @@ const origin = 'https://localhost/';
       window.xmsUid = () => actor;
       window.roomReads = [];
       window.roomWrites = 0;
+      window.rankConfigReads = 0;
       window.responses = {};
       window.xmsApi = async (method, url) => {
         if (url.includes('emailIndex/')) return { uid: actor, username: 'Demo' };
+        if (url === '/xms138/serverConfig.json') { rankConfigReads++; return { ranked: true }; }
         const match = /^\/rooms-papan\/([A-Z0-9]+)\.json$/.exec(url);
         if (match) {
           roomReads.push(match[1]);
@@ -90,6 +92,17 @@ const origin = 'https://localhost/';
       prefixed: 'CT123', legacy: '456', retiredDirect: true, mismatched: true, retiredNumeric: true,
       writes: 0, boardGames: boards, ai: boards, slotBlocked: true,
     });
+    if (process.argv.includes('--rank-gate')) {
+      const rank = await page.evaluate(async () => {
+        const messages = [];
+        const before = rankConfigReads;
+        await XMS138Server.ranked({ show: message => messages.push(message), text: message => messages.push(message) });
+        return { messages, reads: rankConfigReads - before };
+      });
+      assert.deepEqual(rank, { messages: ['Pertandingan terverifikasi',
+        'Layanan V156 masih dalam pengujian. Pertandingan santai tersedia dari katalog.'], reads: 0 });
+      console.log('PASS V156 verified ranking entry stays closed and makes no legacy backend config request');
+    }
     if (process.argv.includes('--ai')) {
       const levels = ['easy', 'normal', 'hard', 'extreme'];
       for (const game of boards) for (const level of levels) {

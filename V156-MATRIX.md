@@ -96,7 +96,7 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 90 | Ensiklopedia simbol | Terbuka | [V155-TEST-REPORT.md](V155-TEST-REPORT.md) |
 | 91 | Lingkungan bonus eksklusif | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 92 | Animasi khusus bonus | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
-| 93 | Aturan dan paytable | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
+| 93 | Aturan dan paytable | Parsial | [Simulasi V156](V156-SLOT.md) · Model matematis lima tema, paytable resmi belum ditetapkan |
 | 94 | Riwayat hasil transparan | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 95 | Intensitas animasi dan suara | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 96 | Self diagnostics | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
@@ -122,7 +122,7 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 116 | Reduced motion | Terbuka | [V155-GAMES.md](V155-GAMES.md) |
 | 117 | Panduan interaktif | Terbuka | [V155-GAMES.md](V155-GAMES.md) |
 | 118 | Smart game controls | Terbuka | [V155-GAMES.md](V155-GAMES.md) |
-| 119 | Match recovery | Terbuka | [V155-GAMES.md](V155-GAMES.md) |
+| 119 | Match recovery | Parsial | [AI](evidence/v156-ai-resume.txt) · [Multiplayer](evidence/v156-ranked.txt) · Catur pulih di Chromium untuk AI dan di emulator untuk pertandingan terverifikasi |
 | 120 | Aksesibilitas | Terbuka | [V155-GAMES.md](V155-GAMES.md) |
 | 121 | Riwayat pertandingan detail | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 122 | Room cleanup | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |

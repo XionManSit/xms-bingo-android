@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03i · Kunci jalur ranking V155 pada kandidat V156
+
+Menu ranking kandidat tidak lagi membuka jalur backend ranking lama. Cache diperbarui. Room santai yang diterima katalog tetap tersedia.
+
+Build 113 aset dan uji Chromium lulus. Menu ranking tidak meminta konfigurasi lama. Katalog 13 kartu, lima slot terkunci dan room Catur tetap lulus. Bukti di evidence/v156-rank-gate.txt.
+
 ## T04b · Uji matematika lima prototipe slot
 
 Simulasi satu payline mencatat RTP, frekuensi hadiah dan bonus per tema. Model dipisah dari kode runtime dan wallet.
