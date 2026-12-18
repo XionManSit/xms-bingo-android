@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M37 · R28 R29 Pisahkan Private Beta signed dan paket upgrade
+
+Basis terverifikasi 581e5bca95dcb8900ae6d6f7c433fc415da1ef96. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan varian privateBeta .test tanpa debug, pemeriksaan aset, sertifikat dan instalasi terpisah dalam AVD terisolasi. Pertahankan enkripsi penyimpanan dan penanda tangan Android asli.
+
+Berkas perubahan termasuk .github/workflows/v155-candidate.yml, V155-UPGRADE.md, tools/v155-handoff.crt.
+
+HIJAU sintaks YAML, Bash, uji gerbang runtime termasuk tujuh penolakan, uji bolak-balik enkripsi CMS pada data contoh, 112 berkas Spark. KUNING build Android M36 50234922369 masih berlangsung dan kedua APK belum diperiksa.
+
+Lanjutan berikutnya. Setelah debug M36 lulus, perbarui marker signed, periksa build, SHA-256, data upgrade dan penyerahan lokal. Jangan publikasikan.
+
 ## M36 · R07 R16 R22 R28 Uji respons lambat dan Android setelah Force Update
 
 Basis terverifikasi 84765579296f14bfc0988e9333fafba473c64078. SHA checkpoint ini tersedia dari git log -1.

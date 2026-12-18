@@ -71,7 +71,22 @@ jobs:
           "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          # Same original signer, separate installable beta. No public release.
+          mkdir -p app/src/privateBeta/res/values
+          echo '<resources><string name="app_name">XMS Bingo Beta</string><string name="title_activity_main">XMS Bingo Beta</string></resources>' > app/src/privateBeta/res/values/strings.xml
+          cat >> app/build.gradle <<'GRADLE'
+          android.buildTypes {
+              privateBeta {
+                  initWith release
+                  applicationIdSuffix ".test"
+                  matchingFallbacks = ['release']
+                  debuggable false
+              }
+          }
+          GRADLE
+          ./gradlew --no-daemon :app:assembleRelease :app:assemblePrivateBeta
+          mkdir -p ../beta
+          cp app/build/outputs/apk/privateBeta/app-privateBeta.apk ../beta/XMS-Bingo-V155-Private-Beta.apk
           mkdir -p ../dist
           cp app/build/outputs/apk/release/app-release.apk ../dist/XMS-Bingo-V155-release.apk
       - name: Verify package contents and APK signature
@@ -84,6 +99,14 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > dist/package.txt
           grep -F "name='io.github.xionmansit.twa'" dist/package.txt
           grep -Fi "2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87" dist/signature.txt
+          BETA=beta/XMS-Bingo-V155-Private-Beta.apk
+          python3 verify-android.py "$BETA"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$BETA" > beta/signature.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$BETA" > beta/package.txt
+          grep -F "name='io.github.xionmansit.twa.test' versionCode='15501' versionName='1.55.0'" beta/package.txt
+          if grep -q '^application-debuggable' beta/package.txt; then exit 1; fi
+          grep -Fi "2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87" beta/signature.txt
+          sha256sum "$BETA" > beta/signed.sha256
           sha256sum dist/*.apk > dist/SHA256SUMS.txt
           if compgen -G 'dist/*.aab' >/dev/null; then sha256sum dist/*.aab >> dist/SHA256SUMS.txt; fi
       - name: Create verified update manifest
@@ -205,12 +228,28 @@ jobs:
           python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/xms-runtime.log" "$RUNNER_TEMP/xms-exit.txt" | tee -a evidence/upgrade-runtime.txt
           sha256sum --check evidence/signed.sha256
           cat evidence/signed.sha256
+          sha256sum --check beta/signed.sha256
+          adb install beta/XMS-Bingo-V155-Private-Beta.apk | tee evidence/beta-install.txt
+          grep -Fx Success evidence/beta-install.txt
+          adb shell am start -W -n "$PKG.test/$PKG.MainActivity" | tee evidence/beta-launch.txt
+          grep -F 'Status: ok' evidence/beta-launch.txt
+          sleep 7
+          adb shell pidof "$PKG.test"
+          adb shell pm path "$PKG"
+          adb exec-out screencap -p > evidence/beta-launch.png
+          adb shell am force-stop "$PKG.test"
+          sleep 2
+          adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/beta-runtime.log"
+          adb shell dumpsys activity exit-info "$PKG.test" > "$RUNNER_TEMP/beta-exit.txt"
+          python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/beta-runtime.log" "$RUNNER_TEMP/beta-exit.txt" | tee evidence/beta-runtime.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: V155-signed-upgrade-evidence
           path: |
             evidence/baseline-*.txt
+            evidence/beta-*.txt
+            evidence/beta-launch.png
             evidence/settings-*.txt
             evidence/settings-*.png
             evidence/upgrade-*.txt
@@ -225,7 +264,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir sealed
-          openssl cms -encrypt -binary -aes256 -in dist/XMS-Bingo-V155-release.apk -outform DER -out sealed/candidate.cms tools/v155-delivery.pem
+          recipients=(tools/v155-delivery.pem)
+          if [[ -f tools/v155-handoff.crt ]]; then
+            openssl x509 -checkend 0 -noout -in tools/v155-handoff.crt
+            recipients+=(tools/v155-handoff.crt)
+          fi
+          openssl cms -encrypt -binary -aes256 -in dist/XMS-Bingo-V155-release.apk -outform DER -out sealed/candidate.cms "${recipients[@]}"
+          openssl cms -encrypt -binary -aes256 -in beta/XMS-Bingo-V155-Private-Beta.apk -outform DER -out sealed/private-beta.cms "${recipients[@]}"
+          cp beta/signed.sha256 sealed/beta.sha256
+          cp beta/signature.txt sealed/beta-signature.txt
+          cp beta/package.txt sealed/beta-package.txt
           cp dist/{xms-update.json,signature.txt,package.txt} sealed/
           git rev-parse HEAD > sealed/source.txt
       - uses: actions/upload-artifact@v4

@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M37 · R28 R29 Pisahkan Private Beta signed dan paket upgrade
+
+HIJAU sintaks YAML, Bash, uji gerbang runtime termasuk tujuh penolakan, uji bolak-balik enkripsi CMS pada data contoh, 112 berkas Spark. KUNING build Android M36 50234922369 masih berlangsung dan kedua APK belum diperiksa.
+
 ## M36 · R07 R16 R22 R28 Uji respons lambat dan Android setelah Force Update
 
 MERAH sebelumnya Low diam sejak 490 ms. HIJAU kini 20 respons lambat, 27 kolom, empat ukuran layar, enam pertandingan resmi emulator, lima spin melalui HTTP, kehilangan respons dan rekonsiliasi, UID sintetis. KUNING menunggu Android.

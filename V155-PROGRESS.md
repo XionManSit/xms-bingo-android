@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M37 · R28 R29 Pisahkan Private Beta signed dan paket upgrade
+
+Tambahkan varian privateBeta .test tanpa debug, pemeriksaan aset, sertifikat dan instalasi terpisah dalam AVD terisolasi. Pertahankan enkripsi penyimpanan dan penanda tangan Android asli.
+
+HIJAU sintaks YAML, Bash, uji gerbang runtime termasuk tujuh penolakan, uji bolak-balik enkripsi CMS pada data contoh, 112 berkas Spark. KUNING build Android M36 50234922369 masih berlangsung dan kedua APK belum diperiksa.
+
 ## M36 · R07 R16 R22 R28 Uji respons lambat dan Android setelah Force Update
 
 Perpanjang gerak saat respons tertunda. Uji ulang layanan terdampak. Picu debug Android dengan skenario kebijakan dan pemulihan.
