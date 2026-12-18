@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01g · Operasi backup Sheets sintetis
+
+Basis terverifikasi a98dbadd491f7e3ae9782f6f6f1cfdcfe7e53516. SHA checkpoint ini tersedia dari git log -1.
+
+Perluas adapter yang sudah ada dengan otorisasi operator, setup tabel, antrean manual, pemicu tunggal per jam, pratinjau restore, dan retensi 30 hari opsional.
+
+Berkas perubahan termasuk evidence/v156-sheets-backup.txt, ops/v156-sheets/Backup.gs, ops/v156-sheets/README.md, tools/v156-sheets-backup.cjs.
+
+HIJAU mock Apps Script dan round-trip AES-GCM lokal. Pemilik melaporkan testKoneksi lama berhasil di Google. Fungsi baru belum dieksekusi pada Google.
+
+Lanjutan berikutnya. Lanjutkan katalog dan validasi game kandidat. Pemilik dapat memasang skrip sintetis tanpa perubahan Firebase.
+
 ## T02d · Pembatasan mutasi koin dalam transaksi
 
 Basis terverifikasi 5af8135bc203f7fb028d128d6fee3cdfdd4e0b83. SHA checkpoint ini tersedia dari git log -1.

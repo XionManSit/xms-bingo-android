@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01g · Operasi backup Sheets sintetis
+
+HIJAU mock Apps Script dan round-trip AES-GCM lokal. Pemilik melaporkan testKoneksi lama berhasil di Google. Fungsi baru belum dieksekusi pada Google.
+
 ## T02d · Pembatasan mutasi koin dalam transaksi
 
 HIJAU Firestore Emulator: kunci per akun, jeda global, penolakan revisi lama dan pembukaan kembali. Grant, pengembalian, replay dan audit snapshot tetap lulus. KUNING kontrol UI dan akun lintas layanan.

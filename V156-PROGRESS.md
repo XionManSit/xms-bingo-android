@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01g · Operasi backup Sheets sintetis
+
+Perluas adapter yang sudah ada dengan otorisasi operator, setup tabel, antrean manual, pemicu tunggal per jam, pratinjau restore, dan retensi 30 hari opsional.
+
+HIJAU mock Apps Script dan round-trip AES-GCM lokal. Pemilik melaporkan testKoneksi lama berhasil di Google. Fungsi baru belum dieksekusi pada Google.
+
 ## T02d · Pembatasan mutasi koin dalam transaksi
 
 Tambahkan kunci UID dan jeda koin global dengan pemeriksaan revisi, replay dan audit admin. Baca pembatasan dalam transaksi yang menulis saldo.
