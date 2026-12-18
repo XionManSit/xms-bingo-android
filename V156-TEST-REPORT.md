@@ -1,5 +1,9 @@
 # Uji V156
 
+## T02b · Pengembalian koin dan rekonsiliasi permintaan
+
+HIJAU empat replay pengembalian identik, empat penolakan, satu debit dan satu audit. Regresi preview batch terdampak tetap lulus di Firestore Emulator. KUNING UI, integrasi jalur tepercaya dan penerapan pembatasan akun.
+
 ## T02a · Preview dan konfirmasi koin admin
 
 HIJAU Firestore Emulator: preview tanpa mutasi saldo, empat konfirmasi serentak satu hasil, delapan penolakan. Saldo V155 tetap terpisah. KUNING UI, endpoint, pembatasan akun lintas layanan dan biaya aktual.

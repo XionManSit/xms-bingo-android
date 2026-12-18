@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T02b · Pengembalian koin dan rekonsiliasi permintaan
+
+Basis terverifikasi a1b8a327d9253f11e4b983f033e0b206c8e56267. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan pengembalian dari sesi pemilik ke operator yang ditetapkan server. Catat pengurangan saldo, tanda terima dan audit dalam satu transaksi, tanpa kredit antarpemain.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-coin-grants.txt, functions/coin-grants156.js, tools/v156-coin-grants.cjs.
+
+HIJAU empat replay pengembalian identik, empat penolakan, satu debit dan satu audit. Regresi preview batch terdampak tetap lulus di Firestore Emulator. KUNING UI, integrasi jalur tepercaya dan penerapan pembatasan akun.
+
+Lanjutan berikutnya. Lanjutkan rekonsiliasi saldo dan audit koin V156. Setelah pemverifikasi serta pembatasan tersedia, sambungkan UI admin.
+
 ## T02a · Preview dan konfirmasi koin admin
 
 Basis terverifikasi 3369eeb212d5937c031fedd3a639d617c8ab6a41. SHA checkpoint ini tersedia dari git log -1.

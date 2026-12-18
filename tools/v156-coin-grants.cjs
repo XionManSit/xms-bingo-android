@@ -5,7 +5,7 @@ const { randomUUID } = require('node:crypto');
 const sdk = require('node:module').createRequire(require.resolve('../functions/slots'));
 const { initializeApp, deleteApp } = sdk('firebase-admin/app');
 const { getFirestore } = sdk('firebase-admin/firestore');
-const { previewGrant, confirmGrant } = require('../functions/coin-grants156');
+const { previewGrant, confirmGrant, returnCoins } = require('../functions/coin-grants156');
 
 assert.equal(process.env.GCLOUD_PROJECT, 'demo-xms-v156');
 assert.match(process.env.FIRESTORE_EMULATOR_HOST || '', /^127\.0\.0\.1:\d+$/);
@@ -19,6 +19,8 @@ const records = {
   'admin/email': accounts.owner.email,
   'users/alice': { authUid: 'alice', email: accounts.alice.email },
   'users/bobby': { authUid: 'bobby', email: accounts.bobby.email },
+  'emailIndex/alice_at_example,invalid': { uid: 'alice', username: 'alice' },
+  'emailIndex/bobby_at_example,invalid': { uid: 'bobby', username: 'bobby' },
 };
 const services = {
   db,
@@ -28,6 +30,7 @@ const services = {
       return { ...accounts[token], email_verified: true, auth_time: Math.floor(at / 1000) };
     },
     getUser: async uid => accounts[uid],
+    getUserByEmail: async email => Object.values(accounts).find(account => account.email === email),
   },
   config: { read: async key => records[key] ?? null },
 };
@@ -66,6 +69,22 @@ async function run() {
   assert.equal((await db.collection('coinGrantAudit156').get()).size, 1);
   assert.equal((await db.collection('coins156').doc('alice').collection('entries').get()).size, 1);
   assert.equal((await db.collection('slotWallets155').get()).size, 0);
+  const debitId = randomUUID();
+  const debit = (token, amount, request = debitId) => returnCoins(services, token, request, amount, at);
+  await assert.rejects(debit('alice', 0), /invalid amount/);
+  await assert.rejects(debit('alice', 5), /insufficient/);
+  const returned = await Promise.all(Array.from({ length: 4 }, () => debit('alice', 3)));
+  for (const item of returned) assert.deepEqual(item, returned[0]);
+  assert.equal(returned[0].recipient, accounts.owner.uid);
+  assert.notEqual(returned[0].recipient, accounts.bobby.uid);
+  await assert.rejects(debit('alice', 4), /conflict/);
+  await assert.rejects(debit('alice', 2, randomUUID()), /insufficient/);
+  assert.deepEqual(await read('alice'), { units: 1, seq: 2 });
+  assert.deepEqual(await read('bobby'), { units: 6, seq: 1 });
+  assert.equal(await read('owner'), undefined);
+  assert.equal((await db.collection('coinReturnAudit156').get()).size, 1);
+  assert.equal((await db.collection('coins156').doc('alice').collection('entries').get()).size, 2);
+  console.log('PASS player return to configured operator, 4 retries, 4 denials, no spendable operator credit');
   console.log('PASS grant draft without balance mutation, 4 confirmations converge, 8 denials, atomic V156 ledger and audit');
 }
 run().catch(error => {

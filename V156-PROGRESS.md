@@ -1,5 +1,11 @@
 # Progres V156
 
+## T02b · Pengembalian koin dan rekonsiliasi permintaan
+
+Tambahkan pengembalian dari sesi pemilik ke operator yang ditetapkan server. Catat pengurangan saldo, tanda terima dan audit dalam satu transaksi, tanpa kredit antarpemain.
+
+HIJAU empat replay pengembalian identik, empat penolakan, satu debit dan satu audit. Regresi preview batch terdampak tetap lulus di Firestore Emulator. KUNING UI, integrasi jalur tepercaya dan penerapan pembatasan akun.
+
 ## T02a · Preview dan konfirmasi koin admin
 
 Tambah preview batch dari username terverifikasi, saldo V156 dan tenggat. Konfirmasi ulang mengecek operator, penerima dan saldo sebelum menulis ledger dan audit atomik.

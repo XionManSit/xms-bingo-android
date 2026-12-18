@@ -142,4 +142,49 @@ async function confirmGrant(services, token, requestId, now = Date.now()) {
   });
 }
 
-module.exports = { previewGrant, confirmGrant };
+// An ordinary player can return only their own coins. The operator is
+// resolved by the server, and no spendable wallet is credited.
+async function returnCoins(services, token, requestId, amount, now = Date.now()) {
+  const { uid: actor } = await verifySession(services, token, 'player', now);
+  requireValid(Number.isSafeInteger(amount) && amount > 0 && amount <= MAX_BALANCE, 'invalid amount');
+  const { db, auth, config } = services;
+  const key = digest(['return', batchKey(actor, requestId)]);
+  const receipt = db.collection('coinReturnReceipts156').doc(key);
+
+  function replay(snapshot) {
+    const existing = snapshot.data();
+    requireValid(existing?.actor === actor && existing.amount === amount, 'return request conflict');
+    return existing;
+  }
+
+  const prior = await receipt.get();
+  if (prior.exists) return replay(prior);
+
+  const email = await config.read('admin/email');
+  requireValid(typeof email === 'string' && email.length > 0, 'return operator unavailable');
+  const operator = await auth.getUserByEmail(email);
+  requireValid(uid(operator?.uid) && operator.uid !== actor && operator.email === email &&
+    operator.emailVerified === true && !operator.disabled, 'return operator unavailable');
+
+  return db.runTransaction(async tx => {
+    const current = await tx.get(receipt);
+    if (current.exists) return replay(current);
+
+    const walletRef = db.collection('coins156').doc(actor);
+    const wallet = balance(await tx.get(walletRef));
+    requireValid(wallet.units >= amount, 'insufficient balance');
+    const result = {
+      uid: actor, actor, recipient: operator.uid, amount, id: key, kind: 'return', time: now,
+      before: wallet.units, after: wallet.units - amount, seq: wallet.seq + 1,
+    };
+    tx.set(walletRef, { units: result.after, seq: result.seq }, { merge: true });
+    tx.create(walletRef.collection('entries').doc(key), result);
+    tx.create(receipt, result);
+    tx.create(db.collection('coinReturnAudit156').doc(key), {
+      actor, recipient: operator.uid, entry: key, amount, time: now,
+    });
+    return result;
+  });
+}
+
+module.exports = { previewGrant, confirmGrant, returnCoins };
