@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03f · Enam pertandingan AI V156 mencapai hasil
+
+Jalankan harness pertandingan pada aset kandidat V156. Pertahankan aturan dan sumber acak mesin serta catat jumlah langkah, waktu worker dan penutupan worker.
+
+HIJAU enam pertandingan Extreme selesai, tanpa error halaman atau worker tersisa. Catur p95 279 ms pada host pengujian. Tidak ada peringkat atau EXP resmi.
+
 ## T04a · Prototipe mekanisme lima bonus slot
 
 Uji transformasi simbol lima tema secara deterministik dan pertahankan Scatter. Simpan parameter kandidat dan batas integrasi.

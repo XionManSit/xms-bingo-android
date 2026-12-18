@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03f · Enam pertandingan AI V156 mencapai hasil
+
+Basis terverifikasi 2bdec20f0a133939d83b0990b454d019e3c04f00. SHA checkpoint ini tersedia dari git log -1.
+
+Jalankan harness pertandingan pada aset kandidat V156. Pertahankan aturan dan sumber acak mesin serta catat jumlah langkah, waktu worker dan penutupan worker.
+
+Berkas perubahan termasuk V156-AI.md, evidence/v156-ai-matches.txt, tools/v155-matches.cjs.
+
+HIJAU enam pertandingan Extreme selesai, tanpa error halaman atau worker tersisa. Catur p95 279 ms pada host pengujian. Tidak ada peringkat atau EXP resmi.
+
+Lanjutan berikutnya. Uji pemulihan setelah koneksi terputus dengan tingkat terpilih. Lanjut multiplayer kandidat dan rancangan matematika slot.
+
 ## T04a · Prototipe mekanisme lima bonus slot
 
 Basis terverifikasi 7e21d7e5456686e5780adc125511739035c16fc9. SHA checkpoint ini tersedia dari git log -1.

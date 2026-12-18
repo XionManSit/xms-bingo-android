@@ -1,5 +1,5 @@
-# V156 · T04a · Prototipe mekanisme lima bonus slot
+# V156 · T03f · Enam pertandingan AI V156 mencapai hasil
 
-Selesaikan dan catat hasil pertandingan penuh AI. Tetapkan matematika dan aset slot sebelum mengaktifkan layanan resmi.
+Uji pemulihan setelah koneksi terputus dengan tingkat terpilih. Lanjut multiplayer kandidat dan rancangan matematika slot.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

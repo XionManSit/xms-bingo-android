@@ -36,8 +36,14 @@ const out=path.resolve(process.argv[2]||'qa-v155','FullAI');fs.mkdirSync(out,{re
    };
    return Array.from(document.querySelector('#v134BotGame').options,o=>o.value);
   });
-  assert.equal(ids.length,18);
-  const only=process.argv.slice(3);assert(only.every(g=>ids.includes(g)));
+  const args=process.argv.slice(3);
+  const v156=args.includes('--v156');
+  if(v156){
+   const {catalog}=require('../functions/catalog156');
+   assert.deepEqual([...ids].sort(),catalog.filter(game=>game.category==='board').map(game=>game.id).sort());
+   assert.equal(await p.locator('#v156Difficulty').inputValue(),'extreme');
+  }else assert.equal(ids.length,18);
+  const only=args.filter(arg=>arg!=='--v156');assert(only.every(g=>ids.includes(g)));
   let total=0;
   for(const g of ids.filter(g=>!only.length||only.includes(g))){
    const start=performance.now();

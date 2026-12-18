@@ -1,0 +1,7 @@
+{"g":"ular","moves":45,"result":"bot","workerReplies":0,"p95ms":null,"maxms":null,"active":0,"durationMs":3212}
+{"g":"ludo","moves":137,"result":"bot","workerReplies":140,"p95ms":60,"maxms":78,"active":0,"durationMs":41702}
+{"g":"gaple","moves":18,"result":"bot","workerReplies":9,"p95ms":56,"maxms":56,"active":0,"durationMs":3178}
+{"g":"kapal","moves":29,"result":"bot","workerReplies":29,"p95ms":47,"maxms":47,"active":0,"durationMs":8144}
+{"g":"kotak","moves":9,"result":"bot","workerReplies":15,"p95ms":245,"maxms":245,"active":0,"durationMs":5867}
+{"g":"catur","moves":34,"result":"bot","workerReplies":34,"p95ms":279,"maxms":284,"active":0,"durationMs":16694}
+PASS 6 complete browser AI matches, no page errors or active workers at finish
