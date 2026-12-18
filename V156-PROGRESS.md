@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03m · Perbandingan AI Extreme dengan Normal
+
+Lima judul diuji dalam 20 pertandingan berpasangan dengan dua benih dan kedua posisi pemain. Legalitas diperiksa pada setiap langkah.
+
+Extreme menang 16, Normal menang 3, dan satu Catur mencapai batas langkah uji. Waktu keputusan host dicatat. Bukti di evidence/v156-ai-duels.txt.
+
 ## T03l · Enam papan multiplayer tuntas di emulator
 
 Dua sesi Chromium dengan Firebase Auth/RTDB Emulator serta Rules repo menuntaskan enam papan aktif. Catur juga pulih di tengah pertandingan.

@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03m · Perbandingan AI Extreme dengan Normal
+
+Basis terverifikasi 48ac07c6d2a520e0de2a91817d6f49dd4acf527c. SHA checkpoint ini tersedia dari git log -1.
+
+Lima judul diuji dalam 20 pertandingan berpasangan dengan dua benih dan kedua posisi pemain. Legalitas diperiksa pada setiap langkah.
+
+Berkas perubahan termasuk V156-AI.md, evidence/v156-ai-duels.txt, tools/v156-ai-duels.cjs.
+
+Extreme menang 16, Normal menang 3, dan satu Catur mencapai batas langkah uji. Waktu keputusan host dicatat. Bukti di evidence/v156-ai-duels.txt.
+
+Lanjutan berikutnya. Uji lawan bot warisan dan kinerja di HP fisik tetap terbuka. Lanjutkan pemantauan soak dan antrian signed.
+
 ## T03l · Enam papan multiplayer tuntas di emulator
 
 Basis terverifikasi 51491b5e22fd6cc6e9e16f2d62744d209e195679. SHA checkpoint ini tersedia dari git log -1.

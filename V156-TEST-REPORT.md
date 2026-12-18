@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03m · Perbandingan AI Extreme dengan Normal
+
+Extreme menang 16, Normal menang 3, dan satu Catur mencapai batas langkah uji. Waktu keputusan host dicatat. Bukti di evidence/v156-ai-duels.txt.
+
 ## T03l · Enam papan multiplayer tuntas di emulator
 
 Ular Tangga, Ludo, Gaple, Perang Kapal, Sambung Kotak dan Catur lulus. Empat judul tercatat 642 permintaan RTDB sukses. Bukti di evidence/v156-board-rooms.txt.
