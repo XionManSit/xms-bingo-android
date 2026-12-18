@@ -1,6 +1,6 @@
 # Kelayakan V155
 
-## Status per tahap · setelah M37
+## Status per tahap · M40
 
 Tahap 10 ditahan. Nomor M adalah checkpoint Git. Nomor R merujuk tahapan master. **Teruji** menyatakan cakupan di kolom bukti. **Parsial** masih membutuhkan verifikasi tambahan. **Tertahan** memerlukan akses atau keputusan pemilik.
 
@@ -27,17 +27,17 @@ Tahap 10 ditahan. Nomor M adalah checkpoint Git. Nomor R merujuk tahapan master.
 | R19 Pemulihan | Parsial | Putus koneksi AI, respons spin hilang, rekonsiliasi, antrean ID. Pergantian radio dan process death Android belum |
 | R20 Backup | Parsial | Ekspor dan impor emulator lokal. Retensi, sasaran waktu pemulihan dan operasi riil belum |
 | R21 Pembaruan | Parsial | Force Update, rollback dan pemeriksaan versi endpoint. Peluncuran server dan pengujian rilis tujuan baru tertahan |
-| R22 Kinerja | Belum lulus | M33 sekitar 27 FPS kompositor pada empat putaran. Target perangkat belum terbukti |
+| R22 Kinerja | Belum lulus | M36 kompositor Low 28,55 FPS dan Auto 27,89 pada empat putaran per mode. Belum stabil 30 FPS |
 | R23 Diagnostik | Parsial | Sanitasi dan sampling lokal. Pelaporan eksternal belum disetujui |
 | R24 Game | Parsial | 18 hasil AI, 175 ronde kartu, 5 spin via emulator, 21 lobi di Android. Belum 26/26 end-to-end |
 | R25 Keamanan | Parsial | 21 izin, 47 penolakan Rules, perlombaan transaksi, sesi, versi dan lintas UID di emulator |
 | R26 Durasi | Parsial | Mesin Node 30, 60 dan 180 menit. WebView Android jangka panjang dan perangkat fisik belum |
 | R27 Perbaikan | Parsial | Gerak sangkut saat respons lambat dan geometri dialog diperbaiki. FPS dan gerbang lain terbuka |
-| R28 APK | Parsial | M33 debug lulus. Periksa APK baru setelah perubahan runtime M36 |
-| R29 Upgrade | Parsial | Signed M22 dan migrasi profil sintetis M35 terpisah. Ulangi upgrade APK baru |
+| R28 APK | Teruji | Dua APK signed M39, 112 aset identik per paket, SHA-256, verifikasi sertifikat dan pemasangan AVD |
+| R29 Upgrade | Parsial | Upgrade langsung V154 ke M39 lulus. Identitas Firebase diuji terpisah dengan data sintetis. Belum ada bukti gabungan pada HP nyata |
 | R30 Gold Master | Tertahan | Belum memenuhi gerbang wajib. Tidak ada izin distribusi atau aktivasi produksi |
 
-Rincian ada di [AI](V155-AI.md), [performa](V155-PERFORMANCE.md), [Firebase](V155-FIREBASE.md), [keamanan](V155-SECURITY.md), [pembaruan](V155-FORCE-UPDATE.md), [upgrade](V155-UPGRADE.md) dan [tes](V155-TEST-REPORT.md). Daftar berikut adalah riwayat per checkpoint. Gunakan tabel di atas untuk status lintas tahap.
+Lihat [matriks 26 game](V155-GAMES.md) dan [bukti signed](evidence/v155-m40.txt). Rincian ada di [AI](V155-AI.md), [performa](V155-PERFORMANCE.md), [Firebase](V155-FIREBASE.md), [keamanan](V155-SECURITY.md), [pembaruan](V155-FORCE-UPDATE.md), [upgrade](V155-UPGRADE.md) dan [tes](V155-TEST-REPORT.md). Daftar berikut adalah riwayat per checkpoint. Gunakan tabel di atas untuk status lintas tahap.
 
 ## Admin Control Center · Tahap 10 ditahan
 

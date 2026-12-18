@@ -1,5 +1,5 @@
-# V155 · M39a · R18 R24 R30 Cakupan judul, changelog dan biaya versi
+# V155 · M40 · R28 R29 Dua APK signed dan upgrade V154 terverifikasi
 
-Lihat run signed 50235842672 pada b054fbc. Cocokkan SHA dan bukti upgrade. Pantau sesi Chromium 180 menit M33, 60 menit M36 dan Node 24 jam jika tersedia.
+Lanjutkan soak terukur dan paket QA. Jangan menyamakan keberhasilan APK dengan kelulusan R30. Target FPS, layanan resmi, pengujian fisik dan persetujuan distribusi tetap terbuka.
 
 Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

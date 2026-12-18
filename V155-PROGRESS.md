@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M40 · R28 R29 Dua APK signed dan upgrade V154 terverifikasi
+
+Kedua artefak terverifikasi dari b054fbc, build 50235842672. Periksa lokal SHA-256, manifest dan 112 aset setiap APK. Hapus penerima sementara dari workflow dan kembalikan enkripsi ke sertifikat pengiriman semula. Penanda tangan Android tetap sama.
+
+HIJAU instalasi Private Beta .test dan upgrade langsung paket reguler V154 ke V155 dalam AVD terisolasi. UID paket, dataDir, firstInstallTime dan OFF bertahan. Nol crash/ANR pada jendela uji. KUNING gabungan Firebase dan upgrade nyata. Lihat evidence/v155-m40.txt.
+
 ## M39a · R18 R24 R30 Cakupan judul, changelog dan biaya versi
 
 Periksa silang 26 judul dengan bukti M32 sampai M39. Pisahkan klaim tampilan, putaran, pertandingan dan hasil resmi. Sertakan panduan pemilihan paket dan tinjauan awal distribusi.

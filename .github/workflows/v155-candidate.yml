@@ -264,13 +264,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir sealed
-          recipients=(tools/v155-delivery.pem)
-          if [[ -f tools/v155-handoff.crt ]]; then
-            openssl x509 -checkend 0 -noout -in tools/v155-handoff.crt
-            recipients+=(tools/v155-handoff.crt)
-          fi
-          openssl cms -encrypt -binary -aes256 -in dist/XMS-Bingo-V155-release.apk -outform DER -out sealed/candidate.cms "${recipients[@]}"
-          openssl cms -encrypt -binary -aes256 -in beta/XMS-Bingo-V155-Private-Beta.apk -outform DER -out sealed/private-beta.cms "${recipients[@]}"
+          openssl cms -encrypt -binary -aes256 -in dist/XMS-Bingo-V155-release.apk -outform DER -out sealed/candidate.cms tools/v155-delivery.pem
+          openssl cms -encrypt -binary -aes256 -in beta/XMS-Bingo-V155-Private-Beta.apk -outform DER -out sealed/private-beta.cms tools/v155-delivery.pem
           cp beta/signed.sha256 sealed/beta.sha256
           cp beta/signature.txt sealed/beta-signature.txt
           cp beta/package.txt sealed/beta-package.txt

@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M40 · R28 R29 Dua APK signed dan upgrade V154 terverifikasi
+
+HIJAU instalasi Private Beta .test dan upgrade langsung paket reguler V154 ke V155 dalam AVD terisolasi. UID paket, dataDir, firstInstallTime dan OFF bertahan. Nol crash/ANR pada jendela uji. KUNING gabungan Firebase dan upgrade nyata. Lihat evidence/v155-m40.txt.
+
 ## M39a · R18 R24 R30 Cakupan judul, changelog dan biaya versi
 
 HIJAU 54 gambar Android unik untuk lobi, AI, slot, simbol dan bonus. Dalam 30 sampel paralel, Force Update menambah satu GET dan 90 B isi respons per validasi. Uji APK dan soak masih terpisah.

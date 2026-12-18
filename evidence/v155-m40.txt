@@ -1,0 +1,45 @@
+https://github.com/XionManSit/xms-bingo-android/actions/runs/50235842672
+b054fbcd779896082ac9e3acf2bc27ca6678cff5
+Verified artifact hashes
+17198954257 edf5351315bd0af7e07b936a9b7e6a2595c90a75df49b57be517058a4ed40434
+17200301691 7d2b776c8f14589138fc223af70deefff7f6fe3dbe03c42bf19605abf31130d5
+Signer SHA-256 2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87
+package: name='io.github.xionmansit.twa' versionCode='15401' versionName='1.54.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+f9725d152af8f4cdc8b5f237e5232313114e692f912b45f815daa80623086719
+io.github.xionmansit.twa 15501 1.55.0 10436750 bytes
+io.github.xionmansit.twa.test 15501 1.55.0 10436762 bytes
+f41540a7c4afe372ae55392ea172974bfbe4632045c29d064a3089ecc5c07959  XMS-V155-Upgrade-15401.apk
+d913398c299bf93128679a21e561707959b90f336c9c93e195e40260477c43fd  XMS-V155-Private-Beta.apk
+PASS two consecutive emulator isolation checks before installation
+uid: preserved
+firstInstallTime: preserved
+dataDir: preserved
+versionCode: updated
+PASS in-place installation; package UID, first install time and data directory preserved. WebView sound is checked separately. No Firebase data migration test.
+Pre-install exceptions: 0
+Android runtime exceptions 0 app crash or ANR records 0
+PASS runtime and app exit history during offline upgrade
+Found control: [^\w]*Menu
+Found control: Tampilan\s*&\s*pengaturan
+Found control: [^\w]*Suara:\s*ON
+Found control: [^\w]*Suara:\s*OFF
+PASS offline Android sound changed ON to OFF in V154
+Found control: Masuk
+Found control: Daftar
+Found control: Suara dinonaktifkan
+PASS offline Android sound remained OFF after signed upgrade to V155
+Found control: Masuk
+Found control: Daftar
+Found control: Suara dinonaktifkan
+PASS offline Android sound remained OFF after signed upgrade to V155
+Performing Streamed Install
+Success
+Starting: Intent { cmp=io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity
+TotalTime: 1061
+WaitTime: 1078
+Complete
+Android runtime exceptions 0 app crash or ANR records 0
+PASS runtime and app exit history during offline upgrade

@@ -1,8 +1,19 @@
 # Upgrade Android V154 ke kandidat revisi
 
-Pengujian upgrade harus diulang. Debug memakai suffix .test sehingga tidak mengukur penggantian instalasi V154. Konfigurasi rilis tetap io.github.xionmansit.twa, 1.55.0, 15501. tools/v155-verify-update.py memeriksa identitas dan sidik jari historis. Jangan menjalankan alur rilis lama dengan prasyarat puzzle offline.
+Hasil terkini tercatat pada bagian M40. Ulangi upgrade bila APK berubah. Debug memakai suffix .test sehingga tidak mengukur penggantian instalasi V154. Konfigurasi rilis tetap io.github.xionmansit.twa, 1.55.0, 15501. tools/v155-verify-update.py memeriksa identitas dan sidik jari historis. Jangan menjalankan alur rilis lama dengan prasyarat puzzle offline.
 
 Saat gerbang lain lulus, gunakan instalasi V154 dengan profil sintetis, sesi dan preferensi tersimpan. Rekam UID, saldo/urutan ledger poin, statistik, jumlah riwayat dan pengaturan. Verifikasi kedua sertifikat terlebih dahulu. Pasang kandidat dengan pembaruan di tempat tanpa uninstall atau clear data. Periksa paket, versi, akun, preferensi, ledger lama, saldo slot awal nol atau sesuai server, dan transaksi tertunda. Ulangi pembukaan serta cek SHA-256 APK dan aset. Tahan publikasi sampai seluruh bukti valid.
+
+## M40 · pasang langsung V154 ke M39
+
+[Run 50235842672](https://github.com/XionManSit/xms-bingo-android/actions/runs/50235842672) membangun sumber b054fbcd779896082ac9e3acf2bc27ca6678cff5. [Bukti](evidence/v155-m40.txt). Kedua paket menggunakan versi 1.55.0 (15501), penanda tangan tunggal dengan sidik jari SHA-256 V154 2d5838f43914a65b983e7938fd5ac67f023ef6339289d9fe9e151cae1d087c87 dan tanpa debug. Verifikasi ulang lokal dengan membuka CMS, membandingkan dua digest arsip GitHub dan SHA-256 APK, membaca AndroidManifest biner dan membandingkan isi 112 berkas aset setiap APK dengan www. Tidak ada server URL pengganti.
+
+| APK | Byte | SHA-256 |
+|---|---:|---|
+| XMS-V155-Private-Beta.apk | 10436762 | d913398c299bf93128679a21e561707959b90f336c9c93e195e40260477c43fd |
+| XMS-V155-Upgrade-15401.apk | 10436750 | f41540a7c4afe372ae55392ea172974bfbe4632045c29d064a3089ecc5c07959 |
+
+AVD API 35 terisolasi. Pasang APK resmi V154 dengan SHA-256 f9725d152af8f4cdc8b5f237e5232313114e692f912b45f815daa80623086719. Ubah suara ke OFF. Pembaruan in-place ke V155 dengan adb install -r mempertahankan UID Android, direktori data, waktu pemasangan awal serta OFF pada dua peluncuran sesudah upgrade. Private Beta dipasang terpisah, diluncurkan dan terlihat menampilkan Masuk dan Daftar. Nol exception Android, crash dan ANR yang teramati dalam kedua jendela pengujian. Bukti transfer akun sintetis ada di M24 dan [regresi M35](evidence/v155-m36.txt). Bukti terpisah ini belum menjamin seluruh akun dan data pengguna riil di perangkat fisik.
 
 ## Arsip sebelum master revisi
 
