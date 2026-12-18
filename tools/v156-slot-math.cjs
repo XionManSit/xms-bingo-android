@@ -1,13 +1,9 @@
 'use strict';
 // Reproducible game-math study only. Never use seeded draws in the live engine.
 const assert = require('node:assert/strict');
-const { applyBonus, WILD, SCATTER } = require('../functions/slot-bonus156');
-const { nextFreeSpin } = require('../functions/slot-free156');
+const { WILD, SCATTER } = require('../functions/slot-bonus156');
+const { sampleRound156, prize, COST: cost, SCALE } = require('../functions/slot-model156');
 
-const weights = [14, 14, 12, 12, 11, 11, 10, 10, 3, 3];
-const basePrizes = [25, 30, 36, 42, 48, 54, 65, 80, 100];
-const bonusRate = { zeus: 4, aztec: 6, kipas: 2, naga: 2, phoenix: 5 };
-const cost = 10;
 const TARGET = 0.95;
 const includeFreeSpins = process.argv.includes('--free-spins');
 
@@ -31,41 +27,6 @@ function rng(seed) {
   };
 }
 
-function symbol(draw) {
-  let bucket = draw(100);
-  for (const [id, weight] of weights.entries()) {
-    if (bucket < weight) return id;
-    bucket -= weight;
-  }
-  throw Error('Weights do not cover all buckets');
-}
-
-function prize(line) {
-  if (line.includes(SCATTER)) return 0;
-  const base = line.find(cell => cell !== WILD) ?? WILD;
-  return line.every(cell => cell === base || cell === WILD) ? basePrizes[base] : 0;
-}
-
-function eventFor(game, grid, draw) {
-  switch (game) {
-    case 'zeus': return { multiplier: [2, 3, 5][draw(3)] };
-    case 'aztec': {
-      const from = draw(WILD);
-      return { from, to: (from + 1 + draw(WILD - 1)) % WILD };
-    }
-    case 'kipas': return { column: draw(3) };
-    case 'naga': return { row: draw(3), column: draw(3), remaining: 3 };
-    case 'phoenix': {
-      const ordinary = grid.flatMap((row, i) => row.flatMap((value, j) =>
-        value < WILD ? [{ row: i, column: j, value }] : []));
-      if (!ordinary.length) return null;
-      const { row, column, value } = ordinary[draw(ordinary.length)];
-      return { replacements: [{ row, column, symbol: (value + 1 + draw(WILD - 1)) % WILD }] };
-    }
-  }
-  throw Error('Unknown theme');
-}
-
 function sample(game, paidTarget, seed) {
   const draw = rng(seed);
   let carry = null;
@@ -74,22 +35,16 @@ function sample(game, paidTarget, seed) {
   const scores = new Map();
   const freeScores = new Map();
   while (paid < paidTarget || freeRemaining > 0) {
-    let grid = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => symbol(draw)));
-    let usesFreeSpin = false;
-    if (includeFreeSpins) {
-      const next = nextFreeSpin(grid, freeRemaining);
-      ({ usesFreeSpin, remaining: freeRemaining } = next);
+    const round = sampleRound156(game, { carry, freeRemaining: includeFreeSpins ? freeRemaining : null }, draw);
+    carry = round.carry;
+    const { raw, free: next } = round;
+    if (next) {
+      freeRemaining = next.remaining;
       if (next.awarded) triggers++;
       awarded += next.awarded;
     }
-    let multiplier = 1;
-    const event = carry || (draw(100) < bonusRate[game] ? eventFor(game, grid, draw) : null);
-    if (event) {
-      const result = applyBonus(game, grid, event);
-      ({ grid, carry, multiplier } = result);
-      bonuses++;
-    }
-    const raw = prize(grid[1]) * multiplier;
+    if (round.event) bonuses++;
+    const usesFreeSpin = next?.usesFreeSpin === true;
     scores.set(raw, (scores.get(raw) || 0) + 1);
     if (usesFreeSpin) {
       free++;
@@ -127,14 +82,13 @@ function fit(sample) {
     Math.abs(stats(sample, candidate).rtp - TARGET) < Math.abs(stats(sample, best).rtp - TARGET) ? candidate : best);
 }
 
-assert.equal(weights.reduce((a, b) => a + b), 100);
 assert.equal(prize([WILD, WILD, WILD]), 100);
 assert.equal(prize([WILD, SCATTER, WILD]), 0);
 assert.equal(prize([WILD, 1, 1]), 30);
 assert.equal(prize([0, 1, WILD]), 0);
 const percentage = n => +(n * 100).toFixed(3);
 
-for (const [i, game] of Object.keys(bonusRate).entries()) {
+for (const [i, game] of Object.keys(SCALE).entries()) {
   const training = sample(game, 300000, (i + 1) * 12347);
   const scale = fit(training);
   const validation = sample(game, 1000000, ((i + 1) * 127031) ^ 0x68201acd);
@@ -145,6 +99,7 @@ for (const [i, game] of Object.keys(bonusRate).entries()) {
     hitPct: percentage(measured.hit), maxPayout: measured.max,
     bonusPct: percentage(validation.bonuses / validation.count) };
   if (includeFreeSpins) {
+    assert.equal(scale, SCALE[game]);
     const triggerRate = validation.triggers / validation.paid;
     assert(Math.abs(triggerRate - 0.0019795901263482235) < 0.00025, game + ' Scatter trigger drift');
     Object.assign(report, { triggers: validation.triggers, triggerPct: percentage(triggerRate),

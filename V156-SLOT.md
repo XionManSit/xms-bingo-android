@@ -45,3 +45,7 @@ Jalankan `node tools/v156-slot-math.cjs --free-spins`. Model menyesuaikan skala 
 | Phoenix | 1.972 | 6.010 | 96,758% | 0,635 |
 
 Frekuensi pemicu terukur 0,1965%–0,2021%, dekat dengan perhitungan 0,197959%. Ini hasil model satu payline yang dikalibrasi kembali, sehingga perbandingan langsung terhadap RTP T04b juga mencakup perubahan skala hadiah. Tabel resmi masih menunggu batas hadiah, evaluasi volatilitas, dan penyelesaian server. [Bukti simulasi dan regresi](evidence/v156-slot-math-free.txt)
+
+## Model kandidat yang dipakai bersama
+
+Modul internal `functions/slot-model156.js` memakai bobot, bonus, dan skala T04d. Simulasi dengan seed uji mereproduksi seluruh hasil sebelumnya. Jalur internal kandidat menggunakan `crypto.randomInt`. Batas teoritis model adalah 3.839 koin simulasi dari tiga Wild Zeus dan pengali 5, berbeda dari maksimum yang teramati dalam sampel. Versi `prototype-T04d` masih khusus kandidat. [Bukti regresi](evidence/v156-slot-model.txt)

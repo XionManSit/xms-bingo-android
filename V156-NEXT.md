@@ -1,5 +1,5 @@
-# V156 · T04d · Simulasi RTP lima slot dengan Free Spin
+# V156 · T04e · Model slot bersama dan RNG kandidat
 
-Finalisasi batas hadiah dan volatilitas. Selanjutnya uji transaksi hasil dan sisa putaran gratis secara atomik pada emulator. Penyelesaian kedua Bingo, backend Rp0 dan verifikasi APK signed masih terbuka.
+Verifikasi transaksi koin dan Free Spin atomik dengan Firestore Emulator sebelum mempertimbangkan integrasi privat. Fitur tetap terkunci.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

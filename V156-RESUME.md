@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04e · Model slot bersama dan RNG kandidat
+
+Basis terverifikasi 5d20ce57095152e70583688b5d7d0eeb589499e4. SHA checkpoint ini tersedia dari git log -1.
+
+Simulasi dan mesin internal kini memakai model yang sama. RNG resmi kandidat memakai crypto.randomInt. Batas teoritis per putaran 3.839 koin virtual.
+
+Berkas perubahan termasuk V156-SLOT.md, evidence/v156-slot-model.txt, functions/slot-model156.js, tools/v156-slot-math.cjs.
+
+Statistik dasar lima tema dan seluruh hasil Free Spin tereproduksi. Bukti di evidence/v156-slot-model.txt.
+
+Lanjutan berikutnya. Verifikasi transaksi koin dan Free Spin atomik dengan Firestore Emulator sebelum mempertimbangkan integrasi privat. Fitur tetap terkunci.
+
 ## T04d · Simulasi RTP lima slot dengan Free Spin
 
 Basis terverifikasi c5eef8c2f2c2aacf98f85eecfca4ff1d13da9c11. SHA checkpoint ini tersedia dari git log -1.

@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04e · Model slot bersama dan RNG kandidat
+
+Statistik dasar lima tema dan seluruh hasil Free Spin tereproduksi. Bukti di evidence/v156-slot-model.txt.
+
 ## T04d · Simulasi RTP lima slot dengan Free Spin
 
 Lulus lima juta putaran validasi berbiaya virtual, 30.214 putaran gratis diselesaikan, RTP 94,681%–96,758%. Hasil dasar T04b direproduksi persis. Bukti di evidence/v156-slot-math-free.txt.

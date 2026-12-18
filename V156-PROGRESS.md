@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04e · Model slot bersama dan RNG kandidat
+
+Simulasi dan mesin internal kini memakai model yang sama. RNG resmi kandidat memakai crypto.randomInt. Batas teoritis per putaran 3.839 koin virtual.
+
+Statistik dasar lima tema dan seluruh hasil Free Spin tereproduksi. Bukti di evidence/v156-slot-model.txt.
+
 ## T04d · Simulasi RTP lima slot dengan Free Spin
 
 Kalibrasi ulang model satu payline yang memasukkan hadiah putaran gratis. Tampilkan frekuensi pemicu, kontribusi ke RTP, dan hadiah maksimum teramati.
