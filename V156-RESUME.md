@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06j · Retensi dan rekonsiliasi ledger lama
+
+Basis terverifikasi b9c006ac8ade7af9e3ebc04424d082b5934a63fb. SHA checkpoint ini tersedia dari git log -1.
+
+Migrasi aset V154 ke V156 diuji lagi dengan dua entri ledger lama dan saldo yang cocok, memakai satu akun sintetis.
+
+Berkas perubahan termasuk V156-TRANSITION.md, evidence/v156-legacy-ledger.txt, tools/v156-webview-migration.cjs.
+
+UID yang sama membaca pemberian 50, pengembalian 5, saldo 45, profil dan statistik tidak berubah. Bukti di evidence/v156-legacy-ledger.txt.
+
+Lanjutan berikutnya. Soak Chromium 30 menit sedang diuji. Setelah selesai simpan hasil aktual, lalu verifikasi HP fisik dan backend tepercaya Rp0 sebelum rilis.
+
 ## T06i · Smoke ketahanan AI dan gerbang biaya
 
 Basis terverifikasi 2057536e9d6d7a710c81c8fe5d77c934a7452ea1. SHA checkpoint ini tersedia dari git log -1.

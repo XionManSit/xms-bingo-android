@@ -1,0 +1,1 @@
+PASS same UID reads two unchanged legacy ledger entries and their reconciled balance through RTDB Rules

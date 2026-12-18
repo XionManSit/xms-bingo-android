@@ -39,10 +39,15 @@ async function accountFixture() {
   const password = randomUUID();
   try {
     const { uid } = await auth.createUser({ email, password, emailVerified: true });
+    const firstEntry = { uid, actor: 'synthetic-operator', name: username, id: randomUUID(), kind: 'issue',
+      amount: 50, balance: 50, seq: 1, time: 1_740_000_000_000 };
+    const latestEntry = { uid, actor: uid, name: username, id: randomUUID(), kind: 'return',
+      amount: 5, balance: 45, seq: 2, time: 1_740_000_001_000 };
     const recordPaths = ['config/users/' + username, 'config/emailIndex/migrasiqa_at_example,invalid',
-      'statistik/' + username, 'xms155/balances/' + uid];
+      'statistik/' + username, 'xms155/balances/' + uid,
+      'xms155/entries/' + firstEntry.id, 'xms155/entries/' + latestEntry.id];
     const values = [{ username, authUid: uid, email, role: 'player', emailVerified: true, createdAt: 15401 },
-      { username, uid }, { game: { bingo75: { w: 3, m: 9 } } }, { balance: 45, seq: 1 }];
+      { username, uid }, { game: { bingo75: { w: 3, m: 9 } } }, latestEntry, firstEntry, latestEntry];
     const seed = structuredClone(values);
     if (legacyLink) {
       delete seed[0].authUid;
@@ -51,7 +56,7 @@ async function accountFixture() {
       seed[1] = null;
     }
     await db.ref().update(Object.fromEntries(recordPaths.map((key, index) => [key, seed[index]])));
-    return { email, password, uid, username, values,
+    return { email, password, uid, username, values, playerPaths: recordPaths.slice(2),
       read: () => Promise.all(recordPaths.map(key => db.ref(key).get().then(row => row.val()))),
       count: () => auth.listUsers().then(result => result.users.length), close: () => deleteApp(app) };
   } catch (error) {
@@ -152,10 +157,11 @@ async function login(page, account, identifier, version) {
       assert.deepEqual(await page.evaluate(() => [xmsUid(), getAuthUser()?.username]), [account.uid, account.username]);
       assert.deepEqual(await account.read(), account.values);
       assert.equal(await account.count(), 1);
-      const legacyData = await page.evaluate(({ username, uid }) => Promise.all([
-        xmsApi('GET', '/statistik/' + username + '.json'), xmsApi('GET', '/xms155/balances/' + uid + '.json'),
-      ]), { username: account.username, uid: account.uid });
+      const legacyData = await page.evaluate(paths => Promise.all(paths.map(path =>
+        xmsApi('GET', '/' + path + '.json'))), account.playerPaths);
       assert.deepEqual(legacyData, account.values.slice(2));
+      assert.equal(legacyData[2].balance - legacyData[3].amount, legacyData[1].balance);
+      console.log('PASS same UID reads two unchanged legacy ledger entries and their reconciled balance through RTDB Rules');
       console.log(legacyLink
         ? 'PASS V156 repairs verified legacy username with missing profile UID and index; original fields and history retained'
         : 'PASS V154 to V156 Chromium retains Firebase Emulator UID and original profile, statistics and legacy balance');

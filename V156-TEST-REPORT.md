@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06j · Retensi dan rekonsiliasi ledger lama
+
+UID yang sama membaca pemberian 50, pengembalian 5, saldo 45, profil dan statistik tidak berubah. Bukti di evidence/v156-legacy-ledger.txt.
+
 ## T06i · Smoke ketahanan AI dan gerbang biaya
 
 61 detik, 289 papan Extreme, 49 balasan Catur, nol error dan tidak ada papan yatim. Heap dan listener dicatat dua kali. Bukti di evidence/v156-soak-smoke.txt.

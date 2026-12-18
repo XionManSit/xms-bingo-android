@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06j · Retensi dan rekonsiliasi ledger lama
+
+Migrasi aset V154 ke V156 diuji lagi dengan dua entri ledger lama dan saldo yang cocok, memakai satu akun sintetis.
+
+UID yang sama membaca pemberian 50, pengembalian 5, saldo 45, profil dan statistik tidak berubah. Bukti di evidence/v156-legacy-ledger.txt.
+
 ## T06i · Smoke ketahanan AI dan gerbang biaya
 
 Tambahkan pengukuran siklus AI di Chromium. Kajian Rp0 mencatat batas Spark dan kebutuhan Blaze pada jalur Functions yang ada.

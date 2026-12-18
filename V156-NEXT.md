@@ -1,5 +1,5 @@
-# V156 · T06i · Smoke ketahanan AI dan gerbang biaya
+# V156 · T06j · Retensi dan rekonsiliasi ledger lama
 
-Soak jangka panjang dan HP fisik tetap terbuka. Jangan aktifkan slot/ranking resmi sampai backend tepercaya dengan biaya Rp0 terverifikasi. Publikasi memerlukan persetujuan pemilik.
+Soak Chromium 30 menit sedang diuji. Setelah selesai simpan hasil aktual, lalu verifikasi HP fisik dan backend tepercaya Rp0 sebelum rilis.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
