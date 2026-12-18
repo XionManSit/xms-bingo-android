@@ -1,0 +1,2 @@
+PASS pinned baseline 1.54.0 (15401), original package and signer, SHA-256 f9725d152af8f4cdc8b5f237e5232313114e692f912b45f815daa80623086719
+PASS debug candidate refused by upgrade preflight

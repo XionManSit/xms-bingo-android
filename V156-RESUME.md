@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06c · Baseline resmi V154 untuk verifikasi upgrade
+
+Basis terverifikasi dfcc3fc7c618a6679746331c4bc63c505124b983. SHA checkpoint ini tersedia dari git log -1.
+
+Pemeriksaan APK memastikan paket asli, sertifikat resmi, versi meningkat dan SHA-256 baseline pin. Baseline resmi V154 terverifikasi.
+
+Berkas perubahan termasuk V156-TRANSITION.md, evidence/v156-upgrade-preflight.txt, tools/v156-upgrade-check.py.
+
+aapt dan apksigner lulus untuk V154. Kandidat debug V156 ditolak sebagai pasangan upgrade. Bukti di evidence/v156-upgrade-preflight.txt.
+
+Lanjutan berikutnya. Jalankan preflight dan pemasangan pada APK V156 yang ditandatangani sertifikat asli ketika tersedia. Lanjutkan pengujian room Bingo dengan Firebase Emulator.
+
 ## T06b · APK debug V156 terverifikasi
 
 Basis terverifikasi aa1444567f93c17b47e808b4438265c155da6953. SHA checkpoint ini tersedia dari git log -1.

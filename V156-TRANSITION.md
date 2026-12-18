@@ -30,3 +30,7 @@ Metadata APK dan shell tertanam memakai 1.56.0 (15601), di atas V154 dan V155. K
 ### APK debug kandidat
 
 Gradle `assembleDebug` berhasil dari checkpoint `aa1444567f93c17b47e808b4438265c155da6953` setelah Gradle 8.14.3, JDK 21, SDK 36 dan Build Tools 35/36 tersedia di workspace. APK diuji secara statis dengan `aapt`, `apksigner`, dan `verify-android.py`. Paket debug terpisah, sertifikat Android Debug, 113 aset lokal mempunyai hash yang sama, dan konfigurasi Capacitor tidak memuat URL server. APK disimpan di workspace untuk QA. Instalasi di HP, upgrade dengan sertifikat asli dan penandatanganan paket resmi masih menunggu verifikasi. [Identitas dan SHA-256 APK debug](evidence/v156-debug-apk.txt)
+
+### Pemeriksaan awal upgrade
+
+`tools/v156-upgrade-check.py` memeriksa SHA-256 baseline, paket asli, sertifikat resmi, dan versionCode sebelum QA memasang APK. Jika kandidat disertakan, alat memastikan kandidat cocok dengan metadata repo dan memiliki kode yang meningkat. Baseline resmi V154 diunduh ulang dan lolos pemeriksaan. APK debug V156 ditolak sesuai kebijakan upgrade. Baseline signed V155 dipin berdasarkan bukti T00 dan belum diuji ulang pada checkpoint ini. Tidak ada pemasangan atau migrasi data Android yang dijalankan. [Bukti preflight](evidence/v156-upgrade-preflight.txt)

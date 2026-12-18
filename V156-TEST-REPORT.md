@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06c · Baseline resmi V154 untuk verifikasi upgrade
+
+aapt dan apksigner lulus untuk V154. Kandidat debug V156 ditolak sebagai pasangan upgrade. Bukti di evidence/v156-upgrade-preflight.txt.
+
 ## T06b · APK debug V156 terverifikasi
 
 113 aset APK cocok byte per byte dengan aset tertanam. SHA-256 dicatat di evidence/v156-debug-apk.txt. Tidak ada uji instalasi, rilis signed atau upgrade.

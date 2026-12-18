@@ -1,5 +1,5 @@
-# V156 · T06b · APK debug V156 terverifikasi
+# V156 · T06c · Baseline resmi V154 untuk verifikasi upgrade
 
-Verifikasi APK privat dengan sertifikat asli dan uji upgrade V154/V155. Lanjutkan Bingo end-to-end, HP fisik dan soak serta backend tepercaya Rp0 sebelum persetujuan rilis.
+Jalankan preflight dan pemasangan pada APK V156 yang ditandatangani sertifikat asli ketika tersedia. Lanjutkan pengujian room Bingo dengan Firebase Emulator.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

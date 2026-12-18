@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06c · Baseline resmi V154 untuk verifikasi upgrade
+
+Pemeriksaan APK memastikan paket asli, sertifikat resmi, versi meningkat dan SHA-256 baseline pin. Baseline resmi V154 terverifikasi.
+
+aapt dan apksigner lulus untuk V154. Kandidat debug V156 ditolak sebagai pasangan upgrade. Bukti di evidence/v156-upgrade-preflight.txt.
+
 ## T06b · APK debug V156 terverifikasi
 
 Build Gradle assembleDebug berhasil dari aa14445. aapt dan apksigner memastikan 1.56.0 (15601), paket .test dan sertifikat Android Debug.
