@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M42 · R06 R26 Pembanding AI V154 dan sampel durasi awal
+
+Bandingkan delapan judul tambahan terhadap implementasi asli v15401. Simpan sampel 30 menit pertama M33 dan Node. Tidak ada perubahan runtime setelah APK signed M39.
+
+HIJAU validasi delapan judul, termasuk tebak gambar dan legalitas. KUNING kekuatan Memory, 3 kemenangan dari 160 sampel saat lawan memiliki ingatan sempurna dan 20 dari 160 saat lawan hanya mengingat empat petak. M33 1.850 putaran dalam 1.804 detik.
+
 ## M41 · R22 R26 Soak Android terisolasi dengan pengukuran kompositor
 
 Tambahkan uji durasi Android 180 menit pada workflow khusus. Pertahankan suite debug dan semua pengujian signed. Tidak ada perubahan runtime APK. Galeri lokal M40 berisi 210 PNG yang berhasil dibuka pada Chromium.

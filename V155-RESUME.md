@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M42 · R06 R26 Pembanding AI V154 dan sampel durasi awal
+
+Basis terverifikasi 448d5f59fb95c39af6ba51590b533b6ea72063f6. SHA checkpoint ini tersedia dari git log -1.
+
+Bandingkan delapan judul tambahan terhadap implementasi asli v15401. Simpan sampel 30 menit pertama M33 dan Node. Tidak ada perubahan runtime setelah APK signed M39.
+
+Berkas perubahan termasuk V155-AI.md, V155-PERFORMANCE.md, evidence/v155-m42-ai.jsonl, evidence/v155-m42-durasi.txt, tools/v155-extra-comparison.cjs.
+
+HIJAU validasi delapan judul, termasuk tebak gambar dan legalitas. KUNING kekuatan Memory, 3 kemenangan dari 160 sampel saat lawan memiliki ingatan sempurna dan 20 dari 160 saat lawan hanya mengingat empat petak. M33 1.850 putaran dalam 1.804 detik.
+
+Lanjutan berikutnya. Periksa run Android 50237577989 dari M41. Catat hasil lengkap saat tersedia. Pantau web60-final, web180, cpu1440 pada direktori QA lokal m34. Tahan tahap 10.
+
 ## M41 · R22 R26 Soak Android terisolasi dengan pengukuran kompositor
 
 Basis terverifikasi 2e0c897e2f3ecfc7f5eba827b7b5c412c4ccd736. SHA checkpoint ini tersedia dari git log -1.

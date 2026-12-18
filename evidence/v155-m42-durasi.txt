@@ -1,0 +1,12 @@
+web180 30 1804 complete False
+1850 spins 37 cycles
+heap 7421860 8491892 17973004
+listeners 314 320 338
+nodes 1747 1769 1876
+p95 16.7 16.8 33.3
+max 49.9 116.7 383.3
+minPositions 9 25 29
+Extract {"elapsed":1804,"complete":false,"mode":"eco","cycle":37,"spins":1850,"plays":50,"minPositions":9,"n":2880,"p50":16.7,"p95":16.8,"max":66.7,"heap":17973004,"listeners":324,"nodes":1793,"taskSeconds":259.405327}
+cpu1440 30 1802 complete False
+moves 1800 rounds 30 samples 180000 avg 71915288 peak 114704384
+Extract {"elapsed":1802,"complete":false,"rounds":30,"count":1800,"drawsPerGame":36000,"meanRss":71915288,"peak":114704384,"maxSearch":110,"memory":{"rss":114524160,"heapTotal":75288576,"heapUsed":12706248,"external":2151728,"arrayBuffers":143647},"cpu":{"user":44154828,"system":1560157}}
