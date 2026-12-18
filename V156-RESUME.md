@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03c · Keluarkan integrasi Google dari V156
+
+Basis terverifikasi 18a26733759419686f19f458f124560c6087e2ca. SHA checkpoint ini tersedia dari git log -1.
+
+Keluarkan Google Sheets, Apps Script dan jadwal Google dari implementasi serta gerbang rilis aktif. Pertahankan arsip lama di riwayat Git, bukti manual pemilik, Firebase dan backup lokal terenkripsi.
+
+Berkas perubahan termasuk V156-API.md, V156-MATRIX.md, V156-RELEASE-CHECKLIST.md, V156-SPEC.md, V156-TRANSITION.md, ops/v156-sheets/Backup.gs, ops/v156-sheets/README.md, ops/v156-sheets/install.cjs, tools/v156-sheets-backup.cjs, tools/v156-sheets-install.cjs.
+
+HIJAU pemeriksaan diff dan cakupan. Pengujian Google yang sudah lulus disimpan sebagai riwayat. Tidak ada perubahan runtime atau data eksternal.
+
+Lanjutan berikutnya. Lanjutkan integrasi katalog V156 ke UI dan akses room. Google Sheets dan Apps Script tidak lagi menjadi prasyarat.
+
 ## T03b · Kontrak kompatibilitas room V156
 
 Basis terverifikasi 9508a849cf6a66a31661cec3dfb08a38f6854479. SHA checkpoint ini tersedia dari git log -1.

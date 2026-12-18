@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03c · Keluarkan integrasi Google dari V156
+
+HIJAU pemeriksaan diff dan cakupan. Pengujian Google yang sudah lulus disimpan sebagai riwayat. Tidak ada perubahan runtime atau data eksternal.
+
 ## T03b · Kontrak kompatibilitas room V156
 
 HIJAU judul aktif dan kode lama lulus, judul konflik atau pensiun ditolak. KUNING koneksi Google untuk proyek baru belum tersedia karena runtime browser gagal dan OAuth scope API belum diberikan ke sesi ini.

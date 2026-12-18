@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03c · Keluarkan integrasi Google dari V156
+
+Keluarkan Google Sheets, Apps Script dan jadwal Google dari implementasi serta gerbang rilis aktif. Pertahankan arsip lama di riwayat Git, bukti manual pemilik, Firebase dan backup lokal terenkripsi.
+
+HIJAU pemeriksaan diff dan cakupan. Pengujian Google yang sudah lulus disimpan sebagai riwayat. Tidak ada perubahan runtime atau data eksternal.
+
 ## T03b · Kontrak kompatibilitas room V156
 
 Validasi katalog, kode prefiks dan kode historis terhadap judul yang tercatat tanpa memodifikasi data awal. Script ID proyek Google sudah diterima secara privat.

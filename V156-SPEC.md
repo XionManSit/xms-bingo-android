@@ -3,6 +3,8 @@
 Repositori: XionManSit/xms-bingo-android. Kerjakan sebagai satu agen, satu percakapan dan satu branch kandidat `v156-ultimate-smart-candidate`. Instruksi ini menggantikan pembagian dua Codex sebelumnya. Tujuan: implementasi nyata sampai kandidat Gold Master terverifikasi, bukan sekadar laporan.
 
 ## Prioritas instruksi terbaru
+
+Keputusan pemilik terbaru. Google Apps Script, Google Sheets dan jadwal backup Google dikeluarkan dari cakupan aktif V156. Firebase tetap menjadi sumber data resmi. Pertahankan cadangan lokal terenkripsi dan uji pemulihan terisolasi. Keputusan ini tidak menghapus proyek Google maupun data yang sudah tersimpan.
 Instruksi ini menggantikan backlog fitur V155 yang tertunda, bukan menghapus perbaikan keamanan, stabilitas, atau bukti valid. Tidak perlu rilis V155. Prioritaskan blocker rilis, gabungkan perubahan terkait, gunakan CI incremental dan jangan menambah fitur di luar SPEC. Jangan mengorbankan gate keamanan untuk mengejar waktu.
 
 ## Protokol kerja dan transisi
@@ -15,7 +17,7 @@ Instruksi ini menggantikan backlog fitur V155 yang tertunda, bukan menghapus per
 
 ## Tahapan pelaksanaan
 0. Freeze dan audit basis: inventaris fitur, migrasi non-destruktif, pemetaan 150 poin ke implementasi dan bukti, daftar blocker V155 yang masih relevan (FPS, trusted backend, Spark, perangkat fisik, upgrade, distribusi).
-1. Core: Firebase Auth, Rules, UID, sesi, kontrak API, ledger koin/EXP, validasi tepercaya, backup Sheets/Apps Script, recovery dan tes negatif lintas UID/duplikasi. Kunci fitur sensitif bila validasi tepercaya gratis tidak tersedia.
+1. Core: Firebase Auth, Rules, UID, sesi, kontrak API, ledger koin/EXP, validasi tepercaya, backup lokal terenkripsi, recovery dan tes negatif lintas UID/duplikasi. Kunci fitur sensitif bila validasi tepercaya gratis tidak tersedia.
 2. Admin: lima menu, pencarian username, bulk coin preview/konfirmasi, audit, hak akses, monitoring, update manager dan rollback. Uji setiap tombol dan otorisasi.
 3. Game: katalog 13, enam AI lokal empat tingkat, dua Bingo manusia saja, migrasi aman, multiplayer, room unik, resume, matchmaking dan EXP tervalidasi. Uji aturan dan penyelesaian pertandingan setiap game.
 4. Slot: lima simulasi virtual nonredeemable, aset dan bonus unik, paytable dan odds transparan. Finalisasi parameter yang belum disepakati dengan usulan terdokumentasi; jangan mengaktifkan ekonomi resmi tanpa validasi tepercaya. Uji distribusi dan idempotensi.
@@ -30,10 +32,10 @@ Gunakan hijau = lulus dengan bukti, kuning = parsial/belum diuji, merah = gagal,
 Rekonstruksi rancangan 150 poin dari catatan percakapan; bukan salinan dokumen GitHub. Ketentuan terbaru mengalahkan ketentuan lama. Implementasi belum dimulai.
 
 ## Database
-1. Hybrid Firebase + Sheets
-2. Sheets backup
-3. Apps Script
-4. Backup per jam
+1. Firebase sebagai sumber data resmi
+2. Cadangan lokal terenkripsi
+3. Integrasi Apps Script dikeluarkan dari cakupan
+4. Jadwal backup Google dikeluarkan dari cakupan
 5. Backup manual
 6. Smart restore
 7. Smart sync
@@ -103,7 +105,7 @@ Rekonstruksi rancangan 150 poin dari catatan percakapan; bukan salinan dokumen G
 
 ## Keamanan dan performa
 61. Audit Firebase
-62. Keamanan API Sheets
+62. Keamanan akses cadangan lokal
 63. Rate limiting
 64. Smart cache
 65. Monitor kuota
@@ -206,7 +208,7 @@ Rekonstruksi rancangan 150 poin dari catatan percakapan; bukan salinan dokumen G
 - Koin baru nol; admin saja memberi, pemain hanya mengembalikan ke admin; bulk berdasarkan username, preview, konfirmasi, audit, tanpa edit saldo langsung. Ledger terpisah, idempotensi.
 - EXP level 1–100; Bronze 1–10, Silver 11–20, Gold 21–35, Platinum 36–50, Diamond 51–70, Master 71–90, Legend 91–100. Baru EXP0, pertahankan EXP lama. Menang/seri/kalah: Bingo masing-masing 100/–/15; Ular Tangga 40/–/10; Ludo 60/–/15; Domino 50/20/10; Perang Kapal 60/20/15; Sambung Kotak 40/15/10; Catur 80/30/15. AI multiplier 25/50/75/100%. Tanpa EXP slot, quit, duplikasi, transfer atau hadiah koin otomatis. Kurva level belum final. Hadiah kosmetik; koreksi admin diaudit.
 - Dua tema saja: Royal Obsidian Gold default (#08090D, #191B23, #D4AF37, #F5D98B, #FFF4D6), Galactic Sapphire Diamond (#050D20, #102A56, #287BFF, #73DFFF, #E5EFFF). Teks solid, tanpa glow fungsional, kontras WCAG AA 4.5:1 normal, 3:1 besar, target 16sp isi; uji semua halaman, state, ukuran layar, Low–Ultra, font scaling. Logo asli, kartu bawah, online hijau atas tengah. Aset WebP/SVG lokal, grafis 3D ringan Catur, Ludo, Domino, Perang Kapal. Beranda premium, navigasi sederhana, chat global.
-- Keamanan: Firebase Auth, verifikasi email, UID permanen, sesi aman, perangkat aktif, login mencurigakan, recovery, Rules, anti-cheat, koin/EXP, audit admin, backup terenkripsi. Security Center: verifikasi email, ganti password, perangkat, riwayat login/koin/EXP, logout semua, laporan, recovery. Jangan simpan rahasia di Sheets. Firebase authoritative; Sheets hanya backup/laporan. Validasi sensitif tepercaya; fail closed bila Spark tidak memadai. Rp0 target, bukan jaminan.
+- Keamanan: Firebase Auth, verifikasi email, UID permanen, sesi aman, perangkat aktif, login mencurigakan, recovery, Rules, anti-cheat, koin/EXP, audit admin, backup terenkripsi. Security Center: verifikasi email, ganti password, perangkat, riwayat login/koin/EXP, logout semua, laporan, recovery. Simpan kunci cadangan di luar arsip dan repository. Validasi sensitif tepercaya; fail closed bila Spark tidak memadai. Rp0 target, bukan jaminan.
 - Recovery: autosave langkah sah, auto resume jika satu sesi aktif, AI pause lokal, multiplayer tetap berjalan/timer aktif, reconnect state terbaru, selesai/kedaluwarsa tampil hasil, slot pulihkan transaksi/bonus tepercaya tanpa debit/hadiah ganda, cegah EXP ganda. Pulihkan setelah force close, restart, jaringan putus, perangkat berganti jika sesi online masih berlaku.
 - 20 penyempurnaan: Smart Launch, Login, Loading, Touch, Navigation, Room Invitation, Rematch, skill matchmaking, Friend System, Favorite Player, Do Not Disturb, Spectator, per-game settings, safe cache cleanup, on-demand assets, adaptive AI, error recovery, admin security alerts, backup preview, release verification. Gabungkan ke 150 poin tanpa duplikasi.
 - Pertahankan lima menu admin yang sederhana, profil modern, aksesibilitas, privasi dan data pemain. Jangan mengubah main atau produksi, jangan rilis tanpa persetujuan. Tidak memakai layanan berbayar. Uji HP fisik sebelum rilis; jangan menganggap hasil emulator sebagai bukti fisik.

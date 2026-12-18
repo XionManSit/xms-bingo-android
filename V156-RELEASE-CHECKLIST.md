@@ -1,12 +1,12 @@
 # Gerbang rilis V156
 
-Tahap 1. Pemeriksaan V156 berlaku untuk branch kandidat ini.
+Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script dan trigger Google tidak termasuk syarat rilis.
 
 - [x] Basis V155 dan bukti tersimpan
 - [ ] 13 game end-to-end; enam AI; Bingo tanpa bot
 - [ ] Lima slot simulasi dan paytable transparan
 - [ ] Auth, Rules, ledger, EXP, anti-duplikasi, backend tepercaya
-- [ ] Backup/restore dan retensi
+- [ ] Backup lokal terenkripsi, restore terisolasi dan retensi
 - [ ] Dua tema seluruh layar, kontras dan aksesibilitas
 - [ ] Recovery AI/multiplayer/transaksi
 - [ ] Admin dan fitur sosial

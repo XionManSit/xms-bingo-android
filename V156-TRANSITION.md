@@ -14,3 +14,7 @@ V155 build signed `b054fbcd779896082ac9e3acf2bc27ca6678cff5` dan 112 aset diperi
 V156 mengurangi katalog aktif menjadi 13, mempertahankan 21 identitas dan lima catatan slot historis pada data V155. Pisahkan pengenal game yang dapat dimainkan dari pengenal historis sebelum mengubah katalog. Pertahankan path room, statistik, poin, sesi dan referensi transaksi lama untuk audit. Jangan memindahkan saldo atau EXP melalui klien. Jangan remap saldo slot atau riwayat V155 ke tema V156. Kebijakan pengakuan saldo lama perlu keputusan produk sebelum transaksi V156 diaktifkan. Uji migrasi dengan data sintetis dan backup sebelum deployment.
 
 Tahap 1 memiliki uji Auth dan RTDB sintetis baru, audit satu cakupan arsip koin dan EXP, serta adapter Apps Script yang hanya diuji menggunakan tiruan API. Runtime APK masih memakai basis V155 untuk bagian yang belum dimigrasikan.
+
+## Penghentian integrasi Google
+
+Pemilik mengeluarkan Google Sheets dan Apps Script dari cakupan V156 setelah uji manual. Bukti foto dari pemilik menunjukkan arsip sintetis tersimpan dan Smart Restore menampilkan SHA-256 cocok. Uji duplikasi live dan trigger tidak diperlukan lagi. Tidak ada proyek atau data Google yang dihapus. Adapter terakhir dapat ditelusuri di Git pada 9508a84. Prosedur cadangan lokal terenkripsi dan Firebase tetap berlaku.

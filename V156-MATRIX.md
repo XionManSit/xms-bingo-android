@@ -4,10 +4,10 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 
 | Poin | Persyaratan | Status V156 | Bukti warisan untuk ditinjau |
 |---:|---|---|---|
-| 1 | Hybrid Firebase + Sheets | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 2 | Sheets backup | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Tahap sekarang Adapter Apps Script lulus bersama tiruan Google |
-| 3 | Apps Script | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 4 | Backup per jam | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
+| 1 | Firebase sebagai sumber data resmi | Parsial | [V156-API.md](V156-API.md) |
+| 2 | Cadangan lokal terenkripsi | Parsial | [Uji backup lokal](evidence/v156-backup.txt) |
+| 3 | Integrasi Apps Script | Di luar cakupan | Keputusan pemilik. Bukti historis tetap tersimpan |
+| 4 | Jadwal backup Google | Di luar cakupan | Keputusan pemilik. Trigger tidak diperlukan untuk kandidat |
 | 5 | Backup manual | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 6 | Smart restore | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Tahap sekarang Pemulihan sintetis dengan verifikasi tag dan saldo |
 | 7 | Smart sync | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
@@ -65,7 +65,7 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 59 | Cek kompatibilitas | Terbuka | [V155-FORCE-UPDATE.md](V155-FORCE-UPDATE.md) |
 | 60 | Perubahan native memerlukan APK | Terbuka | [V155-FORCE-UPDATE.md](V155-FORCE-UPDATE.md) |
 | 61 | Audit Firebase | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 62 | Keamanan API Sheets | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 62 | Keamanan akses cadangan lokal | Parsial | [V156-API.md](V156-API.md) |
 | 63 | Rate limiting | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 64 | Smart cache | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 65 | Monitor kuota | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |

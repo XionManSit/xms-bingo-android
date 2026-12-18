@@ -1,6 +1,6 @@
 # Kontrak data dan otorisasi V156
 
-Firebase sumber data resmi. Sheets dan Apps Script hanya untuk cadangan atau laporan. Tidak menyimpan token, kredensial, atau data pemain yang tidak diperlukan. Sinkronisasi satu arah dari ekspor terenkripsi. Pemulihan mengimpor ke lingkungan terisolasi, memeriksa manifest dan hash, lalu melakukan rekonsiliasi dalam mode baca saja. Data produksi memerlukan persetujuan pemilik.
+Firebase sumber data resmi. Simpan cadangan lokal terenkripsi dengan cakupan minimum. Pisahkan kunci, token, dan kredensial dari arsip. Pemulihan mengimpor ke lingkungan terisolasi, memeriksa manifest dan hash, lalu melakukan rekonsiliasi dalam mode baca saja. Data produksi memerlukan persetujuan pemilik.
 
 | Aksi | Sumber tepercaya | Data dan syarat |
 |---|---|---|
@@ -22,7 +22,7 @@ Implementasi awal ada di `functions/experience156.js`. Fungsi perhitungan murni 
 
 - Koleksi `officialResults156` hanya dapat diisi oleh pemverifikasi server yang akan dihubungkan setelah cakupan game siap. `settleExperience` membaca hasil dari Firestore berdasarkan ID resmi. Firestore Rules menolak akses langsung klien. Tidak ada handler yang menerima hasil pertandingan V156 dari klien.
 - Satu transaksi membuat entri per peserta, memperbarui total dan urutan, serta menyimpan bukti pemrosesan di `experienceReceipts156`. Dua proses dengan ID sama mendapat hasil identik. Perubahan hasil setelah pencatatan ditolak. Pertandingan yang ditinggalkan tidak diproses. Saldo akun yang belum dibuat berawal dari nol. Tidak ada tulis ke jalur V155.
-- `tools/v156/backup-envelope.cjs` mengenkripsi byte dengan AES-256-GCM, IV acak, dan metadata terautentikasi. Pemulihan menguji tag dan membandingkan SHA-256 sebelum mengembalikan byte. Kunci disediakan pemanggil, tidak berasal dari database atau Sheets. Uji saat ini hanya payload sintetis. Adapter ekspor, integritas lintas ledger, retensi, rotasi kunci, Sheets dan jadwal per jam masih terbuka.
+- `tools/v156/backup-envelope.cjs` mengenkripsi byte dengan AES-256-GCM, IV acak, dan metadata terautentikasi. Pemulihan menguji tag dan membandingkan SHA-256 sebelum mengembalikan byte. Kunci disediakan pemanggil, tersimpan terpisah dari database dan arsip. Uji saat ini hanya payload sintetis. Adapter ekspor, integritas lintas ledger, retensi dan rotasi kunci masih terbuka.
 
 ## Berkas cadangan lokal
 
@@ -36,7 +36,7 @@ node tools/v156-backup-file.cjs restore /path/test.key /path/fixture.xmsbak /pat
 
 Pratinjau membaca metadata terverifikasi tanpa menulis snapshot. Restore hanya membuat berkas baru berizin 0600 dan berhenti jika nama sudah ada. Format versi 1 memuat penanda, panjang header, metadata, IV, tag dan ciphertext. Pengujian membandingkan byte snapshot, memeriksa proteksi overwrite dan menolak header rusak tanpa membuat berkas. Tidak ada impor ke database. Langkah selanjutnya memerlukan format snapshot lintas koleksi, verifikasi rekonsiliasi, dan adapter backend.
 
-Uji snapshot EXP menggunakan hasil, wallet, entri dan tanda terima hasil transaksi Firestore Emulator. Setelah arsip terenkripsi dibuka, rekonsiliasi memeriksa sidik hasil, peserta, nilai penghargaan, urutan dan saldo. Enam perubahan tidak konsisten ditolak. Firestore Rules menolak 32 operasi baca dan tulis langsung terhadap empat jalur EXP dari empat konteks klien sintetis. Bukti ini tidak mencakup audit Apps Script atau restore ke produksi.
+Uji snapshot EXP menggunakan hasil, wallet, entri dan tanda terima hasil transaksi Firestore Emulator. Setelah arsip terenkripsi dibuka, rekonsiliasi memeriksa sidik hasil, peserta, nilai penghargaan, urutan dan saldo. Enam perubahan tidak konsisten ditolak. Firestore Rules menolak 32 operasi baca dan tulis langsung terhadap empat jalur EXP dari empat konteks klien sintetis. Uji pemulihan ke produksi belum dilakukan.
 
 ## Kontrak sesi V156
 
