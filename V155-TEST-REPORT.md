@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak WebView sintetis
+
+HIJAU kegagalan bukti tanpa transaksi, 52 panggilan HTTP, 20 dari browser, lima hasil, dua rekonsiliasi, tujuh entri dan pencabutan dua sesi. MERAH p95 campuran Android M26 tetap 150 ms. KUNING soak yang sedang berjalan. TERKUNCI penyedia nyata.
+
 ## M27 · R18 R25 R26 Ukuran respons dan beban ledger
 
 HIJAU 320 permintaan logika, 270 entri, 50 replay, 910 read dan 1.080 write. Seluruh saldo dan agregat cocok. Payload ranking turun dari 141.783 ke 4.901 byte per tampilan. KUNING biaya dan kapasitas nyata. Lihat V155-FIREBASE.md.

@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak WebView sintetis
+
+Basis terverifikasi 9c3c2e23413bcb3d07ea886f7fbc45dca8afc963. SHA checkpoint ini tersedia dari git log -1.
+
+Wajibkan bukti App Check sebelum mengirim permintaan ledger dan ranking. Tutup akses jika tidak tersedia. Siapkan uji ketahanan Chromium lima judul serta bukti layar transaksi simulator.
+
+Berkas perubahan termasuk .
+
+HIJAU kegagalan bukti tanpa transaksi, 52 panggilan HTTP, 20 dari browser, lima hasil, dua rekonsiliasi, tujuh entri dan pencabutan dua sesi. MERAH p95 campuran Android M26 tetap 150 ms. KUNING soak yang sedang berjalan. TERKUNCI penyedia nyata.
+
+Lanjutan berikutnya. Periksa aktivitas antarlayar, lanjutkan pengukuran Android, signed dan upgrade. Gunakan log lengkap uji ketahanan setelah complete.
+
 ## M27 · R18 R25 R26 Ukuran respons dan beban ledger
 
 Basis terverifikasi 6589956bfa38dff307c9b0f0c01e6152de6ce904. SHA checkpoint ini tersedia dari git log -1.

@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M28 · R12 R19 R22 R26 Bukti aplikasi dan soak WebView sintetis
+
+Wajibkan bukti App Check sebelum mengirim permintaan ledger dan ranking. Tutup akses jika tidak tersedia. Siapkan uji ketahanan Chromium lima judul serta bukti layar transaksi simulator.
+
+HIJAU kegagalan bukti tanpa transaksi, 52 panggilan HTTP, 20 dari browser, lima hasil, dua rekonsiliasi, tujuh entri dan pencabutan dua sesi. MERAH p95 campuran Android M26 tetap 150 ms. KUNING soak yang sedang berjalan. TERKUNCI penyedia nyata.
+
 ## M27 · R18 R25 R26 Ukuran respons dan beban ledger
 
 Uji query identik di emulator 09g dan M26 dengan 1.500 akun. Uji beban inti ledger dan audit 10 pemain paralel dengan pengukuran baca tulis.
