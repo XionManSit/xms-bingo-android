@@ -1,5 +1,11 @@
 # Progres V156
 
+## T02a · Preview dan konfirmasi koin admin
+
+Tambah preview batch dari username terverifikasi, saldo V156 dan tenggat. Konfirmasi ulang mengecek operator, penerima dan saldo sebelum menulis ledger dan audit atomik.
+
+HIJAU Firestore Emulator: preview tanpa mutasi saldo, empat konfirmasi serentak satu hasil, delapan penolakan. Saldo V155 tetap terpisah. KUNING UI, endpoint, pembatasan akun lintas layanan dan biaya aktual.
+
 ## T01f · Adapter arsip sintetis untuk Sheets
 
 Simpan, pratinjau dan ekspor arsip sintetis dalam blok sel yang diverifikasi. Lindungi penulisan dengan kunci dokumen dan ulangi ID identik tanpa duplikasi.

@@ -1,5 +1,9 @@
 # Uji V156
 
+## T02a · Preview dan konfirmasi koin admin
+
+HIJAU Firestore Emulator: preview tanpa mutasi saldo, empat konfirmasi serentak satu hasil, delapan penolakan. Saldo V155 tetap terpisah. KUNING UI, endpoint, pembatasan akun lintas layanan dan biaya aktual.
+
 ## T01f · Adapter arsip sintetis untuk Sheets
 
 HIJAU pengujian dengan tiruan Apps Script: dua sel, replay, round-trip terenkripsi, lima penolakan dan pelepasan kunci. KUNING eksekusi Google, biaya aktual, penjadwalan dan retensi.

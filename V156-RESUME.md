@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T02a · Preview dan konfirmasi koin admin
+
+Basis terverifikasi 3369eeb212d5937c031fedd3a639d617c8ab6a41. SHA checkpoint ini tersedia dari git log -1.
+
+Tambah preview batch dari username terverifikasi, saldo V156 dan tenggat. Konfirmasi ulang mengecek operator, penerima dan saldo sebelum menulis ledger dan audit atomik.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-coin-grants.txt, functions/coin-grants156.js, tools/v156-coin-grants.cjs.
+
+HIJAU Firestore Emulator: preview tanpa mutasi saldo, empat konfirmasi serentak satu hasil, delapan penolakan. Saldo V155 tetap terpisah. KUNING UI, endpoint, pembatasan akun lintas layanan dan biaya aktual.
+
+Lanjutan berikutnya. Lanjutkan pengembalian koin dari UID pemilik, pengikatan operator, audit dan tes replay. Transaksi resmi masih terkunci.
+
 ## T01f · Adapter arsip sintetis untuk Sheets
 
 Basis terverifikasi 8ae4132aeed4a1d28e7f34db128fe5a968526696. SHA checkpoint ini tersedia dari git log -1.

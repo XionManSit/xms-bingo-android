@@ -45,3 +45,9 @@ Gerbang internal menerima token Firebase dan jenis operasi yang ditetapkan peman
 `functions/backup-audit156.js` merekonsiliasi arsip dengan daftar UID eksplisit, saldo warisan yang diaudit menurut aturan V155, dan EXP V156 yang diaudit menurut tanda terima resmi. Saldo tetap di ruang data masing-masing. Uji sintetis mencakup duplikasi, referensi peserta di luar cakupan, dan perubahan saldo. Pemeriksaan ini berlaku untuk cakupan arsip yang dinyatakan. Konsistensi waktu ekspor dan kelengkapan semua akun tetap harus dibuktikan saat adapter dihubungkan.
 
 Bukti gerbang sesi tersedia di [hasil emulator](evidence/v156-session.txt). Profil lama yang belum memiliki pengikat UID dan email tetap tersimpan. Akses sensitif menunggu migrasi profil terverifikasi. Sesi yang sudah dicabut dapat kembali lewat login baru setelah akun lolos validasi.
+
+## Batch koin tahap 2
+
+Preview menerima hanya ID UUID dan daftar username beserta jumlah. Nama asli dinormalisasi dengan trim dan huruf kecil. Nama yang tidak valid tidak diperbaiki secara diam-diam. Server membaca profil, akun Firebase dan saldo V156, lalu menyimpan rencana berusia lima menit dengan UID operator. Maksimal 12 baris untuk membatasi pembacaan. Konfirmasi menerima ID yang sama. Verifikasi sesi dan operator dilakukan lagi. Konfirmasi juga mengecek pemetaan akun dan saldo yang terlihat saat preview. Jika berubah, operator harus membuat preview baru. Dalam Firestore, konfirmasi membukukan satu transaksi atomik untuk seluruh baris, disertai ID entri dan audit. Jumlah adalah koin simulasi gratis. Tidak ada endpoint atau UI aktif.
+
+Preview memeriksa pemetaan akun sebelum transaksi Firestore dimulai. RTDB dan Firebase Auth tidak berbagi transaksi dengan Firestore. Sebelum endpoint aktif, pembatasan akun V156 perlu diperiksa dalam transaksi yang sama dengan penulisan ledger.
