@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T05b · Koreksi identitas visual kandidat
+
+Basis terverifikasi f5dfd90db46d597ed31a5fabb4bcd9cebcea334e. SHA checkpoint ini tersedia dari git log -1.
+
+Hapus teks lama 26 game dan V155 dari layar kandidat. Tombol Arena dan navigasi aktif memakai aksen palet V156. Artefak tangkapan sintetis tersedia di workspace.
+
+Berkas perubahan termasuk .github/workflows/v156-signed-upgrade.yml, admin.html, bingo75.html, evidence/v156-visual-qa.txt, index.html, landing.html, multi.html, papan.html, sw.js, tools/v156-theme-ui.cjs, xms-hemat.js, xms-premium149.js.
+
+Kedua tema, indikator online, label V156 dan jumlah katalog 13 lulus di Chromium. Force Update dan rollback admin juga lulus. Bukti di evidence/v156-visual-qa.txt.
+
+Lanjutan berikutnya. Verifikasi artefak signed dari sumber T05b, upgrade offline, dan hasil soak. HP fisik, pengukuran performa Android dan backend Rp0 masih menjadi gerbang rilis.
+
 ## T01f · Pratinjau retensi cadangan lokal
 
 Basis terverifikasi 6f09a0380db1befeff19185b2d7913e4ad8291c7. SHA checkpoint ini tersedia dari git log -1.

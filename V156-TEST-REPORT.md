@@ -1,5 +1,9 @@
 # Uji V156
 
+## T05b · Koreksi identitas visual kandidat
+
+Kedua tema, indikator online, label V156 dan jumlah katalog 13 lulus di Chromium. Force Update dan rollback admin juga lulus. Bukti di evidence/v156-visual-qa.txt.
+
 ## T01f · Pratinjau retensi cadangan lokal
 
 Fixture lulus penahanan dua cadangan minimum, penandaan arsip kadaluwarsa, pemisahan arsip rusak atau bertanggal mendatang. Bukti di evidence/v156-retention.txt.

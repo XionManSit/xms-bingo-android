@@ -1,0 +1,17 @@
+PASS minimum, session lock, Bingo unload, Escape, simulated native offer, rollback without autoplay, malformed config
+PASS admin cancellation, unavailable release refusal, confirmed activation, audit and deactivation
+PASS both V156 themes across shell, landing, Bingo 75, Multiplayer, board and admin; semantic colors AA on tested surfaces
+PASS exactly two choices; explicit selection exported while V154/V155 preference remains intact
+PASS verified network status centered at the top and hidden before login
+PASS lobby and admin badge use the V156 version and 13-title catalog
+admin-obsidian.png
+admin-sapphire.png
+bingo75-obsidian.png
+bingo75-sapphire.png
+landing-guest-obsidian.png
+landing-obsidian.png
+landing-sapphire.png
+multi-obsidian.png
+multi-sapphire.png
+papan-obsidian.png
+papan-sapphire.png

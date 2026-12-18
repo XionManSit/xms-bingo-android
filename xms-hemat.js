@@ -36,6 +36,7 @@ style.textContent=Object.entries(themes).map(([id,t])=>{
  return selector+'{'+Object.entries(vars).map(([name,value])=>'--'+name+':'+value).join(';')+'}'+
   selector+' :is(h1.judul-utama,.judul-utama){background:none!important;color:var(--text-main)!important;-webkit-text-fill-color:currentColor!important;filter:none!important;text-shadow:none!important}'+
   selector+' #areaLoggedIn .arena-game .btn:not(:disabled){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border-color:var(--accent)!important}'+
+  selector+' :is(#areaLoggedIn .v134entry>button,#areaLoggedIn .arena-nav button[aria-current=page],#admin .arena-admin-nav button[aria-current=page]){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border-color:var(--accent)!important}'+
   selector+' :is(button,a,input,select,textarea):focus-visible{outline-color:var(--text-muted)!important}';
 }).join('');
 document.head.appendChild(style);

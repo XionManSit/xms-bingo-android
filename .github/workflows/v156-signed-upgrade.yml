@@ -3,7 +3,7 @@ run-name: V156 private signed upgrade and endurance · ${{ github.sha }}
 on:
   push:
     branches: [v156-ultimate-smart-candidate]
-    paths: ['.github/workflows/v156-signed-upgrade.yml']
+    paths: ['.github/workflows/v156-signed-upgrade.yml', 'xms-premium149.js']
   workflow_dispatch:
 permissions:
   contents: read

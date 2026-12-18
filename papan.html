@@ -774,5 +774,5 @@ gambarMenu();
 <script>window.xms134Room=function(){return kode&&data?{game:data.game,type:'rooms-papan',code:kode}:null;};window.xms134Create=async function(g){if(kode)throw Error('Keluar dari room aktif sebelum membuat room baru.');await muatGameOff();xmsPapanPilih(g);await buatRoom(g,'');if(!kode)throw Error('Room belum berhasil dibuat. Periksa pesan pada halaman game.');return {game:g,type:'rooms-papan',code:kode};};</script>
 <script>window.xms135State=()=>kode&&data?{type:'rooms-papan',code:kode,session:data.dibuat,status:data.status,turn:data.giliran,round:data.putaran||0}:null;</script><script src="xms-frame137.js?v=145"></script>
 
-<script src="xms-premium149.js?v=154"></script>
+<script src="xms-premium149.js?v=156"></script>
 </body></html>

@@ -1,5 +1,11 @@
 # Progres V156
 
+## T05b · Koreksi identitas visual kandidat
+
+Hapus teks lama 26 game dan V155 dari layar kandidat. Tombol Arena dan navigasi aktif memakai aksen palet V156. Artefak tangkapan sintetis tersedia di workspace.
+
+Kedua tema, indikator online, label V156 dan jumlah katalog 13 lulus di Chromium. Force Update dan rollback admin juga lulus. Bukti di evidence/v156-visual-qa.txt.
+
 ## T01f · Pratinjau retensi cadangan lokal
 
 Rencana retensi memakai timestamp terautentikasi, umur arsip, dan jumlah minimum cadangan yang lolos audit. File tidak dihapus.

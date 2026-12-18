@@ -6,6 +6,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const origin = 'https://localhost';
 const webRoot = path.resolve(process.argv[2] || path.join(__dirname, '../www'));
+const evidenceDir = process.argv[3] && path.resolve(process.argv[3]);
 const roles = [
   { theme: 'obsidian', background: '#08090d', surface: '#191b23', text: '#fff4d6', accent: '#d4af37' },
   { theme: 'sapphire', background: '#050d20', surface: '#102a56', text: '#e5efff', accent: '#287bff' },
@@ -53,6 +54,12 @@ async function checkStyle(frame, palette) {
       return fs.existsSync(file) ? route.fulfill({ path: file }) : route.abort();
     });
     const page = await context.newPage();
+    const capture = async name => {
+      if (evidenceDir) {
+        fs.mkdirSync(evidenceDir, { recursive: true });
+        await page.screenshot({ path: path.join(evidenceDir, name + '.png'), animations: 'disabled' });
+      }
+    };
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('dialog', dialog => dialog.dismiss());
@@ -62,6 +69,7 @@ async function checkStyle(frame, palette) {
     await checkStyle(page, roles[0]);
     const locate = id => page.frames().find(frame => new URL(frame.url()).pathname === '/' + id + '.html');
     await checkStyle(locate('landing'), roles[0]);
+    await capture('landing-guest-obsidian');
     const menu = await page.evaluate(() => {
       xmsGambarTema();
       return [...document.querySelectorAll('#daftarTemaShell button')].map(button => button.textContent);
@@ -80,6 +88,10 @@ async function checkStyle(frame, palette) {
       return XMSOnline.changed();
     }, admin);
     assert(await signIn(false));
+    const hero = page.frameLocator('#frame-landing').locator('.v134entry');
+    assert.equal(await hero.locator('b').textContent(), '13 permainan dalam katalog');
+    assert.equal(await hero.getByRole('button', { name: 'Buka Arena', exact: true }).count(), 1);
+    assert.equal(await page.locator('#versiBadgeSatu').textContent(), 'VERSI V156');
     const online = page.locator('#network155');
     await online.waitFor();
     assert.match(await online.textContent(), /^Online · \d+ ms$/);
@@ -91,6 +103,7 @@ async function checkStyle(frame, palette) {
       for (const id of ['landing', 'bingo75', 'multi', 'papan']) {
         await page.evaluate(async view => { switchView(view); await xmsMuatFrame(view); }, id);
         await checkStyle(locate(id), palette);
+        await capture(id + '-' + palette.theme);
       }
     }
     assert(await signIn(true));
@@ -98,6 +111,7 @@ async function checkStyle(frame, palette) {
     for (const palette of roles) {
       await page.evaluate(theme => xmsSetTema(theme), palette.theme);
       await checkStyle(locate('admin'), palette);
+      await capture('admin-' + palette.theme);
     }
     const persisted = await page.evaluate(() => ({
       legacy: localStorage.getItem('xms_tema'), selected: localStorage.getItem('xms_theme156'),
@@ -109,6 +123,7 @@ async function checkStyle(frame, palette) {
     console.log('PASS both V156 themes across shell, landing, Bingo 75, Multiplayer, board and admin; semantic colors AA on tested surfaces');
     console.log('PASS exactly two choices; explicit selection exported while V154/V155 preference remains intact');
     console.log('PASS verified network status centered at the top and hidden before login');
+    console.log('PASS lobby and admin badge use the V156 version and 13-title catalog');
   } finally {
     await browser.close();
   }
