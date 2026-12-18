@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03b · Kontrak kompatibilitas room V156
+
+Validasi katalog, kode prefiks dan kode historis terhadap judul yang tercatat tanpa memodifikasi data awal. Script ID proyek Google sudah diterima secara privat.
+
+HIJAU judul aktif dan kode lama lulus, judul konflik atau pensiun ditolak. KUNING koneksi Google untuk proyek baru belum tersedia karena runtime browser gagal dan OAuth scope API belum diberikan ke sesi ini.
+
 ## T01h · Pemasang Apps Script API dan verifikasi sintetis
 
 Tambah pemasang resmi yang mempertahankan file lain, backup sebelum tulis, pemeriksaan edit bersamaan dan verifikasi read-back. Sediakan sekali jalan untuk uji Google sintetis sebelum trigger dengan retensi penghapusan mati.

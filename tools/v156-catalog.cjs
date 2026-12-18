@@ -22,3 +22,20 @@ for (const game of catalog) {
 }
 assert.equal(permitsMode('unknown', 'multi'), false);
 console.log('PASS 13 V156 IDs, 6 AI games in 4 levels, 2 human Bingo games, 5 unique slots and V155 IDs preserved');
+
+const roomPolicy = require('../functions/room-policy156');
+const roomCodes = require('../xms-room133');
+for (const game of catalog.filter(value => permitsMode(value.id, 'multi'))) {
+  const code = roomCodes.create(game.id, '123');
+  assert(roomPolicy.admitRoom({ code, game: game.id, room: { code, game: game.id },
+    detectedGame: roomCodes.game(code), isLegacyCode: false }));
+  assert(roomPolicy.admitRoom({ code: '123', game: game.id, room: { code: '123', game: game.id }, isLegacyCode: true }));
+  assert.equal(roomPolicy.admitRoom({ code: '123', game: game.id, room: { code: '124', game: game.id },
+    isLegacyCode: true }), false);
+}
+for (const game of ['ttt', 'c4', 'reversi', 'zeus', 'phoenix']) {
+  assert.equal(roomPolicy.admitRoom({ code: '123', game, room: { code: '123', game }, isLegacyCode: true }), false);
+}
+assert.equal(roomPolicy.admitRoom({ code: 'CT9', game: 'ludo', room: { code: 'CT9', game: 'ludo' },
+  detectedGame: 'catur', isLegacyCode: false }), false);
+console.log('PASS active room launch contract accepts matching legacy and prefixed rooms and rejects title conflicts and retired games');

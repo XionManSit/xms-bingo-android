@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03b · Kontrak kompatibilitas room V156
+
+HIJAU judul aktif dan kode lama lulus, judul konflik atau pensiun ditolak. KUNING koneksi Google untuk proyek baru belum tersedia karena runtime browser gagal dan OAuth scope API belum diberikan ke sesi ini.
+
 ## T01h · Pemasang Apps Script API dan verifikasi sintetis
 
 HIJAU API dan Apps Script pada simulasi lokal. KUNING akses browser tidak tersedia, Script ID dan persetujuan OAuth proyek belum terverifikasi. Tidak ada unggahan atau trigger Google yang dibuat dari sesi ini.

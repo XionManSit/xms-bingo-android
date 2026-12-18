@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03b · Kontrak kompatibilitas room V156
+
+Basis terverifikasi 9508a849cf6a66a31661cec3dfb08a38f6854479. SHA checkpoint ini tersedia dari git log -1.
+
+Validasi katalog, kode prefiks dan kode historis terhadap judul yang tercatat tanpa memodifikasi data awal. Script ID proyek Google sudah diterima secara privat.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-room-policy.txt, functions/room-policy156.js, tools/v156-catalog.cjs.
+
+HIJAU judul aktif dan kode lama lulus, judul konflik atau pensiun ditolak. KUNING koneksi Google untuk proyek baru belum tersedia karena runtime browser gagal dan OAuth scope API belum diberikan ke sesi ini.
+
+Lanjutan berikutnya. Lanjutkan integrasi UI dan uji room pengguna sintetis. Setelah jalur OAuth privat tersedia, instal API dan jalankan satu fungsi verifikasi sebelum trigger.
+
 ## T01h · Pemasang Apps Script API dan verifikasi sintetis
 
 Basis terverifikasi 0ff4fddf26595f14e2730c1960aef134ab07699a. SHA checkpoint ini tersedia dari git log -1.
