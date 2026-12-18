@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03k · Pertandingan dan pemulihan dua Bingo di emulator
+
+Dua konteks Chromium per judul memakai token Auth Emulator, RTDB Rules dan sesi room nyata. Pengujian memaksa jalur polling cadangan tanpa SSE.
+
+Bingo 75 lulus pembuatan room, persetujuan, undian, sambung ulang dan pemenang. Bingo Multiplayer lulus Ready, pergantian giliran, sambung ulang dan bukti lima garis. Bukti di evidence/v156-bingo-rooms.txt.
+
 ## T06c · Baseline resmi V154 untuk verifikasi upgrade
 
 Pemeriksaan APK memastikan paket asli, sertifikat resmi, versi meningkat dan SHA-256 baseline pin. Baseline resmi V154 terverifikasi.

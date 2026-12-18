@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03k · Pertandingan dan pemulihan dua Bingo di emulator
+
+Basis terverifikasi 572f22875102463839ddc59c64cc39f8486ce49a. SHA checkpoint ini tersedia dari git log -1.
+
+Dua konteks Chromium per judul memakai token Auth Emulator, RTDB Rules dan sesi room nyata. Pengujian memaksa jalur polling cadangan tanpa SSE.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-bingo-rooms.txt, tools/v156-bingo-rooms.cjs.
+
+Bingo 75 lulus pembuatan room, persetujuan, undian, sambung ulang dan pemenang. Bingo Multiplayer lulus Ready, pergantian giliran, sambung ulang dan bukti lima garis. Bukti di evidence/v156-bingo-rooms.txt.
+
+Lanjutan berikutnya. Lanjutkan pengujian SSE dan perangkat, uji upgrade Android signed, serta keputusan backend tepercaya dengan biaya Rp0.
+
 ## T06c · Baseline resmi V154 untuk verifikasi upgrade
 
 Basis terverifikasi dfcc3fc7c618a6679746331c4bc63c505124b983. SHA checkpoint ini tersedia dari git log -1.
