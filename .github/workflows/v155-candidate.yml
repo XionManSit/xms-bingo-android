@@ -165,21 +165,12 @@ jobs:
             sleep 5
           done
           [[ "$booted" == true ]]
-          offline=false
-          for attempt in $(seq 1 30); do
-            if adb shell cmd connectivity airplane-mode enable && adb shell svc wifi disable && adb shell svc data disable; then
-              offline=true
-              break
-            fi
-            sleep 3
-          done
-          [[ "$offline" == true ]]
           adb shell input keyevent 82
           adb shell wm size 1080x2160
           adb shell wm density 360
           sleep 3
-          [[ "$(adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]]
           PKG=io.github.xionmansit.twa
+          timeout 200 python3 tools/v155-device-settings.py isolate | tee evidence/upgrade-isolation.txt
           adb install "$OLD" | tee evidence/baseline-install.txt
           grep -Fx Success evidence/baseline-install.txt
           adb shell dumpsys package "$PKG" > "$RUNNER_TEMP/xms-before-upgrade.txt"

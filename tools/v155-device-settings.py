@@ -18,9 +18,35 @@ def offline():
     mode = adb('shell', 'settings', 'get', 'global', 'airplane_mode_on').strip()
     wifi = adb('shell', 'cmd', 'wifi', 'status')
     network = adb('shell', 'dumpsys', 'connectivity')
-    if (mode != b'1' or b'wifi is disabled' not in wifi.lower() or
-            not re.search(rb'Active default network: (none|null)\s*$', network, re.M)):
-        raise RuntimeError('Offline emulator required before app launch')
+    states = re.findall(rb'^\s*Active default network:\s*([^\r\n]+)', network, re.M)
+    wifi_off = re.search(rb'^Wifi is disabled\s*$', wifi, re.M | re.I) is not None
+    no_network = len(states) == 1 and states[0].strip() in (b'none', b'null')
+    if not (mode == b'1' and wifi_off and no_network):
+        raise RuntimeError(f'Isolation failed: airplane={mode == b"1"} wifiOff={wifi_off} noNetwork={no_network}')
+
+
+def isolate():
+    # Only for a disposable AVD before the baseline app is installed.
+    if not any(adb('shell', 'getprop', prop).strip() == b'1' for prop in ('ro.boot.qemu', 'ro.kernel.qemu')):
+        raise RuntimeError('Expected an Android emulator')
+    for attempt in range(1, 31):
+        try:
+            for service in ('phone', 'connectivity', 'wifi'):
+                if adb('shell', 'service', 'check', service).strip() != f'Service {service}: found'.encode():
+                    raise RuntimeError('Not ready: ' + service)
+            adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable')
+            adb('shell', 'svc', 'wifi', 'disable')
+            adb('shell', 'svc', 'data', 'disable')
+            time.sleep(2)
+            offline()
+            time.sleep(1)
+            offline()
+            print('PASS two consecutive emulator isolation checks before installation', flush=True)
+            return
+        except (RuntimeError, subprocess.SubprocessError) as exc:
+            print('Waiting for isolated AVD', attempt, str(exc)[:140], flush=True)
+            time.sleep(2)
+    raise RuntimeError('No stable offline state before installation')
 
 
 def locate(tree, label):
@@ -82,6 +108,9 @@ def main(stage):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] not in (['before'], ['after']):
-        raise SystemExit('Expected before or after')
-    main(sys.argv[1])
+    if sys.argv[1:] == ['isolate']:
+        isolate()
+    elif sys.argv[1:] in (['before'], ['after']):
+        main(sys.argv[1])
+    else:
+        raise SystemExit('Expected isolate, before or after')

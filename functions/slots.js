@@ -8,6 +8,12 @@ function uid(s){return typeof s==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(s)&&!/
 function amount(n){return Number.isSafeInteger(n)&&n>=0&&n<=MAX;}
 const {draw,score}=require('./xms-spin155');
 const hash=s=>createHash('sha256').update(s).digest('hex');
+// Firestore map keys may be read back in a different order. This checksum
+// detects inconsistent copies, not changes by a privileged operator to both.
+function entryDigest(entry){
+ return hash(JSON.stringify(entry,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v));
+}
 const schema={spin:['id','game'],grant:['id','uid','amount'],deduct:['id','uid','amount'],return:['id','amount'],
  reconcile:['id'],revoke:['id','uid'],audit:[],monitor:[],wallet:[],resume:['game'],history:[],inspect:['uid'],control:['id','game','paused'],accounts:['after'],directory:['term','after']};
 function validate(ctx,q){
@@ -59,6 +65,8 @@ async function execute(db,ctx,q){
   const w=(await wallet.get()).data()||zero();
   verifyWallet(w);
   const key=w.lastByGame?.[q.game];
+  const digest=w.lastDigest?.[q.game];
+  if(digest!==undefined)check(typeof key==='string'&&typeof digest==='string','Periksa referensi putaran.');
   const response={wallet:{balance:w.balance,seq:w.seq,free:w.free,bonus:w.bonus||{}},entries:[]};
   if(key!==undefined){
    check(typeof key==='string'&&/^[a-f0-9]{64}$/.test(key),'Periksa referensi putaran.');
@@ -66,6 +74,12 @@ async function execute(db,ctx,q){
    check(row?.id===key&&row.seq<=w.seq&&row.uid===actor&&row.actor===actor&&
     row.kind==='spin'&&row.spin?.id===key&&row.spin.game===q.game&&row.status==='confirmed'&&
     row.spin.remaining===(w.free[q.game]||0),'Periksa hasil terakhir.');
+   if(digest!==undefined){
+    check(entryDigest(row)===digest,'Periksa salinan hasil.');
+    const expected=row.spin.remaining?(row.spin.summary||{count:0,prize:0}):undefined;
+    const bonus=w.bonus?.[q.game];
+    check(expected===undefined?bonus===undefined:!!bonus&&entryDigest(bonus)===entryDigest(expected),'Periksa ringkasan bonus.');
+   }
    response.entries.push({spin:row.spin});
   }else if(!w.lastByGame&&w.seq){
    // Older snapshots can predate the per-game index. Do not invent a result.
@@ -124,7 +138,8 @@ async function execute(db,ctx,q){
    check(kind==='reconcile'||prior.fingerprint===fingerprint,'ID sudah digunakan.');
    if(prior.control)return {entry:prior.control};
    const entry=(await tx.get(db.collection('slotWallets155').doc(prior.uid).collection('entries').doc(id))).data();
-   check(entry?.actor===actor&&entry.id===id);
+   check(entry?.actor===actor&&entry.id===id&&entry.uid===prior.uid);
+   if(prior.digest!==undefined)check(prior.digest===entryDigest(entry),'Periksa salinan transaksi.');
    return {entry};
   }
   // Atomically fence a late request, so recovery cannot race a delayed spin.
@@ -177,10 +192,12 @@ async function execute(db,ctx,q){
   const counters={net:inc(delta)};
   if(kind==='spin')counters[q.game]={rounds:inc(1),spent:inc(cost),awards:inc(result.prize),free:inc(Number(free))};
   tx.set(monitor,counters,{merge:true});
-  tx.create(request,{actor,uid:target,fingerprint});
+  const digest=entryDigest(entry);
+  if(kind==='spin'){w.lastDigest??={};w.lastDigest[q.game]=digest;}
+  tx.create(request,{actor,uid:target,fingerprint,digest});
   tx.create(entries.doc(id),entry);
   tx.set(wallet,w);
   return {entry};
  });
 }
-module.exports={execute,score,validate,Invalid};
+module.exports={execute,score,validate,Invalid,entryDigest};

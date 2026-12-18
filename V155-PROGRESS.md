@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M21 · R10 R20 R29 Integritas cadangan dan isolasi AVD
+
+Basis adc4c975bf7c4531360821a4439329425c1dad2d. Tambahkan checksum transaksi dan pemulihan bonus. Deteksi referensi terbaru hilang, fase berubah meski hadiah sama, identitas, hasil dan transaksi tanpa pasangan. M20 terhenti pada pemeriksaan jaringan sebelum V154 dibuka. Tunggu layanan AVD lalu verifikasi dua kali sebelum instalasi. Ulangi tes upgrade dengan aset M19.
+
+Berkas .github/workflows/v155-candidate.yml, V155-SECURITY.md, functions/integrity.js, functions/slots.js, tools/v155-device-settings.py, tools/v155-signed-review.json, tools/v155-slots.cjs, evidence/v155-m21.txt, tools/v155-integrity.cjs, tools/v155-isolation-test.py. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU 18 kerusakan sintetis terdeteksi, ekspor dan impor Auth + RTDB + Firestore, 52 permintaan HTTP, 20 panggilan browser, 5 spin, 2 rekonsiliasi dan pengujian penolakan. Unit isolasi 5 penolakan, 2 percobaan transisi dan 4 YAML lulus. evidence/v155-m21.txt. MERAH run 50202442295 sebelum peluncuran.
+
+Kendala. MERAH 694/1750 frame tersendat di AVD. KUNING pemulihan akun di APK, soak, perangkat fisik, backend dan App Check. TERKUNCI produksi.
+
+Berikutnya. Periksa uji upgrade terbaru, paket lokal dan galeri. Pantau soak dan lanjutkan profil Android.
+
 ## M20 · R24 R28–29 Validasi menu dan uji upgrade V154
 
 Basis 1fa93d3e53db4ce30ce8c2224d0db98256d81892. Perbarui v155-ui untuk shell tertanam, emailIndex sintetis, lima tab, ledger, monitor terkunci, pengumuman dan moderasi. Tambah bukti navigasi. Jalankan upgrade signed tanpa publikasi dengan aset M19 yang sama.

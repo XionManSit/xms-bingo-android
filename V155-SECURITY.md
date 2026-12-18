@@ -59,3 +59,9 @@ Kode room berlaku satu jam untuk bergabung dan langkah diterima hingga 24 jam se
 tools/v155-auth-ui.cjs memakai SDK lokal di Chromium dan hanya meneruskan permintaan ke dua emulator loopback demo-xms-v155. Tiga langkah pendaftaran, penolakan nama admin, login otomatis serta masuk dari dua konteks browser lain dengan username dan email mempertahankan UID. Hak admin tetap ditolak, koneksi terputus menghentikan akses. Tidak ada perubahan data produksi.
 
 Tes awal salah mengharapkan username pada langkah pertama. Koreksi urutan dan transport emulator lokal mengungkap HTTP 400 pada GET /.info/serverTimeOffset.json. Jalur SDK tersebut tidak didukung oleh REST Emulator. Hapus polling lima menit. Manfaatkan header Date saat tersedia pada respons sukses untuk jam tampilan, tanpa mengubah pemeriksaan Rules atau waktu server transaksi. Uji akhir mencatat 8 POST Auth lokal dan 0 respons RTDB gagal. Bukti ini mencakup tiga konteks Chromium terpisah. Pencabutan sesi serentak pada semua jalur lama masih terbuka.
+
+## M21 · Pemeriksaan konsistensi cadangan
+
+Uji awal menemukan bahwa penghapusan referensi terakhir dan perubahan fase dengan pembayaran sama bisa lolos. Server kandidat menyimpan checksum SHA-256 dari entri berurutan dengan kunci objek yang diurutkan. Salinan pembanding disimpan di dalam transaksi Firestore yang sama pada permintaan dan penunjuk hasil terakhir, tanpa pembacaan dokumen tambahan saat resume. Uji ekspor dan impor lokal, pemeriksaan ulang permintaan dan 18 kerusakan sintetis lulus. Lihat evidence/v155-m21.txt.
+
+Checksum mendeteksi ketidaksesuaian salinan. Operator yang mampu mengubah semua salinan tetap membutuhkan pengawasan terpisah. Untuk arsip lama, legacyThrough hanya boleh berasal dari nomor urut yang diverifikasi terpisah. Default nol. Cadangan lama yang tak bisa dibuktikan ditahan untuk diperiksa, tanpa mengubah saldo. App Check nyata, layanan tepercaya dan izin produksi tetap terkunci.

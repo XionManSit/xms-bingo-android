@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M21 · R10 R20 R29 Integritas cadangan dan isolasi AVD
+
+HIJAU 18 kerusakan sintetis terdeteksi, ekspor dan impor Auth + RTDB + Firestore, 52 permintaan HTTP, 20 panggilan browser, 5 spin, 2 rekonsiliasi dan pengujian penolakan. Unit isolasi 5 penolakan, 2 percobaan transisi dan 4 YAML lulus. evidence/v155-m21.txt. MERAH run 50202442295 sebelum peluncuran. MERAH 694/1750 frame tersendat di AVD. KUNING pemulihan akun di APK, soak, perangkat fisik, backend dan App Check. TERKUNCI produksi.
+
 ## M20 · R24 R28–29 Validasi menu dan uji upgrade V154
 
 HIJAU https://github.com/XionManSit/xms-bingo-android/actions/runs/50201580274 debug M19, 55 kontrol, 19 sakelar, 12 pintasan dan aksi, 5 tema, 3 papan Bingo, 3 lebar layar, dua UID dan empat jalur PATCH sintetis. Uji awal tertahan karena emailIndex tidak disimulasikan. Setelah koreksi, lulus. Lihat evidence/v155-m20.txt. KUNING migrasi akun, performa perangkat dan soak. TERKUNCI server tepercaya. Uji kontrol memakai data sintetis, tanpa operasi produksi.

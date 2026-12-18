@@ -1,0 +1,25 @@
+M20 Android blocked before first launch, https://github.com/XionManSit/xms-bingo-android/actions/runs/50202442295
+RuntimeError: Offline emulator required before app launch
+Preflight unit tests, no Android device
+Waiting for isolated AVD 1 Isolation failed: airplane=True wifiOff=True noNetwork=False
+Waiting for isolated AVD 2 Isolation failed: airplane=True wifiOff=True noNetwork=False
+PASS two consecutive emulator isolation checks before installation
+PASS preflight unit test, 5 denials and 2 transient network retries
+PASS syntax .github/workflows/v155-candidate.yml
+PASS syntax .github/workflows/v155-revision-debug.yml
+PASS syntax .github/workflows/v155-legacy-gameplay.yml
+PASS syntax .github/workflows/v155-gameplay.yml
+Ledger checks
+PASS full wallet including bonus progress, tampered snapshots rejected 18
+PASS synthetic wallet restore + detection of inconsistent balance
+PASS admin deduction, concurrent replay, overdraw and reconciliation
+PASS admin-only actual return counters, idempotent, balance delta +25
+PASS server bonus progress after reconnect, no replay, one free round recorded
+PASS inconsistent phase, repeated receipt and wrong bonus summary rejected, originals restored
+PASS per-game recovery beyond 30 entries, missing reference rejected
+PASS Firestore emulator: score, roles, zero, grant, return, spin, idempotency, recovery, concurrency, ledger, client denied
+PASS seed two Auth UIDs, RTDB profile and points, three Firestore entries, one cancellation 1458 ms
+PASS restore Auth, RTDB, Firestore, replay, late cancellation, next return and isolation 1450 ms
+PASS admin-only revoke, old auth token denied, single audit, rate alert without automatic block
+PASS Chromium -> local HTTP + emulators: zero, grant, 5 server spins, lost response, reload, 2 reconciliations, return, 7 entries {"calls":20,"bytes":15423,"medianMs":79,"p95Ms":90,"kinds":["wallet","resume","spin","reconcile","resume","spin","resume","spin","resume","spin","reconcile","wallet","resume","resume","spin","resume","spin","history","return","history"]}
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 52 body bytes 40051 median ms 38
