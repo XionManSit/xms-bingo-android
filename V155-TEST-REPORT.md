@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M41 · R22 R26 Soak Android terisolasi dengan pengukuran kompositor
+
+HIJAU sintaks YAML, Bash, JavaScript dan sampel Chromium empat putaran, minimal sembilan posisi. KUNING hasil Android dan durasi sesi panjang. Arsip sumber, Web Spark, Rules dan bukti QA lokal lolos pemeriksaan ZIP.
+
 ## M40 · R28 R29 Dua APK signed dan upgrade V154 terverifikasi
 
 HIJAU instalasi Private Beta .test dan upgrade langsung paket reguler V154 ke V155 dalam AVD terisolasi. UID paket, dataDir, firstInstallTime dan OFF bertahan. Nol crash/ANR pada jendela uji. KUNING gabungan Firebase dan upgrade nyata. Lihat evidence/v155-m40.txt.

@@ -150,3 +150,9 @@ Pada M35, posisi reel Low tidak berubah lagi pada jendela 570–910 ms. Jumlah i
 | P95 seluruh aktivitas, ms | 150 | 250 |
 
 Sampel pendek mencakup jeda diam dan tidak membuktikan kestabilan 30 FPS. Angka startup dan p95 gabungan memburuk. Skenario gabungan M36 juga memuat pemeriksaan dialog tambahan. Perlu sampel berulang di perangkat nyata. Jangan menafsirkan 59–60 callback JS per detik sebagai FPS kompositor.
+
+## M41 · skenario durasi di Android
+
+Jalankan workflow durasi khusus melalui marker tools/v155-android-soak.json pada branch kandidat. Lingkungan disposable API 35 Lavapipe memakai jalur kerja build debug yang sama tanpa kunci signing. Uji ini terpisah dari suite orientasi dan tidak menghasilkan paket distribusi. OS dalam mode pesawat. WebView hanya memakai akun sintetis, pengiriman eksternal diblokir. Empat putaran per batch dengan jeda balasan sintetis 1,6 detik, tiga batch per kunjungan, lalu Back. Rotasi judul dan mode Low, Auto, Medium. Batasi riwayat simulator dalam memori ke 40 entri.
+
+Simpan hanya angka agregat untuk frame, kompositor, interval callback JS, memori dan CPU proses bila tersedia, jumlah node dan listener. Batas ring HWUI dapat memperpendek sampel. Catat apakah aplikasi masih di depan, putaran per respons tepat satu dan dialog dibersihkan. Jangan menganggap suhu atau baterai AVD mewakili HP. Sampel Chromium awal hanya menguji pengendali. Bukti Android membutuhkan hasil job lengkap, waktu terukur dan pemeriksaan runtime.

@@ -1,5 +1,5 @@
 // Inject through Playwright or CDP only. No account fixture is packaged.
-module.exports=async function syntheticAccount(){
+module.exports=async function syntheticAccount(limit=Infinity){
  const l=frameWindow('frame-landing');
  l.firebase.auth=()=>({currentUser:{uid:'demo',email:'demo@example.invalid'}});
  window.xmsUid=()=> 'demo';
@@ -26,6 +26,7 @@ module.exports=async function syntheticAccount(){
    delta,before,after:wallet.balance,status:'confirmed',from:'demo',to:'slot-engine',
    spin:{game,remaining,free,...result}};
   entries.unshift(entry);
+  if(entries.length>limit)entries.length=limit;
   return structuredClone(entry);
  };
  setAuthUser({username:'Demo'});l.renderTampilanUser({username:'Demo'});

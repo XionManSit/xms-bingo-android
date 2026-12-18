@@ -1,0 +1,13 @@
+name: V155 isolated Android soak 180 minutes
+on:
+  push:
+    branches: [v155-ultimate-luxury-candidate]
+    paths: ['tools/v155-android-soak.json']
+permissions:
+  contents: read
+jobs:
+  soak:
+    if: github.repository == 'XionManSit/xms-bingo-android'
+    uses: ./.github/workflows/v155-revision-debug.yml
+    with:
+      soak: true

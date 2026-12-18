@@ -1,5 +1,5 @@
-# V155 · M40 · R28 R29 Dua APK signed dan upgrade V154 terverifikasi
+# V155 · M41 · R22 R26 Soak Android terisolasi dengan pengukuran kompositor
 
-Lanjutkan soak terukur dan paket QA. Jangan menyamakan keberhasilan APK dengan kelulusan R30. Target FPS, layanan resmi, pengujian fisik dan persetujuan distribusi tetap terbuka.
+Pantau run khusus pada M41. Periksa ulang SHA bukti, durasi aktual, nomor transaksi, memori dan frame. Simpan data Node dan Chromium bila selesai.
 
 Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

@@ -58,6 +58,12 @@ assert.equal(games.length,21);
   assert.equal(await evaluate("!!(XMSSlots.practice||XMSSlots.choose||frameWindow('frame-landing').document.querySelector('.practice155'))"),false);
   await call('Network.enable');
   await call('Network.emulateNetworkConditions',{offline:false,latency:1,downloadThroughput:-1,uploadThroughput:-1});
+  if(process.argv.includes('--soak')){
+   await evaluate('('+require('./v155-account-fixture.cjs').toString()+')(40)');
+   await until('XMSOnline.allowed()');
+   await require('./v155-android-soak.cjs').run({call,evaluate,until,sleep,errors,networkErrors});
+   return;
+  }
   await evaluate('('+require('./v155-account-fixture.cjs').toString()+')()');
   await until('XMSOnline.allowed()');
   for(const g of require('../xms-arcade155.js').games){

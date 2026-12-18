@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M41 · R22 R26 Soak Android terisolasi dengan pengukuran kompositor
+
+Tambahkan uji durasi Android 180 menit pada workflow khusus. Pertahankan suite debug dan semua pengujian signed. Tidak ada perubahan runtime APK. Galeri lokal M40 berisi 210 PNG yang berhasil dibuka pada Chromium.
+
+HIJAU sintaks YAML, Bash, JavaScript dan sampel Chromium empat putaran, minimal sembilan posisi. KUNING hasil Android dan durasi sesi panjang. Arsip sumber, Web Spark, Rules dan bukti QA lokal lolos pemeriksaan ZIP.
+
 ## M40 · R28 R29 Dua APK signed dan upgrade V154 terverifikasi
 
 Kedua artefak terverifikasi dari b054fbc, build 50235842672. Periksa lokal SHA-256, manifest dan 112 aset setiap APK. Hapus penerima sementara dari workflow dan kembalikan enkripsi ke sertifikat pengiriman semula. Penanda tangan Android tetap sama.

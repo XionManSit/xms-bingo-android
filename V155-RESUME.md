@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M41 · R22 R26 Soak Android terisolasi dengan pengukuran kompositor
+
+Basis terverifikasi 2e0c897e2f3ecfc7f5eba827b7b5c412c4ccd736. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan uji durasi Android 180 menit pada workflow khusus. Pertahankan suite debug dan semua pengujian signed. Tidak ada perubahan runtime APK. Galeri lokal M40 berisi 210 PNG yang berhasil dibuka pada Chromium.
+
+Berkas perubahan termasuk .github/workflows/v155-revision-debug.yml, .github/workflows/v155-soak.yml, V155-PERFORMANCE.md, tools/v155-account-fixture.cjs, tools/v155-android-soak.cjs, tools/v155-android-soak.json, tools/v155-native-orientation.cjs.
+
+HIJAU sintaks YAML, Bash, JavaScript dan sampel Chromium empat putaran, minimal sembilan posisi. KUNING hasil Android dan durasi sesi panjang. Arsip sumber, Web Spark, Rules dan bukti QA lokal lolos pemeriksaan ZIP.
+
+Lanjutan berikutnya. Pantau run khusus pada M41. Periksa ulang SHA bukti, durasi aktual, nomor transaksi, memori dan frame. Simpan data Node dan Chromium bila selesai.
+
 ## M40 · R28 R29 Dua APK signed dan upgrade V154 terverifikasi
 
 Basis terverifikasi ca9a262f214f1cd6d765b215c5131edf2eb6c22b. SHA checkpoint ini tersedia dari git log -1.

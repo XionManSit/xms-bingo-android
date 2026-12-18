@@ -1,5 +1,10 @@
 name: V155 revision debug and native orientation
 on:
+  workflow_call:
+    inputs:
+      soak:
+        type: boolean
+        default: false
   push:
     branches: [v155-ultimate-luxury-candidate]
     paths: ['tools/v155-beta-build.json']
@@ -8,8 +13,9 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: ${{ inputs.soak && 215 || 40 }}
     env:
+      XMS_ANDROID_SOAK: ${{ inputs.soak && 'yes' || 'no' }}
       XMS_VERSION_CODE: '15501'
     steps:
       - uses: actions/checkout@v5
@@ -252,6 +258,18 @@ jobs:
           PID="$(adb shell pidof io.github.xionmansit.twa.test | tr -d '\r' | awk '{print $1}')"
           test -n "$PID"
           adb forward tcp:9222 "localabstract:webview_devtools_remote_$PID"
+          if [[ "$XMS_ANDROID_SOAK" == yes ]]; then
+            adb shell svc power stayon true
+            timeout 11100 node tools/v155-native-orientation.cjs --soak | tee dist/soak.txt
+            grep -F 'PASS Android 180 minutes' dist/soak.txt
+            adb shell am force-stop io.github.xionmansit.twa.test
+            sleep 2
+            adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/soak-runtime.log"
+            adb shell dumpsys activity exit-info io.github.xionmansit.twa.test > "$RUNNER_TEMP/soak-exits.txt"
+            python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/soak-runtime.log" "$RUNNER_TEMP/soak-exits.txt" | tee dist/soak-runtime.txt
+            adb forward --remove tcp:9222
+            exit 0
+          fi
           node tools/v155-native-orientation.cjs | tee dist/rotation.txt
           "$RUNNER_TEMP/xms-python/bin/python" - <<'PY'
           from PIL import Image
@@ -272,12 +290,24 @@ jobs:
           adb forward --remove tcp:9222
           adb logcat -d -s AndroidRuntime > dist/android-runtime.txt
           if grep -F 'FATAL EXCEPTION' dist/android-runtime.txt; then exit 1; fi
+      - name: Save isolated Android soak measurements
+        if: always() && inputs.soak
+        uses: actions/upload-artifact@v5
+        with:
+          name: V155-android-soak-evidence
+          path: |
+            dist/soak*.txt
+            dist/V155-COMMIT.txt
+            dist/SHA256SUMS.txt
+            dist/launch.txt
+          retention-days: 14
       - name: Protect private APK after successful checks
+        if: ${{ !inputs.soak }}
         run: |
           sha256sum -c dist/SHA256SUMS.txt
           openssl cms -encrypt -binary -aes256 -in dist/XMS-Bingo-V155-debug.apk -outform DER -out dist/private-beta.cms tools/v155-delivery.pem
       - uses: actions/upload-artifact@v5
-        if: always()
+        if: always() && !inputs.soak
         with:
           name: V155-orientation-evidence
           path: |
