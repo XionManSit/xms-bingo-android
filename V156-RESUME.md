@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04a · Prototipe mekanisme lima bonus slot
+
+Basis terverifikasi 7e21d7e5456686e5780adc125511739035c16fc9. SHA checkpoint ini tersedia dari git log -1.
+
+Uji transformasi simbol lima tema secara deterministik dan pertahankan Scatter. Simpan parameter kandidat dan batas integrasi.
+
+Berkas perubahan termasuk V156-SLOT.md, evidence/v156-slot-bonus.txt, functions/slot-bonus156.js, tools/v156-slot-bonus.cjs.
+
+HIJAU lima bonus dan delapan penolakan di Node. Tidak ada perubahan wallet, backend aktif, atau tes RTP. Pertandingan AI enam papan masih berjalan terpisah.
+
+Lanjutan berikutnya. Selesaikan dan catat hasil pertandingan penuh AI. Tetapkan matematika dan aset slot sebelum mengaktifkan layanan resmi.
+
 ## T03e · Empat tingkat AI untuk enam papan
 
 Basis terverifikasi 32780e1ade3e35fab97668096ad25f7561ecc1d3. SHA checkpoint ini tersedia dari git log -1.

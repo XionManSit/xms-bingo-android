@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04a · Prototipe mekanisme lima bonus slot
+
+Uji transformasi simbol lima tema secara deterministik dan pertahankan Scatter. Simpan parameter kandidat dan batas integrasi.
+
+HIJAU lima bonus dan delapan penolakan di Node. Tidak ada perubahan wallet, backend aktif, atau tes RTP. Pertandingan AI enam papan masih berjalan terpisah.
+
 ## T03e · Empat tingkat AI untuk enam papan
 
 Hubungkan pengaturan tingkat ke worker lokal dan batasi strategi terhadap ruang langkah legal dan informasi yang tersedia. Dadu Ular Tangga tetap sama pada semua tingkat.

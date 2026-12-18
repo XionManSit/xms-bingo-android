@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04a · Prototipe mekanisme lima bonus slot
+
+HIJAU lima bonus dan delapan penolakan di Node. Tidak ada perubahan wallet, backend aktif, atau tes RTP. Pertandingan AI enam papan masih berjalan terpisah.
+
 ## T03e · Empat tingkat AI untuk enam papan
 
 HIJAU 24 kombinasi tahap awal, empat balasan bot Catur dan uji langkah legal. KUNING pertandingan lengkap, perangkat fisik serta pemverifikasi resmi.
