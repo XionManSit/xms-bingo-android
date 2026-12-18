@@ -94,19 +94,21 @@ function canContinue(){
 root.addEventListener('xms-ready',()=>{if(!canContinue())forgetBoard();});
 function aiBoard(){
  if(!root.XMSOnline?.allowed())return root.XMS155?.notify('Periksa login dan koneksi.',true);
- open('AI Papan');body.innerHTML='<p>AI lokal untuk enam game papan aktif. Hasil latihan AI tidak masuk ranking.</p>'+select('v134BotGame',botGames)+btn('v134BotStart','Mulai')+'<div id="v134BotInfo" role="status"></div><div id="v134BotBoard"></div><details hidden id="aiHistory155"><summary>Riwayat langkah</summary><ol></ol></details>';
+ open('AI Papan');body.innerHTML='<p>AI lokal untuk enam game papan aktif. Hasil latihan AI tidak masuk ranking.</p>'+select('v134BotGame',botGames)+
+  '<label>Tingkat AI <select id="v156Difficulty"><option value="easy">Mudah</option><option value="normal">Normal</option><option value="hard">Sulit</option><option value="extreme" selected>Extreme</option></select></label>'+
+  '<p class="v134small">Ular Tangga memakai dadu yang sama di semua tingkat.</p>'+btn('v134BotStart','Mulai')+'<div id="v134BotInfo" role="status"></div><div id="v134BotBoard"></div><details hidden id="aiHistory155"><summary>Riwayat langkah</summary><ol></ol></details>';
  if(canContinue()){
   const button=document.createElement('button');button.id='v155ContinueAI';
   button.textContent='Lanjutkan '+names[paused.g];
   button.onclick=()=>{
    if(!canContinue()){forgetBoard();return;}
    const saved=paused;forgetBoard();
-   q('#v134BotGame').value=saved.g;
+   q('#v134BotGame').value=saved.g;q('#v156Difficulty').value=saved.d;
    startBot(saved.g,saved.d,saved);
   };
   q('#v134BotGame').before(button);
  }
- bind('v134BotStart',()=>startBot(q('#v134BotGame').value));root.XMS142?.picker();
+ bind('v134BotStart',()=>startBot(q('#v134BotGame').value,q('#v156Difficulty').value));root.XMS142?.picker();
 }
 function recordStep155(b,actor,action){
  if(b!==bot)return;
@@ -121,12 +123,12 @@ function recordStep155(b,actor,action){
  ol.prepend(item);host.hidden=false;
  if(ol.childElementCount>80)ol.lastElementChild.remove();
 }
-function startBot(g,d='hard',saved){cancelSearch();forgetBoard();if(!root.XMSOnline?.allowed()||!botGames.includes(g))return;const log=q('#aiHistory155');if(log){log.hidden=true;log.open=false;log.querySelector('ol').replaceChildren();}
+function startBot(g,d='extreme',saved){cancelSearch();forgetBoard();if(!root.XMSOnline?.allowed()||!root.XMSCatalog156?.permitsMode(g,'ai',d))return;const log=q('#aiHistory155');if(log){log.hidden=true;log.open=false;log.querySelector('ol').replaceChildren();}
 if(saved?.history.length&&log){
  for(const t of saved.history){const li=document.createElement('li');li.textContent=t;log.querySelector('ol').append(li);}
  log.hidden=false;
 }
-q('#v134BotBoard').inert=false;root.XMS144?.reset(q('#v134BotBoard'));root.XMS142?.setGame(g,q('#v134BotBoard'));clearTimeout(botTimer);root.XMSBot135?.stop();let ur=['Kamu','Bot'];if(root.XMSBot135.extra.includes(g)){let b={g,d,s:saved?.s??root.XMSBot135.start(g,d)};bot=b;let el=q('#v134BotBoard');q('#v134BotInfo').textContent='AI · '+names[g];const paint=async()=>{
+q('#v134BotBoard').inert=false;root.XMS144?.reset(q('#v134BotBoard'));root.XMS142?.setGame(g,q('#v134BotBoard'));clearTimeout(botTimer);root.XMSBot135?.stop();let ur=['Kamu','Bot'];if(root.XMSBot135.extra.includes(g)){let b={g,d,s:saved?.s??root.XMSBot135.start(g,g==='ular'&&d==='extreme'?'hard':d)};bot=b;let el=q('#v134BotBoard');q('#v134BotInfo').textContent='AI · '+names[g];const paint=async()=>{
  const state=b.s,thinking=['gomo','c4'].includes(g)&&state.turn===1&&state.winner===undefined;
  root.XMSBot135.render(el,state,s=>{if(!root.XMSOnline?.allowed()||bot!==b)return;
   if(['gomo','c4'].includes(g)){
@@ -147,7 +149,8 @@ let cancelSearch=()=>{};
 function aiMove(g,b,opts){
  if(!['ttt','kotak','reversi','catur','c4','gomo','ludo','gaple','warna','kapal'].includes(g))return root.XMSBot135.chooseExisting(g,b.s,opts,b.d);
  const view=root.XMSBot135.visibleState(g,b.s,opts);
- const budget=navigator.hardwareConcurrency>=6&&!root.XMS137?.battery()?450:200;
+ const ceiling=navigator.hardwareConcurrency>=6&&!root.XMS137?.battery()?450:200;
+ const budget=Math.min(ceiling,({easy:20,normal:70,hard:160,extreme:450})[b.d]||200);
  return new Promise((resolve,reject)=>{
   const worker=new Worker('xms-extreme155.js');
   const timer=setTimeout(()=>finish(),budget+1500);
@@ -159,7 +162,7 @@ function aiMove(g,b,opts){
   cancelSearch=()=>finish();
   worker.onerror=()=>finish();
   worker.onmessage=e=>finish(e.data);
-  worker.postMessage({g,state:view,budget});
+  worker.postMessage({g,state:view,budget,difficulty:b.d});
  });
 }
 function paintBot(){if(!bot||!body)return;let b=bot,g=b.g,el=q('#v134BotBoard'),info=q('#v134BotInfo');if(!el)return;clearTimeout(botTimer);if(g==='ttt'){let w=tttWin(b.s);info.textContent=w?(w==='seri'?'Seri':w==='X'?'Kamu menang!':'Bot menang.'):'Giliran kamu (X)';el.innerHTML='<div class="v134board" style="grid-template-columns:repeat(3,1fr)">'+b.s.map((v,i)=>'<button data-i="'+i+'" '+(v||w?'disabled':'')+'>'+safe(v||'·')+'</button>').join('')+'</div>';el.querySelectorAll('[data-i]').forEach(x=>x.onclick=async()=>{

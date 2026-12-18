@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03e · Empat tingkat AI untuk enam papan
+
+HIJAU 24 kombinasi tahap awal, empat balasan bot Catur dan uji langkah legal. KUNING pertandingan lengkap, perangkat fisik serta pemverifikasi resmi.
+
 ## T03d · Katalog V156 di UI dan validasi room papan
 
 HIJAU build aset dan Chromium lokal. 13 kartu, 6 pilihan papan/AI, tamu ditolak, lima slot terkunci, room Catur berawalan dan numerik diterima. Judul pensiun serta konflik ditolak tanpa penulisan room. KUNING multiplayer nyata dan APK.

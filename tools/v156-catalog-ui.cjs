@@ -90,6 +90,24 @@ const origin = 'https://localhost/';
       prefixed: 'CT123', legacy: '456', retiredDirect: true, mismatched: true, retiredNumeric: true,
       writes: 0, boardGames: boards, ai: boards, slotBlocked: true,
     });
+    if (process.argv.includes('--ai')) {
+      const levels = ['easy', 'normal', 'hard', 'extreme'];
+      for (const game of boards) for (const level of levels) {
+        await page.selectOption('#v134BotGame', game);
+        await page.selectOption('#v156Difficulty', level);
+        await page.click('#v134BotStart');
+        await page.waitForFunction(id => document.querySelector('#v134BotBoard').dataset.game142 === id &&
+          document.querySelector('#v134BotBoard').childElementCount > 0, game);
+        if (game === 'catur') {
+          await page.evaluate(async () => {
+            const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu','Bot']))[0];
+            await xmsGame132Action(first);
+          });
+          await page.waitForFunction(() => document.querySelectorAll('#aiHistory155 li').length >= 2);
+        }
+      }
+      console.log('PASS UI starts 24 board and level combinations and completes 4 Catur bot replies');
+    }
     assert.deepEqual(errors, []);
     console.log('PASS embedded catalog 13 cards, 5 locked slots, guest rejection and 6 board/AI options');
     console.log('PASS prefixed and numeric room for Catur, inactive and conflicting room rejection, no writes');

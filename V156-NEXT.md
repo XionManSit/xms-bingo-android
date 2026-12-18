@@ -1,5 +1,5 @@
-# V156 · T03d · Katalog V156 di UI dan validasi room papan
+# V156 · T03e · Empat tingkat AI untuk enam papan
 
-Lanjutkan empat tingkat AI papan dan uji langkah pada aset kandidat. Slot dan transaksi resmi tetap menunggu mesin serta layanan tepercaya.
+Jalankan pertandingan lengkap enam papan dan cek penutupan worker. Hasil tetap lokal dan tidak menerbitkan EXP.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

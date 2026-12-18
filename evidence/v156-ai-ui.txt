@@ -1,0 +1,3 @@
+PASS UI starts 24 board and level combinations and completes 4 Catur bot replies
+PASS embedded catalog 13 cards, 5 locked slots, guest rejection and 6 board/AI options
+PASS prefixed and numeric room for Catur, inactive and conflicting room rejection, no writes

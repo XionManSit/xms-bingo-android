@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03e · Empat tingkat AI untuk enam papan
+
+Hubungkan pengaturan tingkat ke worker lokal dan batasi strategi terhadap ruang langkah legal dan informasi yang tersedia. Dadu Ular Tangga tetap sama pada semua tingkat.
+
+HIJAU 24 kombinasi tahap awal, empat balasan bot Catur dan uji langkah legal. KUNING pertandingan lengkap, perangkat fisik serta pemverifikasi resmi.
+
 ## T03d · Katalog V156 di UI dan validasi room papan
 
 Gunakan kontrak bersama pada katalog browser dan room papan. Pertahankan judul, kode dan data historis. Tampilkan lima slot V156 terkunci sampai validasi resmi tersedia.

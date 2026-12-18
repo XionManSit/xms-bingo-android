@@ -96,7 +96,7 @@ function priority(g,s,a){
  return (value[a.p]||0)*10+(victim?victim*10-value[attacker]:0)+
   (attacker==='k'&&Math.abs(a.f-a.t)===2?60:0);
 }
-function search(g,state,budget=240){
+function search(g,state,budget=240,maxDepth=12){
  const start=performance.now(),end=start+Math.max(10,Math.min(700,budget));
  const table=new Map(),expired=Symbol();
  let nodes=0,depth=0,best=moves(g,state)[0];
@@ -148,7 +148,7 @@ function search(g,state,budget=240){
   return result;
  }
  try{
-  for(let n=1;n<=12;n++){
+  for(let n=1;n<=maxDepth;n++){
    const result=solve(state,n,-Infinity,Infinity);
    depth=n;best=result.action;
    if(Math.abs(result.score)===100000)break;
@@ -157,11 +157,11 @@ function search(g,state,budget=240){
  return {action:best,depth,nodes,ms:Math.round(performance.now()-start)};
 }
 // Forecast from legal actions and the player's own visible state.
-function policy(g,s){
+function policy(g,s,difficulty){
  const start=performance.now(),opts=s.options;
  if(!opts?.length)throw Error('No legal move');
- let best=-Infinity,action;
- const rate=(a,score)=>{if(score>best){best=score;action=a;}};
+ const ranked=[];
+ const rate=(action,score)=>ranked.push({action,score});
  if(g==='kapal'){
   // Sum the possible placements consistent with observed misses. Favor
   // uninterrupted lines of confirmed hits, including both possible ends.
@@ -220,18 +220,29 @@ function policy(g,s){
    }
   }
  }else throw Error('Unsupported policy');
+ ranked.sort((a,b)=>b.score-a.score);
+ const selection=Math.min(ranked.length,difficulty==='normal'?3:difficulty==='hard'?2:1);
+ if(!selection)throw Error('No ranked move');
+ const {action}=ranked[Math.floor(Math.random()*selection)];
  return {action,ms:Math.round(performance.now()-start),nodes:opts.length,depth:1};
 }
 
-function decide(g,state,budget){
+function decide(g,state,budget,difficulty='extreme'){
+ if(!['easy','normal','hard','extreme'].includes(difficulty))throw Error('Unknown AI level');
+ const forecast=['ludo','gaple','warna','kapal'].includes(g);
+ if(difficulty==='easy'&&g!=='ttt'){
+  const legal=forecast?state.options:moves(g,state);
+  if(!legal?.length)throw Error('No legal move');
+  return {action:legal[Math.floor(Math.random()*legal.length)],depth:0,nodes:0};
+ }
  if(g==='ttt'){
   if(!node&&!self.XMS134)importScripts('xms-134.js');
   const ttt=node?require('./xms-134'):self.XMS134;
   if(!Array.isArray(state)||state.length!==9||ttt.tttWin(state))throw Error('Invalid board');
   return {action:{type:'place',i:ttt.tttBest(state)}};
  }
- if(['ludo','gaple','warna','kapal'].includes(g))return policy(g,state);
- return search(g,state,budget);
+ if(forecast)return policy(g,state,difficulty);
+ return search(g,state,budget,difficulty==='normal'?1:difficulty==='hard'?3:12);
 }
 if(node)module.exports={search,moves,decide};
-else self.onmessage=({data})=>self.postMessage(decide(data.g,data.state,data.budget));
+else self.onmessage=({data})=>self.postMessage(decide(data.g,data.state,data.budget,data.difficulty));

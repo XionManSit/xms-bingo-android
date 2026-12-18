@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03e · Empat tingkat AI untuk enam papan
+
+Basis terverifikasi 32780e1ade3e35fab97668096ad25f7561ecc1d3. SHA checkpoint ini tersedia dari git log -1.
+
+Hubungkan pengaturan tingkat ke worker lokal dan batasi strategi terhadap ruang langkah legal dan informasi yang tersedia. Dadu Ular Tangga tetap sama pada semua tingkat.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-ai-levels.txt, evidence/v156-ai-ui.txt, tools/v156-ai-levels.cjs, tools/v156-catalog-ui.cjs, xms-134.js, xms-extreme155.js.
+
+HIJAU 24 kombinasi tahap awal, empat balasan bot Catur dan uji langkah legal. KUNING pertandingan lengkap, perangkat fisik serta pemverifikasi resmi.
+
+Lanjutan berikutnya. Jalankan pertandingan lengkap enam papan dan cek penutupan worker. Hasil tetap lokal dan tidak menerbitkan EXP.
+
 ## T03d · Katalog V156 di UI dan validasi room papan
 
 Basis terverifikasi 27737efaeaf898719a14d583100895d41a8ae578. SHA checkpoint ini tersedia dari git log -1.
