@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M36 · R07 R16 R22 R28 Uji respons lambat dan Android setelah Force Update
+
+Perpanjang gerak saat respons tertunda. Uji ulang layanan terdampak. Picu debug Android dengan skenario kebijakan dan pemulihan.
+
+MERAH sebelumnya Low diam sejak 490 ms. HIJAU kini 20 respons lambat, 27 kolom, empat ukuran layar, enam pertandingan resmi emulator, lima spin melalui HTTP, kehilangan respons dan rekonsiliasi, UID sintetis. KUNING menunggu Android.
+
 ## M35 · R05 R11 R21 R25 Force Update dan audit admin
 
 Cek versi saat validasi sesi. Hentikan permainan dan tawarkan pembaruan melalui pemeriksa resmi. Simpan konfigurasi dan audit atomik. Tolak transaksi versi tidak didukung saat kebijakan aktif. Perbaiki tata letak dialog ponsel.

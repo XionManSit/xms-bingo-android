@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M36 · R07 R16 R22 R28 Uji respons lambat dan Android setelah Force Update
+
+MERAH sebelumnya Low diam sejak 490 ms. HIJAU kini 20 respons lambat, 27 kolom, empat ukuran layar, enam pertandingan resmi emulator, lima spin melalui HTTP, kehilangan respons dan rekonsiliasi, UID sintetis. KUNING menunggu Android.
+
 ## M35 · R05 R11 R21 R25 Force Update dan audit admin
 
 HIJAU Chromium dan emulator. 21 izin dan 47 penolakan dalam rangkaian Rules, HTTP 426, pembatalan dan rollback admin, migrasi akun sintetis dan penutupan reel. Lihat evidence/v155-m35.txt. KUNING pengujian Android, rilis tujuan nyata dan layanan lama.

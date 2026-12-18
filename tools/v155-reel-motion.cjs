@@ -18,7 +18,7 @@ const root=path.resolve(__dirname,'../www'),files=new Set(fs.readdirSync(root));
   await p.waitForFunction(()=>XMSOnline.allowed());
   await p.evaluate(()=>{
    const change=XMSWallet.change;
-   XMSWallet.change=async q=>{await new Promise(r=>setTimeout(r,710));return change(q);};
+   XMSWallet.change=async q=>{await new Promise(r=>setTimeout(r,1050));return change(q);};
    localStorage.setItem('xms_suara','OFF');localStorage.setItem('xms_musik','OFF');
   });
   for(const mode of ['eco','balanced','ultra','off']){
@@ -39,9 +39,15 @@ const root=path.resolve(__dirname,'../www'),files=new Set(fs.readdirSync(root));
       await new Promise(requestAnimationFrame);
       icons.forEach((icon,i)=>positions[i].add(icon.getBoundingClientRect().top.toFixed(2)));
      }
-     return {mode:v.dataset.detail,lowLayers,counts:positions.map(v=>v.size),pending:btn.disabled};
+     const late=new Set();
+     while(performance.now()-start<910){
+      await new Promise(requestAnimationFrame);
+      if(performance.now()-start>570)late.add(icons[0].getBoundingClientRect().top.toFixed(2));
+     }
+     return {late:late.size,mode:v.dataset.detail,lowLayers,counts:positions.map(v=>v.size),pending:btn.disabled};
     });
     assert.equal(result.mode,mode);assert.equal(result.lowLayers,mode==='eco'?1:0);assert(result.pending);assert(result.counts.length>=5);
+    assert(mode==='off'?result.late===1:result.late>=3,'Late '+mode+' reel positions: '+result.late);
     counts.push(...result.counts);
     await p.waitForFunction(()=>document.querySelector('#arcade155 .a-status')?.textContent.includes('Hadiah'));
     await p.evaluate(()=>document.querySelector('#arcade155').close());

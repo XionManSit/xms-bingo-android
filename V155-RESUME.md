@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M36 · R07 R16 R22 R28 Uji respons lambat dan Android setelah Force Update
+
+Basis terverifikasi 84765579296f14bfc0988e9333fafba473c64078. SHA checkpoint ini tersedia dari git log -1.
+
+Perpanjang gerak saat respons tertunda. Uji ulang layanan terdampak. Picu debug Android dengan skenario kebijakan dan pemulihan.
+
+Berkas perubahan termasuk V155-PERFORMANCE.md, evidence/v155-m36.txt, sw.js, tools/v155-beta-build.json, tools/v155-reel-motion.cjs, xms-arcade155.css.
+
+MERAH sebelumnya Low diam sejak 490 ms. HIJAU kini 20 respons lambat, 27 kolom, empat ukuran layar, enam pertandingan resmi emulator, lima spin melalui HTTP, kehilangan respons dan rekonsiliasi, UID sintetis. KUNING menunggu Android.
+
+Lanjutan berikutnya. Verifikasi Android dan bukti Force Update, lalu uji kandidat signed dan pemasangan terpisah Private Beta. Tahan publikasi.
+
 ## M35 · R05 R11 R21 R25 Force Update dan audit admin
 
 Basis terverifikasi 66755bc50bc26d0baf7656a09248c729370effc8. SHA checkpoint ini tersedia dari git log -1.

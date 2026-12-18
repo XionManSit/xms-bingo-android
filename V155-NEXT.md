@@ -1,5 +1,5 @@
-# V155 · M35 · R05 R11 R21 R25 Force Update dan audit admin
+# V155 · M36 · R07 R16 R22 R28 Uji respons lambat dan Android setelah Force Update
 
-Uji reel saat jawaban lambat dan validasi WebView Android baru. Bangun paket privat dan ulangi gerbang signed V154. Layanan produksi tidak berubah.
+Verifikasi Android dan bukti Force Update, lalu uji kandidat signed dan pemasangan terpisah Private Beta. Tahan publikasi.
 
 Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

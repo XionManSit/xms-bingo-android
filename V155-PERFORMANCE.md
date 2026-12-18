@@ -130,3 +130,7 @@ Uji terpisah mesin Node dari versi 0b1aee2 menyelesaikan 10.800 detik. Reversi s
 ## M34 · verifikasi M33
 
 [Run 50232312361](https://github.com/XionManSit/xms-bingo-android/actions/runs/50232312361) berhasil. [Bukti](evidence/v155-m34.txt). Mulai dingin 2.202 ms. PSS pada akhir uji 119.402 KiB. Dari 2.269 frame gabungan 777 tersendat (34,24%). P95 gabungan 150 ms. Dalam empat putaran Low dan empat Auto, kompositor melaporkan 27,104 dan 27,012 FPS, meskipun callback mencapai 60 Hz. Belum lulus 30 FPS. Gambar Suit dan Memory berbeda, Catur dan Reversi masuk layar. Terverifikasi 57 PNG termasuk 39 gambar lobi dan papan yang unik. Soak Chromium M32 terputus setelah 580 detik terakhir yang tercatat, sehingga tidak lulus durasi satu jam.
+
+## M36 · respon lambat
+
+Pada M35, posisi reel Low tidak berubah lagi pada jendela 570–910 ms. Jumlah iterasi lama hanya dua. Pertahankan animasi satu lapisan sampai balasan tiba, Stop, penutupan atau batas waktu. Pada 20 respons simulasi tertunda 1.050 ms, semua mode bergerak memenuhi minimal tiga posisi sampel akhir. Mode pengurangan gerak tetap satu posisi. [Data regresi](evidence/v155-m36.txt). Durasi animasi saat jawaban cepat tetap diatur mesin. Hasil DOM ini tidak mengukur FPS GPU Android.
