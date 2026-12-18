@@ -32,6 +32,12 @@ function awardsFor(result) {
   return awards;
 }
 
+function fingerprintFor(result, awards) {
+  return createHash('sha256').update(JSON.stringify([
+    result.schema, result.game, result.mode, result.difficulty ?? null, awards,
+  ])).digest('hex');
+}
+
 // Internal Admin SDK function. The supplied ID selects an immutable result
 // created by a verifier. No caller can post an outcome through this module.
 async function settleExperience(db, resultId) {
@@ -43,9 +49,7 @@ async function settleExperience(db, resultId) {
     assertInvariant(snapshot.exists, 'missing official result');
     const result = snapshot.data();
     const awards = awardsFor(result);
-    const fingerprint = createHash('sha256').update(JSON.stringify([
-      result.schema, result.game, result.mode, result.difficulty ?? null, awards,
-    ])).digest('hex');
+    const fingerprint = fingerprintFor(result, awards);
 
     const recorded = await tx.get(receipt);
     if (recorded.exists) {
@@ -76,4 +80,55 @@ async function settleExperience(db, resultId) {
   });
 }
 
-module.exports = { settleExperience };
+// Validate a consistent offline snapshot before importing it anywhere.
+function auditSnapshot({ wallets, receipts, results }) {
+  assertInvariant(Array.isArray(wallets) && Array.isArray(receipts) && Array.isArray(results), 'invalid snapshot');
+  const sources = new Map(results.map(record => [record.id, record.result]));
+  assertInvariant(sources.size === results.length, 'duplicate official result');
+  const receiptIds = new Set();
+  const expected = new Map();
+
+  for (const receipt of receipts) {
+    const { id, fingerprint, entries } = receipt;
+    assertInvariant(typeof id === 'string' && /^[a-f0-9]{64}$/.test(id) &&
+      !receiptIds.has(id) && sources.has(id), 'duplicate or missing receipt source');
+    receiptIds.add(id);
+    const result = sources.get(id);
+    const awards = awardsFor(result);
+    assertInvariant(fingerprintFor(result, awards) === fingerprint &&
+      Array.isArray(entries) && entries.length === awards.length, 'invalid receipt');
+    awards.forEach(({ uid, delta, outcome }, i) => {
+      const entry = entries[i];
+      assertInvariant(entry.uid === uid && entry.delta === delta && entry.outcome === outcome &&
+        entry.resultId === id && entry.game === result.game, 'receipt award mismatch');
+      if (!expected.has(uid)) expected.set(uid, []);
+      expected.get(uid).push(entry);
+    });
+  }
+
+  const seen = new Set();
+  let entryCount = 0;
+  for (const wallet of wallets) {
+    const { uid, seq, units, entries } = wallet;
+    assertInvariant(typeof uid === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(uid) &&
+      !seen.has(uid) && Array.isArray(entries), 'invalid wallet or duplicate account');
+    seen.add(uid);
+    const required = (expected.get(uid) || []).sort((a, b) => a.seq - b.seq);
+    assertInvariant(required.length === entries.length && seq === entries.length, 'wallet entry count');
+    let balance = 0;
+    entries.forEach((entry, i) => {
+      const mirror = required[i];
+      const keys = ['uid', 'resultId', 'game', 'outcome', 'delta', 'seq', 'before', 'after'];
+      assertInvariant(keys.every(key => entry[key] === mirror[key]), 'ledger and receipt differ');
+      assertInvariant(entry.seq === i + 1 && entry.before === balance &&
+        entry.after === balance + entry.delta && Number.isSafeInteger(entry.after), 'ledger continuity');
+      balance = entry.after;
+      entryCount++;
+    });
+    assertInvariant(units === balance, 'wallet balance mismatch');
+  }
+  assertInvariant([...expected.keys()].every(uid => seen.has(uid)), 'missing participant wallet');
+  return { wallets: wallets.length, receipts: receipts.length, entries: entryCount };
+}
+
+module.exports = { settleExperience, auditSnapshot };

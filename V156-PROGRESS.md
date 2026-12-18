@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01d · Rekonsiliasi snapshot EXP dan aturan akses
+
+Audit hasil resmi, tanda terima, peserta, urutan dan saldo sebelum restore. Uji empat konteks klien pada Rules Firestore kandidat.
+
+HIJAU snapshot terenkripsi lolos rekonsiliasi, enam perubahan ditolak, 32 percobaan akses klien ditolak, replay dan overflow tetap lulus. KUNING cadangan lintas akun, Sheets, Apps Script dan jadwal belum diuji.
+
 ## T01c · Pratinjau dan pemulihan berkas cadangan sintetis
 
 Terapkan format terenkripsi dan tiga perintah lokal untuk membuat, memeriksa dan memulihkan arsip. Gunakan tujuan baru berizin terbatas. Kontrak tetap memisahkan cadangan dari Firebase.

@@ -35,3 +35,5 @@ node tools/v156-backup-file.cjs restore /path/test.key /path/fixture.xmsbak /pat
 ```
 
 Pratinjau membaca metadata terverifikasi tanpa menulis snapshot. Restore hanya membuat berkas baru berizin 0600 dan berhenti jika nama sudah ada. Format versi 1 memuat penanda, panjang header, metadata, IV, tag dan ciphertext. Pengujian membandingkan byte snapshot, memeriksa proteksi overwrite dan menolak header rusak tanpa membuat berkas. Tidak ada impor ke database. Langkah selanjutnya memerlukan format snapshot lintas koleksi, verifikasi rekonsiliasi, dan adapter backend.
+
+Uji snapshot EXP menggunakan hasil, wallet, entri dan tanda terima hasil transaksi Firestore Emulator. Setelah arsip terenkripsi dibuka, rekonsiliasi memeriksa sidik hasil, peserta, nilai penghargaan, urutan dan saldo. Enam perubahan tidak konsisten ditolak. Firestore Rules menolak 32 operasi baca dan tulis langsung terhadap empat jalur EXP dari empat konteks klien sintetis. Bukti ini tidak mencakup audit Apps Script atau restore ke produksi.

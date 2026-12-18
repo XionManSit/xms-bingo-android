@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01d · Rekonsiliasi snapshot EXP dan aturan akses
+
+HIJAU snapshot terenkripsi lolos rekonsiliasi, enam perubahan ditolak, 32 percobaan akses klien ditolak, replay dan overflow tetap lulus. KUNING cadangan lintas akun, Sheets, Apps Script dan jadwal belum diuji.
+
 ## T01c · Pratinjau dan pemulihan berkas cadangan sintetis
 
 HIJAU byte pulih identik, pratinjau tanpa penulisan, izin 0600, penolakan overwrite dan header rusak. KUNING arsip lintas koleksi, adapter Sheets, jadwal dan validasi Rp0.

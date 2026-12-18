@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01d · Rekonsiliasi snapshot EXP dan aturan akses
+
+Basis terverifikasi 3f5d71100ec78594d9764338ae0815ba07535043. SHA checkpoint ini tersedia dari git log -1.
+
+Audit hasil resmi, tanda terima, peserta, urutan dan saldo sebelum restore. Uji empat konteks klien pada Rules Firestore kandidat.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-experience-ledger.txt, functions/experience-ledger156.js, tools/v156-experience-ledger.cjs.
+
+HIJAU snapshot terenkripsi lolos rekonsiliasi, enam perubahan ditolak, 32 percobaan akses klien ditolak, replay dan overflow tetap lulus. KUNING cadangan lintas akun, Sheets, Apps Script dan jadwal belum diuji.
+
+Lanjutan berikutnya. Lanjut tahap 1 pada audit lintas koleksi, verifikasi email dan sesi, lalu adapter cadangan. Jangan klaim akses Google, layanan tepercaya Rp0 atau HP fisik telah tersedia.
+
 ## T01c · Pratinjau dan pemulihan berkas cadangan sintetis
 
 Basis terverifikasi e741d2ff8d9aa655d228f20e15c2dab0825ec934. SHA checkpoint ini tersedia dari git log -1.
