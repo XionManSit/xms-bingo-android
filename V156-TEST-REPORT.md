@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06g · Retensi akun sintetis V154 ke V156
+
+Akun bertaut mempertahankan UID, profil, indeks, statistik, saldo lama, lima preferensi dan ID perangkat. Jumlah akun tetap satu. Bukti di evidence/v156-account-migration.txt. Changelog kandidat tersedia.
+
 ## T06f · Signed V156 dan upgrade V154 lulus
 
 Package, 113 aset, SHA-256, UID Android, waktu pemasangan, direktori data, suara OFF dan restart lulus. Bukti di evidence/v156-signed-upgrade.txt dan evidence/v156-bingo-sse.txt.

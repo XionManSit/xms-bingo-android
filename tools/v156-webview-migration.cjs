@@ -4,10 +4,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const { randomUUID } = require('node:crypto');
 
 const [, , oldDir, candidateDir] = process.argv;
 assert(oldDir && candidateDir, 'Supply the extracted assets/public directories from V154 and V156 APKs.');
 const origin = 'https://localhost';
+const project = 'demo-xms-v156';
+const namespace = project + '-default-rtdb';
+const testAccount = process.argv.includes('--account');
 const preferences = {
   xms_tema: 'retro',
   xms_suara: 'OFF',
@@ -16,17 +20,83 @@ const preferences = {
   xms_android137: JSON.stringify({ vibration: false, invite: false, turn: true, system: false, battery: true }),
 };
 
+async function accountFixture() {
+  assert.equal(process.env.GCLOUD_PROJECT, project);
+  for (const name of ['FIREBASE_AUTH_EMULATOR_HOST', 'FIREBASE_DATABASE_EMULATOR_HOST']) {
+    assert.match(process.env[name] || '', /^127\.0\.0\.1:\d+$/);
+  }
+  const sdk = require('node:module').createRequire(require.resolve('../functions/slots'));
+  const { initializeApp, deleteApp } = sdk('firebase-admin/app');
+  const { getAuth } = sdk('firebase-admin/auth');
+  const { getDatabase } = sdk('firebase-admin/database');
+  const app = initializeApp({ projectId: project, databaseURL: 'https://' + namespace + '.firebaseio.com' });
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+  const username = 'migrasiqa';
+  const email = username + '@example.invalid';
+  const password = randomUUID();
+  try {
+    const { uid } = await auth.createUser({ email, password, emailVerified: true });
+    const recordPaths = ['config/users/' + username, 'config/emailIndex/migrasiqa_at_example,invalid',
+      'statistik/' + username, 'xms155/balances/' + uid];
+    const values = [{ username, authUid: uid, email, role: 'player', emailVerified: true, createdAt: 15401 },
+      { username, uid }, { game: { bingo75: { w: 3, m: 9 } } }, { balance: 45, seq: 1 }];
+    await db.ref().update(Object.fromEntries(recordPaths.map((key, index) => [key, values[index]])));
+    return { email, password, uid, username, values,
+      read: () => Promise.all(recordPaths.map(key => db.ref(key).get().then(row => row.val()))),
+      count: () => auth.listUsers().then(result => result.users.length), close: () => deleteApp(app) };
+  } catch (error) {
+    await deleteApp(app);
+    throw error;
+  }
+}
+
+function configureDemoAuth(html) {
+  const start = html.indexOf('_xmsAuthApp = firebase.initializeApp({');
+  const end = html.indexOf('});', start) + 3;
+  assert(start > 0 && end > start);
+  return html.slice(0, start) +
+    `_xmsAuthApp = firebase.initializeApp({apiKey:'demo',authDomain:'localhost',projectId:'${project}'});
+     firebase.auth().useEmulator('${origin}/', {disableWarnings:true});` + html.slice(end);
+}
+
+async function emulatorRequest(route, url) {
+  const request = route.request();
+  const isAuth = url.origin === origin && /^\/(identitytoolkit|securetoken)\.googleapis\.com\//.test(url.pathname);
+  const isDatabase = url.hostname.endsWith('.firebasedatabase.app') && url.pathname.endsWith('.json');
+  if (!isAuth && !isDatabase) return route.abort();
+  const cors = { 'access-control-allow-origin': origin, 'access-control-expose-headers': 'etag,date',
+    'access-control-allow-methods': 'GET,PATCH,POST,PUT,DELETE,OPTIONS',
+    'access-control-allow-headers': 'content-type,if-match,x-firebase-etag' };
+  if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+  const host = isAuth ? process.env.FIREBASE_AUTH_EMULATOR_HOST : process.env.FIREBASE_DATABASE_EMULATOR_HOST;
+  const target = new URL(url.pathname + url.search, 'http://' + host);
+  if (!isAuth) target.searchParams.set('ns', namespace);
+  const headers = Object.fromEntries(Object.entries(request.headers()).filter(([key]) =>
+    ['content-type', 'if-match', 'x-firebase-etag'].includes(key)));
+  const response = await fetch(target, { method: request.method(), headers, body: request.postData() ?? undefined });
+  return route.fulfill({ status: response.status, body: await response.text(), contentType: 'application/json',
+    headers: { ...cors, ...Object.fromEntries(['etag', 'date'].filter(key => response.headers.has(key))
+      .map(key => [key, response.headers.get(key)])) } });
+}
+
 (async () => {
   let active = path.resolve(oldDir);
   const browser = await chromium.launch({ executablePath: process.env.XMS_CHROMIUM_PATH,
     args: ['--host-resolver-rules=MAP * ~NOTFOUND'] });
+  let account;
   try {
+    if (testAccount) account = await accountFixture();
     const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
     await context.route('**/*', route => {
       const url = new URL(route.request().url());
       const name = url.pathname.slice(1);
       const file = path.join(active, name);
-      if (url.origin !== origin || !/^[\w-][\w.-]*$/.test(name) || !fs.existsSync(file)) return route.abort();
+      if (url.origin !== origin || !/^[\w-][\w.-]*$/.test(name) || !fs.existsSync(file)) {
+        return account ? emulatorRequest(route, url) : route.abort();
+      }
+      if (account && name === 'landing.html') return route.fulfill({ contentType: 'text/html',
+        body: configureDemoAuth(fs.readFileSync(file, 'utf8')), headers: { 'cache-control': 'no-store' } });
       return route.fulfill({ path: file, headers: { 'cache-control': 'no-store' } });
     });
     const page = await context.newPage();
@@ -39,6 +109,18 @@ const preferences = {
       return { backup: XMS141Core.encode(localStorage), device: getDeviceId() };
     }, preferences);
     assert.deepEqual(JSON.parse(legacy.backup).settings, preferences);
+    if (account) {
+      const landing = page.frames().find(frame => new URL(frame.url()).pathname === '/landing.html');
+      await landing.evaluate(async ({ email, password }) => {
+        await xmsAuthSiap;
+        document.getElementById('masukUser').value = email;
+        document.getElementById('masukPass').value = password;
+        await xmsMasukEmail();
+      }, { email: account.email, password: account.password });
+      const login = await landing.evaluate(() => ({ uid: parent.xmsUid(), username: parent.getAuthUser()?.username,
+        message: document.getElementById('msgMasuk').textContent }));
+      assert.ok(login.uid === account.uid && login.username === account.username, 'V154 login: ' + login.message);
+    }
 
     active = path.resolve(candidateDir);
     await page.reload();
@@ -50,15 +132,29 @@ const preferences = {
     }));
     assert.equal(after.device, legacy.device);
     assert.deepEqual(JSON.parse(after.backup).settings, preferences);
-    assert.equal(after.allowed, false);
+    if (account) {
+      await page.waitForFunction(() => XMSOnline.allowed());
+      assert.deepEqual(await page.evaluate(() => [xmsUid(), getAuthUser()?.username]), [account.uid, account.username]);
+      assert.deepEqual(await account.read(), account.values);
+      assert.equal(await account.count(), 1);
+      const legacyData = await page.evaluate(({ username, uid }) => Promise.all([
+        xmsApi('GET', '/statistik/' + username + '.json'), xmsApi('GET', '/xms155/balances/' + uid + '.json'),
+      ]), { username: account.username, uid: account.uid });
+      assert.deepEqual(legacyData, account.values.slice(2));
+      console.log('PASS V154 to V156 Chromium retains Firebase Emulator UID and original profile, statistics and legacy balance');
+    } else {
+      assert.equal(after.allowed, false);
+    }
     const restored = await page.evaluate(backup => {
       for (const key of XMS141Core.keys) localStorage.removeItem(key);
       const count = XMS141Core.restore(localStorage, backup);
       return { count, settings: JSON.parse(XMS141Core.encode(localStorage)).settings };
     }, legacy.backup);
     assert.deepEqual(restored, { count: 5, settings: preferences });
-    console.log('PASS V154 to V156 embedded asset swap: five preferences and device ID retained, old settings export restored, guests remain locked');
+    console.log('PASS V154 to V156 embedded asset swap: five preferences and device ID retained, old settings export restored' +
+      (account ? '' : ', guests remain locked'));
   } finally {
     await browser.close();
+    await account?.close();
   }
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

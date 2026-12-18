@@ -1,5 +1,5 @@
-# V156 · T06f · Signed V156 dan upgrade V154 lulus
+# V156 · T06g · Retensi akun sintetis V154 ke V156
 
-Lanjutkan verifikasi akun/ledger sintetis, soak V156, HP fisik dan backend tepercaya dalam target Rp0. Tahan publikasi hingga gerbang wajib disetujui.
+Uji akun tanpa tautan, ledger penuh dan migrasi native dengan data sintetis. Lanjutkan soak, HP fisik dan backend tepercaya Rp0; publikasi tetap menunggu persetujuan.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

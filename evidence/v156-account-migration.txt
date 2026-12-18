@@ -1,0 +1,2 @@
+PASS V154 to V156 Chromium retains Firebase Emulator UID and original profile, statistics and legacy balance
+PASS V154 to V156 embedded asset swap: five preferences and device ID retained, old settings export restored

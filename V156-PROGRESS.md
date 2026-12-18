@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06g · Retensi akun sintetis V154 ke V156
+
+Pengujian Chromium menukar aset APK pada origin yang sama. Auth dan RTDB Emulator mempertahankan sesi dan mengevaluasi Rules repo.
+
+Akun bertaut mempertahankan UID, profil, indeks, statistik, saldo lama, lima preferensi dan ID perangkat. Jumlah akun tetap satu. Bukti di evidence/v156-account-migration.txt. Changelog kandidat tersedia.
+
 ## T06f · Signed V156 dan upgrade V154 lulus
 
 Actions 50338544441 membangun APK dengan signer asli, menyegel kandidat dan menjalankan upgrade V154 ke V156 di AVD offline. Kedua Bingo juga lulus varian SSE.

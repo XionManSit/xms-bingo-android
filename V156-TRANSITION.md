@@ -46,3 +46,7 @@ Workflow `.github/workflows/v156-signed-upgrade.yml` hanya berjalan dari branch 
 ### Hasil signed dan upgrade V154 ke V156
 
 Actions 50338544441 berstatus sukses pada commit sumber `4ff244d`. Verifikasi APK mencocokkan sertifikat asli, package, 113 aset, dan SHA-256. AVD offline mempertahankan UID Android, direktori data, waktu pemasangan, serta suara OFF setelah upgrade dan buka ulang. Artefak kandidat signed tersedia dalam arsip terenkripsi untuk sertifikat pengiriman yang ada. Uji ini belum mencakup UID akun, ledger, data pemain, jalur upgrade V155, atau HP fisik. [Bukti signed dan upgrade](evidence/v156-signed-upgrade.txt)
+
+### Retensi akun sintetis saat berganti aset
+
+Mode `--account` pada `tools/v156-webview-migration.cjs` membuka kedua aset APK di origin Chromium yang sama. SDK Auth diarahkan ke emulator dan Rules repo tetap dievaluasi di RTDB Emulator. Akun sintetis masuk melalui alur V154 dan sesi dipulihkan saat aset V156 dimuat. UID, profil, pemetaan email, statistik, saldo lama, preferensi dan jumlah akun tetap sama. Uji ini mencakup satu akun yang sudah tertaut. Skenario akun historis tanpa tautan, seluruh entri ledger, serta integrasi native dengan data server tetap menjadi gerbang tersendiri. [Bukti akun](evidence/v156-account-migration.txt)

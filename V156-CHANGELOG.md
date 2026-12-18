@@ -1,0 +1,18 @@
+# XMS Bingo V156 · 1.56.0 (15601)
+
+Kandidat privat. Kode sumber APK signed `4ff244de97fada663ee470808f4cf885e557d760`. [Build dan bukti upgrade](evidence/v156-signed-upgrade.txt)
+
+## Perubahan kandidat
+
+- Katalog aktif berisi Bingo 75, Bingo Multiplayer, enam permainan papan, dan lima kartu slot baru dengan akses terkunci. Identitas judul lama tetap tersimpan sebagai data historis.
+- Login dan koneksi wajib. Kedua Bingo lulus pertandingan dan sambung ulang dengan akun sintetis di Firebase Emulator melalui polling dan SSE.
+- Enam permainan papan menawarkan empat tingkat AI lokal. Pertandingan Catur dan Sambung Kotak dengan penyelesaian EXP lulus pada layanan internal emulator.
+- Lima slot memiliki prototipe bonus berbeda. Aturan Scatter dan Free Spin, simulasi probabilitas, transaksi ledger dan pemulihan hasil diuji di lingkungan terisolasi. Pengaktifan ekonomi slot masih menunggu backend tepercaya.
+- Identitas APK, 113 aset lokal, dan Force Update diperiksa pada kandidat. Upgrade offline V154 ke V156 dengan sertifikat asli mempertahankan UID Android, waktu pemasangan, direktori data, dan suara OFF setelah aplikasi dibuka ulang.
+- Cadangan lokal terenkripsi tetap tercakup. Google Apps Script dan Sheets ditunda.
+
+- Satu akun sintetis mempertahankan UID Firebase Emulator, profil, statistik, saldo lama dan preferensi saat berpindah dari aset V154 ke V156 di Chromium.
+
+## Bukti rilis yang masih terbuka
+
+Pemasangan pada HP fisik, soak V156, verifikasi native akun dan ledger, serta kelayakan backend tepercaya dalam target Rp0. [Checklist rilis](V156-RELEASE-CHECKLIST.md)

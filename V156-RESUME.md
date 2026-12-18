@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06g · Retensi akun sintetis V154 ke V156
+
+Basis terverifikasi c2b10a830375e87a4a34a51eb82ce8a54f112867. SHA checkpoint ini tersedia dari git log -1.
+
+Pengujian Chromium menukar aset APK pada origin yang sama. Auth dan RTDB Emulator mempertahankan sesi dan mengevaluasi Rules repo.
+
+Berkas perubahan termasuk V156-CHANGELOG.md, V156-TRANSITION.md, evidence/v156-account-migration.txt, tools/v156-webview-migration.cjs.
+
+Akun bertaut mempertahankan UID, profil, indeks, statistik, saldo lama, lima preferensi dan ID perangkat. Jumlah akun tetap satu. Bukti di evidence/v156-account-migration.txt. Changelog kandidat tersedia.
+
+Lanjutan berikutnya. Uji akun tanpa tautan, ledger penuh dan migrasi native dengan data sintetis. Lanjutkan soak, HP fisik dan backend tepercaya Rp0; publikasi tetap menunggu persetujuan.
+
 ## T06f · Signed V156 dan upgrade V154 lulus
 
 Basis terverifikasi 4ff244de97fada663ee470808f4cf885e557d760. SHA checkpoint ini tersedia dari git log -1.
