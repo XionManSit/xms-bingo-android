@@ -1,5 +1,5 @@
-# V155 · Setelah M33
+# V155 · M34 · R06 R16 R24 Verifikasi Android M33 dan 18 pertandingan AI
 
-Verifikasi debug baru, ulangi signed V154 ke V155 untuk aset yang teruji, rangkum pengujian dan kemas. Periksa soak Node 24 jam serta Chromium 60 dan 180 menit.
+Terapkan Force Update dengan RBAC, pengujian, lalu bangun kedua paket dan uji upgrade langsung V154. Pantau soak M33.
 
-KUNING GPU, baterai, perangkat, sesi panjang dan verifikasi semua judul. TERKUNCI aktivasi layanan tepercaya dan produksi. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.
+Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

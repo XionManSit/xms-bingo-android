@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M34 · R06 R16 R24 Verifikasi Android M33 dan 18 pertandingan AI
+
+Basis terverifikasi a4fe7fe69c182ff6df5c37e534078b0444490d62. SHA checkpoint ini tersedia dari git log -1.
+
+Verifikasi a4fe7fe, SHA arsip 17197428348, 57 PNG, geometri, gerak reel dan penolakan tamu. Simpan bukti 18 pertandingan penuh Chromium dengan logika M32 yang tidak berubah.
+
+Berkas perubahan termasuk V155-AI.md, V155-PERFORMANCE.md, evidence/v155-m32-matches.jsonl, evidence/v155-m34.txt, tools/v155-matches.cjs.
+
+HIJAU lima slot sintetis, 21 lobi dan 18 papan unik pada Android, 18 hasil AI di Chromium. MERAH target Low belum tercapai, kompositor sekitar 27 FPS. Soak browser M32 tidak lengkap.
+
+Lanjutan berikutnya. Terapkan Force Update dengan RBAC, pengujian, lalu bangun kedua paket dan uji upgrade langsung V154. Pantau soak M33.
+
 ## M33 · R14 R17 R22 Papan kecil, lapisan reel dan bukti Android
 
 Basis 1f90c3c6a52d9e9145414fd044f08c20c3ea965a. Sinkronisasi 11 commit melalui 1f90c3c. Simpan draf lokal M22 dalam stash. Integrasikan perbaikan geometri dan pemeriksaan tangkapan, pertahankan animasi M32, satukan lapisan pada Low. Pertahankan 26 judul. Pemicu debug QA terisolasi.

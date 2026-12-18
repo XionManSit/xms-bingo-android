@@ -1,0 +1,46 @@
+https://github.com/XionManSit/xms-bingo-android/actions/runs/50232312361
+Artifact 17197428348 · SHA-256 ZIP verified 4cf08172aac6f6966b0e10f90dba7703815f02eb4453864eb354ba478ecaeff7
+a4fe7fe69c182ff6df5c37e534078b0444490d62
+fde0603cfbcaa963da5d52513fe9c89bb3828fb9aa0a46d38ce86322dfa336aa  dist/XMS-Bingo-V155-debug.apk
+package: name='io.github.xionmansit.twa.test' versionCode='15501' versionName='1.55.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+Starting: Intent { cmp=io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.xionmansit.twa.test/io.github.xionmansit.twa.MainActivity
+TotalTime: 2202
+WaitTime: 2205
+Complete
+PASS guest denial inside isolated WebView
+PASS XmsNative.slotMode true { width: 640, height: 320, ratio: 1 } screenshot 640 320
+PASS XmsNative.slotMode false { width: 320, height: 592, ratio: 1 } screenshot 320 640
+PASS synthetic account dragon 15
+PASS synthetic account pharaoh 20
+PASS synthetic account golden 25
+PASS synthetic account double 24
+PASS synthetic account mega 30
+PASS bonus dragon two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus pharaoh two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus golden two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus double two transitions, audio events, restored Free 2, 3 × 10
+PASS bonus mega two transitions, audio events, restored Free 2, 3 × 10
+Synthetic slot dragon {"width":640,"height":320,"cells":15,"minWidth":40.75,"minHeight":38,"visible":true,"overflow":false}
+Synthetic slot pharaoh {"width":640,"height":320,"cells":20,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot golden {"width":640,"height":320,"cells":25,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+Synthetic slot double {"width":640,"height":320,"cells":24,"minWidth":37.79998779296875,"minHeight":37.79998779296875,"visible":true,"overflow":false}
+Synthetic slot mega {"width":640,"height":320,"cells":30,"minWidth":28.79998779296875,"minHeight":28.79998779296875,"visible":true,"overflow":false}
+PASS native power and thermal flags {"lowMemory":false,"lowBattery":false,"saver":false,"hot":false}
+Frame sample eco {"mode":"eco","positions":9,"frames":239,"spins":4,"p50":16.7,"p95":16.7,"max":33.4,"fps":60,"presented":[{"frames":95,"averageFPS":27.104}],"androidFrames":97,"androidJanky":37,"hwuiMs":{"count":97,"p50":16.85,"p95":50.11,"max":61.25},"swapToGpuMs":{"count":97,"p50":12.72,"p95":25.83,"max":29}}
+Frame sample auto {"mode":"eco","positions":8,"frames":240,"spins":4,"p50":16.7,"p95":16.8,"max":16.8,"fps":60,"presented":[{"frames":96,"averageFPS":27.012}],"androidFrames":98,"androidJanky":39,"hwuiMs":{"count":98,"p50":16.84,"p95":40.96,"max":50.15},"swapToGpuMs":{"count":98,"p50":12.47,"p95":28.97,"max":30.67}}
+Grid in viewport reversi {"top":170.578125,"bottom":49.671875,"width":264}
+Grid in viewport catur {"top":170.578125,"bottom":71,"width":264}
+PASS 18 AI boards, two worker turns, disconnect, authorized reconnect without autoplay
+PASS 39 distinct Android captures, 18 bot boards and 21 lobbies
+PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.
+Total frames rendered: 2269
+Janky frames: 777 (34.24%)
+Janky frames (legacy): 1639 (72.23%)
+50th percentile: 25ms
+90th percentile: 121ms
+95th percentile: 150ms
+99th percentile: 300ms
+           TOTAL PSS:   119402            TOTAL RSS:   264836       TOTAL SWAP PSS:      186

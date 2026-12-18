@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M34 · R06 R16 R24 Verifikasi Android M33 dan 18 pertandingan AI
+
+HIJAU lima slot sintetis, 21 lobi dan 18 papan unik pada Android, 18 hasil AI di Chromium. MERAH target Low belum tercapai, kompositor sekitar 27 FPS. Soak browser M32 tidak lengkap.
+
 ## M33 · R14 R17 R22 Papan kecil, lapisan reel dan bukti Android
 
 HIJAU 12 geometri Catur dan Reversi, 21 lobi, 18 AI, 27 kolom, empat mode, 20 tanggapan lambat, 30 hasil sintetis, 55 kontrol admin, profil, 3 Bingo. Uji mesin 3 jam selesai. evidence/v155-m33.txt. MERAH M32 gambar Memory sama dengan Suit dan Catur terpotong. Lihat evidence/v155-m32-android.txt. KUNING GPU, baterai, perangkat, sesi panjang dan verifikasi semua judul. TERKUNCI aktivasi layanan tepercaya dan produksi.
