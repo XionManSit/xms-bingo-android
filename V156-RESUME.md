@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03d · Katalog V156 di UI dan validasi room papan
+
+Basis terverifikasi 27737efaeaf898719a14d583100895d41a8ae578. SHA checkpoint ini tersedia dari git log -1.
+
+Gunakan kontrak bersama pada katalog browser dan room papan. Pertahankan judul, kode dan data historis. Tampilkan lima slot V156 terkunci sampai validasi resmi tersedia.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-catalog-ui.txt, index.html, landing.html, papan.html, sw.js, tools/v156-build-catalog.cjs, tools/v156-catalog-ui.cjs, web-files.json, xms-134.js, xms-arcade155.js, xms-catalog156.js.
+
+HIJAU build aset dan Chromium lokal. 13 kartu, 6 pilihan papan/AI, tamu ditolak, lima slot terkunci, room Catur berawalan dan numerik diterima. Judul pensiun serta konflik ditolak tanpa penulisan room. KUNING multiplayer nyata dan APK.
+
+Lanjutan berikutnya. Lanjutkan empat tingkat AI papan dan uji langkah pada aset kandidat. Slot dan transaksi resmi tetap menunggu mesin serta layanan tepercaya.
+
 ## T03c · Keluarkan integrasi Google dari V156
 
 Basis terverifikasi 18a26733759419686f19f458f124560c6087e2ca. SHA checkpoint ini tersedia dari git log -1.

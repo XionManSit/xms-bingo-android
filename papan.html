@@ -190,7 +190,14 @@ var CARA={
  kata:'1️⃣ Tunggu 2 sampai 4 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Tebak <b>kata rahasia 5 huruf</b>, maksimal 6 kali coba.<br>3️⃣ 🟩 hijau = huruf benar dan tepat posisi. 🟨 kuning = ada tapi salah posisi. Abu-abu = tidak ada.<br>4️⃣ Yang <b>pertama menebak benar</b> menang 🏆.'
 };
 Object.keys(XMS132.defs).forEach(function(k){CARA[k]=XMS132.defs[k][2];});
-var gamePilih='ttt';var GAME_OFF={};var GAME_TETAP='';
+function papanAktif(game){return parent.XMSCatalog156?.permitsMode(game,'ai','extreme')===true;}
+function roomPapanAktif(code, r){
+  if(!r||!papanAktif(r.game))return false;
+  return parent.XMSCatalog156.admitRoom({code,game:r.game,room:{code:r.code??code,game:r.game},
+    detectedGame:XMSRoom.game(code),isLegacyCode:XMSRoom.legacy(code)});
+}
+GAMES=GAMES.filter(g=>papanAktif(g.k));
+var gamePilih='ular';var GAME_OFF={};var GAME_TETAP='';
 async function muatGameOff(){try{var r=await api('GET','/config/pengaturan/gameOff.json');GAME_OFF=r||{};}catch(e){} try{var bt=await api('GET','/config/pengaturan/batas.json');if(bt&&bt.maxPapan){GAMES.forEach(function(g){if(g.m>2)MAKS[g.k]=Math.max(2,Math.min(g.m,Number(bt.maxPapan)));});}}catch(e){} try{var ada=GAMES.filter(function(g){return !GAME_OFF[g.k];});if(!GAME_TETAP&&ada.length&&GAME_OFF[gamePilih])gamePilih=ada[0].k;}catch(e){}}
 setTimeout(muatGameOff,800);
 function toggleCara(b,i){var w=$(i),t=$(b);if(!w)return;var buka=w.style.display==='none';w.style.display=buka?'block':'none';if(t)t.textContent=buka?'▼ Tutup':'▶️ Lihat';}
@@ -213,6 +220,7 @@ function pathRoom(){return '/rooms-papan/'+encodeURIComponent(kode)+'.json';}
 function acakKode(){return String(Math.floor(100000+Math.random()*900000));}
 
 async function buatRoom(game,kodePilih){
+ if(!parent.XMSOnline?.allowed()||!papanAktif(game)){pesanM('Sesi atau game tidak aktif.');return;}
  if(GAME_TETAP&&game!==GAME_TETAP){pesanM('Pilih game yang benar.');return;}
  if(GAME_OFF[game]){pesanM('Game ini sedang dimatikan admin. Pilih game lain.');return;}
   var u=saya(); if(!u){pesanM('Masuk dulu ya.');try{parent.switchView('landing');}catch(e){}return;}
@@ -235,21 +243,22 @@ async function buatRoom(game,kodePilih){
   }catch(e){pesanM('Gagal membuat room: '+(e&&e.message||e));}
 }
 async function gabungRoom(kd){
+  if(!parent.XMSOnline?.allowed()){pesanM('Periksa login dan koneksi.');return;}
   var u=saya(); if(!u){pesanM('Masuk dulu ya.');try{parent.switchView('landing');}catch(e){}return;}
   kd=XMSRoom.normalize(kd||$('kodeGabung').value);
-  if(!XMSRoom.board(kd)){pesanM('Masukkan kode game papan yang lengkap.');return;}
+  if(!XMSRoom.board(kd)||(!XMSRoom.legacy(kd)&&!papanAktif(XMSRoom.game(kd)))){pesanM('Masukkan kode game papan yang lengkap.');return;}
   if(GAME_TETAP&&!XMSRoom.matches(kd,GAME_TETAP)){pesanM('Kode ini milik game lain. Pilih game yang sesuai.');return;}
   pesanM('');
   try{
     var r=await api('GET','/rooms-papan/'+kd+'.json');
     if(!r){pesanM('Room tidak ditemukan. Cek kodenya.');return;}
-    if(!MAKS[r.game]||!XMSRoom.matches(kd,r.game)||(GAME_TETAP&&r.game!==GAME_TETAP)){pesanM('Kode room tidak cocok dengan game ini.');return;}
+    if(!MAKS[r.game]||!roomPapanAktif(kd,r)||(GAME_TETAP&&r.game!==GAME_TETAP)){pesanM('Kode room tidak cocok dengan game ini.');return;}
     var sudah=r.pemain&&r.pemain[u];
     if(!sudah){
       if(r.status!=='tunggu'){pesanM('Game di room ini sudah berjalan.');return;}
       var n=r.pemain?Object.keys(r.pemain).length:0;
       if(n>=MAKS[r.game]){pesanM('Room sudah penuh.');return;}
-      await parent.xmsTransaksi('/rooms-papan/'+kd+'.json',cur=>{if(!cur||cur.status!=='tunggu'||cur.game!==r.game||!XMSRoom.matches(kd,cur.game))throw new Error('Room berubah, ditutup atau dimulai.');if(cur.pemain&&cur.pemain[u])return; if(Object.keys(cur.pemain||{}).length>=MAKS[cur.game])throw new Error('Room penuh.');return parent.xmsGabungPatch(cur,{['pemain/'+u]:{t:Date.now()}});},true);
+      await parent.xmsTransaksi('/rooms-papan/'+kd+'.json',cur=>{if(!cur||cur.status!=='tunggu'||cur.game!==r.game||!roomPapanAktif(kd,cur))throw new Error('Room berubah, ditutup atau dimulai.');if(cur.pemain&&cur.pemain[u])return; if(Object.keys(cur.pemain||{}).length>=MAKS[cur.game])throw new Error('Room penuh.');return parent.xmsGabungPatch(cur,{['pemain/'+u]:{t:Date.now()}});},true);
     }
     masukTampilan(kd);
   }catch(e){pesanM('Gagal gabung: '+(e&&e.message||e));}
@@ -261,7 +270,7 @@ async function pulihkanRoom(k){
     var r=await api('GET','/rooms-papan/'+encodeURIComponent(k)+'.json');
     var u=saya();
     if(actor!==parent.xmsUid()||name!==u||!parent.XMSOnline.allowed()||kode)return;
-    if(!r||r.hostKeluar||r.status==='ditutup'||!XMSRoom.matches(k,r.game)||!r.pemain?.[u]){try{if(localStorage.getItem('xms_last_papan')===k)localStorage.removeItem('xms_last_papan');}catch(e){}return;}
+    if(!r||r.hostKeluar||r.status==='ditutup'||!roomPapanAktif(k,r)||!r.pemain?.[u]){try{if(localStorage.getItem('xms_last_papan')===k)localStorage.removeItem('xms_last_papan');}catch(e){}return;}
     masukTampilan(k);
   }catch(e){}
 }
@@ -286,6 +295,7 @@ async function segarkan(){
   try{
     var r=await api('GET',pathRoom()); if(kode!==_code135||sibuk)return;_errors135=0;
     if(!r){ var tadi=!!data; bersihkan(true); if(tadi)pesanM('Room sudah ditutup oleh Host.'); return; }
+    if(!roomPapanAktif(kode,r)){bersihkan(true);pesanM('Room tidak aktif di V156.');return;}
     if(!r.pemain||!r.pemain[saya()]){ bersihkan(true); pesanM('Kamu sudah tidak ada di room ini.'); return; }
     var changed=!parent.xmsSama(data,r);data=r;if(changed)gambar();else if(r.status==='selesai'&&r.pemenang)parent.xmsCatatHasil(r.game,r.pemenang,kode+':'+(r.putaran||0)+':'+(r.dibuat||0)); if(r.game==='suit')cekSuit(); if((r.game==='kuis'||r.game==='emo'))cekKuis(); if(r.game==='kilat')cekKilat(); if(r.game==='memory')jadwalPasangan140(r);
   }catch(e){_errors135++;}finally{_read135=false;}

@@ -63,6 +63,7 @@ function orientation(enable){
  }
 }
 function open(id){
+ if(w.XMSCatalog156)throw Error('Slot V156 belum tersedia. Saldo dan riwayat lama tetap tersimpan.');
  const g=games.find(a=>a.id===id);
  if(!g||w!==w.top||!w.XMSOnline?.allowed()||!w.xmsUid?.())throw Error('Periksa login dan koneksi.');
  if(d.querySelector('#arcade155'))return;
@@ -249,6 +250,22 @@ function open(id){
 w.XMSSlots=Object.freeze({games,open});
 d.addEventListener('DOMContentLoaded',()=>{
  const grid=d.querySelector('.arena-game-grid');if(!grid)return;
+ if(w.XMSCatalog156){
+  const active=w.XMSCatalog156.catalog;
+  const retained=new Set(active.filter(g=>g.category!=='slot').map(g=>g.id));
+  for(const card of grid.querySelectorAll('.arena-game')){
+   if(!retained.has(card.dataset.game))card.remove();
+  }
+  for(const g of active.filter(g=>g.category==='slot')){
+   const card=el('div','card arena-game u-arcade'),text=el('div');
+   card.dataset.game=g.id;
+   text.append(el('b','',g.title),el('p','small','Slot simulasi · Belum tersedia'));
+   const state=el('button','btn','Terkunci');state.type='button';state.disabled=true;
+   state.setAttribute('aria-label',g.title+' belum tersedia');
+   card.append(text,state);grid.append(card);
+  }
+  return;
+ }
  for(const g of games){
   const card=el('div','card arena-game u-arcade'),text=el('div'),art=el('div','arena-game-art');
   const im=el('img','x142-catalog-cover');im.alt='';im.loading='lazy';im.src='arc-'+g.id+'-cover.webp';art.append(im);

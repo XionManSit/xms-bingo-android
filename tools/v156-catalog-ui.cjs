@@ -1,0 +1,99 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const { catalog } = require('../functions/catalog156');
+
+const root = path.resolve(__dirname, '../www');
+const files = new Set(fs.readdirSync(root));
+const origin = 'https://localhost/';
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.XMS_CHROMIUM_PATH,
+    args: ['--host-resolver-rules=MAP * ~NOTFOUND'] });
+  try {
+    const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      const name = url.pathname.slice(1);
+      return url.origin + '/' === origin && files.has(name)
+        ? route.fulfill({ path: path.join(root, name) }) : route.abort();
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.name + ' ' + error.message));
+    page.on('dialog', dialog => dialog.dismiss());
+    await page.goto(origin + 'index.html');
+    await page.locator('#splash').waitFor({ state: 'hidden', timeout: 16000 });
+    const landing = page.frameLocator('#frame-landing');
+    const ids = () => landing.locator('.arena-game-grid .arena-game').evaluateAll(cards => cards.map(el => el.dataset.game));
+    assert.deepEqual((await ids()).sort(), catalog.map(g => g.id).sort());
+    assert.equal(await landing.locator('.arena-game-grid .arena-game button:disabled').count(), 5);
+    await page.evaluate(() => openPapan(null, 'catur'));
+    assert.equal(await page.evaluate(() => XMSOnline.allowed()), false);
+    assert.equal(await page.locator('#frame-papan[src]').count(), 0);
+
+    await page.evaluate(async () => {
+      await (await fetch('xms-catalog156.js')).text();
+      const l = frameWindow('frame-landing');
+      const actor = 'demo';
+      l.firebase.auth = () => ({ currentUser: { uid: actor, email: 'demo@example.invalid' } });
+      window.xmsUid = () => actor;
+      window.roomReads = [];
+      window.roomWrites = 0;
+      window.responses = {};
+      window.xmsApi = async (method, url) => {
+        if (url.includes('emailIndex/')) return { uid: actor, username: 'Demo' };
+        const match = /^\/rooms-papan\/([A-Z0-9]+)\.json$/.exec(url);
+        if (match) {
+          roomReads.push(match[1]);
+          return responses[match[1]] || null;
+        }
+        return null;
+      };
+      window.xmsTransaksi = async () => { roomWrites++; };
+      setAuthUser({ username: 'Demo' });
+      l.renderTampilanUser({ username: 'Demo' });
+      await XMSOnline.changed();
+    });
+    await page.waitForFunction(() => XMSOnline.allowed());
+    await page.evaluate(() => openPapan(null, 'ttt'));
+    assert.equal(await page.locator('#frame-papan[src]').count(), 0);
+    await page.evaluate(() => openPapan(null, 'catur'));
+    const board = page.frameLocator('#frame-papan');
+    await board.locator('h1').getByText(/Catur/).waitFor();
+    const results = await page.evaluate(async () => {
+      const f = frameWindow('frame-papan');
+      const player = { Demo: { t: 1 } };
+      const make = game => ({ game, status: 'tunggu', pemain: player, host: 'Demo' });
+      responses.CT123 = make('catur');
+      responses.CT444 = make('ludo');
+      responses.TT123 = make('ttt');
+      responses['333'] = make('ttt');
+      responses['456'] = make('catur');
+      const opened = () => f.document.querySelector('#kodeRoom').textContent;
+      await f.gabungRoom('CT123');const prefixed=opened();f.bersihkan(true);
+      await f.gabungRoom('456');const legacy=opened();f.bersihkan(true);
+      const count = roomReads.length;
+      await f.gabungRoom('TT123');const retiredDirect=roomReads.length===count;
+      await f.gabungRoom('CT444');const mismatched=f.document.querySelector('#vRoom').style.display === 'none';
+      await f.gabungRoom('333');const retiredNumeric=f.document.querySelector('#vRoom').style.display === 'none';
+      const boardGames=f.GAMES.map(g=>g.k).sort();
+      switchView('landing');XMS134.aiBoard();
+      const ai=Array.from(document.querySelector('#v134BotGame').options, o=>o.value).sort();
+      let slotBlocked=false;try { XMSSlots.open('dragon'); } catch { slotBlocked=true; }
+      return { prefixed, legacy, retiredDirect, mismatched, retiredNumeric, writes:roomWrites, boardGames, ai, slotBlocked };
+    });
+    const boards = catalog.filter(g => g.category === 'board').map(g => g.id).sort();
+    assert.deepEqual(results, {
+      prefixed: 'CT123', legacy: '456', retiredDirect: true, mismatched: true, retiredNumeric: true,
+      writes: 0, boardGames: boards, ai: boards, slotBlocked: true,
+    });
+    assert.deepEqual(errors, []);
+    console.log('PASS embedded catalog 13 cards, 5 locked slots, guest rejection and 6 board/AI options');
+    console.log('PASS prefixed and numeric room for Catur, inactive and conflicting room rejection, no writes');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03d · Katalog V156 di UI dan validasi room papan
+
+Gunakan kontrak bersama pada katalog browser dan room papan. Pertahankan judul, kode dan data historis. Tampilkan lima slot V156 terkunci sampai validasi resmi tersedia.
+
+HIJAU build aset dan Chromium lokal. 13 kartu, 6 pilihan papan/AI, tamu ditolak, lima slot terkunci, room Catur berawalan dan numerik diterima. Judul pensiun serta konflik ditolak tanpa penulisan room. KUNING multiplayer nyata dan APK.
+
 ## T03c · Keluarkan integrasi Google dari V156
 
 Keluarkan Google Sheets, Apps Script dan jadwal Google dari implementasi serta gerbang rilis aktif. Pertahankan arsip lama di riwayat Git, bukti manual pemilik, Firebase dan backup lokal terenkripsi.

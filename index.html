@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>XMS Bingo</title>
-<meta name="description" content="XMS Bingo — 26 permainan online bersama teman dan AI papan.">
+<meta name="description" content="XMS Bingo — 13 permainan online bersama teman dan AI papan.">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -48,7 +48,8 @@
 <script defer src="xms-wallet155.js?v=155"></script>
 <link rel="stylesheet" href="xms-arcade155.css?v=155">
 <script defer src="xms-spin155.js?v=155"></script>
-<script defer src="xms-arcade155.js?v=155"></script>
+<script src="xms-catalog156.js?v=156"></script>
+<script defer src="xms-arcade155.js?v=156"></script>
 <script defer src="xms-world155.js?v=155"></script>
 <script defer src="xms-arcade-fx155.js?v=155"></script>
 </head>
@@ -58,7 +59,7 @@
 <img src="logo.png" alt="Logo XMS Bingo" style="width:150px;height:150px;object-fit:contain">
 <div class="bola">🎱</div>
 <b>XMS BINGO</b>
-<p>26 permainan · Main bersama teman</p><div class="xms137load" aria-hidden="true"></div>
+<p>13 permainan · Main bersama teman</p><div class="xms137load" aria-hidden="true"></div>
 <button onclick="location.reload()">🔄 Muat Ulang</button>
 <small>VERSI V155</small>
 </div>
@@ -320,6 +321,7 @@ if(typeof w.gabung === 'function' && pendingRoomCode) w.gabung();
 }
 function openPapan(code,game){
 if(code){code=XMSRoom.normalize(code);if(!XMSRoom.board(code)){alert('Kode game papan tidak valid.');return;}var target=XMSRoom.game(code);if(target&&game&&game!==target){alert('Kode room milik game lain.');return;}game=target||game;}
+if(game&&!window.XMSCatalog156?.permitsMode(game,'ai','extreme')){alert('Game ini tidak aktif di katalog V156.');return;}
 switchView('papan');
 xmsMuatFrame('papan').then(function(){ try{ var w0 = frameWindow('frame-papan'); if(w0 && typeof w0.xmsPapanPilih === 'function') w0.xmsPapanPilih(game || ''); }catch(e){} if(!code) return; setTimeout(function(){ try{ var w = frameWindow('frame-papan'); if(w && typeof w.xmsPapanGabung === 'function') w.xmsPapanGabung(code); }catch(e){} }, 600); });
 }
