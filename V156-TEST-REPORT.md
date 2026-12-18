@@ -1,5 +1,9 @@
 # Uji V156
 
+## T02c · Rekonsiliasi saldo dan audit koin V156
+
+HIJAU dua wallet dan tiga entri pada Firestore Emulator cocok. Tujuh snapshot yang diubah ditolak. Regresi batch dan pengembalian terdampak tetap lulus.
+
 ## T02b · Pengembalian koin dan rekonsiliasi permintaan
 
 HIJAU empat replay pengembalian identik, empat penolakan, satu debit dan satu audit. Regresi preview batch terdampak tetap lulus di Firestore Emulator. KUNING UI, integrasi jalur tepercaya dan penerapan pembatasan akun.

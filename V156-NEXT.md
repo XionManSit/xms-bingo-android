@@ -1,5 +1,5 @@
-# V156 · T02b · Pengembalian koin dan rekonsiliasi permintaan
+# V156 · T02c · Rekonsiliasi saldo dan audit koin V156
 
-Lanjutkan rekonsiliasi saldo dan audit koin V156. Setelah pemverifikasi serta pembatasan tersedia, sambungkan UI admin.
+Tambahkan pembatasan transaksi yang dibaca atomik sebelum perubahan saldo dan kontrol darurat admin. Akses Google dan perangkat fisik belum tersedia.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

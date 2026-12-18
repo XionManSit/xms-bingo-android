@@ -1,5 +1,11 @@
 # Progres V156
 
+## T02c · Rekonsiliasi saldo dan audit koin V156
+
+Audit snapshot ledger terhadap batch, tanda terima, audit dan saldo. Rekaman preview belum terkonfirmasi tidak diberi entri.
+
+HIJAU dua wallet dan tiga entri pada Firestore Emulator cocok. Tujuh snapshot yang diubah ditolak. Regresi batch dan pengembalian terdampak tetap lulus.
+
 ## T02b · Pengembalian koin dan rekonsiliasi permintaan
 
 Tambahkan pengembalian dari sesi pemilik ke operator yang ditetapkan server. Catat pengurangan saldo, tanda terima dan audit dalam satu transaksi, tanpa kredit antarpemain.

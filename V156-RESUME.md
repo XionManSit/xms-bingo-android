@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T02c · Rekonsiliasi saldo dan audit koin V156
+
+Basis terverifikasi adb4d364eedaf84a1565014bce07cf712d038f37. SHA checkpoint ini tersedia dari git log -1.
+
+Audit snapshot ledger terhadap batch, tanda terima, audit dan saldo. Rekaman preview belum terkonfirmasi tidak diberi entri.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-coin-grants.txt, functions/coin-audit156.js, tools/v156-coin-grants.cjs.
+
+HIJAU dua wallet dan tiga entri pada Firestore Emulator cocok. Tujuh snapshot yang diubah ditolak. Regresi batch dan pengembalian terdampak tetap lulus.
+
+Lanjutan berikutnya. Tambahkan pembatasan transaksi yang dibaca atomik sebelum perubahan saldo dan kontrol darurat admin. Akses Google dan perangkat fisik belum tersedia.
+
 ## T02b · Pengembalian koin dan rekonsiliasi permintaan
 
 Basis terverifikasi a1b8a327d9253f11e4b983f033e0b206c8e56267. SHA checkpoint ini tersedia dari git log -1.

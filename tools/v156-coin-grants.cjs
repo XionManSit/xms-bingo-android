@@ -84,6 +84,33 @@ async function run() {
   assert.equal(await read('owner'), undefined);
   assert.equal((await db.collection('coinReturnAudit156').get()).size, 1);
   assert.equal((await db.collection('coins156').doc('alice').collection('entries').get()).size, 2);
+  const { auditCoins156 } = require('../functions/coin-audit156');
+  const capture = async ref => (await ref.get()).docs.map(doc => ({ id: doc.id, value: doc.data() }));
+  const snapshot = {
+    wallets: await Promise.all(['alice', 'bobby'].map(async uid => ({
+      uid, ...(await read(uid)),
+      entries: await capture(db.collection('coins156').doc(uid).collection('entries').orderBy('seq')),
+    }))),
+    grantBatches: await capture(db.collection('coinGrantBatches156')),
+    grantAudit: await capture(db.collection('coinGrantAudit156')),
+    returns: await capture(db.collection('coinReturnReceipts156')),
+    returnAudit: await capture(db.collection('coinReturnAudit156')),
+  };
+  assert.deepEqual(auditCoins156(snapshot), { wallets: 2, ledgerEntries: 3 });
+  for (const change of [
+    copy => copy.wallets[0].units++,
+    copy => copy.wallets[0].entries.reverse(),
+    copy => { copy.wallets[1].entries[0].value.actor = 'qaImposter'; },
+    copy => copy.wallets.pop(),
+    copy => copy.grantAudit.pop(),
+    copy => { copy.returns[0].value.amount++; },
+    copy => { copy.returnAudit[0].value.recipient = 'bobby'; },
+  ]) {
+    const mutated = structuredClone(snapshot);
+    change(mutated);
+    assert.throws(() => auditCoins156(mutated), /Coin integrity/);
+  }
+  console.log('PASS audit of coin snapshot from Firestore: 2 wallets, 3 entries, 7 altered snapshots denied');
   console.log('PASS player return to configured operator, 4 retries, 4 denials, no spendable operator credit');
   console.log('PASS grant draft without balance mutation, 4 confirmations converge, 8 denials, atomic V156 ledger and audit');
 }

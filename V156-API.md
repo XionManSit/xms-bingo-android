@@ -53,3 +53,7 @@ Preview menerima hanya ID UUID dan daftar username beserta jumlah. Nama asli din
 Preview memeriksa pemetaan akun sebelum transaksi Firestore dimulai. RTDB dan Firebase Auth tidak berbagi transaksi dengan Firestore. Sebelum endpoint aktif, pembatasan akun V156 perlu diperiksa dalam transaksi yang sama dengan penulisan ledger.
 
 Pengembalian V156 menerima ID dan jumlah saja. UID berasal dari sesi pemain. Server menetapkan operator terverifikasi dari konfigurasi. Pengurangan wallet, rekaman pengembalian dan audit menggunakan satu transaksi. Tidak ada kredit yang dapat dibelanjakan pada saldo operator atau pemain lain. Replay identik mengembalikan rekaman asli. Perubahan jumlah atau saldo tidak cukup ditolak. Belum ada endpoint produksi.
+
+## Rekonsiliasi koin V156
+
+Audit lokal menerima satu ekspor konsisten berisi `coins156` beserta entri yang diurutkan menurut urutan, `coinGrantBatches156`, `coinGrantAudit156`, `coinReturnReceipts156` dan `coinReturnAudit156`. Untuk koleksi dokumenter gunakan pasangan ID dan nilai. Audit menghitung ulang saldo setiap wallet dari nol, memeriksa data sumber terhadap setiap entri, dan melaporkan referensi hilang, perubahan saldo atau audit yatim. Rekaman preview boleh belum memiliki entri. Referensi koin warisan tetap berada di luar audit koin V156.
