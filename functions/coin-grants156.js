@@ -2,6 +2,7 @@
 
 const { createHash } = require('node:crypto');
 const { verifySession } = require('./session156');
+const { assertCoinWritable } = require('./coin-restrictions156');
 
 const MAX_BALANCE = 1_000_000_000;
 const LIMIT = 12;
@@ -98,6 +99,7 @@ async function previewGrant(services, token, requestId, entries, now = Date.now(
       requireValid(plan.actor === actor && plan.fingerprint === fingerprint, 'request ID conflict');
       return planView(plan);
     }
+    await assertCoinWritable(tx, db, recipients.map(row => row.uid));
     const found = await tx.getAll(...walletRefs(db, recipients));
     const rows = recipients.map((row, i) => {
       const { units, seq } = balance(found[i]);
@@ -128,6 +130,7 @@ async function confirmGrant(services, token, requestId, now = Date.now()) {
     if (current.state === 'confirmed') return planView(current);
     requireValid(current.state === 'preview' && current.expiresAt > now && digest(current.rows) === digest(plan.rows),
       'preview changed');
+    await assertCoinWritable(tx, db, current.rows.map(row => row.uid));
     const refs = walletRefs(db, current.rows);
     const snapshots = await tx.getAll(...refs);
     current.rows.forEach((row, i) => {
@@ -170,6 +173,7 @@ async function returnCoins(services, token, requestId, amount, now = Date.now())
     const current = await tx.get(receipt);
     if (current.exists) return replay(current);
 
+    await assertCoinWritable(tx, db, [actor]);
     const walletRef = db.collection('coins156').doc(actor);
     const wallet = balance(await tx.get(walletRef));
     requireValid(wallet.units >= amount, 'insufficient balance');

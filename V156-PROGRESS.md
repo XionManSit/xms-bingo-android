@@ -1,5 +1,11 @@
 # Progres V156
 
+## T02d · Pembatasan mutasi koin dalam transaksi
+
+Tambahkan kunci UID dan jeda koin global dengan pemeriksaan revisi, replay dan audit admin. Baca pembatasan dalam transaksi yang menulis saldo.
+
+HIJAU Firestore Emulator: kunci per akun, jeda global, penolakan revisi lama dan pembukaan kembali. Grant, pengembalian, replay dan audit snapshot tetap lulus. KUNING kontrol UI dan akun lintas layanan.
+
 ## T02c · Rekonsiliasi saldo dan audit koin V156
 
 Audit snapshot ledger terhadap batch, tanda terima, audit dan saldo. Rekaman preview belum terkonfirmasi tidak diberi entri.

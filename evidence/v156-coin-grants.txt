@@ -1,3 +1,4 @@
 PASS audit of coin snapshot from Firestore: 2 wallets, 3 entries, 7 altered snapshots denied
+PASS account lock and global pause, stale revision refused, replay retained, admin unlock restores transactions
 PASS player return to configured operator, 4 retries, 4 denials, no spendable operator credit
 PASS grant draft without balance mutation, 4 confirmations converge, 8 denials, atomic V156 ledger and audit

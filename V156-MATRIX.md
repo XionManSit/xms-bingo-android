@@ -5,33 +5,33 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | Poin | Persyaratan | Status V156 | Bukti warisan untuk ditinjau |
 |---:|---|---|---|
 | 1 | Hybrid Firebase + Sheets | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 2 | Sheets backup | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
+| 2 | Sheets backup | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Tahap sekarang Adapter Apps Script lulus bersama tiruan Google |
 | 3 | Apps Script | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 4 | Backup per jam | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 5 | Backup manual | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 6 | Smart restore | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
+| 6 | Smart restore | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Tahap sekarang Pemulihan sintetis dengan verifikasi tag dan saldo |
 | 7 | Smart sync | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 8 | Database Control Center | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 9 | Integrity check | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Autentikasi metadata dan cek hash |
-| 10 | Anti-duplicate | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Replay EXP atomik |
+| 9 | Integrity check | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Autentikasi metadata dan cek hash · Tahap sekarang Arsip EXP dan koin diperiksa secara lokal |
+| 10 | Anti-duplicate | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Replay EXP atomik · Tahap sekarang Replay EXP, batch grant dan return diuji |
 | 11 | Dashboard statistik | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 12 | Cari username | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 12 | Cari username | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Resolusi username persis untuk preview koin |
 | 13 | Profil pemain | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 14 | Saldo | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 15 | Riwayat aktivitas | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 16 | Akun bermasalah | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 17 | Pemulihan terkendali | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 18 | Audit admin | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 19 | Hak akses admin | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 18 | Audit admin | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Grant, return dan pembatasan menyimpan audit atomik |
+| 19 | Hak akses admin | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Gerbang transaksi admin terverifikasi di emulator |
 | 20 | Laporan otomatis | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 21 | Log transaksi | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 21 | Log transaksi | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Ledger grant dan return V156 sintetis |
 | 22 | Cek saldo | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 23 | Riwayat pemberian | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 24 | Riwayat pengembalian admin | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 24 | Riwayat pengembalian admin | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Pengembalian ke operator terverifikasi dan diaudit |
 | 25 | Deteksi duplikasi | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 26 | Aktivitas mencurigakan | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 27 | Anti manipulasi | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 28 | Rekonsiliasi | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 28 | Rekonsiliasi | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Rekonsiliasi saldo dan audit V156 di emulator |
 | 29 | Laporan transaksi | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 30 | Pemulihan transaksi gagal | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 31 | Zeus Divine Multiplier | Terbuka | [V155-GAMES.md](V155-GAMES.md) |
@@ -70,7 +70,7 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 64 | Smart cache | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 65 | Monitor kuota | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 66 | Smart retry | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 67 | Emergency read-only | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 67 | Emergency read-only | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Jeda global mutasi koin V156 di emulator |
 | 68 | Privasi | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 69 | Pembersihan data sementara | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 70 | Diagnostik | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
@@ -106,11 +106,11 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 100 | Checkpoint pengembangan | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 101 | Admin command center | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 102 | Monitor aktivitas pemain | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 103 | Preview bulk coin | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 104 | Persetujuan transaksi | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 105 | Keamanan sesi admin | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 103 | Preview bulk coin | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Preview batch tanpa mutasi saldo |
+| 104 | Persetujuan transaksi | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Konfirmasi batch dengan pengikatan operator dan saldo |
+| 105 | Keamanan sesi admin | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Autentikasi ulang admin dan validasi token dicabut |
 | 106 | Remote feature control | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
-| 107 | Emergency account lock | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
+| 107 | Emergency account lock | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Penguncian transaksi koin per UID dan audit |
 | 108 | Admin quick action | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 109 | Desain reel eksklusif | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 110 | Dynamic lighting | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
@@ -148,7 +148,7 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 142 | Active session manager | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 143 | Enkripsi backup | Parsial | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) · AES-256-GCM dan pemulihan sintetis |
 | 144 | Matriks izin admin | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
-| 145 | Perlindungan audit koin | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) · Ledger koin V156 belum diintegrasikan |
+| 145 | Perlindungan audit koin | Parsial | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) · Ledger koin V156 belum diintegrasikan · Tahap sekarang Pemeriksaan saldo, tanda terima, entri dan audit koin V156 |
 | 146 | Audit tombol | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 147 | Audit UI | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 148 | Monitor performa game | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |

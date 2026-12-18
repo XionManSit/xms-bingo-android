@@ -57,3 +57,5 @@ Pengembalian V156 menerima ID dan jumlah saja. UID berasal dari sesi pemain. Ser
 ## Rekonsiliasi koin V156
 
 Audit lokal menerima satu ekspor konsisten berisi `coins156` beserta entri yang diurutkan menurut urutan, `coinGrantBatches156`, `coinGrantAudit156`, `coinReturnReceipts156` dan `coinReturnAudit156`. Untuk koleksi dokumenter gunakan pasangan ID dan nilai. Audit menghitung ulang saldo setiap wallet dari nol, memeriksa data sumber terhadap setiap entri, dan melaporkan referensi hilang, perubahan saldo atau audit yatim. Rekaman preview boleh belum memiliki entri. Referensi koin warisan tetap berada di luar audit koin V156.
+
+Kontrol darurat koin V156 memakai revisi server dan ID permintaan. Operator terverifikasi dapat menjeda semua transaksi atau mengunci satu UID. Gunakan target null secara eksplisit untuk jeda global. Batch dan pengembalian baru membaca pembatasan dalam transaksi Firestore yang sama dengan saldo dan audit, sehingga perubahan yang bersaing memicu evaluasi ulang. Pengulangan transaksi yang telah dicatat tetap memberi hasil lama. Pembatasan ini hanya untuk perubahan koin V156. Pemutusan seluruh sesi akun belum dihubungkan.

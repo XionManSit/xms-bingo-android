@@ -111,6 +111,30 @@ async function run() {
     assert.throws(() => auditCoins156(mutated), /Coin integrity/);
   }
   console.log('PASS audit of coin snapshot from Firestore: 2 wallets, 3 entries, 7 altered snapshots denied');
+  const { updateCoinRestriction } = require('../functions/coin-restrictions156');
+  const testDraft = randomUUID();
+  await preview(testDraft, rows);
+  const lock = { requestId: randomUUID(), target: 'bobby', locked: true, expectedRevision: 0 };
+  const change = (command, token = 'owner') => updateCoinRestriction(services, token, command, at);
+  await assert.rejects(change(lock, 'alice'), { code: 'admin-required' });
+  const result = await change(lock);
+  assert.deepEqual(await change(lock), result);
+  await assert.rejects(change({ ...lock, locked: false }), /conflict/);
+  await assert.rejects(confirm(testDraft), /restricted/);
+  await assert.rejects(debit('bobby', 1, randomUUID()), /restricted/);
+  await assert.rejects(change({ ...lock, requestId: randomUUID(), locked: false }), /revision changed/);
+  await change({ ...lock, requestId: randomUUID(), locked: false, expectedRevision: 1 });
+  const global = { requestId: randomUUID(), target: null, locked: true, expectedRevision: 0 };
+  await change(global);
+  await assert.rejects(confirm(testDraft), /restricted/);
+  await assert.rejects(debit('alice', 1, randomUUID()), /restricted/);
+  assert.deepEqual(await debit('alice', 3), returned[0]);
+  await change({ ...global, requestId: randomUUID(), locked: false, expectedRevision: 1 });
+  assert.equal((await confirm(testDraft)).state, 'confirmed');
+  assert.deepEqual(await read('alice'), { units: 5, seq: 3 });
+  assert.deepEqual(await read('bobby'), { units: 12, seq: 2 });
+  assert.equal((await db.collection('coinRestrictionAudit156').get()).size, 4);
+  console.log('PASS account lock and global pause, stale revision refused, replay retained, admin unlock restores transactions');
   console.log('PASS player return to configured operator, 4 retries, 4 denials, no spendable operator credit');
   console.log('PASS grant draft without balance mutation, 4 confirmations converge, 8 denials, atomic V156 ledger and audit');
 }

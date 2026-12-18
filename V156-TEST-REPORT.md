@@ -1,5 +1,9 @@
 # Uji V156
 
+## T02d · Pembatasan mutasi koin dalam transaksi
+
+HIJAU Firestore Emulator: kunci per akun, jeda global, penolakan revisi lama dan pembukaan kembali. Grant, pengembalian, replay dan audit snapshot tetap lulus. KUNING kontrol UI dan akun lintas layanan.
+
 ## T02c · Rekonsiliasi saldo dan audit koin V156
 
 HIJAU dua wallet dan tiga entri pada Firestore Emulator cocok. Tujuh snapshot yang diubah ditolak. Regresi batch dan pengembalian terdampak tetap lulus.

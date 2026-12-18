@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T02d · Pembatasan mutasi koin dalam transaksi
+
+Basis terverifikasi 5af8135bc203f7fb028d128d6fee3cdfdd4e0b83. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan kunci UID dan jeda koin global dengan pemeriksaan revisi, replay dan audit admin. Baca pembatasan dalam transaksi yang menulis saldo.
+
+Berkas perubahan termasuk V156-API.md, V156-MATRIX.md, evidence/v156-coin-grants.txt, functions/coin-grants156.js, functions/coin-restrictions156.js, tools/v156-coin-grants.cjs.
+
+HIJAU Firestore Emulator: kunci per akun, jeda global, penolakan revisi lama dan pembukaan kembali. Grant, pengembalian, replay dan audit snapshot tetap lulus. KUNING kontrol UI dan akun lintas layanan.
+
+Lanjutan berikutnya. Lanjut UI admin kandidat, kontrak hasil resmi dan katalog 13 judul. Penerbitan transaksi resmi, biaya aktual, Google dan pengujian HP fisik tetap terbuka.
+
 ## T02c · Rekonsiliasi saldo dan audit koin V156
 
 Basis terverifikasi adb4d364eedaf84a1565014bce07cf712d038f37. SHA checkpoint ini tersedia dari git log -1.
