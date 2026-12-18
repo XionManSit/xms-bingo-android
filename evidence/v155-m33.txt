@@ -1,0 +1,71 @@
+Grid reversi 320 592 {"bottom":-20,"top":-170,"overflow":0,"width":264}
+Grid reversi 360 640 {"bottom":-20,"top":-170,"overflow":0,"width":308}
+Grid reversi 640 320 {"bottom":-11,"top":-42,"overflow":0,"width":200}
+Grid reversi 844 390 {"bottom":-24,"top":-42,"overflow":0,"width":246}
+Grid reversi 1024 768 {"bottom":-24,"top":-176,"overflow":0,"width":440}
+Grid reversi 390 844 {"bottom":-24,"top":-174,"overflow":0,"width":330}
+Grid catur 320 592 {"bottom":-71,"top":-170,"overflow":0,"width":264}
+Grid catur 360 640 {"bottom":-71,"top":-170,"overflow":0,"width":308}
+Grid catur 640 320 {"bottom":-11,"top":-42,"overflow":0,"width":200}
+Grid catur 844 390 {"bottom":-35,"top":-42,"overflow":0,"width":246}
+Grid catur 1024 768 {"bottom":-74,"top":-174,"overflow":0,"width":440}
+Grid catur 390 844 {"bottom":-75,"top":-174,"overflow":0,"width":330}
+PASS Low across 21 lobbies, 18 boards and restoring Medium in the landing frame
+PASS Tic Tac Toe, grid history and four legal worker decisions
+PASS 21 authenticated fixture lobbies and 18 bot starts. No multiplayer match result asserted.
+Positions eco columns 27 min 8 max 8
+Positions balanced columns 27 min 29 max 30
+Positions ultra columns 27 min 29 max 30
+Positions off columns 27 min 1 max 1
+PASS 20 delayed replies, double clicks, position changes and reduced motion
+PASS balanced column coverage dragon 5 15
+PASS dragon {"notes":12,"moves":32,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation dragon [["Normal Win",10,12,12],["Big Win",25,14,15],["Mega Win",60,14,20],["Super Win",120,16,26],["Scatter",0,13,0],["Bonus",20,14,0]]
+PASS balanced column coverage pharaoh 5 20
+PASS pharaoh {"notes":10,"moves":37,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation pharaoh [["Normal Win",10,10,12],["Big Win",25,12,15],["Mega Win",60,12,20],["Super Win",120,14,31],["Scatter",0,11,0],["Bonus",20,12,0]]
+PASS balanced column coverage golden 5 25
+PASS golden {"notes":8,"moves":42,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation golden [["Normal Win",10,8,12],["Big Win",25,10,20],["Mega Win",60,10,15],["Super Win",120,12,31],["Scatter",0,9,0],["Bonus",20,10,0]]
+PASS balanced column coverage double 6 24
+PASS double {"notes":10,"moves":41,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation double [["Normal Win",10,11,13],["Big Win",25,13,21],["Mega Win",60,12,15],["Super Win",120,14,32],["Scatter",0,11,0],["Bonus",20,12,0]]
+PASS balanced column coverage mega 6 30
+PASS mega {"notes":8,"moves":47,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation mega [["Normal Win",10,8,13],["Big Win",25,10,21],["Mega Win",60,10,21],["Super Win",120,12,32],["Scatter",0,9,0],["Bonus",20,10,0]]
+PASS five account screens, rules, synthetic history, Web Audio and motion
+PASS single, multi-deduct, paginated all, ID recovery and wallet audit
+PASS synthetic session cancellation, confirmation and rate alert
+PASS five admin themes, phone and tablet layouts
+Admin controls 55 game toggles 19 cancelled approvals 7
+PASS dispatch and simulated results. Confirmation prompts declined. External requests denied.
+PASS player action Teman
+PASS player action Avatar klasik
+PASS player action Misi & EXP
+PASS player action Statistik
+PASS player action Riwayat main
+PASS player action Privasi
+PASS home Kompetisi
+PASS home AI Papan
+PASS home Personalisasi
+PASS home Bantuan
+PASS arena, ranking selector and safety panel
+PASS 320 five tabs, logout, width
+PASS reconnect read once, no write, draft retained
+PASS return confirmation
+PASS 390 five tabs, logout, width
+PASS 800 five tabs, logout, width
+PASS admin config and security
+PASS batch of two issued with four paths in a single PATCH
+PASS ledger, theoretical RTP, locked monitor, audited settings
+PASS moderation handoff
+PASS synthetic board and marked row bingo75 [25,6,true]
+PASS synthetic board and marked row multi [25,5,true]
+PASS synthetic board and marked row kilat [9,4,true]
+PASS compositor histograms, filtering and unavailable counters
+PASS Android framestats deltas, reused records, incomplete GPU and counter reset
+PASS pure rules synchronized with packaged board engine
+PASS syntax .github/workflows/v155-candidate.yml
+PASS syntax .github/workflows/v155-revision-debug.yml
+PASS syntax .github/workflows/v155-legacy-gameplay.yml
+PASS syntax .github/workflows/v155-gameplay.yml

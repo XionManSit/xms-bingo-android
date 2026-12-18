@@ -77,6 +77,20 @@ fs.mkdirSync(out,{recursive:true});
     await p.getByRole('button',{name:'Kirim gambar',exact:true}).click();
     await p.locator('#v134BotBoard').getByText(/Bot menebak rumah/).waitFor();
    }
+   if(['catur','reversi'].includes(id)){
+    for(const [width,height] of [[320,592],[360,640],[640,320],[844,390],[1024,768],[390,844]]){
+     await p.setViewportSize({width,height});
+     const layout=await p.locator('#v134BotBoard .ng-grid').first().evaluate(async grid=>{
+      await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));
+      const host=grid.closest('.v134body'),h=host.getBoundingClientRect(),r=grid.getBoundingClientRect();
+      return {bottom:Math.ceil(r.bottom-h.bottom),top:Math.ceil(h.top-r.top),
+       overflow:host.scrollWidth-host.clientWidth,width:Math.round(r.width)};
+     });
+     console.log('Grid',id,width,height,JSON.stringify(layout));
+     assert(layout.width>=198&&layout.bottom<=1&&layout.top<=1&&layout.overflow<=2,'Board clipped '+id+' '+width);
+     if(width===320||width===640)await shot(id+'-'+width);
+    }
+   }
    await shot('ai-'+id);
   }
   for(const g of ['ludo','gaple','warna','kapal']){

@@ -170,10 +170,12 @@ html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
 }
 @media (prefers-reduced-motion:reduce){#arcade155 *,#arcade155 *::after{transition:none!important;animation:none!important}}
 
-/* Group reel movement by column on constrained devices. */
+/* One clipped transform surface in Low. The gold frame remains stationary. */
+#arcade155 .a-mask{flex:1;min-width:0;height:100%;overflow:hidden;background:var(--well)}
+#arcade155 .a-reels{display:flex;width:100%;height:100%}
 @media (prefers-reduced-motion:no-preference){
  #arcade155[data-detail=eco] .rolling i{animation:none}
- #arcade155[data-detail=eco] .rolling .a-column{animation:slotLow155 .245s steps(8,end) 2}
+ #arcade155[data-detail=eco] .rolling .a-reels{animation:slotLow155 .245s steps(8,end) 2}
  @keyframes slotLow155{from{transform:translate3d(0,-8%,0)}to{transform:translate3d(0,0,0)}}
 }
 #arcade155[data-detail=eco] :is(.a-board,.a-column,.a-cell,.a-win){box-shadow:none!important;filter:none!important}
@@ -193,8 +195,7 @@ html.reels-open155 iframe.xms-frame.aktif{visibility:hidden;pointer-events:none}
 #arcade155[data-detail=eco] .a-sky{inset:0}
 #arcade155[data-detail=eco] .a-sky::after{background:linear-gradient(#04081eb0,transparent 24% 76%,#04081eb0)}
 
-/* Keep the six reel layers warm only while the foreground Low board is mounted. */
-#arcade155[data-detail=eco] .a-column{will-change:transform}
+#arcade155[data-detail=eco] .a-reels{will-change:transform}
 #arcade155[data-detail=eco] .a-cell:not(.inactive,.match)[data-special=""]{background:var(--well)}
 #arcade155:is([data-detail=eco],[data-detail=off]) canvas{display:none}
 #arcade155[data-detail=eco] .a-win:not(:empty){animation-name:lowMedal155}

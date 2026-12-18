@@ -77,14 +77,15 @@ function open(id){
  v.id='arcade155';v.dataset.game=id;
  for(const [name,val] of Object.entries({accent:g.color,cols:g.cols,rows:g.h}))v.style.setProperty('--'+name,val);
  v.setAttribute('aria-label',g.title);status.setAttribute('role','status');
- const glyphs=[],columns=[];
+ const glyphs=[],columns=[],mask=el('div','a-mask'),reels=el('div','a-reels');
+ mask.append(reels);board.append(mask);
  for(let x=0;x<g.cols;x++){
   const col=el('div','a-column');
   for(let y=0;y<g.h;y++){
    const cell=el('div','a-cell'),glyph=el('i','a-glyph');
    glyph.setAttribute('role','img');cell.style.setProperty('--row',y);cell.append(glyph);col.append(cell);glyphs[g.cols*y+x]=glyph;
   }
-  board.append(col);columns.push(col);
+  reels.append(col);columns.push(col);
  }
  const stage=el('div','a-stage'),badge=el('div','a-win');
  stage.append(board);v.dataset.mode='account';

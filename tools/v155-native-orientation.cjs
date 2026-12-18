@@ -116,10 +116,24 @@ assert.equal(games.length,21);
    await evaluate('XMS137.back().then(()=>true)');await until("innerWidth<innerHeight&&!document.querySelector('#arcade155')");
   }
   await evaluate("OscillatorNode.prototype.start=qaRaw;XMS144.setMode('auto');true");
+  // SurfaceFlinger can still show the preceding game after the DOM is ready.
+  // Wait for layout and composition, then reject repeated frames across titles.
+  const screens=new Set();
+  async function gameScreen(name){
+   await evaluate('(async()=>{await document.fonts.ready;for(let i=0;i<3;i++)await new Promise(ok=>requestAnimationFrame(ok));return true;})()');
+   for(let attempt=0;attempt<4;attempt++){
+    await sleep(510+attempt*220);
+    const png=capture(name,false);
+    const hash=require('node:crypto').createHash('sha256').update(png).digest('hex');
+    if(!screens.has(hash)){screens.add(hash);return;}
+    console.log('Waiting for a fresh Android frame',name,attempt+1);
+   }
+   throw Error('Stale Android screenshot '+name);
+  }
   function capture(name,landscape){
    const png=execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:16000000});
    assert.ok(png.length>4000);assert.equal(png.readUInt32BE(16)>png.readUInt32BE(20),landscape);
-   fs.writeFileSync('dist/'+name+'.png',png);
+   fs.writeFileSync('dist/'+name+'.png',png);return png;
   }
   for(const g of require('../xms-arcade155.js').games){
    await evaluate('XMSSlots.open("'+g.id+'");true');
@@ -207,7 +221,15 @@ assert.equal(games.length,21);
     await evaluate("xmsGame132Action({type:'rev',i:19}).then(()=>true)");
     await until("document.querySelectorAll('#aiHistory155 li').length>=2");
    }
-   await sleep(390);capture('ai-'+id,false);
+   if(id==='catur'||id==='reversi'){
+    const grid=await evaluate(`(()=>{
+     const b=document.querySelector('#v134BotBoard .ng-grid'),h=b.closest('.v134body').getBoundingClientRect(),r=b.getBoundingClientRect();
+     return {top:r.top-h.top,bottom:h.bottom-r.bottom,width:r.width};
+    })()`);
+    console.log('Grid in viewport',id,JSON.stringify(grid));
+    assert(grid.top>=-1&&grid.bottom>=-1&&grid.width>=198);
+   }
+   await gameScreen('ai-'+id);
   }
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await until("!XMSOnline.allowed()&&!document.querySelector('#v134BotBoard')");
@@ -225,8 +247,10 @@ assert.equal(games.length,21);
    })()`);
    const selector=(page==='papan'?'#vMenu':'#home')+' .x142-cover';
    await until(`(()=>{const f=frameWindow('frame-${page}'),img=f?.document.querySelector('${selector}');return img?.naturalHeight===324&&img.clientWidth>0&&img.src===f.XMSArt143['cover-${id}'];})()`);
-   await sleep(280);capture('lobby-'+id,false);
+   await gameScreen('lobby-'+id);
   }
+  assert.equal(screens.size,39);
+  console.log('PASS 39 distinct Android captures, 18 bot boards and 21 lobbies');
   console.log('PASS 5 synthetic slot screens, Back, and 21 lobby covers. No live multiplayer or official balance tested.');
   assert.deepEqual(networkErrors,[]);assert.deepEqual(errors,[]);
  }finally{ws.close();}

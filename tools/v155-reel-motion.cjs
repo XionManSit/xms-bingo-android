@@ -33,14 +33,15 @@ const root=path.resolve(__dirname,'../www'),files=new Set(fs.readdirSync(root));
      const icons=Array.from(v.querySelectorAll('.a-column .a-cell:first-child i'));
      const positions=icons.map(()=>new Set());
      btn.click();btn.click();
+     const lowLayers=v.querySelector('.a-board').getAnimations({subtree:true}).filter(a=>a.animationName==='slotLow155').length;
      const start=performance.now();
      while(performance.now()-start<475){
       await new Promise(requestAnimationFrame);
       icons.forEach((icon,i)=>positions[i].add(icon.getBoundingClientRect().top.toFixed(2)));
      }
-     return {mode:v.dataset.detail,counts:positions.map(v=>v.size),pending:btn.disabled};
+     return {mode:v.dataset.detail,lowLayers,counts:positions.map(v=>v.size),pending:btn.disabled};
     });
-    assert.equal(result.mode,mode);assert(result.pending);assert(result.counts.length>=5);
+    assert.equal(result.mode,mode);assert.equal(result.lowLayers,mode==='eco'?1:0);assert(result.pending);assert(result.counts.length>=5);
     counts.push(...result.counts);
     await p.waitForFunction(()=>document.querySelector('#arcade155 .a-status')?.textContent.includes('Hadiah'));
     await p.evaluate(()=>document.querySelector('#arcade155').close());

@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M33 · R14 R17 R22 Papan kecil, lapisan reel dan bukti Android
+
+HIJAU 12 geometri Catur dan Reversi, 21 lobi, 18 AI, 27 kolom, empat mode, 20 tanggapan lambat, 30 hasil sintetis, 55 kontrol admin, profil, 3 Bingo. Uji mesin 3 jam selesai. evidence/v155-m33.txt. MERAH M32 gambar Memory sama dengan Suit dan Catur terpotong. Lihat evidence/v155-m32-android.txt. KUNING GPU, baterai, perangkat, sesi panjang dan verifikasi semua judul. TERKUNCI aktivasi layanan tepercaya dan produksi.
+
 ## M32 · R07 R14 R22 Pulihkan gerak reel dan ukur posisi simbol
 
 MERAH sebelum perbaikan semua kolom Low diam. HIJAU 27 kolom, lima judul, empat mode, 20 jawaban lambat, empat ukuran layar, Stop dan rekonsiliasi. KUNING uji Android serta soak versi bergerak.

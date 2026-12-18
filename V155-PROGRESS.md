@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M33 · R14 R17 R22 Papan kecil, lapisan reel dan bukti Android
+
+Basis 1f90c3c6a52d9e9145414fd044f08c20c3ea965a. Sinkronisasi 11 commit melalui 1f90c3c. Simpan draf lokal M22 dalam stash. Integrasikan perbaikan geometri dan pemeriksaan tangkapan, pertahankan animasi M32, satukan lapisan pada Low. Pertahankan 26 judul. Pemicu debug QA terisolasi.
+
+Berkas V155-PERFORMANCE.md, sw.js, tools/v155-beta-build.json, tools/v155-games.cjs, tools/v155-native-orientation.cjs, tools/v155-reel-motion.cjs, xms-155.css, xms-arcade155.css, xms-arcade155.js, evidence/v155-m32-android.txt, evidence/v155-m33.txt, evidence/v155-soak-r22-180m.jsonl, evidence/v155-soak-r22-source.txt. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU 12 geometri Catur dan Reversi, 21 lobi, 18 AI, 27 kolom, empat mode, 20 tanggapan lambat, 30 hasil sintetis, 55 kontrol admin, profil, 3 Bingo. Uji mesin 3 jam selesai. evidence/v155-m33.txt. MERAH M32 gambar Memory sama dengan Suit dan Catur terpotong. Lihat evidence/v155-m32-android.txt.
+
+Kendala. KUNING GPU, baterai, perangkat, sesi panjang dan verifikasi semua judul. TERKUNCI aktivasi layanan tepercaya dan produksi.
+
+Berikutnya. Verifikasi debug baru, ulangi signed V154 ke V155 untuk aset yang teruji, rangkum pengujian dan kemas. Periksa soak Node 24 jam serta Chromium 60 dan 180 menit.
+
 ## M32 · R07 R14 R22 Pulihkan gerak reel dan ukur posisi simbol
 
 Gaya hemat data lama mengunci semua animasi CSS. Izinkan reel mematuhi kualitas yang dipilih dan preferensi pengurangan gerak. Periksa posisi di Chromium serta pada build debug Android.

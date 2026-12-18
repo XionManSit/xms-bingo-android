@@ -118,3 +118,11 @@ M29 mencatat enam frame kompositor selama empat putaran per mode. P95 campuran 3
 Batasi larangan animasi lama ke luar dialog slot. Pengaturan pengurangan gerak tetap diutamakan. Setelah perbaikan semua kolom Low bergerak delapan posisi, Medium 28–30 dan Ultra 29–30. Mode pengurangan gerak mempertahankan satu posisi. Uji mencakup 20 jawaban tertunda dan ketuk ganda. Gerak juga menjadi syarat dalam pengukuran Android. [Bukti](evidence/v155-m32.txt).
 
 Soak Chromium sebelum perbaikan tetap berguna untuk stabilitas transaksi tiruan dan siklus buka-tutup. Pisahkan dari uji satu jam setelah perbaikan yang memeriksa posisi pada putaran pertama setiap judul per siklus.
+
+## M33 · Pemeriksaan M32 dan optimasi tampilan
+
+[Android M32](https://github.com/XionManSit/xms-bingo-android/actions/runs/50210236205) lulus secara fungsional. Arsip, hash APK dan 112 berkas tertanam cocok. Sembilan posisi simbol terukur untuk setiap sampel. Rerata kompositor 26,614 FPS Low dan 26,611 FPS Auto termasuk jeda. HWUI melewatkan 33/96 dan 36/97 tenggat. Seluruh alur termasuk rotasi dan pengambilan gambar memiliki 840/1.803 frame terlambat. P95 250 ms. PSS 112.104 KiB. Hasil ini belum mendukung klaim 30 atau 60 FPS stabil.
+
+Peninjauan visual memperlihatkan tangkapan Memory masih memuat Suit dan bagian bawah Catur terpotong pada 320 × 592. M33 memeriksa batas papan, menunggu frame kompositor dan menolak duplikat 39 gambar lobi dan AI di Android. Low menggabungkan kolom yang bergerak serentak ke satu permukaan di dalam bingkai. Batas putaran dan jumlah sel tidak berubah. Pengujian posisi dan tata letak di Chromium tercantum di evidence/v155-m33.txt.
+
+Uji terpisah mesin Node dari versi 0b1aee2 menyelesaikan 10.800 detik. Reversi selesai 180 kali dan masing-masing lima mesin slot diuji 215.760 putaran. RSS maksimum 186.253.312 byte. Durasi pencarian tertinggi 275 ms. Lihat evidence/v155-soak-r22-180m.jsonl dan v155-soak-r22-source.txt. Uji memakai versi tertera pada daftar hash. Belum membuktikan daya tahan WebView, heap perangkat atau semua perubahan sesudahnya.

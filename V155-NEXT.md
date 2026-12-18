@@ -1,5 +1,5 @@
-# V155 · M32 · R07 R14 R22 Pulihkan gerak reel dan ukur posisi simbol
+# V155 · Setelah M33
 
-Periksa run Android M32 dan gerakan aktual. Lanjutkan signed dan uji upgrade bila lulus pemeriksaan build dan fungsional, tanpa publikasi. Lengkapi status setiap gerbang.
+Verifikasi debug baru, ulangi signed V154 ke V155 untuk aset yang teruji, rangkum pengujian dan kemas. Periksa soak Node 24 jam serta Chromium 60 dan 180 menit.
 
-Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
+KUNING GPU, baterai, perangkat, sesi panjang dan verifikasi semua judul. TERKUNCI aktivasi layanan tepercaya dan produksi. Lihat git log -1 untuk SHA saat ini. Ikuti V155-SPEC.md dan V155-RESUME.md. Hanya branch kandidat, tanpa publikasi, merge main, penulisan produksi atau biaya.
