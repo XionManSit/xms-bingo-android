@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03h · Dua pemain emulator dan penyelesaian EXP V156
+
+Basis terverifikasi 80ad304f50be44f7bed467a3df45f6d59a930be6. SHA checkpoint ini tersedia dari git log -1.
+
+Layanan multiplayer internal Catur dan Sambung Kotak menetapkan peserta serta memvalidasi langkah di server. Hasil dan EXP ditulis atomik ke namespace V156.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-ranked.txt, functions/experience-ledger156.js, functions/ranked156.js, tools/v156-ranked.cjs.
+
+Emulator Auth/RTDB/Firestore lulus untuk Catur dan 24 langkah Sambung Kotak, sambung ulang, pengulangan permintaan dan isolasi EXP. Regresi ledger EXP lulus. Bukti di evidence/v156-ranked.txt.
+
+Lanjutan berikutnya. Hubungkan layanan V156 ke jalur privat yang sesuai Rp0 dengan Rules, kontrol akun atomik, dan uji dua perangkat. Lanjutkan validasi matematika lima prototipe slot.
+
 ## T03g · Pulihkan tingkat dan langkah AI setelah reconnect
 
 Basis terverifikasi 103492deeb42fe16aaf59c55754293ce45b6da5d. SHA checkpoint ini tersedia dari git log -1.

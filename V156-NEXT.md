@@ -1,5 +1,5 @@
-# V156 · T03g · Pulihkan tingkat dan langkah AI setelah reconnect
+# V156 · T03h · Dua pemain emulator dan penyelesaian EXP V156
 
-Lanjutkan room multiplayer dengan dua identitas sintetis dan matematika slot V156. Google tetap di luar cakupan.
+Hubungkan layanan V156 ke jalur privat yang sesuai Rp0 dengan Rules, kontrol akun atomik, dan uji dua perangkat. Lanjutkan validasi matematika lima prototipe slot.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

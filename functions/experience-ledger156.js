@@ -38,45 +38,52 @@ function fingerprintFor(result, awards) {
   ])).digest('hex');
 }
 
-// Internal Admin SDK function. The supplied ID selects an immutable result
-// created by a verifier. No caller can post an outcome through this module.
-async function settleExperience(db, resultId) {
+function officialResultRef(db, resultId) {
   assertInvariant(typeof resultId === 'string' && /^[a-f0-9]{64}$/.test(resultId), 'invalid result ID');
-  const source = db.collection('officialResults156').doc(resultId);
+  return db.collection('officialResults156').doc(resultId);
+}
+
+async function recordExperience(tx, db, resultId, result) {
+  officialResultRef(db, resultId);
   const receipt = db.collection('experienceReceipts156').doc(resultId);
+  const awards = awardsFor(result);
+  const fingerprint = fingerprintFor(result, awards);
+
+  const recorded = await tx.get(receipt);
+  if (recorded.exists) {
+    const existing = recorded.data();
+    assertInvariant(existing.fingerprint === fingerprint, 'immutable result changed');
+    return existing.entries;
+  }
+
+  const accounts = db.collection('experience156');
+  const refs = awards.map(({ uid }) => accounts.doc(uid));
+  const wallets = await tx.getAll(...refs);
+  const entries = awards.map(({ uid, delta, outcome }, i) => {
+    const wallet = wallets[i].exists ? wallets[i].data() : { units: 0, seq: 0 };
+    const { units: before, seq: previousSeq } = wallet;
+    const after = before + delta;
+    const seq = previousSeq + 1;
+    assertInvariant([before, previousSeq, after, seq].every(Number.isSafeInteger) &&
+      before >= 0 && previousSeq >= 0 && after >= before, 'invalid balance or sequence');
+    return { uid, outcome, delta, before, after, seq, resultId, game: result.game };
+  });
+
+  entries.forEach((entry, i) => {
+    tx.set(refs[i], { units: entry.after, seq: entry.seq }, { merge: true });
+    tx.create(refs[i].collection('entries').doc(resultId), entry);
+  });
+  tx.create(receipt, { fingerprint, entries });
+  return entries;
+}
+
+// The caller can only request settlement of a server-owned result ID.
+async function settleExperience(db, resultId) {
+  const source = officialResultRef(db, resultId);
   return db.runTransaction(async tx => {
     const snapshot = await tx.get(source);
     assertInvariant(snapshot.exists, 'missing official result');
-    const result = snapshot.data();
-    const awards = awardsFor(result);
-    const fingerprint = fingerprintFor(result, awards);
-
-    const recorded = await tx.get(receipt);
-    if (recorded.exists) {
-      const existing = recorded.data();
-      assertInvariant(existing.fingerprint === fingerprint, 'immutable result changed');
-      return existing.entries;
-    }
-
-    const accounts = db.collection('experience156');
-    const refs = awards.map(({ uid }) => accounts.doc(uid));
-    const wallets = await tx.getAll(...refs);
-    const entries = awards.map(({ uid, delta, outcome }, i) => {
-      const wallet = wallets[i].exists ? wallets[i].data() : { units: 0, seq: 0 };
-      const { units: before, seq: previousSeq } = wallet;
-      const after = before + delta;
-      const seq = previousSeq + 1;
-      assertInvariant([before, previousSeq, after, seq].every(Number.isSafeInteger) &&
-        before >= 0 && previousSeq >= 0 && after >= before, 'invalid balance or sequence');
-      return { uid, outcome, delta, before, after, seq, resultId, game: result.game };
-    });
-
-    entries.forEach((entry, i) => {
-      tx.set(refs[i], { units: entry.after, seq: entry.seq }, { merge: true });
-      tx.create(refs[i].collection('entries').doc(resultId), entry);
-    });
-    tx.create(receipt, { fingerprint, entries });
-    return entries;
+    return recordExperience(tx, db, resultId, snapshot.data());
   });
 }
 
@@ -131,4 +138,4 @@ function auditSnapshot({ wallets, receipts, results }) {
   return { wallets: wallets.length, receipts: receipts.length, entries: entryCount };
 }
 
-module.exports = { settleExperience, auditSnapshot };
+module.exports = { settleExperience, auditSnapshot, recordExperience };

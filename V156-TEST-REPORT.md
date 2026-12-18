@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03h · Dua pemain emulator dan penyelesaian EXP V156
+
+Emulator Auth/RTDB/Firestore lulus untuk Catur dan 24 langkah Sambung Kotak, sambung ulang, pengulangan permintaan dan isolasi EXP. Regresi ledger EXP lulus. Bukti di evidence/v156-ranked.txt.
+
 ## T03g · Pulihkan tingkat dan langkah AI setelah reconnect
 
 HIJAU tidak ada autoplay. Tingkat Normal dan riwayat dua langkah sama setelah pemulihan. KUNING restart Android, perubahan perangkat dan akun nyata.

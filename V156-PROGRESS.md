@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03h · Dua pemain emulator dan penyelesaian EXP V156
+
+Layanan multiplayer internal Catur dan Sambung Kotak menetapkan peserta serta memvalidasi langkah di server. Hasil dan EXP ditulis atomik ke namespace V156.
+
+Emulator Auth/RTDB/Firestore lulus untuk Catur dan 24 langkah Sambung Kotak, sambung ulang, pengulangan permintaan dan isolasi EXP. Regresi ledger EXP lulus. Bukti di evidence/v156-ranked.txt.
+
 ## T03g · Pulihkan tingkat dan langkah AI setelah reconnect
 
 Jalankan uji Catur Normal yang benar-benar memutus koneksi peramban. Catat perilaku saat sesi dipulihkan dan pengguna memilih Lanjutkan.

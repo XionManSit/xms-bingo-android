@@ -1,0 +1,5 @@
+PASS two emulator-authenticated players: Catur, legal mate, retries, restored result, exactly one atomic EXP settlement
+PASS Sambung Kotak: two verified identities, all 24 edges, terminal result and isolated EXP settlement
+PASS encrypted EXP snapshot verified against result, receipt, entries and balance. Six inconsistent snapshots rejected.
+PASS 32 client denials for synthetic official results, EXP wallets, entries and receipts
+PASS Firestore EXP atomic award, 4 retries, immutable result, 8 invalid cases and overflow rollback

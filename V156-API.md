@@ -67,3 +67,9 @@ Kontrak room V156 mencocokkan ID dan judul permintaan dengan record room yang te
 Katalog V156 dipasang pada aset kandidat yang tertanam. Modul browser dihasilkan dari katalog dan kebijakan room server menggunakan tools/v156-build-catalog.cjs. Antarmuka menampilkan delapan judul dengan jalur permainan yang dipertahankan dan lima kartu slot V156 terkunci sampai mesin resmi tersedia. Room papan menolak judul lama yang tidak aktif saat pilih, buat, gabung dan pulihkan. Papan yang diterima masih memakai record dan namespace lama. Penerapan klien belum membuktikan penolakan pada Rules server untuk penggunaan klien lama. Riwayat dan definisi lama tidak dimigrasikan atau dihapus.
 
 UI AI menampilkan Mudah, Normal, Sulit, dan Extreme untuk enam papan yang aktif. Catur dan Sambung Kotak memakai langkah legal acak pada Mudah, batas kedalaman 1 pada Normal, 3 pada Sulit, dan anggaran adaptif pada Extreme. Pada Ludo, Gaple, dan Perang Kapal, bot memilih langkah berdasarkan pengamatan yang memang tersedia. Ular Tangga mempertahankan aturan dadu di semua tingkat. Jumlah kombinasi yang berhasil dibuka adalah 24. Empat tingkat Catur masing-masing menjalankan satu balasan bot di Chromium. Kelulusan ini belum mencakup seluruh pertandingan, HP fisik, atau ranking resmi.
+
+## Multiplayer terverifikasi V156
+
+Layanan internal V156 menerima aktor hasil verifikasi sesi server untuk Catur dan Sambung Kotak. Server menentukan UID peserta, urutan dan legalitas langkah. Versi langkah dan identitas pengirim memungkinkan pengulangan permintaan yang sudah diproses. Hasil akhir, EXP kedua peserta dan tanda terima ditulis atomik. Menyerah belum termasuk penyelesaian EXP. Layanan menyimpan room di namespace V156 terpisah dan belum dipanggil oleh endpoint maupun UI Android.
+
+Dua sesi Firebase Emulator menyelesaikan kedua permainan, termasuk sambung ulang dengan sesi baru pada Catur. Bukti dan regresi EXP tersedia di [hasil emulator](evidence/v156-ranked.txt).
