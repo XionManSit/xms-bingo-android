@@ -1,4 +1,5 @@
 name: V156 private signed upgrade verification
+run-name: V156 private signed upgrade and endurance · ${{ github.sha }}
 on:
   push:
     branches: [v156-ultimate-smart-candidate]
@@ -189,5 +190,38 @@ jobs:
         with:
           name: V156-signed-upgrade-evidence
           path: evidence/
+          if-no-files-found: warn
+          retention-days: 14
+  chromium-soak:
+    if: github.ref == 'refs/heads/v156-ultimate-smart-candidate' && github.repository == 'XionManSit/xms-bingo-android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the same embedded assets from candidate source
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npm run prepare:embedded
+          mkdir -p soak-evidence
+          git rev-parse HEAD > soak-evidence/source.txt
+          sha256sum www/index.html www/xms-hemat.js > soak-evidence/embedded.sha256
+      - name: Cycle AI and measure Chromium for 30 minutes using a synthetic session
+        run: |
+          set -euo pipefail
+          export XMS_CHROMIUM_PATH="$(command -v google-chrome)"
+          test -x "$XMS_CHROMIUM_PATH"
+          "$XMS_CHROMIUM_PATH" --version >> soak-evidence/source.txt
+          node tools/v156-catalog-ui.cjs --soak-seconds 1800 | tee soak-evidence/summary.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: V156-Chromium-30m-endurance
+          path: soak-evidence/
           if-no-files-found: warn
           retention-days: 14

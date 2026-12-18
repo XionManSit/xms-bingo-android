@@ -1,0 +1,6 @@
+Embedded www: 113 files. Local Firebase SDK and 60 V154 bitmaps included.
+PASS minimum, session lock, Bingo unload, Escape, simulated native offer, rollback without autoplay, malformed config
+PASS admin cancellation, unavailable release refusal, confirmed activation, audit and deactivation
+PASS both V156 themes across shell, landing, Bingo 75, Multiplayer, board and admin; semantic colors AA on tested surfaces
+PASS exactly two choices; explicit selection exported while V154/V155 preference remains intact
+PASS verified network status centered at the top and hidden before login

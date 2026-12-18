@@ -1,5 +1,11 @@
 # Progres V156
 
+## T05a · Dua palet V156 dan indikator online
+
+Terapkan Royal Obsidian Gold dan Galactic Sapphire Diamond. Pilihan baru dapat dicadangkan, nilai tema lama tetap tersimpan. Indikator sesi terverifikasi tampil di tengah atas.
+
+Enam layar Chromium lulus warna semantik dan pemeriksaan kontras dasar. Navigasi tema dan Force Update lulus. Bukti di evidence/v156-themes.txt. Build signed dan soak 30 menit pada sumber baru berlangsung melalui workflow.
+
 ## T04g · Lima tema slot dan isolasi ledger
 
 Lima tema berbiaya virtual memakai mesin kandidat serta ledger yang sama. Audit menguji grant, return dan spin di emulator.

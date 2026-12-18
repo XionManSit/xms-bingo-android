@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T05a · Dua palet V156 dan indikator online
+
+Basis terverifikasi b8d0616585aefed9a4363fe7286f53ecfc916180. SHA checkpoint ini tersedia dari git log -1.
+
+Terapkan Royal Obsidian Gold dan Galactic Sapphire Diamond. Pilihan baru dapat dicadangkan, nilai tema lama tetap tersimpan. Indikator sesi terverifikasi tampil di tengah atas.
+
+Berkas perubahan termasuk .github/workflows/v156-signed-upgrade.yml, V156-CHANGELOG.md, V156-RELEASE-CHECKLIST.md, admin.html, bingo75.html, evidence/v156-themes.txt, index.html, landing.html, multi.html, papan.html, sw.js, tools/v156-theme-ui.cjs, xms-141-core.js, xms-155.css, xms-hemat.js.
+
+Enam layar Chromium lulus warna semantik dan pemeriksaan kontras dasar. Navigasi tema dan Force Update lulus. Bukti di evidence/v156-themes.txt. Build signed dan soak 30 menit pada sumber baru berlangsung melalui workflow.
+
+Lanjutan berikutnya. Pantau ulang APK signed, pemasangan V154, serta uji ketahanan Chromium pada sumber terbaru. Uji semua state kontras, aksesibilitas, HP dan backend Rp0 tetap terbuka.
+
 ## T04g · Lima tema slot dan isolasi ledger
 
 Basis terverifikasi 384781c2555188a0b748f4ac4967ba9454a7f79c. SHA checkpoint ini tersedia dari git log -1.

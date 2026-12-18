@@ -9,6 +9,7 @@ Kandidat privat. Kode sumber APK signed `4ff244de97fada663ee470808f4cf885e557d76
 - Enam permainan papan menawarkan empat tingkat AI lokal. Pertandingan Catur dan Sambung Kotak dengan penyelesaian EXP lulus pada layanan internal emulator.
 - Lima slot memiliki prototipe bonus berbeda. Aturan Scatter dan Free Spin, simulasi probabilitas, transaksi ledger dan pemulihan hasil diuji di lingkungan terisolasi. Pengaktifan ekonomi slot masih menunggu backend tepercaya.
 - Identitas APK, 113 aset lokal, dan Force Update diperiksa pada kandidat. Upgrade offline V154 ke V156 dengan sertifikat asli mempertahankan UID Android, waktu pemasangan, direktori data, dan suara OFF setelah aplikasi dibuka ulang.
+- Royal Obsidian Gold dan Galactic Sapphire Diamond tersedia di enam layar. Warna semantik dan indikator online di tengah atas lulus Chromium.
 - Cadangan lokal terenkripsi tetap tercakup. Google Apps Script dan Sheets ditunda.
 
 - Satu akun sintetis mempertahankan UID Firebase Emulator, profil, statistik, saldo lama dan preferensi saat berpindah dari aset V154 ke V156 di Chromium.

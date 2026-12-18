@@ -1,5 +1,9 @@
 # Uji V156
 
+## T05a · Dua palet V156 dan indikator online
+
+Enam layar Chromium lulus warna semantik dan pemeriksaan kontras dasar. Navigasi tema dan Force Update lulus. Bukti di evidence/v156-themes.txt. Build signed dan soak 30 menit pada sumber baru berlangsung melalui workflow.
+
 ## T04g · Lima tema slot dan isolasi ledger
 
 Kelima tema lulus satu putaran resmi internal per tema, 11 entri direkonsiliasi, 32 akses Firestore langsung ditolak. Bukti di evidence/v156-slot-five.txt.

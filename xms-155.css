@@ -157,3 +157,13 @@ html[data-ui] dialog.u-dialog>header button{width:auto!important;min-width:64px}
 #force155 .u-body{gap:12px;overflow:auto;max-height:80dvh}
 #force155 :is(h2,p){margin:0}
 #force155 [role=status]:empty{display:none}
+
+/* Session status stays visible above the active frame while verified. */
+html[data-ui=index] #network155{
+ display:none;position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;
+ transform:translateX(-50%);z-index:61000;pointer-events:none;
+ padding:3px 9px;border:1px solid #75e6a5;border-radius:999px;
+ color:#b6f5cd;background:#08261a;font:700 .75rem/1.4 system-ui,sans-serif;
+ white-space:nowrap
+}
+html[data-ui=index][data-online] #network155{display:block}

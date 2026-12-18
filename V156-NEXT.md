@@ -1,5 +1,5 @@
-# V156 · T04g · Lima tema slot dan isolasi ledger
+# V156 · T05a · Dua palet V156 dan indikator online
 
-Pertahankan slot terkunci sambil menunggu backend tepercaya dengan Rp0. Soak 30 menit dan QA perangkat tetap berlanjut.
+Pantau ulang APK signed, pemasangan V154, serta uji ketahanan Chromium pada sumber terbaru. Uji semua state kontras, aksesibilitas, HP dan backend Rp0 tetap terbuka.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
