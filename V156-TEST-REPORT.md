@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04d · Simulasi RTP lima slot dengan Free Spin
+
+Lulus lima juta putaran validasi berbiaya virtual, 30.214 putaran gratis diselesaikan, RTP 94,681%–96,758%. Hasil dasar T04b direproduksi persis. Bukti di evidence/v156-slot-math-free.txt.
+
 ## T04c · Aturan kandidat Scatter dan Free Spin
 
 Lulus 60 kombinasi jumlah Scatter dan sisa putaran, 10 input cacat dan regresi lima bonus. Bukti di evidence/v156-free-spin.txt.

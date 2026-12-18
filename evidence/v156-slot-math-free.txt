@@ -1,0 +1,7 @@
+{"game":"zeus","scale":7677,"training":300000,"validation":1000000,"trainingRtpPct":94.996,"validationRtpPct":96.061,"hitPct":2.647,"maxPayout":3071,"bonusPct":4.002,"triggers":1978,"triggerPct":0.198,"freeSpins":6039,"freeRtpContributionPct":0.518}
+{"game":"aztec","scale":8194,"training":300000,"validation":1000000,"trainingRtpPct":95.004,"validationRtpPct":96.045,"hitPct":2.714,"maxPayout":819,"bonusPct":6.04,"triggers":1965,"triggerPct":0.197,"freeSpins":5984,"freeRtpContributionPct":0.534}
+{"game":"kipas","scale":7532,"training":300000,"validation":1000000,"trainingRtpPct":95.006,"validationRtpPct":94.681,"hitPct":2.902,"maxPayout":753,"bonusPct":2.011,"triggers":1977,"triggerPct":0.198,"freeSpins":6020,"freeRtpContributionPct":0.502}
+{"game":"naga","scale":7653,"training":300000,"validation":1000000,"trainingRtpPct":95.014,"validationRtpPct":96.287,"hitPct":2.902,"maxPayout":765,"bonusPct":5.766,"triggers":2021,"triggerPct":0.202,"freeSpins":6161,"freeRtpContributionPct":0.498}
+{"game":"phoenix","scale":8540,"training":300000,"validation":1000000,"trainingRtpPct":95.016,"validationRtpPct":96.758,"hitPct":2.626,"maxPayout":854,"bonusPct":5.014,"triggers":1972,"triggerPct":0.197,"freeSpins":6010,"freeRtpContributionPct":0.635}
+PASS five Scatter and Free Spin holdout runs, all awards consumed, no wallet calls
+PASS prior five baseline results exactly reproduced

@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04d · Simulasi RTP lima slot dengan Free Spin
+
+Kalibrasi ulang model satu payline yang memasukkan hadiah putaran gratis. Tampilkan frekuensi pemicu, kontribusi ke RTP, dan hadiah maksimum teramati.
+
+Lulus lima juta putaran validasi berbiaya virtual, 30.214 putaran gratis diselesaikan, RTP 94,681%–96,758%. Hasil dasar T04b direproduksi persis. Bukti di evidence/v156-slot-math-free.txt.
+
 ## T04c · Aturan kandidat Scatter dan Free Spin
 
 Tambahkan transisi internal 3–5 putaran gratis dengan batas lima dan tanpa pemicu ulang. Peluang Scatter dicatat berdasarkan asumsi model T04b.

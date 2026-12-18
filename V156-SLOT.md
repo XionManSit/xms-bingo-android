@@ -31,3 +31,17 @@ Hasil ini menggambarkan model satu payline. Frekuensi hadiah rendah dan pembayar
 Pada putaran berbiaya virtual, tiga Scatter di mana pun pada kotak 3 × 3 memberi tiga putaran gratis, empat memberi empat, dan lima atau lebih memberi lima. Putaran gratis memakai satu sisa dan tidak menambah sisa baru. Dengan sembilan petak independen dan peluang Scatter 3% per petak dari model T04b, peluang pemicu pada putaran berbiaya virtual adalah 0,197959%, dihitung dari distribusi binomial. Rata-rata anugerah adalah sekitar 0,006032 putaran gratis per putaran berbiaya virtual. Bonus tema T04a mempertahankan Scatter pada petak aslinya.
 
 Fungsi internal menghitung perubahan keadaan untuk satu hasil. Aktivasi memerlukan perhitungan ulang RTP yang memasukkan hadiah putaran gratis serta transaksi yang menyimpan sisa, hasil dan saldo secara atomik. Resume perlu mengambil sisa resmi tanpa memulai putaran otomatis. Bukti lokal mencakup seluruh kombinasi jumlah Scatter dan sisa 0–5, termasuk batas maksimum dan pencegahan pemicu ulang. [Hasil uji](evidence/v156-free-spin.txt)
+
+## RTP dengan Free Spin T04d
+
+Jalankan `node tools/v156-slot-math.cjs --free-spins`. Model menyesuaikan skala hadiah tiap tema menggunakan 300.000 putaran berbiaya virtual, lalu menguji skala itu dengan satu juta putaran berbiaya virtual per tema dan seed validasi terpisah. Putaran gratis turut membayar hadiah dan tidak menambah denominator biaya. Simulasi menyelesaikan semua putaran gratis yang dihasilkan. Kolom kontribusi menunjukkan bagian RTP total yang berasal dari hadiah putaran gratis, dalam poin persentase.
+
+| Tema | Free Spin terpicu | Putaran gratis diselesaikan | RTP total | Kontribusi Free Spin |
+|---|---:|---:|---:|---:|
+| Zeus | 1.978 | 6.039 | 96,061% | 0,518 |
+| Aztec | 1.965 | 5.984 | 96,045% | 0,534 |
+| Kipas | 1.977 | 6.020 | 94,681% | 0,502 |
+| Naga | 2.021 | 6.161 | 96,287% | 0,498 |
+| Phoenix | 1.972 | 6.010 | 96,758% | 0,635 |
+
+Frekuensi pemicu terukur 0,1965%–0,2021%, dekat dengan perhitungan 0,197959%. Ini hasil model satu payline yang dikalibrasi kembali, sehingga perbandingan langsung terhadap RTP T04b juga mencakup perubahan skala hadiah. Tabel resmi masih menunggu batas hadiah, evaluasi volatilitas, dan penyelesaian server. [Bukti simulasi dan regresi](evidence/v156-slot-math-free.txt)

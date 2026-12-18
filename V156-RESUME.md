@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04d · Simulasi RTP lima slot dengan Free Spin
+
+Basis terverifikasi c5eef8c2f2c2aacf98f85eecfca4ff1d13da9c11. SHA checkpoint ini tersedia dari git log -1.
+
+Kalibrasi ulang model satu payline yang memasukkan hadiah putaran gratis. Tampilkan frekuensi pemicu, kontribusi ke RTP, dan hadiah maksimum teramati.
+
+Berkas perubahan termasuk V156-SLOT.md, evidence/v156-slot-math-free.txt, tools/v156-slot-math.cjs.
+
+Lulus lima juta putaran validasi berbiaya virtual, 30.214 putaran gratis diselesaikan, RTP 94,681%–96,758%. Hasil dasar T04b direproduksi persis. Bukti di evidence/v156-slot-math-free.txt.
+
+Lanjutan berikutnya. Finalisasi batas hadiah dan volatilitas. Selanjutnya uji transaksi hasil dan sisa putaran gratis secara atomik pada emulator. Penyelesaian kedua Bingo, backend Rp0 dan verifikasi APK signed masih terbuka.
+
 ## T04c · Aturan kandidat Scatter dan Free Spin
 
 Basis terverifikasi 92c17ff33e1ee37797a84f83d9a4a8624b1d8ccc. SHA checkpoint ini tersedia dari git log -1.
