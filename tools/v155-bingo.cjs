@@ -30,6 +30,57 @@ fs.mkdirSync(out,{recursive:true});
    const name=id==='kilat'?'papan':id;
    await p.evaluate(async name=>{switchView(name);await xmsMuatFrame(name);},name);
    const f=p.frames().find(f=>f.url().includes(name+'.html'));
+   // Compare incremental draws to an independent row/column/diagonal oracle.
+   // Rendering a single marked row does not prove a five-line Multi victory.
+   const stats=await f.evaluate(id=>{
+    const range=n=>Array.from({length:n},(_,i)=>i);
+    const classic=id==='bingo75',multi=id==='multi',small=id==='kilat';
+    const dim=small?3:5,numbers=range(classic?75:25).map(i=>i+1);
+    const lines=[...range(dim).map(r=>range(dim).map(c=>r*dim+c)),
+     ...range(dim).map(c=>range(dim).map(r=>r*dim+c)),
+     range(dim).map(i=>i*dim+i),range(dim).map(i=>(i+1)*(dim-1))];
+    let steps=0,rounds=0,first=numbers.length,last=0;
+    const check=(ok,why)=>{if(!ok)throw Error(id+' '+why);};
+    for(const shape of small?['garis','sudut','penuh']:['garis']){
+     for(let shift=0;shift<numbers.length;shift++){
+      const card=small?acak([...numbers]).slice(0,9):acakKartu();
+      check(card.length===dim*dim&&new Set(card).size===card.length,'card layout');
+      card.forEach((num,i)=>check(classic&&i===12?num==='FREE':
+       numbers.includes(num)&&(!classic||Math.floor((num-1)/15)===i%5),'card value'));
+      const pool=numbers.map((_,i)=>numbers[(shift+7*i)%numbers.length]);
+      let win=false;
+      for(let n=0;n<=numbers.length&&!win;n++){
+       const called=pool.slice(0,n),marked=i=>card[i]==='FREE'||called.includes(card[i]);
+       const completed=lines.filter(line=>line.every(marked));
+       win=shape==='penuh'?range(9).every(marked):shape==='sudut'?[0,2,6,8].every(marked):completed.length>=(multi?5:1);
+       if(small){
+        check(polaLengkap(card,keluarKilat({urut:pool,n}),shape)===win,'Kilat '+shape);
+       }else{
+        check(hitungGaris(card,called)===completed.length,'line count');
+        check(!!garisBingo(card,called)===(completed.length>0),'line highlight');
+        if(classic)check(kartuBingo(card,called)===win,'classic claim');
+        if(multi){
+         const proof=buktiBingoMulti(card,called);
+         check(!!proof===win,'multi claim');
+         if(win){
+          check(Object.keys(proof).length===5,'five lines');
+          for(const [key,indexes] of Object.entries(proof)){
+           const line=lines[+key.slice(1)];
+           check(indexes.length===5&&indexes.every((at,i)=>called[+at]===card[line[i]]),'proof indexes');
+          }
+         }
+        }
+       }
+       steps++;
+       if(win){rounds++;first=Math.min(first,n);last=Math.max(last,n);}
+      }
+      check(win,'no terminal draw');
+     }
+    }
+    return {rounds,steps,first,last};
+   },id);
+   assert.equal(stats.rounds,id==='multi'?25:75);
+   console.log('PASS card draws through first valid claim',id,JSON.stringify(stats));
    const result=await f.evaluate(id=>{
     const el=s=>document.getElementById(s);
     const show=s=>{el(s).classList.remove('hidden');el(s).style.display='block';};

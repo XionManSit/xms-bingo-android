@@ -1,0 +1,11 @@
+PASS card draws through first valid claim bingo75 {"rounds":75,"steps":3368,"first":10,"last":65}
+PASS synthetic board and marked row bingo75 [25,6,true]
+PASS card draws through first valid claim multi {"rounds":25,"steps":553,"first":19,"last":23}
+PASS synthetic board and marked row multi [25,5,true]
+PASS card draws through first valid claim kilat {"rounds":75,"steps":1534,"first":5,"last":25}
+PASS synthetic board and marked row kilat [9,4,true]
+PASS seed three Auth UIDs, update policy and audit, verified match, RTDB profile and points, three Firestore entries, one cancellation 2883 ms
+Seed and export 31 s
+PASS restore verified match, create ID, final move replay, unique result and standings
+PASS restore policy and audit, Auth, RTDB, Firestore, replay, late cancellation, next return and isolation 2101 ms
+Import, verification and shutdown 28 s

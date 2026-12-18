@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M38 · R20 R24 Bukti tiga Bingo, pemulihan kebijakan dan ranking
+
+Basis terverifikasi 70d0bb42a0f3f4b0b9d3599e55bb756cbfcba034. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan status R01–R30, uji klaim Bingo 75, Multi dan Kilat hingga syarat menang, serta simulasi restore lintas layanan dengan Force Update dan peringkat terverifikasi.
+
+Berkas perubahan termasuk V155-RECOVERY.md, V155-RELEASE-CHECKLIST.md, evidence/v155-m38.txt, tools/v155-bingo.cjs, tools/v155-restore.cjs, tools/v155-restore.sh.
+
+HIJAU 175 ronde kartu dengan 5.455 keadaan, 3 UID emulator, ekspor 31 detik, impor dan pemeriksaan 28 detik. Tidak mewakili pertandingan jaringan 26 judul atau produksi.
+
+Lanjutan berikutnya. Periksa run M36 dan upgrade signed. Buat bukti APK dan changelog untuk pemilik. Pantau soak.
+
 ## M37 · R28 R29 Pisahkan Private Beta signed dan paket upgrade
 
 Basis terverifikasi 581e5bca95dcb8900ae6d6f7c433fc415da1ef96. SHA checkpoint ini tersedia dari git log -1.

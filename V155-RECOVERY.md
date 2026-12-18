@@ -21,3 +21,9 @@ Jalankan `bash tools/v155-restore.sh` dari checkout dengan Firebase CLI dan depe
 Ekspor sampel termasuk pembuatan data dan shutdown memerlukan 24 detik. Impor sampai shutdown 19 detik. Pemeriksaan data sesudah impor 1.755 ms. Dua UID Auth, relasi profil, empat nilai poin lama, tiga transaksi, hasil spin dan satu permintaan dibatalkan cocok. Replay tiga transaksi mempertahankan saldo. Pengembalian baru menjadi nomor empat dan tidak mengubah poin lama. Lihat evidence/v155-m17.txt. Waktu ini berlaku untuk sampel kecil sintetis.
 
 Sertakan juga slotAudit155, agregat, status pencabutan dan seluruh koleksi verified* beserta subkoleksi dalam rencana cadangan. Sampel ini belum menguji integritas identitas pengguna nyata, pemulihan provider eksternal, kapasitas produksi atau pencabutan yang sedang berlangsung. Jangan melanjutkan permintaan pencabutan pending secara otomatis.
+
+## M38 · konfigurasi dan pertandingan
+
+Perluas cakupan backup dengan xms155/update, xms155/updateAudit, verifiedCreates155, verifiedRooms155, verifiedResults155, verifiedRanks155 beserta subkoleksi scores. Bandingkan ID, aktor, batas minimal dan revisi audit setelah pemulihan. Sebelum mengaktifkan akses pemain, pastikan kode versi minimum yang dipulihkan masih tersedia bagi mereka. Jika perlu, gunakan penonaktifan terverifikasi dari panel. Jangan memotong riwayat.
+
+Uji lokal baru, tiga UID sintetis. Seed dan ekspor 31 detik. Impor, verifikasi dan penutupan 28 detik. Satu pertandingan Tic Tac Toe lengkap, ID penciptaan dan langkah akhir diputar kembali, tetap satu hasil dan satu kemenangan. Profil, inventaris lama, tiga transaksi, pembatalan dan pengembalian berikutnya konsisten. Kebijakan dan audit utuh. [Catatan](evidence/v155-m38.txt).

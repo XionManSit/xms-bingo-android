@@ -7,7 +7,7 @@ scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 start=$SECONDS
 emulate=(firebase emulators:exec --project demo-xms-v155 --only auth,firestore,database)
-sha256sum firebase.json database.rules.json firestore.rules functions/{integrity,slots,ranked}.js > "$scratch/files"
+sha256sum firebase.json database.rules.json firestore.rules functions/{integrity,slots,ranked,board-core155,index,xms-spin155}.js > "$scratch/files"
 "${emulate[@]}" --export-on-exit="$scratch/export" 'node tools/v155-restore.cjs seed'
 echo "Seed and export $((SECONDS-start)) s"
 (cd "$scratch" && find export -type f -print0 | sort -z | xargs -0 sha256sum > checks && sha256sum -c checks --quiet)

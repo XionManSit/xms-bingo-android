@@ -1,5 +1,44 @@
 # Kelayakan V155
 
+## Status per tahap · setelah M37
+
+Tahap 10 ditahan. Nomor M adalah checkpoint Git. Nomor R merujuk tahapan master. **Teruji** menyatakan cakupan di kolom bukti. **Parsial** masih membutuhkan verifikasi tambahan. **Tertahan** memerlukan akses atau keputusan pemilik.
+
+| Tahap | Status | Bukti dan sisa pekerjaan |
+|---|---|---|
+| R01 Audit master | Teruji | 09g leluhur kandidat, keputusan pasca-M09a dan arahan M33 ada di SPEC |
+| R02 Dependensi | Parsial | Audit arsitektur dan identitas tersedia. Bekukan versi dependensi dan ulas layanan sebelum rilis |
+| R03 Lokal | Teruji | 112 berkas web tertanam. Hasil resmi tetap memerlukan server |
+| R04 Hapus latihan | Teruji | Rute tamu dan gameplay tanpa koneksi ditolak dalam uji. Tidak ada pilihan latihan |
+| R05 Akun | Parsial | Auth Emulator, reset, logout, dua reload dan akses langsung lulus. Tautan pemulihan Android nyata belum |
+| R06 AI | Parsial | 18 hasil Chromium, uji posisi dan duel terpilih. Belum semua strategi dibandingkan pada perangkat sasaran |
+| R07 Slot | Parsial | 5 judul, 27 kolom, 114 petak, bonus dan Stop. Belum ada spin resmi lintas HP |
+| R08 Mesin resmi | Parsial | Lima hasil emulator dan pemulihan transaksi. Endpoint akun tetap terkunci |
+| R09 Koin | Parsial | Saldo nol, alokasi, pengembalian, penolakan pemain dan isolasi. Uji layanan nyata tertahan |
+| R10 Ledger | Parsial | Uji transaksi, duplikasi, audit, backup dan pemulihan di emulator. Uji operasional belum |
+| R11 Admin | Parsial | 55 kontrol lama, sesi, konfirmasi dan Force Update. Pengujian lintas perangkat belum |
+| R12 Otorisasi | Parsial | Auth, Rules, RBAC dan validasi hasil enam judul. App Check tepercaya serta validasi sisa ranking belum lengkap |
+| R13 Visual | Parsial | Aset lokal, lima tema dan bonus. Tinjauan akhir ponsel belum |
+| R14 Adaptif | Parsial | Low, Medium, Ultra, Auto dan pengurangan gerak. Stabilitas FPS Android belum terbukti |
+| R15 Audio | Parsial | Isyarat suara, mute dan pembersihan node diuji. Haptic fisik belum |
+| R16 Orientasi | Parsial | AVD potret, lanskap, Back dan dimensi. Cutout, multi-window dan rotasi fisik belum |
+| R17 Sosial | Parsial | Lima tab, profil dan room emulator. Lintas HP dan push riil belum |
+| R18 Firebase | Parsial | Sampel ranking sebanding dan beban sintetis. Cakupan biaya seluruh aplikasi belum |
+| R19 Pemulihan | Parsial | Putus koneksi AI, respons spin hilang, rekonsiliasi, antrean ID. Pergantian radio dan process death Android belum |
+| R20 Backup | Parsial | Ekspor dan impor emulator lokal. Retensi, sasaran waktu pemulihan dan operasi riil belum |
+| R21 Pembaruan | Parsial | Force Update, rollback dan pemeriksaan versi endpoint. Peluncuran server dan pengujian rilis tujuan baru tertahan |
+| R22 Kinerja | Belum lulus | M33 sekitar 27 FPS kompositor pada empat putaran. Target perangkat belum terbukti |
+| R23 Diagnostik | Parsial | Sanitasi dan sampling lokal. Pelaporan eksternal belum disetujui |
+| R24 Game | Parsial | 18 hasil AI, 175 ronde kartu, 5 spin via emulator, 21 lobi di Android. Belum 26/26 end-to-end |
+| R25 Keamanan | Parsial | 21 izin, 47 penolakan Rules, perlombaan transaksi, sesi, versi dan lintas UID di emulator |
+| R26 Durasi | Parsial | Mesin Node 30, 60 dan 180 menit. WebView Android jangka panjang dan perangkat fisik belum |
+| R27 Perbaikan | Parsial | Gerak sangkut saat respons lambat dan geometri dialog diperbaiki. FPS dan gerbang lain terbuka |
+| R28 APK | Parsial | M33 debug lulus. Periksa APK baru setelah perubahan runtime M36 |
+| R29 Upgrade | Parsial | Signed M22 dan migrasi profil sintetis M35 terpisah. Ulangi upgrade APK baru |
+| R30 Gold Master | Tertahan | Belum memenuhi gerbang wajib. Tidak ada izin distribusi atau aktivasi produksi |
+
+Rincian ada di [AI](V155-AI.md), [performa](V155-PERFORMANCE.md), [Firebase](V155-FIREBASE.md), [keamanan](V155-SECURITY.md), [pembaruan](V155-FORCE-UPDATE.md), [upgrade](V155-UPGRADE.md) dan [tes](V155-TEST-REPORT.md). Daftar berikut adalah riwayat per checkpoint. Gunakan tabel di atas untuk status lintas tahap.
+
 ## Admin Control Center · Tahap 10 ditahan
 
 - [x] Simpan checkpoint Git 09g dan verifikasi pemulihan terpisah

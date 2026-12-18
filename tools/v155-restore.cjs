@@ -20,7 +20,35 @@ const grant={kind:'grant',amount:200,id:fixed(1),uid:player.uid};
 const spin={kind:'spin',game:'dragon',id:fixed(2)};
 const refund={kind:'return',amount:10,id:fixed(3)};
 const late={kind:'spin',game:'dragon',id:fixed(4)};
+const {ranked}=require('../functions/ranked');
+const policy={minCode:15501,id:fixed(5),seq:1,time:1234567890000};
+const auditRow={...policy,actor:admin.uid};
+const one={uid:player.uid,name:'restore'},two={uid:'secondPlayer',name:'second'};
+const create={op:'create',request:fixed(6),game:'ttt'};
+async function match(seed){
+ const {id,room}=await ranked(store,one,create);
+ if(seed){
+  await ranked(store,two,{op:'join',id});
+  for(const [version,i] of [0,3,1,4,2].entries()){
+   await ranked(store,version%2?two:one,{op:'move',version,i,id});
+  }
+ }else{
+  assert.equal(room.status,'done');
+  assert.equal((await auth.getUser(two.uid)).email,'second@example.invalid');
+  assert.deepEqual(room.moves,[0,3,1,4,2]);
+  await ranked(store,one,{op:'move',version:4,i:2,id});
+  const {rows}=await ranked(store,two,{op:'top',game:'ttt'});
+  assert.equal(rows.length,2);assert.equal(rows[0].name,one.name);
+  assert.equal(rows[0].wins,1);assert(rows.every(r=>r.played===1));
+  const results=await store.collection('verifiedResults155').get();
+  assert.equal(results.size,1);assert.equal(results.docs[0].id,id);
+  assert.equal(results.docs[0].data().winner,'X');
+  console.log('PASS restore verified match, create ID, final move replay, unique result and standings');
+ }
+}
 async function check(){
+ assert.deepEqual((await rtdb.ref('xms155/update').get()).val(),policy);
+ assert.deepEqual((await rtdb.ref('xms155/updateAudit/'+policy.id).get()).val(),auditRow);
  const user=await auth.getUserByEmail(email);
  assert.equal(user.uid,player.uid);
  assert.equal((await auth.getUser(admin.uid)).email,'operator@example.invalid');
@@ -45,15 +73,18 @@ async function check(){
   assert.equal((await store.listCollections()).length,0);
   await auth.createUser({uid:player.uid,email,password:randomUUID()});
   await auth.createUser({uid:admin.uid,email:'operator@example.invalid',emailVerified:true});
+  await auth.createUser({uid:two.uid,email:'second@example.invalid'});
+  await rtdb.ref().update({'xms155/update':policy,['xms155/updateAudit/'+policy.id]:auditRow});
+  await match(true);
   await ref.set(points);
   await rtdb.ref('config/users/restore').set({authUid:player.uid,email});
   await send(grant,admin);await send(spin);await send(refund);
   await send({kind:'reconcile',id:late.id});
   await check();
-  console.log('PASS seed two Auth UIDs, RTDB profile and points, three Firestore entries, one cancellation',Date.now()-start,'ms');
+  console.log('PASS seed three Auth UIDs, update policy and audit, verified match, RTDB profile and points, three Firestore entries, one cancellation',Date.now()-start,'ms');
  }else{
   assert.equal(process.argv[2],'verify');
-  const entries=await check();
+  const entries=await check();await match(false);
   for(const [i,q] of [grant,spin,refund].entries()){
    assert.deepEqual((await send(q,i?player:admin)).entry,entries[i]);
   }
@@ -61,7 +92,7 @@ async function check(){
   assert.deepEqual(await check(),entries);
   assert.equal((await send({...refund,id:randomUUID()})).entry.seq,4);
   assert.deepEqual((await ref.get()).val(),points);
-  console.log('PASS restore Auth, RTDB, Firestore, replay, late cancellation, next return and isolation',Date.now()-start,'ms');
+  console.log('PASS restore policy and audit, Auth, RTDB, Firestore, replay, late cancellation, next return and isolation',Date.now()-start,'ms');
  }
  await lib('firebase-admin/app').deleteApp(app);process.exit(0);
 })().catch(err=>{console.error(err.name,err.stack.split('\n').filter(x=>x.includes('v155-restore.cjs')).slice(0,2));process.exit(1);});
