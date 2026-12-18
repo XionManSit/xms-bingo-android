@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M24 · R05 R10 R29 Migrasi profil V154 di tiga emulator
+
+Uji aplikasi dari tag V154 dan V155 dengan penyimpanan browser sama, registrasi nyata pada Auth Emulator, RTDB Rules dan ledger Firestore terpisah.
+
+HIJAU UID Firebase, profil, preferensi, peran, ID perangkat lokal, dua item dan statistik tetap sama. Dua reload, saldo awal nol, alokasi idempoten. Satu HTTP 400 jam lama V154. KUNING login dan upgrade bersamaan pada Android.
+
 ## M23 · R22 R26 R28–29 Bukti signed M22 dan soak satu jam
 
 Sinkronkan ee2a9cb. Audit arsip Actions 50203888208 dan 50201580274. Pertahankan kode M19 yang sudah menggantikan eksperimen AI lokal M17.

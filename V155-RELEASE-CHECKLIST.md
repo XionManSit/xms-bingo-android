@@ -54,3 +54,4 @@
 - [ ] FPS aktual, coretan bebas, uji perangkat dan sesi panjang dengan WebView.
 - [ ] Migrasi profil Firebase beserta statistik, poin lama, preferensi dan isolasi slot.
 - [ ] Ulangi signed dan upgrade jika aplikasi berubah setelah M22.
+- [x] M24 migrasi UID Firebase sintetis dari aplikasi web tag V154 dalam satu konteks Chromium, dua reload, statistik dan konfirmasi saldo awal nol.

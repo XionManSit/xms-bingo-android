@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M24 · R05 R10 R29 Migrasi profil V154 di tiga emulator
+
+Basis terverifikasi a7f9fb00f31ab146e44aaa3d6960d95d69f15107. SHA checkpoint ini tersedia dari git log -1.
+
+Uji aplikasi dari tag V154 dan V155 dengan penyimpanan browser sama, registrasi nyata pada Auth Emulator, RTDB Rules dan ledger Firestore terpisah.
+
+Berkas perubahan termasuk V155-RELEASE-CHECKLIST.md, V155-UPGRADE.md, evidence/v155-m24.txt, tools/v155-auth-ui.cjs, tools/v155-migrate.cjs, tools/v155-migrate.sh.
+
+HIJAU UID Firebase, profil, preferensi, peran, ID perangkat lokal, dua item dan statistik tetap sama. Dua reload, saldo awal nol, alokasi idempoten. Satu HTTP 400 jam lama V154. KUNING login dan upgrade bersamaan pada Android.
+
+Lanjutan berikutnya. Ukur biaya frame Android per skenario, perbaiki animasi pada perangkat rendah dan uji ulang. Lanjutkan uji AI serta pemeriksaan akses.
+
 ## M23 · R22 R26 R28–29 Bukti signed M22 dan soak satu jam
 
 Basis terverifikasi ee2a9cbc8cf3641a29cf6a3014ba50315a6fffaa. SHA checkpoint ini tersedia dari git log -1.

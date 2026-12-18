@@ -2,7 +2,8 @@
 const assert=require('node:assert/strict'),{chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
 const {randomUUID}=require('node:crypto');
 const app=path.resolve(__dirname,'../www'),out=path.resolve(process.argv[2]||'qa-v155','Auth');
-const origin='https://localhost',files=new Set(fs.readdirSync(app));
+const origin='https://localhost',legacy=process.env.XMS_V154_WWW;
+let source=legacy||app,files=new Set(fs.readdirSync(source)),legacyClockErrors=0;
 const auth=process.env.FIREBASE_AUTH_EMULATOR_HOST,db=process.env.FIREBASE_DATABASE_EMULATOR_HOST;
 assert.match(auth||'',/^127\.0\.0\.1:\d+$/);assert.match(db||'',/^127\.0\.0\.1:\d+$/);
 const project='demo-xms-v155';assert.equal(process.env.GCLOUD_PROJECT,project);
@@ -16,8 +17,8 @@ fs.mkdirSync(out,{recursive:true});
   await c.route('**/*',async r=>{
    const req=r.request(),u=new URL(req.url()),file=u.pathname.slice(1);
    if(u.origin===origin&&files.has(file)){
-    if(!file.endsWith('.html'))return r.fulfill({path:path.join(app,file)});
-    let body=fs.readFileSync(path.join(app,file),'utf8').replace(/https:\/\/[-.\w]+\.firebasedatabase\.app/g,origin+'/db');
+    if(!file.endsWith('.html'))return r.fulfill({path:path.join(source,file)});
+    let body=fs.readFileSync(path.join(source,file),'utf8').replace(/https:\/\/[-.\w]+\.firebasedatabase\.app/g,origin+'/db');
     if(file==='landing.html'){
      const start=body.indexOf('_xmsAuthApp = firebase.initializeApp({');
      assert(start>0);const end=body.indexOf('});',start)+3;
@@ -37,7 +38,8 @@ fs.mkdirSync(out,{recursive:true});
    const headers={'content-type':'application/json'};
    for(const h of ['x-firebase-etag','if-match'])if(req.headers()[h])headers[h]=req.headers()[h];
    const res=await fetch(url,{method:req.method(),headers,body:req.postData()||undefined,redirect:'error'});
-   if(!res.ok)denied.push([req.method(),u.pathname.split('/').slice(0,4).join('/'),res.status]);
+   if(!res.ok&&source===legacy&&u.pathname==='/db/.info/serverTimeOffset.json'&&res.status===400)legacyClockErrors++;
+   else if(!res.ok)denied.push([req.method(),u.pathname.split('/').slice(0,4).join('/'),res.status]);
    return r.fulfill({status:res.status,body:await res.text(),headers:{'content-type':'application/json',etag:res.headers.get('etag')||'',date:res.headers.get('date')||''}});
   });
   const p=await c.newPage();
@@ -68,6 +70,13 @@ fs.mkdirSync(out,{recursive:true});
    const u=await p.evaluate(()=>({uid:xmsUid(),name:getAuthUser().username,admin:XMSOnline.allowed('admin')}));
    assert.equal(u.name,name);assert.equal(u.admin,false);assert(u.uid);return u.uid;
   };
+  if(legacy){
+   const upgrade=()=>{source=app;files=new Set(fs.readdirSync(app));};
+   await require('./v155-migrate.cjs')({p,shot,name,email,upgrade,identity,project});
+   await c.close();assert.deepEqual(errors,[]);assert.deepEqual(denied,[]);
+   console.log('PASS V155 no denied database requests. Legacy clock HTTP 400',legacyClockErrors);
+   return;
+  }
   const id=await identity(p);await shot('masuk-otomatis');
   console.log('PASS real registration and automatic login, player role only');
   await c.close();

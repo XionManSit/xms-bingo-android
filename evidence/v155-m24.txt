@@ -1,0 +1,2 @@
+PASS V154 registration to V155 reload twice, Firebase UID, profile, role, device ID, mute, statistics and inventory, separate slot 0 -> 25, replay once
+PASS V155 no denied database requests. Legacy clock HTTP 400 1

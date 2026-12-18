@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M24 · R05 R10 R29 Migrasi profil V154 di tiga emulator
+
+HIJAU UID Firebase, profil, preferensi, peran, ID perangkat lokal, dua item dan statistik tetap sama. Dua reload, saldo awal nol, alokasi idempoten. Satu HTTP 400 jam lama V154. KUNING login dan upgrade bersamaan pada Android.
+
 ## M23 · R22 R26 R28–29 Bukti signed M22 dan soak satu jam
 
 HIJAU upgrade signed AVD 15401 ke 15501, suara dan UID Android bertahan, nol crash dan ANR pada jendela uji. Validasi 60 sampel Node selama 3.600 detik. MERAH 694 dari 1.750 frame Android terlambat. KUNING profil Firebase dan perangkat fisik.
