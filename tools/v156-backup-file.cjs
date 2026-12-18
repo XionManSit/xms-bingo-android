@@ -57,15 +57,19 @@ function run(command, keyPath, input, output) {
       fs.writeFileSync(output, encode(archive), { flag: 'wx', mode: 0o600 });
       return { size: raw.length, sha256: archive.header.sha256 };
     }
-    if ((command === 'preview' && !output) || (command === 'restore' && output)) {
+    const audited = command === 'preview-archive' || command === 'restore-archive';
+    const preview = command === 'preview' || command === 'preview-archive';
+    const restore = command === 'restore' || command === 'restore-archive';
+    if ((preview && !output) || (restore && output)) {
       const data = readBounded(input, limit + 552);
       const snapshot = openSnapshot(decode(data), key, source);
-      if (command === 'restore') {
+      const audit = audited ? require('../functions/backup-audit156').auditArchive(JSON.parse(snapshot.bytes)) : null;
+      if (restore) {
         fs.writeFileSync(output, snapshot.bytes, { flag: 'wx', mode: 0o600 });
       }
-      return snapshot.header;
+      return audited ? { ...snapshot.header, audit } : snapshot.header;
     }
-    throw new Error('Use seal, preview or restore on synthetic files');
+    throw new Error('Use seal, preview, restore, preview-archive or restore-archive on synthetic files');
   } finally {
     key.fill(0);
   }

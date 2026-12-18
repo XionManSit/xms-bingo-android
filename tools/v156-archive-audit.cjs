@@ -2,6 +2,9 @@
 
 const assert = require('node:assert/strict');
 const { createHash, randomBytes } = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const { auditArchive } = require('../functions/backup-audit156');
 const { entryDigest } = require('../functions/slots');
 const { sealSnapshot, openSnapshot } = require('./v156/backup-envelope.cjs');
@@ -56,3 +59,32 @@ for (const change of [
   assert.throws(() => auditArchive(mutated), /integrity/i);
 }
 console.log('PASS encrypted archive scope, legacy coin replay and V156 EXP reconciliation; 7 inconsistent archives denied');
+
+const { run } = require('./v156-backup-file.cjs');
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'xms-v156-archive-qa-'));
+try {
+  const keyFile = path.join(work, 'key');
+  const source = path.join(work, 'source.json');
+  const sealed = path.join(work, 'sealed.xms');
+  const restored = path.join(work, 'restored.json');
+  fs.writeFileSync(keyFile, key, { mode: 0o600 });
+  fs.writeFileSync(source, JSON.stringify(archive), { mode: 0o600 });
+  run('seal', keyFile, source, sealed);
+  const preview = run('preview-archive', keyFile, sealed);
+  assert.deepEqual(preview.audit, auditArchive(archive));
+  assert(!fs.existsSync(restored));
+  assert.deepEqual(run('restore-archive', keyFile, sealed, restored), preview);
+  assert.deepEqual(JSON.parse(fs.readFileSync(restored)), archive);
+  assert.throws(() => run('restore-archive', keyFile, sealed, restored), /EEXIST/);
+  const broken = structuredClone(archive);
+  broken.coins155[0].wallet.balance++;
+  fs.writeFileSync(source, JSON.stringify(broken));
+  const bad = path.join(work, 'bad.xms');
+  const rejected = path.join(work, 'rejected.json');
+  run('seal', keyFile, source, bad);
+  assert.throws(() => run('restore-archive', keyFile, bad, rejected), /integrity/i);
+  assert(!fs.existsSync(rejected));
+  console.log('PASS file Smart Restore audits before writing, previews without writing, and refuses overwrite');
+} finally {
+  fs.rmSync(work, { recursive: true, force: true });
+}

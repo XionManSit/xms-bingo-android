@@ -89,3 +89,9 @@ Dua konteks Chromium terpisah per judul memainkan room dengan token Auth Emulato
 Varian `--sse` menjalankan ulang kedua pertandingan menggunakan EventSource native Chromium yang meneruskan stream RTDB Emulator melalui relay loopback. Kedua room menerima event sebelum dan setelah koneksi ulang, lalu menuntaskan hasil yang sama seperti jalur polling. [Bukti SSE](evidence/v156-bingo-sse.txt)
 
 Uji tambahan memproses satu putaran berbiaya untuk setiap tema Zeus, Aztec, Kipas, Naga, dan Phoenix. Audit menggabungkan 11 entri ledger dari grant, return, dan spin. Firestore Emulator menolak 32 akses langsung terhadap wallet, status tema, entri, dan tanda terima untuk tamu, pemilik saldo, akun lain, serta akun dengan klaim admin. Jalur yang diuji tetap internal. [Bukti lima tema dan Rules](evidence/v156-slot-five.txt)
+
+### Smart Restore lokal
+
+`node tools/v156-backup-file.cjs preview-archive <key> <archive>` memeriksa arsip terenkripsi sintetis dan mengembalikan ringkasan audit. `restore-archive <key> <archive> <output>` menjalankan pemeriksaan yang sama sebelum membuat file keluaran baru dengan izin 0600. File yang sudah ada dilindungi dari overwrite. Kedua operasi bekerja pada file lokal.
+
+Audit mendukung koin V155, EXP V156, serta ekspor koin V156 yang mencakup grant, return dan tanda terima spin. Audit menolak wallet dan rencana grant yang keluar dari cakupan akun arsip. Uji Firestore Emulator memulihkan 11 entri dari arsip terenkripsi, dan uji file menolak penulisan jika saldo tidak konsisten. Operasi restore database, retensi dan jadwal otomatis belum teruji. [Bukti Smart Restore](evidence/v156-smart-restore.txt)

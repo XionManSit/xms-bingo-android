@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01e · Smart Restore dengan audit ledger V156
+
+Basis terverifikasi 4d093d1b80d353bf17fb5d8236183f76b873004a. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan preflight file arsip terenkripsi. Audit meliputi koin warisan, EXP, dan koin V156 serta membatasi wallet dan rencana grant ke UID arsip.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-smart-restore.txt, functions/backup-audit156.js, tools/v156-archive-audit.cjs, tools/v156-backup-file.cjs, tools/v156-coin-grants.cjs.
+
+Pratinjau tanpa tulis dan proteksi overwrite lulus. Arsip sintetis 11 entri dipulihkan dan direkonsiliasi. Arsip tidak konsisten atau lintas cakupan ditolak. Bukti di evidence/v156-smart-restore.txt.
+
+Lanjutan berikutnya. Uji retensi dan restore database terisolasi tetap terbuka. Google Apps Script dan Sheets tetap ditunda. Lanjutkan verifikasi ulang build signed dan soak.
+
 ## T05a · Dua palet V156 dan indikator online
 
 Basis terverifikasi b8d0616585aefed9a4363fe7286f53ecfc916180. SHA checkpoint ini tersedia dari git log -1.

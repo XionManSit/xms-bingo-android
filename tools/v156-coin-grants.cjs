@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { randomUUID } = require('node:crypto');
+const { randomBytes, randomUUID } = require('node:crypto');
 const sdk = require('node:module').createRequire(require.resolve('../functions/slots'));
 const { initializeApp, deleteApp } = sdk('firebase-admin/app');
 const { getFirestore } = sdk('firebase-admin/firestore');
@@ -196,6 +196,21 @@ async function run() {
   }
   console.log('PASS atomic demo coin ledger and official result, 4 retries, competing requests, UID isolation, lock and archive audit');
   console.log('PASS one paid candidate round for each of the five themes and 11 audited ledger entries');
+
+  const { auditArchive } = require('../functions/backup-audit156');
+  const { sealSnapshot, openSnapshot } = require('./v156/backup-envelope.cjs');
+  const archive = { schema: 1, scope: ['alice', 'bobby'], coins155: [], coins156: exported,
+    experience156: { wallets: [], results: [], receipts: [] } };
+  const key = randomBytes(32);
+  const sealed = sealSnapshot(Buffer.from(JSON.stringify(archive)), key, { source: 'synthetic', createdAt: at });
+  const restored = JSON.parse(openSnapshot(sealed, key, 'synthetic').bytes);
+  assert.deepEqual(auditArchive(restored).coins156, { wallets: 2, ledgerEntries: 11 });
+  assert.throws(() => auditArchive({ ...restored, scope: ['alice'] }), /V156 coin account outside scope/);
+  const outOfScopePreview = structuredClone(restored);
+  const draft = outOfScopePreview.coins156.grantBatches.find(record => record.value.state === 'preview');
+  draft.value.rows[0].uid = 'carla';
+  assert.throws(() => auditArchive(outOfScopePreview), /V156 coin account outside scope/);
+  console.log('PASS encrypted V156 coin archive restored and audited; out-of-scope wallet and preview rejected');
 
   const { initializeTestEnvironment, assertFails } = require('@firebase/rules-unit-testing');
   const { doc, getDoc, setDoc } = require('firebase/firestore');

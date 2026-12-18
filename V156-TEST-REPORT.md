@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01e · Smart Restore dengan audit ledger V156
+
+Pratinjau tanpa tulis dan proteksi overwrite lulus. Arsip sintetis 11 entri dipulihkan dan direkonsiliasi. Arsip tidak konsisten atau lintas cakupan ditolak. Bukti di evidence/v156-smart-restore.txt.
+
 ## T05a · Dua palet V156 dan indikator online
 
 Enam layar Chromium lulus warna semantik dan pemeriksaan kontras dasar. Navigasi tema dan Force Update lulus. Bukti di evidence/v156-themes.txt. Build signed dan soak 30 menit pada sumber baru berlangsung melalui workflow.

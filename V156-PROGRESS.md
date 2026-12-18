@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01e · Smart Restore dengan audit ledger V156
+
+Tambahkan preflight file arsip terenkripsi. Audit meliputi koin warisan, EXP, dan koin V156 serta membatasi wallet dan rencana grant ke UID arsip.
+
+Pratinjau tanpa tulis dan proteksi overwrite lulus. Arsip sintetis 11 entri dipulihkan dan direkonsiliasi. Arsip tidak konsisten atau lintas cakupan ditolak. Bukti di evidence/v156-smart-restore.txt.
+
 ## T05a · Dua palet V156 dan indikator online
 
 Terapkan Royal Obsidian Gold dan Galactic Sapphire Diamond. Pilihan baru dapat dicadangkan, nilai tema lama tetap tersimpan. Indikator sesi terverifikasi tampil di tengah atas.

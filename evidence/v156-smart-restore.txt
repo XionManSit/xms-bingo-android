@@ -1,0 +1,3 @@
+PASS encrypted archive scope, legacy coin replay and V156 EXP reconciliation; 7 inconsistent archives denied
+PASS file Smart Restore audits before writing, previews without writing, and refuses overwrite
+PASS encrypted V156 coin archive restored and audited; out-of-scope wallet and preview rejected

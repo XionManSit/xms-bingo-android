@@ -2,6 +2,7 @@
 
 const { auditSnapshot } = require('./experience-ledger156');
 const { audit: auditCoins } = require('./integrity');
+const { auditCoins156 } = require('./coin-audit156');
 
 const isUid = uid => typeof uid === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(uid);
 
@@ -42,7 +43,16 @@ function auditArchive(archive) {
     const result = auditCoins(snapshot);
     entries += result.seq;
   }
-  return { accounts: accounts.size, coinWallets: wallets.size, coinEntries: entries, experience: exp };
+  const report = { accounts: accounts.size, coinWallets: wallets.size, coinEntries: entries, experience: exp };
+  if (Object.hasOwn(archive, 'coins156')) {
+    const coin = archive.coins156;
+    requireIntegrity(coin && Array.isArray(coin.wallets) && Array.isArray(coin.grantBatches), 'invalid V156 coin archive');
+    requireIntegrity(coin.wallets.every(wallet => accounts.has(wallet.uid)) &&
+      coin.grantBatches.every(({ value }) => Array.isArray(value?.rows) &&
+        value.rows.every(row => accounts.has(row.uid))), 'V156 coin account outside scope');
+    report.coins156 = auditCoins156(coin);
+  }
+  return report;
 }
 
 module.exports = { auditArchive };
