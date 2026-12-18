@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01b · Ledger EXP atomik dan enkripsi cadangan
+
+Basis terverifikasi 69b3bec3f355f95dff72b9f31c4d930d65354c65. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan settlement internal dari hasil resmi, bukti pemrosesan per ID dan ledger peserta. Tambahkan enkripsi dan validasi cadangan sintetis. Tidak ada endpoint publik, koneksi Sheets atau perubahan produksi.
+
+Berkas perubahan termasuk V156-API.md, V156-MATRIX.md, evidence/v156-backup.txt, evidence/v156-experience-ledger.txt, functions/experience-ledger156.js, tools/v156-backup.cjs, tools/v156-experience-ledger.cjs, tools/v156/backup-envelope.cjs.
+
+HIJAU Firestore Emulator terisolasi. Empat replay konsisten, rollback overflow, delapan kasus tidak sah, isolasi data V155 berdasarkan jalur. Cadangan sintetis dipulihkan setelah verifikasi tag, hash dan sumber. KUNING pemverifikasi pertandingan V156, integrasi backup, jadwal dan kuota.
+
+Lanjutan berikutnya. Lanjut tahap 1 dengan format pemulihan, validasi snapshot dan ekspor terisolasi. Sambungkan hasil resmi hanya setelah verifikasi tersedia.
+
 ## T01a · Aturan EXP dan jenjang
 
 Basis terverifikasi cb3dad36d3bc9cf9434a3961a1a1c80c3f842d6a. SHA checkpoint ini tersedia dari git log -1.

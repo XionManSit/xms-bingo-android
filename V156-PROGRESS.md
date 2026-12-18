@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01b · Ledger EXP atomik dan enkripsi cadangan
+
+Tambahkan settlement internal dari hasil resmi, bukti pemrosesan per ID dan ledger peserta. Tambahkan enkripsi dan validasi cadangan sintetis. Tidak ada endpoint publik, koneksi Sheets atau perubahan produksi.
+
+HIJAU Firestore Emulator terisolasi. Empat replay konsisten, rollback overflow, delapan kasus tidak sah, isolasi data V155 berdasarkan jalur. Cadangan sintetis dipulihkan setelah verifikasi tag, hash dan sumber. KUNING pemverifikasi pertandingan V156, integrasi backup, jadwal dan kuota.
+
 ## T01a · Aturan EXP dan jenjang
 
 Terapkan perhitungan EXP dalam unit seperempat poin dan batas jenjang. Pertahankan pengecekan judul, mode, tingkat dan hasil. Belum ada endpoint, penulisan saldo EXP atau perubahan aset APK.

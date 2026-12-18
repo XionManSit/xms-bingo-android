@@ -17,3 +17,9 @@ Untuk EXP gunakan representasi bilangan bulat per seperempat poin agar pengali A
 Saat verifikasi tepercaya tidak tersedia, nonaktifkan transaksi resmi dan akses saldo yang berwenang mengubah data. Tidak ada fallback offline, klasifikasi biaya Rp0, atau bonus otomatis saldo. Kontrak ini belum diaktifkan di produksi.
 
 Implementasi awal ada di `functions/experience156.js`. Fungsi perhitungan murni memakai hasil yang dinormalisasi server. Mode multiplayer membayar penuh, enam permainan papan dapat memakai empat pengali AI, dan quit bernilai nol. Fungsi jenjang mencakup level 1–100. Modul belum dipanggil oleh endpoint. Penulisan ledger, deduplikasi hasil dan kurva level masih terbuka. [Uji](evidence/v156-experience.txt)
+
+## Penyimpanan dan pemulihan tahap 1
+
+- Koleksi `officialResults156` hanya dapat diisi oleh pemverifikasi server yang akan dihubungkan setelah cakupan game siap. `settleExperience` membaca hasil dari Firestore berdasarkan ID resmi. Firestore Rules menolak akses langsung klien. Tidak ada handler yang menerima hasil pertandingan V156 dari klien.
+- Satu transaksi membuat entri per peserta, memperbarui total dan urutan, serta menyimpan bukti pemrosesan di `experienceReceipts156`. Dua proses dengan ID sama mendapat hasil identik. Perubahan hasil setelah pencatatan ditolak. Pertandingan yang ditinggalkan tidak diproses. Saldo akun yang belum dibuat berawal dari nol. Tidak ada tulis ke jalur V155.
+- `tools/v156/backup-envelope.cjs` mengenkripsi byte dengan AES-256-GCM, IV acak, dan metadata terautentikasi. Pemulihan menguji tag dan membandingkan SHA-256 sebelum mengembalikan byte. Kunci disediakan pemanggil, tidak berasal dari database atau Sheets. Uji saat ini hanya payload sintetis. Adapter ekspor, integritas lintas ledger, retensi, rotasi kunci, Sheets dan jadwal per jam masih terbuka.

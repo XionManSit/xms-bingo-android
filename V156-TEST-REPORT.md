@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01b · Ledger EXP atomik dan enkripsi cadangan
+
+HIJAU Firestore Emulator terisolasi. Empat replay konsisten, rollback overflow, delapan kasus tidak sah, isolasi data V155 berdasarkan jalur. Cadangan sintetis dipulihkan setelah verifikasi tag, hash dan sumber. KUNING pemverifikasi pertandingan V156, integrasi backup, jadwal dan kuota.
+
 ## T01a · Aturan EXP dan jenjang
 
 HIJAU 116 kombinasi sah, 57 penolakan, seluruh 100 level dan tujuh level tidak valid. KUNING transaksi resmi, duplikasi hasil, impor nilai lama dan kurva level.

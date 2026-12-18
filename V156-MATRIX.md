@@ -12,8 +12,8 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 6 | Smart restore | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 7 | Smart sync | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 8 | Database Control Center | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 9 | Integrity check | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 10 | Anti-duplicate | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
+| 9 | Integrity check | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Autentikasi metadata dan cek hash |
+| 10 | Anti-duplicate | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Replay EXP atomik |
 | 11 | Dashboard statistik | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 12 | Cari username | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 13 | Profil pemain | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
@@ -128,7 +128,7 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 122 | Room cleanup | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 123 | Player safety center | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 124 | Smart Firebase listener | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 125 | Duplicate request guard | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
+| 125 | Duplicate request guard | Parsial | [V155-RECOVERY.md](V155-RECOVERY.md) · Empat retry identik di Firestore Emulator |
 | 126 | Kompresi aset | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 127 | Incremental testing | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 128 | Bug regression | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
@@ -146,9 +146,9 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 140 | Sinkronisasi pengaturan | Terbuka | [V155-PERFORMANCE.md](V155-PERFORMANCE.md) |
 | 141 | Deteksi login mencurigakan | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 142 | Active session manager | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
-| 143 | Enkripsi backup | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
+| 143 | Enkripsi backup | Parsial | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) · AES-256-GCM dan pemulihan sintetis |
 | 144 | Matriks izin admin | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
-| 145 | Perlindungan audit koin | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
+| 145 | Perlindungan audit koin | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) · Ledger koin V156 belum diintegrasikan |
 | 146 | Audit tombol | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 147 | Audit UI | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
 | 148 | Monitor performa game | Terbuka | [V155-RELEASE-CHECKLIST.md](V155-RELEASE-CHECKLIST.md) |
