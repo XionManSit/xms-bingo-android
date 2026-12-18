@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01f · Pratinjau retensi cadangan lokal
+
+Basis terverifikasi 6f09a0380db1befeff19185b2d7913e4ad8291c7. SHA checkpoint ini tersedia dari git log -1.
+
+Rencana retensi memakai timestamp terautentikasi, umur arsip, dan jumlah minimum cadangan yang lolos audit. File tidak dihapus.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-retention.txt, tools/v156-archive-audit.cjs, tools/v156-backup-file.cjs.
+
+Fixture lulus penahanan dua cadangan minimum, penandaan arsip kadaluwarsa, pemisahan arsip rusak atau bertanggal mendatang. Bukti di evidence/v156-retention.txt.
+
+Lanjutan berikutnya. Backup lokal tetap diuji pada data sintetis. Verifikasi restore database terisolasi, build signed dan soak yang sedang berjalan.
+
 ## T01e · Smart Restore dengan audit ledger V156
 
 Basis terverifikasi 4d093d1b80d353bf17fb5d8236183f76b873004a. SHA checkpoint ini tersedia dari git log -1.

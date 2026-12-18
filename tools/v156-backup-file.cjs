@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const path = require('node:path');
 const { sealSnapshot, openSnapshot } = require('./v156/backup-envelope.cjs');
 const magic = Buffer.from('XMSB156\n');
 const limit = 50 * 1024 * 1024;
@@ -48,7 +49,33 @@ function decode(data) {
   };
 }
 
-function run(command, keyPath, input, output) {
+function planRetention(key, directory, days, keep, now = Date.now()) {
+  if (!Number.isSafeInteger(days) || days < 1 || !Number.isSafeInteger(keep) || keep < 1) {
+    throw new Error('Retention needs positive whole days and copies');
+  }
+  const verified = [];
+  const unverified = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (!entry.isFile() || !/\.(?:xms|xmsbackup)$/i.test(entry.name)) continue;
+    try {
+      const data = readBounded(path.join(directory, entry.name), limit + 552);
+      const { header, bytes } = openSnapshot(decode(data), key, source);
+      require('../functions/backup-audit156').auditArchive(JSON.parse(bytes));
+      if (header.createdAt > now) throw new Error('Archive timestamp is in the future');
+      verified.push({ file: entry.name, createdAt: header.createdAt, sha256: header.sha256 });
+    } catch {
+      unverified.push(entry.name);
+    }
+  }
+  verified.sort((a, b) => b.createdAt - a.createdAt || a.file.localeCompare(b.file));
+  unverified.sort();
+  const cutoff = now - days * 86400000;
+  const expired = verified.slice(keep).filter(({ createdAt }) => createdAt < cutoff);
+  const listed = new Set(expired.map(({ file }) => file));
+  return { verified: verified.length, retain: verified.filter(({ file }) => !listed.has(file)), expired, unverified };
+}
+
+function run(command, keyPath, input, output, keep) {
   const key = readBounded(keyPath, 32);
   try {
     if (command === 'seal' && output) {
@@ -69,7 +96,8 @@ function run(command, keyPath, input, output) {
       }
       return audited ? { ...snapshot.header, audit } : snapshot.header;
     }
-    throw new Error('Use seal, preview, restore, preview-archive or restore-archive on synthetic files');
+    if (command === 'plan-retention') return planRetention(key, input, Number(output), Number(keep));
+    throw new Error('Use seal, preview, restore, preview-archive, restore-archive or plan-retention on synthetic files');
   } finally {
     key.fill(0);
   }

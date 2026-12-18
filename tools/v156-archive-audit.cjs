@@ -85,6 +85,28 @@ try {
   assert.throws(() => run('restore-archive', keyFile, bad, rejected), /integrity/i);
   assert(!fs.existsSync(rejected));
   console.log('PASS file Smart Restore audits before writing, previews without writing, and refuses overwrite');
+
+  const retention = path.join(work, 'retention');
+  fs.mkdirSync(retention);
+  fs.writeFileSync(source, JSON.stringify(archive));
+  const realNow = Date.now;
+  const now = realNow();
+  try {
+    for (const [file, age] of [['recent.xms', 1], ['keep-minimum.xms', 30], ['expired.xms', 40], ['future.xms', -1]]) {
+      Date.now = () => now - age * 86400000;
+      run('seal', keyFile, source, path.join(retention, file));
+    }
+  } finally {
+    Date.now = realNow;
+  }
+  fs.copyFileSync(bad, path.join(retention, 'invalid-ledger.xms'));
+  const beforeNames = fs.readdirSync(retention).sort();
+  const plan = run('plan-retention', keyFile, retention, '7', '2');
+  assert.deepEqual(plan.retain.map(row => row.file), ['recent.xms', 'keep-minimum.xms']);
+  assert.deepEqual(plan.expired.map(row => row.file), ['expired.xms']);
+  assert.deepEqual(plan.unverified, ['future.xms', 'invalid-ledger.xms']);
+  assert.deepEqual(fs.readdirSync(retention).sort(), beforeNames);
+  console.log('PASS retention preview keeps minimum verified copies, excludes unsafe archives and does not delete files');
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }

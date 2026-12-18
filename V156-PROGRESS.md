@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01f · Pratinjau retensi cadangan lokal
+
+Rencana retensi memakai timestamp terautentikasi, umur arsip, dan jumlah minimum cadangan yang lolos audit. File tidak dihapus.
+
+Fixture lulus penahanan dua cadangan minimum, penandaan arsip kadaluwarsa, pemisahan arsip rusak atau bertanggal mendatang. Bukti di evidence/v156-retention.txt.
+
 ## T01e · Smart Restore dengan audit ledger V156
 
 Tambahkan preflight file arsip terenkripsi. Audit meliputi koin warisan, EXP, dan koin V156 serta membatasi wallet dan rencana grant ke UID arsip.

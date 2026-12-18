@@ -1,0 +1,1 @@
+PASS retention preview keeps minimum verified copies, excludes unsafe archives and does not delete files
