@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01f · Adapter arsip sintetis untuk Sheets
+
+Simpan, pratinjau dan ekspor arsip sintetis dalam blok sel yang diverifikasi. Lindungi penulisan dengan kunci dokumen dan ulangi ID identik tanpa duplikasi.
+
+HIJAU pengujian dengan tiruan Apps Script: dua sel, replay, round-trip terenkripsi, lima penolakan dan pelepasan kunci. KUNING eksekusi Google, biaya aktual, penjadwalan dan retensi.
+
 ## T01e · Sesi terverifikasi dan audit arsip lintas ledger
 
 Tambahkan gerbang sesi kandidat yang membaca status Firebase terbaru, profil UID dan hak admin. Rekonsiliasi arsip EXP V156 dan koin warisan V155 tanpa menggabungkan saldo.

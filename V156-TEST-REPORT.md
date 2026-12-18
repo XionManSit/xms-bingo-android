@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01f · Adapter arsip sintetis untuk Sheets
+
+HIJAU pengujian dengan tiruan Apps Script: dua sel, replay, round-trip terenkripsi, lima penolakan dan pelepasan kunci. KUNING eksekusi Google, biaya aktual, penjadwalan dan retensi.
+
 ## T01e · Sesi terverifikasi dan audit arsip lintas ledger
 
 HIJAU Auth dan RTDB Emulator: lima konteks sah, 12 penolakan, dan login ulang setelah pencabutan. Audit arsip sintetis: tujuh ketidakkonsistenan terdeteksi. Tidak ada deployment atau akses akun nyata.

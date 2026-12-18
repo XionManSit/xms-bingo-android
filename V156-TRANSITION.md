@@ -12,3 +12,5 @@ V155 build signed `b054fbcd779896082ac9e3acf2bc27ca6678cff5` dan 112 aset diperi
 ## Migrasi non-destruktif
 
 V156 mengurangi katalog aktif menjadi 13, mempertahankan 21 identitas dan lima catatan slot historis pada data V155. Pisahkan pengenal game yang dapat dimainkan dari pengenal historis sebelum mengubah katalog. Pertahankan path room, statistik, poin, sesi dan referensi transaksi lama untuk audit. Jangan memindahkan saldo atau EXP melalui klien. Jangan remap saldo slot atau riwayat V155 ke tema V156. Kebijakan pengakuan saldo lama perlu keputusan produk sebelum transaksi V156 diaktifkan. Uji migrasi dengan data sintetis dan backup sebelum deployment.
+
+Tahap 1 memiliki uji Auth dan RTDB sintetis baru, audit satu cakupan arsip koin dan EXP, serta adapter Apps Script yang hanya diuji menggunakan tiruan API. Runtime APK masih memakai basis V155 untuk bagian yang belum dimigrasikan.

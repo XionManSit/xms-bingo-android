@@ -1,6 +1,6 @@
 # Gerbang rilis V156
 
-Tahap 0. Pemeriksaan V156 berlaku untuk branch kandidat ini.
+Tahap 1. Pemeriksaan V156 berlaku untuk branch kandidat ini.
 
 - [x] Basis V155 dan bukti tersimpan
 - [ ] 13 game end-to-end; enam AI; Bingo tanpa bot

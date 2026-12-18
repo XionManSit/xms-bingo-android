@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01f · Adapter arsip sintetis untuk Sheets
+
+Basis terverifikasi 8ae4132aeed4a1d28e7f34db128fe5a968526696. SHA checkpoint ini tersedia dari git log -1.
+
+Simpan, pratinjau dan ekspor arsip sintetis dalam blok sel yang diverifikasi. Lindungi penulisan dengan kunci dokumen dan ulangi ID identik tanpa duplikasi.
+
+Berkas perubahan termasuk V156-RELEASE-CHECKLIST.md, V156-TRANSITION.md, evidence/v156-sheets-backup.txt, ops/v156-sheets/Backup.gs, ops/v156-sheets/README.md, tools/v156-sheets-backup.cjs.
+
+HIJAU pengujian dengan tiruan Apps Script: dua sel, replay, round-trip terenkripsi, lima penolakan dan pelepasan kunci. KUNING eksekusi Google, biaya aktual, penjadwalan dan retensi.
+
+Lanjutan berikutnya. Lanjutkan rancangan preview koin admin secara lokal. Integrasi Google memerlukan spreadsheet uji yang disetujui. Produksi tetap terpisah.
+
 ## T01e · Sesi terverifikasi dan audit arsip lintas ledger
 
 Basis terverifikasi e926a0f2c54081ad8d056a55989bb8deef758639. SHA checkpoint ini tersedia dari git log -1.
