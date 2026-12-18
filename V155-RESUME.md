@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M30 · R05 R25 Pemulihan sandi akun sintetis
+
+Basis terverifikasi 03ed6bd93c09a5a356a46fc557cf596bb5e03e57. SHA checkpoint ini tersedia dari git log -1.
+
+Tambah alur permintaan pemulihan lewat tombol, email simulasi, penggantian melalui SDK dan login ulang. Nomor M30 adalah checkpoint implementasi. Tahap final R30 tetap ditahan.
+
+Berkas perubahan termasuk V155-SECURITY.md, evidence/v155-m30.txt, tools/v155-auth-ui.cjs.
+
+HIJAU Auth dan RTDB Emulator. UID bertahan setelah ganti sandi dan sign-out mengunci akses. KUNING pengiriman nyata dan tautan Android.
+
+Lanjutan berikutnya. Periksa hasil Android M29, laga server tambahan serta ukuran papan. Lanjutkan build signed sesudah revisi terakhir.
+
 ## M29 · R14 R22 R28 Efek ringan lintas papan dan metrik kompositor
 
 Basis terverifikasi 0ae103425b578e31f33f595e99349d0de57ea320. SHA checkpoint ini tersedia dari git log -1.

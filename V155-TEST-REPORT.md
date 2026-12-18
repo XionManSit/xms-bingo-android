@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M30 · R05 R25 Pemulihan sandi akun sintetis
+
+HIJAU Auth dan RTDB Emulator. UID bertahan setelah ganti sandi dan sign-out mengunci akses. KUNING pengiriman nyata dan tautan Android.
+
 ## M29 · R14 R22 R28 Efek ringan lintas papan dan metrik kompositor
 
 HIJAU Chromium 21 lobi, 18 layar AI, tiga kartu Bingo, 40 spin, p95 RAF 16,8 ms, nol papan sisa. Unit pengukuran HWUI dan TimeStats lulus. KUNING Android dan pengujian ketahanan panjang.

@@ -89,6 +89,36 @@ fs.mkdirSync(out,{recursive:true});
    await t.c.setOffline(true);await t.p.waitForFunction(()=>!XMSOnline.allowed());
    await t.c.close();
   }
+  // Request a reset through the shipped UI. Firebase emulates delivery inside
+  // the isolated project. No email, credentials, URL or code are logged.
+  const reset=await visit(),nextPass=randomUUID();
+  await reset.l.locator('#areaTombolLoginDaftar button').first().click();
+  await reset.l.locator('#modalMasuk button').filter({hasText:/Lupa password/i}).first().click();
+  await reset.l.locator('#lupaUser').fill(email);
+  await reset.l.locator('#btnLupaPassword').click();
+  await reset.l.locator('#msgLupa').filter({hasText:/periksa inbox/i}).waitFor();
+  await reset.shot('reset');
+  const oob=await fetch('http://'+auth+'/emulator/v1/projects/'+project+'/oobCodes',{redirect:'error'});
+  assert.equal(oob.status,200);
+  const codes=(await oob.json()).oobCodes.filter(v=>v.requestType==='PASSWORD_RESET'&&v.email===email);
+  assert.equal(codes.length,1);
+  await reset.p.evaluate(async({code,newValue})=>{
+   const sdk=frameWindow('frame-landing').firebase.auth();
+   await sdk.confirmPasswordReset(code,newValue);
+  },{code:codes[0].oobCode,newValue:nextPass});
+  await reset.c.close();
+  const fresh=await visit();
+  await fresh.l.locator('#areaTombolLoginDaftar button').first().click();
+  await fresh.l.locator('#masukUser').fill(name);await fresh.l.locator('#masukPass').fill(nextPass);
+  await fresh.l.locator('#btnMasukEmail').click();
+  assert.equal(await identity(fresh.p),id);
+  await fresh.p.evaluate(async()=>{
+   await frameWindow('frame-landing').firebase.auth().signOut();
+   await XMSOnline.changed();
+  });
+  assert(await fresh.p.evaluate(()=>!xmsUid()&&!XMSOnline.allowed()));
+  await fresh.c.close();
+  console.log('PASS emulator reset request, simulated delivery, SDK reset, new sign-in, identical UID and sign-out guard');
   assert(authPosts>=4);assert.deepEqual(errors,[]);assert.deepEqual(denied,[]);
   console.log('PASS independent browser contexts with username and email, UID retained, offline rejected. Auth requests',authPosts,'RTDB denials',denied.length);
  }finally{

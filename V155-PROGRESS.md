@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M30 · R05 R25 Pemulihan sandi akun sintetis
+
+Tambah alur permintaan pemulihan lewat tombol, email simulasi, penggantian melalui SDK dan login ulang. Nomor M30 adalah checkpoint implementasi. Tahap final R30 tetap ditahan.
+
+HIJAU Auth dan RTDB Emulator. UID bertahan setelah ganti sandi dan sign-out mengunci akses. KUNING pengiriman nyata dan tautan Android.
+
 ## M29 · R14 R22 R28 Efek ringan lintas papan dan metrik kompositor
 
 Terapkan pilihan grafis Low pada katalog dan papan, pulihkan Medium di iframe dan ukur lapisan kompositor paket debug bila tersedia.

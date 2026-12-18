@@ -1,0 +1,3 @@
+PASS real registration and automatic login, player role only
+PASS emulator reset request, simulated delivery, SDK reset, new sign-in, identical UID and sign-out guard
+PASS independent browser contexts with username and email, UID retained, offline rejected. Auth requests 12 RTDB denials 0
