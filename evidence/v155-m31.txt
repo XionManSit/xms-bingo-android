@@ -1,0 +1,20 @@
+PASS pure rules synchronized with packaged board engine
+PASS catur 4 moves O repeat turns 0
+PASS kotak 24 moves O repeat turns 8
+PASS reversi 60 moves O repeat turns 4
+PASS authoritative catur 4 moves, retries, restored board and both verified scores
+PASS authoritative kotak 24 moves, retries, restored board and both verified scores
+PASS authoritative reversi 60 moves, retries, restored board and both verified scores
+PASS ranked ttt two users, concurrent retries, result, recovery, isolated standings
+PASS ranked c4 two users, concurrent retries, result, recovery, isolated standings
+PASS ranked gomo two users, concurrent retries, result, recovery, isolated standings
+PASS verified UI first move Catur
+PASS verified UI first move Reversi
+PASS verified UI first move Sambung Kotak
+PASS verified UI create, join, moves, resume, result and leaderboard via emulator
+PASS admin-only revoke, old auth token denied, single audit, rate alert without automatic block
+PASS no wallet request and no pending spin for absent, empty or failing App Check provider
+PASS Chromium -> local HTTP + emulators: zero, grant, 5 server spins, lost response, reload, 2 reconciliations, return, 7 entries {"calls":20,"bytes":15473,"medianMs":81,"p95Ms":135,"kinds":["wallet","resume","spin","reconcile","resume","spin","resume","spin","resume","spin","reconcile","wallet","resume","resume","spin","resume","spin","history","return","history"]}
+PASS localhost Auth, HTTP handler, roles, pause, rate limit, disabled. Requests 52 body bytes 40083 median ms 45
+PASS complete local match simulations 21/21 (deterministic engine paths; not browser multiplayer).
+PASS legacy login verification guidance (6 helper cases; not end-to-end authentication)

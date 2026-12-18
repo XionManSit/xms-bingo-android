@@ -75,3 +75,11 @@ Uji Playwright menggunakan penyedia sintetis yang disuntikkan oleh alat uji dan 
 ## M30 · pemulihan sandi
 
 Uji formulir Chromium menggunakan SDK Auth yang disertakan. Auth Emulator mensimulasikan kotak masuk untuk akun sintetis. Minta pemulihan dari halaman Masuk, periksa pesan instruksi, ganti sandi melalui SDK dan masuk kembali dengan nama yang sama. UID tetap. Sign-out Firebase mengunci permainan. Dua belas permintaan Auth dari browser, tanpa akses RTDB yang ditolak. Bukti hanya mencakup status pengujian. Jangan mengarsipkan log mentah emulator karena simulator layanan email mencetak URL tindakan sementara. Pengiriman nyata dan tautan dari email di Android memerlukan verifikasi tersendiri.
+
+## M31 · pemeriksaan enam permainan
+
+Tiga papan tambahan memakai fungsi transisi deterministik yang sama dengan APK. Catur memeriksa asal, tujuan dan pilihan promosi. Reversi dan Sambung Kotak dapat memberi dua giliran berturut-turut. Server menyimpan aktor tiap langkah untuk memvalidasi replay sesuai giliran aktual. Klien hanya mengirim nomor versi serta tindakan. Layanan tidak menerima nilai skor, status hasil atau salinan posisi dari klien. Peringkat dan hasil final tetap ditulis sekali dalam transaksi terisolasi. Layanan tetap terkunci pada APK tanpa konfigurasi yang disetujui.
+
+Jalankan `node tools/v155-core.cjs` untuk mendeteksi perbedaan implementasi. Saat aturan mesin xms-game132.js berubah, jalankan `node tools/v155-core.cjs --write`, tinjau perbedaan lalu ulangi uji. Mesin server hanya menjalankan transisi dan memeriksa legalitas tiga papan tambahan. Fungsi render dikecualikan dari salinan dan tidak ada pencarian AI pada backend.
+
+Di emulator Catur mencapai skakmat dalam empat langkah, Sambung Kotak selesai pada 24 sisi, dan Reversi setelah 60 langkah. Delapan giliran berulang pada Sambung Kotak dan empat pada Reversi. Ketiga hasil dan peringkat dua pihak diperiksa setelah pemulihan. UI mengirim langkah pertama dari tiap papan dan memeriksa petak serta label di Chromium. Tiga pertandingan server terdahulu juga lulus. Hasil resmi untuk 15 permainan lama lain tetap terbuka, termasuk Bingo. [Bukti](evidence/v155-m31.txt).

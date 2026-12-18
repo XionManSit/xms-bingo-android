@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M31 · R12 R17 R24 Enam papan dengan hasil terverifikasi
+
+Basis terverifikasi b918ce19982ab1d479aa04e7d435b90b96d618d9. SHA checkpoint ini tersedia dari git log -1.
+
+Gunakan transisi mesin lokal untuk verifikasi langkah Catur, Reversi dan Sambung Kotak di server. Tambah aksesibilitas dan geometri. Simpan aktor tiap langkah sesuai giliran aktual.
+
+Berkas perubahan termasuk V155-SECURITY.md, evidence/v155-m31.txt, functions/board-core155.js, functions/ranked.js, tools/v155-board-match.cjs, tools/v155-core.cjs, tools/v155-ranked-ui.cjs, tools/v155-ranked.cjs, xms-138-server.js, xms-138.css, xms-game132.js.
+
+HIJAU tiga pertandingan tambahan lengkap di Auth, RTDB dan Firestore Emulator, termasuk giliran berulang serta replay. Enam judul terverifikasi di emulator. KUNING judul lainnya, persetujuan penyedia dan perangkat.
+
+Lanjutan berikutnya. Perbaiki aturan lama yang mematikan animasi CSS. Verifikasi posisi reel langsung dan jalankan debug, signed serta upgrade setelah revisi.
+
 ## M30 · R05 R25 Pemulihan sandi akun sintetis
 
 Basis terverifikasi 03ed6bd93c09a5a356a46fc557cf596bb5e03e57. SHA checkpoint ini tersedia dari git log -1.

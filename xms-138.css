@@ -1,1 +1,15 @@
 #xms138Dialog{width:min(94vw,540px);max-height:88dvh;padding:0;box-sizing:border-box;border:1px solid var(--ui-line,#64748b);border-radius:18px;background:var(--ui-surface,#172033);color:var(--ui-text,#f8fafc);font:15px/1.5 system-ui,sans-serif;overflow:auto}#xms138Dialog::backdrop{background:#020617b5}#xms138Dialog header{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--ui-surface,#172033);border-bottom:1px solid #64748b55;z-index:1}#xms138Dialog h2{font-size:18px;flex:1;margin:0;overflow-wrap:anywhere}#xms138Dialog section{padding:12px;display:grid;gap:9px}#xms138Dialog p{margin:0;overflow-wrap:anywhere}#xms138Dialog>p{padding:0 12px 12px;color:inherit}#xms138Dialog button{background:#4f46e5;color:#fff;border:0;border-radius:10px;min-height:44px;padding:9px 12px;font:600 14px system-ui;cursor:pointer}#xms138Dialog button:disabled{opacity:.5}#xms138Dialog input{min-width:0;width:100%;box-sizing:border-box;padding:10px;border:1px solid #64748b;border-radius:10px;font:16px system-ui;background:var(--ui-surface,#172033);color:inherit}#xms138Dialog .v138card{border:1px solid #64748b66;border-radius:12px;padding:12px;white-space:pre-line;overflow-wrap:anywhere;display:grid;gap:8px}#xms138Dialog .v138grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#xms138Dialog .v138board{display:grid;gap:3px}#xms138Dialog .v138board span{display:grid;place-items:center;aspect-ratio:1;background:#334155;color:#fff;border-radius:4px;font-size:clamp(12px,3vw,22px)}@media(max-width:340px){#xms138Dialog .v138grid{grid-template-columns:1fr}}
+
+/* Verified matches reuse board controls, with layout independent of the casual room. */
+#xms138Dialog .rankedBoard155{min-width:0;padding:6px;overflow:auto}
+#xms138Dialog .rankedBoard155 :is(.ng-grid,.ng-dots){
+ display:grid;gap:2px;width:min(100%,420px);box-sizing:border-box;margin:8px auto;
+}
+#xms138Dialog .rankedBoard155 .ng-dots{grid-template-columns:repeat(7,minmax(0,1fr))}
+#xms138Dialog .rankedBoard155 :is(.ng-grid,.ng-dots) .ng-btn{
+ box-sizing:border-box;min-height:0;min-width:0;width:100%;aspect-ratio:1;padding:0;margin:0;
+ font-size:clamp(15px,5vw,28px);line-height:1;border-radius:4px;
+}
+#xms138Dialog .rankedBoard155 .ng-btn:disabled{opacity:1;cursor:default}
+#xms138Dialog .rankedBoard155 :is(.ng-dot,.ng-box){display:grid;place-items:center}
+#xms138Dialog .rankedBoard155 .ng-note{font-size:14px;overflow-wrap:anywhere}

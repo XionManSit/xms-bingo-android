@@ -54,6 +54,7 @@ module.exports=async({url,a,b,admin,fixture,db,store})=>{
  }
  assert.equal((await store.collection('verifiedResults155').get()).size,3);
  assert.equal((await store.collection('slotWallets155').doc(a.uid).get()).exists,false);
+ if(process.argv.includes('--boards'))await require('./v155-board-match.cjs')({send,fixture,store});
  if(process.argv.includes('--browser'))await require('./v155-ranked-ui.cjs')({url,a,b,send});
  await db.ref('xms138/serverConfig/ranked').remove();
 };

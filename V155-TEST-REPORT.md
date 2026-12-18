@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M31 · R12 R17 R24 Enam papan dengan hasil terverifikasi
+
+HIJAU tiga pertandingan tambahan lengkap di Auth, RTDB dan Firestore Emulator, termasuk giliran berulang serta replay. Enam judul terverifikasi di emulator. KUNING judul lainnya, persetujuan penyedia dan perangkat.
+
 ## M30 · R05 R25 Pemulihan sandi akun sintetis
 
 HIJAU Auth dan RTDB Emulator. UID bertahan setelah ganti sandi dan sign-out mengunci akses. KUNING pengiriman nyata dan tautan Android.

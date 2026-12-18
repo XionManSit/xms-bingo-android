@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M31 · R12 R17 R24 Enam papan dengan hasil terverifikasi
+
+Gunakan transisi mesin lokal untuk verifikasi langkah Catur, Reversi dan Sambung Kotak di server. Tambah aksesibilitas dan geometri. Simpan aktor tiap langkah sesuai giliran aktual.
+
+HIJAU tiga pertandingan tambahan lengkap di Auth, RTDB dan Firestore Emulator, termasuk giliran berulang serta replay. Enam judul terverifikasi di emulator. KUNING judul lainnya, persetujuan penyedia dan perangkat.
+
 ## M30 · R05 R25 Pemulihan sandi akun sintetis
 
 Tambah alur permintaan pemulihan lewat tombol, email simulasi, penggantian melalui SDK dan login ulang. Nomor M30 adalah checkpoint implementasi. Tahap final R30 tetap ditahan.

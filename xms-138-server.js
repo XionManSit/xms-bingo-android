@@ -4,7 +4,7 @@ async function ranked(ui){
  const actor=root.xmsUid(),epoch=root.XMSOnline.generation();
  const live=()=>actor&&root.xmsUid()===actor&&root.XMSOnline.allowed()&&root.XMSOnline.generation()===epoch;
  if(!live())throw Error('Periksa sesi.');
- const titles={ttt:'Tic Tac Toe',c4:'Connect Four',gomo:'Gomoku'};
+ const titles={ttt:'Tic Tac Toe',c4:'Connect Four',gomo:'Gomoku',reversi:'Reversi',kotak:'Sambung Kotak',catur:'Catur'};
  let screen=ui.show('Pertandingan terverifikasi');
  ui.text('Memeriksa layanan…');
  const cfg=await conf().catch(()=>null);
@@ -54,9 +54,29 @@ async function ranked(ui){
  function draw({id,room:r}){
   screen=ui.show(titles[r.game]+' · '+id);
   try{localStorage.setItem(key,id);}catch{}
-  ui.text(r.nameA+' vs '+(r.nameB||'Menunggu lawan')+' · Kamu '+r.me);
+  const side={catur:['Putih','Hitam'],reversi:['Hitam','Putih'],kotak:['1','2']}[r.game];
+  ui.text(r.nameA+' vs '+(r.nameB||'Menunggu lawan')+' · Kamu '+(side?side[r.me==='X'?0:1]:r.me));
   if(r.status==='done')ui.text(r.winner==='draw'?'Seri':r.winner===r.me?'Kamu menang':'Lawan menang');
   else if(r.status==='playing')ui.text(r.turn===r.me?'Giliran kamu':'Giliran lawan');
+  if(['catur','kotak','reversi'].includes(r.game)){
+   const board=ui.card(''),view=screen;
+   const names=[r.nameA,r.nameB||'Menunggu'];
+   let pending=false;
+   board.classList.add('rankedBoard155');
+   root.XMS142?.setGame(r.game,board);
+   const play=async action=>{
+    if(pending||!live()||!ui.still(view)||r.status!=='playing'||r.turn!==r.me)return;
+    const i=action.type==='chess'?5*(128*action.f+action.t)+['','q','r','b','n'].indexOf(action.p||''):
+     action.type==='resign'?81920:action.i;
+    pending=true;board.inert=true;
+    try{await request({op:'move',id,i,version:r.moves.length},draw);}
+    catch{if(ui.still(view))ui.text('Langkah belum dikonfirmasi. Muat ulang untuk memeriksa.');}
+    finally{pending=false;board.inert=false;}
+   };
+   root.XMS132.render(board,r.game,r.board,names,names[r.me==='X'?0:1],id,r.status!=='playing',play);
+   ui.text('Jumlah langkah · '+r.moves.length);
+   ui.button('Muat ulang',()=>request({op:'read',id},draw));return;
+  }
   const width={ttt:3,c4:7,gomo:11}[r.game],panel=ui.card('');
   panel.style.cssText='display:grid;gap:3px;overflow:auto;grid-template-columns:repeat('+width+',minmax(34px,1fr))';
   Array.from(r.board).forEach((v,i)=>{
