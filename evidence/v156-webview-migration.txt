@@ -1,0 +1,1 @@
+PASS V154 to V156 embedded asset swap: five preferences and device ID retained, old settings export restored, guests remain locked

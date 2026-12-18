@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06d · Retensi preferensi dari aset APK V154 ke V156
+
+Basis terverifikasi afbbc37a10a7d3d76365c12c18d2cb85d1dbb2f5. SHA checkpoint ini tersedia dari git log -1.
+
+Chromium mengganti aset nyata dari APK V154 ke aset APK V156 debug pada origin yang sama, dengan jaringan eksternal diblokir.
+
+Berkas perubahan termasuk V156-TRANSITION.md, evidence/v156-webview-migration.txt, tools/v156-webview-migration.cjs.
+
+Lima preferensi dan ID perangkat sintetis bertahan. Ekspor V154 dapat dipulihkan. Gerbang tamu tetap terkunci. Bukti di evidence/v156-webview-migration.txt.
+
+Lanjutan berikutnya. APK kandidat sertifikat asli, pemasangan Android, UID, ledger dan data pemain saat upgrade masih harus diuji. Lanjutkan pengujian SSE Bingo, soak, dan kelayakan Rp0.
+
 ## T03k · Pertandingan dan pemulihan dua Bingo di emulator
 
 Basis terverifikasi 572f22875102463839ddc59c64cc39f8486ce49a. SHA checkpoint ini tersedia dari git log -1.

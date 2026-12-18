@@ -34,3 +34,7 @@ Gradle `assembleDebug` berhasil dari checkpoint `aa1444567f93c17b47e808b4438265c
 ### Pemeriksaan awal upgrade
 
 `tools/v156-upgrade-check.py` memeriksa SHA-256 baseline, paket asli, sertifikat resmi, dan versionCode sebelum QA memasang APK. Jika kandidat disertakan, alat memastikan kandidat cocok dengan metadata repo dan memiliki kode yang meningkat. Baseline resmi V154 diunduh ulang dan lolos pemeriksaan. APK debug V156 ditolak sesuai kebijakan upgrade. Baseline signed V155 dipin berdasarkan bukti T00 dan belum diuji ulang pada checkpoint ini. Tidak ada pemasangan atau migrasi data Android yang dijalankan. [Bukti preflight](evidence/v156-upgrade-preflight.txt)
+
+### Retensi preferensi saat berganti aset
+
+`tools/v156-webview-migration.cjs` membuka aset asli dari APK V154 resmi di Chromium, menyimpan lima preferensi dan ID perangkat sintetis, lalu memuat aset APK V156 debug pada origin yang sama. Lima preferensi dan ID tetap tersedia, ekspor pengaturan V154 bisa dipulihkan, dan tamu tetap terkunci. Semua jaringan eksternal diblokir. Cakupan ini belum memverifikasi pemasangan Android, sertifikat upgrade, UID Firebase, ledger atau data akun di perangkat. [Bukti migrasi aset](evidence/v156-webview-migration.txt)

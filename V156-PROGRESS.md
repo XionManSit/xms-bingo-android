@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06d · Retensi preferensi dari aset APK V154 ke V156
+
+Chromium mengganti aset nyata dari APK V154 ke aset APK V156 debug pada origin yang sama, dengan jaringan eksternal diblokir.
+
+Lima preferensi dan ID perangkat sintetis bertahan. Ekspor V154 dapat dipulihkan. Gerbang tamu tetap terkunci. Bukti di evidence/v156-webview-migration.txt.
+
 ## T03k · Pertandingan dan pemulihan dua Bingo di emulator
 
 Dua konteks Chromium per judul memakai token Auth Emulator, RTDB Rules dan sesi room nyata. Pengujian memaksa jalur polling cadangan tanpa SSE.

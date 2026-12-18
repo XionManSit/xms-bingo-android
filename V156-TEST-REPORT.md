@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06d · Retensi preferensi dari aset APK V154 ke V156
+
+Lima preferensi dan ID perangkat sintetis bertahan. Ekspor V154 dapat dipulihkan. Gerbang tamu tetap terkunci. Bukti di evidence/v156-webview-migration.txt.
+
 ## T03k · Pertandingan dan pemulihan dua Bingo di emulator
 
 Bingo 75 lulus pembuatan room, persetujuan, undian, sambung ulang dan pemenang. Bingo Multiplayer lulus Ready, pergantian giliran, sambung ulang dan bukti lima garis. Bukti di evidence/v156-bingo-rooms.txt.

@@ -1,5 +1,5 @@
-# V156 · T03k · Pertandingan dan pemulihan dua Bingo di emulator
+# V156 · T06d · Retensi preferensi dari aset APK V154 ke V156
 
-Lanjutkan pengujian SSE dan perangkat, uji upgrade Android signed, serta keputusan backend tepercaya dengan biaya Rp0.
+APK kandidat sertifikat asli, pemasangan Android, UID, ledger dan data pemain saat upgrade masih harus diuji. Lanjutkan pengujian SSE Bingo, soak, dan kelayakan Rp0.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
