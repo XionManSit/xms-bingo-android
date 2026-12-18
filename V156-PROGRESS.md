@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03j · Gerbang sesi dan jaringan dua Bingo
+
+Tambahkan cakupan Chromium untuk Bingo 75 dan Bingo Multiplayer pada aset Android. Kedua rute menunggu sesi online dan mode AI ditolak.
+
+Kedua halaman ditolak untuk tamu, dibuka dengan sesi sintetis, dilepas saat koneksi putus, serta tidak terbuka otomatis saat koneksi pulih. Bukti di evidence/v156-bingo-gate.txt.
+
 ## T03i · Kunci jalur ranking V155 pada kandidat V156
 
 Menu ranking kandidat tidak lagi membuka jalur backend ranking lama. Cache diperbarui. Room santai yang diterima katalog tetap tersedia.

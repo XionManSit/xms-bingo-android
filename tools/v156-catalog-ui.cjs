@@ -33,6 +33,10 @@ const origin = 'https://localhost/';
     await page.evaluate(() => openPapan(null, 'catur'));
     assert.equal(await page.evaluate(() => XMSOnline.allowed()), false);
     assert.equal(await page.locator('#frame-papan[src]').count(), 0);
+    if (process.argv.includes('--bingo-gate')) {
+      await page.evaluate(() => { openBingo75Home(); openMultiPlayer(); });
+      assert.equal(await page.locator('#frame-bingo75[src], #frame-multi[src]').count(), 0);
+    }
 
     await page.evaluate(async () => {
       await (await fetch('xms-catalog156.js')).text();
@@ -92,6 +96,24 @@ const origin = 'https://localhost/';
       prefixed: 'CT123', legacy: '456', retiredDirect: true, mismatched: true, retiredNumeric: true,
       writes: 0, boardGames: boards, ai: boards, slotBlocked: true,
     });
+    if (process.argv.includes('--bingo-gate')) {
+      for (const [id, open] of [['bingo75', 'openBingo75Home'], ['multi', 'openMultiPlayer']]) {
+        await page.evaluate(async ({ id, open }) => { await window[open](); await xmsMuatFrame(id); }, { id, open });
+        await page.locator(`#frame-${id}.aktif[src]`).waitFor();
+        await page.frameLocator(`#frame-${id}`).locator('body').waitFor();
+        assert.equal(await page.evaluate(id => XMSCatalog156.permitsMode(id, 'ai'), id), false);
+        await context.setOffline(true);
+        await page.waitForFunction(() => !XMSOnline.allowed() && xmsViewAktif === 'landing');
+        assert.equal(await page.locator('#frame-bingo75[src], #frame-multi[src]').count(), 0);
+        await page.evaluate(open => window[open](), open);
+        assert.equal(await page.locator('#frame-bingo75[src], #frame-multi[src]').count(), 0);
+        await context.setOffline(false);
+        await page.evaluate(() => XMSOnline.changed());
+        await page.waitForFunction(() => XMSOnline.allowed());
+        assert.equal(await page.locator('#frame-bingo75[src], #frame-multi[src]').count(), 0);
+        console.log('PASS', id, 'requires session and connection, unloads on disconnect, no automatic relaunch or AI mode');
+      }
+    }
     if (process.argv.includes('--rank-gate')) {
       const rank = await page.evaluate(async () => {
         const messages = [];

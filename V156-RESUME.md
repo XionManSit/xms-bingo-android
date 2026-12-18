@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03j · Gerbang sesi dan jaringan dua Bingo
+
+Basis terverifikasi 4738458f96b16f50a9be0d0c4bff01d442dacf78. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan cakupan Chromium untuk Bingo 75 dan Bingo Multiplayer pada aset Android. Kedua rute menunggu sesi online dan mode AI ditolak.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-bingo-gate.txt, tools/v156-catalog-ui.cjs.
+
+Kedua halaman ditolak untuk tamu, dibuka dengan sesi sintetis, dilepas saat koneksi putus, serta tidak terbuka otomatis saat koneksi pulih. Bukti di evidence/v156-bingo-gate.txt.
+
+Lanjutan berikutnya. Uji room Bingo aktif sampai selesai dan pulih pada dua perangkat. Lanjutkan paytable/Free Spin, backend tepercaya Rp0 dan gerbang Android signed.
+
 ## T03i · Kunci jalur ranking V155 pada kandidat V156
 
 Basis terverifikasi 42553e1112c60cb1f6187864abb8b633534e7d0a. SHA checkpoint ini tersedia dari git log -1.

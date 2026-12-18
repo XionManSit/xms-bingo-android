@@ -1,0 +1,2 @@
+PASS bingo75 requires session and connection, unloads on disconnect, no automatic relaunch or AI mode
+PASS multi requires session and connection, unloads on disconnect, no automatic relaunch or AI mode
