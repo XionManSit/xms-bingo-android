@@ -88,14 +88,18 @@ var pendingRoomCode = '';
 var pendingMultiCode = '';
 var pendingPapanCode = '';
 var _catatTerakhir = 0;
-async function syncServerOffset(){
-try{
-var r = await fetch(DB + '/.info/serverTimeOffset.json', {cache:'no-store'});
-var off = await r.json();
-if(typeof off === 'number') serverOffset = off;
-}catch(e){}
+// REST does not expose the SDK-only .info tree. Reuse response dates when
+// available for UI clocks only. Firebase timestamps and Rules remain authoritative.
+var clockSample155=-Infinity;
+function sampleServerDate155(response,started){
+ const now=performance.now(),elapsed=now-started;
+ if(now-clockSample155<300000||elapsed<0||elapsed>3000)return;
+ const remote=Date.parse(response.headers.get('Date')||'');
+ if(!Number.isFinite(remote))return;
+ const offset=Math.round(remote+500+elapsed/2-Date.now());
+ serverOffset=Math.abs(offset)<1000?0:offset;
+ clockSample155=now;
 }
-syncServerOffset(); setInterval(()=>{if(!document.hidden&&navigator.onLine)syncServerOffset();},300000);
 function xmsServerNow(){ return Date.now() + serverOffset; }
 var xmsTokenCache = '',xmsTokenCacheUid=null;var _token139=null;function xmsTokenOnce139(u){if(_token139?.user===u)return _token139.p;var p=Promise.resolve().then(()=>u.getIdToken());_token139={user:u,p:p};p.then(()=>{if(_token139?.p===p)_token139=null;},()=>{if(_token139?.p===p)_token139=null;});return p;}
 function xmsUid(){ try{ var u = document.getElementById('frame-landing').contentWindow.firebase.auth().currentUser; return u ? u.uid : null; }catch(e){ return null; } }
@@ -124,6 +128,7 @@ async function xmsRequest(method,path,body,extra){
   var payload155=body===undefined?undefined:JSON.stringify(body);
   var r=await fetch(DB+xmsDenganToken(path,token),{method:method,headers:Object.assign({'Content-Type':'application/json'},extra||{}),body:payload155,cache:'no-store',signal:controller.signal});
   if(!r.ok){var e=new Error(r.status===412?'Data sudah berubah. Coba lagi.':r.status===401||r.status===403?'Akses ditolak. Periksa sesi atau aturan database.':'HTTP '+r.status);e.status=r.status;throw e;}
+  sampleServerDate155(r,_start135);
   var t=await r.text(); if(xmsUid()!==requestUid)throw Error('Sesi berubah. Coba lagi.'); if(window.XMS135){let d=window.XMS135.diag;d.ok++;d.ms=Math.round(performance.now()-_start135);d.last=Date.now();} var result=t?JSON.parse(t):null;
   window.XMSHealth?.measure('rtdb',_start135,Number(method==='GET'),Number(method!=='GET'),new Blob([t,payload155||'']).size);
   if(method==='PUT'&&/^\/rooms(?:-multi|-papan)?\/[^/]+\.json$/.test(path))window.XMS138?.observe(path,result);return {data:result,etag:r.headers.get('ETag')};

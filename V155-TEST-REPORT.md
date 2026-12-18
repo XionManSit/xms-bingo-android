@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M19 · R05 R06 R22 R28 Auth UI, bot dan uji Android
+
+HIJAU Auth dan RTDB Emulator, 8 POST Auth dan nol respons RTDB gagal, 21 simulasi, 21 lobi, 18 bot, 4 keputusan worker, 20 soal × 4 urutan, 6 pola dan 11 kata. Bukti evidence/v155-m19.txt. KUNING uji perangkat, performa Android terbaru, coretan bebas dan sinkronisasi penuh. TERKUNCI backend resmi.
+
 ## M18 · R22 Isolasi audio beranda dan ukur frame Android
 
 HIJAU sintaks, 112 berkas, 30 presentasi, 5 transisi dua arah, mute, nol node tertunda setelah penutupan, 40 putaran, 5 slot dan sesi sintetis. Bukti evidence/v155-m18.txt. MERAH pengukuran Android campuran M14. KUNING R22 Android, AI, soak dan migrasi data. Layanan berbiaya TERKUNCI.

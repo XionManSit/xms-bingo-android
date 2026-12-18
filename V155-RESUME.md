@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M19 · R05 R06 R22 R28 Auth UI, bot dan uji Android
+
+Basis 1a79a2c489cf24b4fe3f09d38dbdf83df1279cfb. Perbaiki tiga HTTP 400 pada jam REST dengan menghapus polling. Uji autentikasi lewat tombol asli. Kuis dan Emoji memilih jawaban secara mandiri. Gambar menilai bentuk enam pola dan Kata memakai umpan balik sendiri. Pemicu satu build debug terisolasi untuk M18 dan M19.
+
+Berkas V155-AI.md, V155-SECURITY.md, index.html, tools/v155-beta-build.json, xms-134.js, xms-bot135.js, evidence/v155-m19.txt, tools/v155-auth-ui.cjs, tools/v155-perception.cjs. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU Auth dan RTDB Emulator, 8 POST Auth dan nol respons RTDB gagal, 21 simulasi, 21 lobi, 18 bot, 4 keputusan worker, 20 soal × 4 urutan, 6 pola dan 11 kata. Bukti evidence/v155-m19.txt.
+
+Kendala. KUNING uji perangkat, performa Android terbaru, coretan bebas dan sinkronisasi penuh. TERKUNCI backend resmi.
+
+Berikutnya. Verifikasi run M19 dan frame Android, uji upgrade terpisah, siapkan paket privat. Pantau soak versi 10 item.
+
 ## M18 · R22 Isolasi audio beranda dan ukur frame Android
 
 Basis 0b1aee202fa87bd2f6b1d950cb012c558665a6ca. Melanjutkan 10 commit baru hingga 0b1aee2. Tidak ada perubahan di Private Beta atau main. Uji regresi 389e265 mengungkap satu bunyi saat mute serta dua node tertunda. Hentikan musik latar yang tertutup dan lepaskan simpul saat konteks ditutup. Render kolom lebih ringan.

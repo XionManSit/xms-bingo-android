@@ -15,6 +15,82 @@ function bingoCard(g){if(g==='bingo75')return range(5).flatMap(r=>range(5).map(c
 function bingoLines(card,marked){let n=Math.sqrt(card.length);if(!Number.isInteger(n)||n<1)return 0;let hit=i=>card[i]===0||marked.includes(card[i]);let total=0;for(let r=0;r<n;r++){total+=Number(range(n).every(c=>hit(r*n+c)));total+=Number(range(n).every(c=>hit(c*n+r)));}return total+Number(range(n).every(i=>hit(i*n+i)))+Number(range(n).every(i=>hit(i*n+n-1-i)));}
 function bingoWin(card,marked,required=1){return bingoLines(card,marked)>=required;}
 function start(g,d='normal'){if(!extra.includes(g)||!levels.includes(d))throw Error('Game atau level tidak valid.');let s={g,d,turn:0,score:[0,0],log:''};if(['bingo75','multi','kilat'].includes(g))Object.assign(s,{cards:[bingoCard(g),bingoCard(g)],pool:shuf(range(g==='bingo75'?75:25).map(i=>i+1)),called:[],marked:[[],[]]});if(g==='ular')s.pos=[1,1];if(g==='c4'||g==='gomo')s.b=range(g==='c4'?42:121).map(()=>-1);if(g==='memory')Object.assign(s,{b:shuf(range(8).flatMap(i=>[i,i])),taken:[],open:[],seen:{}});if(g==='tebak')Object.assign(s,{target:1+Math.floor(Math.random()*100),lo:1,hi:100});if(g==='kuis'||g==='emo')Object.assign(s,{questions:shuf(Q[g]),round:0});if(g==='kata')Object.assign(s,{word:pick(words),tries:[],botTries:[]});if(g==='gambar')Object.assign(s,{round:0,word:pick(Object.keys(drawings)),phase:'guess',strokes:[]});return s;}
+// Inputs to these decisions exclude the answer index, target word and player response.
+function quizChoice(prompt,choices){
+ const math=/^(\d+)\s*([×+−])\s*(\d+)\s*=/.exec(prompt);
+ if(math){
+  const a=Number(math[1]),b=Number(math[3]);
+  return choices.indexOf(String(math[2]==='×'?a*b:math[2]==='+'?a+b:a-b));
+ }
+ const facts=[[/ibu kota jawa barat/i,'Bandung'],[/insang/i,'Ikan'],[/jam berapa menit/i,'60'],
+  [/planet terbesar/i,'Jupiter'],[/merah.*kuning/i,'Oranye'],[/tiga sisi/i,'Segitiga'],
+  [/benua.*indonesia/i,'Asia'],[/🌧|☂/,'Hujan'],[/🐝|🍯/,'Madu'],[/🌋/,'Gunung berapi'],
+  [/🎂/,'Ulang tahun'],[/⚽/,'Sepak bola'],[/🚀/,'Luar angkasa'],[/🍞.*🧀/,'Roti keju'],
+  [/🌊/,'Laut'],[/🏖/,'Pantai'],[/🎨/,'Melukis']];
+ const match=facts.find(([re])=>re.test(prompt));
+ return match?choices.indexOf(match[1]):-1;
+}
+// A tiny, lazily populated template library. Compare the two sets of drawn
+// pixels in both directions so one accidental segment cannot earn a point.
+let outlines;
+function trace(strokes){
+ if(!Array.isArray(strokes)||strokes.length>160)return [];
+ let x=Infinity,y=Infinity,r=-Infinity,b=-Infinity,n=0;
+ for(const line of strokes){
+  if(!Array.isArray(line)||line.length>8192)return [];
+  for(const p of line){
+   if(++n>16384||!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite))return [];
+   x=Math.min(x,p[0]);y=Math.min(y,p[1]);r=Math.max(r,p[0]);b=Math.max(b,p[1]);
+  }
+ }
+ if(r-x<18||b-y<18)return [];
+ const seen=new Set(),points=[];
+ for(const line of strokes){
+  let prev;
+  for(const [a,c] of line){
+   const X=22*(a-x)/(r-x),Y=22*(c-y)/(b-y);
+   if(prev){
+    const dx=X-prev[0],dy=Y-prev[1],steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))));
+    for(let j=0;j<=steps;j++){
+     const u=Math.round(prev[0]+j*dx/steps),v=Math.round(prev[1]+j*dy/steps),key=u+v*23;
+     if(!seen.has(key)){seen.add(key);points.push([u,v]);}
+    }
+   }
+   prev=[X,Y];
+  }
+ }
+ return points;
+}
+function sketchChoice(strokes){
+ const input=trace(strokes);
+ if(input.length<28||input.length>340)return '';
+ outlines??=Object.entries(drawings).map(([k,v])=>[k,trace(v)]);
+ function distance(a,b){
+  let total=0;
+  for(const [x,y] of a){
+   let min=64;
+   for(const [u,v] of b){min=Math.min(min,(x-u)**2+(y-v)**2);if(!min)break;}
+   total+=min;
+  }
+  return total/a.length;
+ }
+ const ranked=outlines.map(([k,v])=>[k,distance(input,v)+distance(v,input)]).sort((a,b)=>a[1]-b[1]);
+ return ranked[0][1]<=12&&ranked[0][1]<ranked[1][1]*.92?ranked[0][0]:'';
+}
+function wordChoice(history){
+ const pool=words.filter(w=>history.every(t=>t.v!==w&&wordClue(t.v,w)===t.c));
+ let best='',cost=Infinity;
+ for(const w of pool){
+  const groups=new Map();
+  for(const candidate of pool){
+   const clue=wordClue(w,candidate);
+   groups.set(clue,(groups.get(clue)||0)+1);
+  }
+  const risk=Array.from(groups.values()).reduce((total,n)=>total+n*n,0);
+  if(risk<cost){cost=risk;best=w;}
+ }
+ return best;
+}
 function finishScore(s){s.winner=s.score[0]===s.score[1]?-1:s.score[0]>s.score[1]?0:1;}
 function wordClue(guess,word){let a=range(5).map(()=>'-'),counts={};for(let i=0;i<5;i++)if(guess[i]===word[i])a[i]='g';else counts[word[i]]=(counts[word[i]]||0)+1;for(let i=0;i<5;i++)if(a[i]!=='g'&&counts[guess[i]]>0){a[i]='y';counts[guess[i]]--;}return a.join('');}
 function gridStep(s,i){
@@ -29,9 +105,9 @@ else if(g==='ular'){if(a.type!=='roll')fail();for(let i of [0,1]){let n=1+Math.f
 else if(g==='c4'||g==='gomo'){if(a.type!=='place')fail();s=gridStep(s,a.i);if(s.winner===undefined)s=gridStep(s,boardBot(s,d));}
 else if(g==='memory'){if(a.type!=='flip'||!Number.isInteger(a.i)||a.i<0||a.i>=16||s.taken.includes(a.i)||s.open.includes(a.i)||s.open.length===2)fail();s.open.push(a.i);s.seen[a.i]=s.b[a.i];if(s.open.length===2&&s.b[s.open[0]]===s.b[s.open[1]]){s.taken.push(...s.open);s.score[0]++;if(s.taken.length===16)finishScore(s);}} 
 else if(g==='tebak'){let n=Number(a.i);if(a.type!=='guess'||!Number.isInteger(n)||n<s.lo||n>s.hi)fail();for(let i of [0,1]){let x=i?(d==='hard'?Math.floor((s.lo+s.hi)/2):d==='normal'&&Math.random()<.65?Math.floor((s.lo+s.hi)/2):s.lo+Math.floor(Math.random()*(s.hi-s.lo+1))):n;if(x===s.target){s.winner=i;s.log='Angka rahasia: '+x;break;}if(x<s.target)s.lo=x+1;else s.hi=x-1;s.log=(i?'Bot':'Kamu')+' menebak '+x+'; batas '+s.lo+'–'+s.hi;}}
-else if(g==='kuis'||g==='emo'){let q=s.questions[s.round];if(a.type!=='answer'||!Number.isInteger(a.i)||a.i<0||a.i>3)fail();s.score[0]+=Number(a.i===q[2]);s.score[1]+=Number(Math.random()<chance(d));s.log='Jawaban: '+q[1][q[2]];if(++s.round===s.questions.length)finishScore(s);}
-else if(g==='kata'){let v=String(a.text||'').trim().toUpperCase();if(a.type!=='word'||!/^[A-Z]{5}$/.test(v)||s.tries.some(t=>t.v===v))fail();s.tries.push({v,c:wordClue(v,s.word)});if(v===s.word)s.winner=0;else{let options=words.filter(w=>!s.botTries.some(t=>t.v===w)&&(d==='easy'||s.botTries.every(t=>wordClue(t.v,w)===t.c)));let w=pick(options.length?options:words);if(d==='hard'&&s.botTries.length>1&&options.length)w=options[0];s.botTries.push({v:w,c:wordClue(w,s.word)});if(w===s.word)s.winner=1;else if(s.tries.length===6)s.winner=-1;}if(s.winner!==undefined)s.log='Kata: '+s.word;}
-else if(g==='gambar'){if(s.phase==='guess'){if(a.type!=='guess'||!String(a.text||'').trim())fail();s.score[0]+=Number(String(a.text).trim().toLowerCase()===s.word);s.log='Gambar bot: '+s.word;s.phase='draw';s.word=pick(Object.keys(drawings));}else{if(a.type!=='draw'||!Array.isArray(a.strokes)||!a.strokes.length)fail();let correct=Math.random()<chance(d);s.score[1]+=Number(correct);s.log=correct?'Bot menebak benar (simulasi).':'Bot belum berhasil menebak (simulasi).';s.round++;if(s.round===3)finishScore(s);else{s.phase='guess';s.word=pick(Object.keys(drawings));}}}
+else if(g==='kuis'||g==='emo'){let q=s.questions[s.round];if(a.type!=='answer'||!Number.isInteger(a.i)||a.i<0||a.i>3)fail();const answer=quizChoice(q[0],q[1]),choice=d==='hard'||Math.random()<chance(d)?answer:Math.floor(Math.random()*q[1].length);s.score[0]+=Number(a.i===q[2]);s.score[1]+=Number(choice===q[2]);s.log='Bot memilih '+(q[1][choice]||'lewat')+' · Jawaban: '+q[1][q[2]];if(++s.round===s.questions.length)finishScore(s);}
+else if(g==='kata'){let v=String(a.text||'').trim().toUpperCase();if(a.type!=='word'||!/^[A-Z]{5}$/.test(v)||s.tries.some(t=>t.v===v))fail();s.tries.push({v,c:wordClue(v,s.word)});if(v===s.word)s.winner=0;else{let options=words.filter(w=>!s.botTries.some(t=>t.v===w)&&(d==='easy'||s.botTries.every(t=>wordClue(t.v,w)===t.c)));let w=pick(options.length?options:words);if(d==='hard')w=wordChoice(s.botTries)||w;s.botTries.push({v:w,c:wordClue(w,s.word)});if(w===s.word)s.winner=1;else if(s.tries.length===6)s.winner=-1;}if(s.winner!==undefined)s.log='Kata: '+s.word;}
+else if(g==='gambar'){if(s.phase==='guess'){if(a.type!=='guess'||!String(a.text||'').trim())fail();s.score[0]+=Number(String(a.text).trim().toLowerCase()===s.word);s.log='Gambar bot: '+s.word;s.phase='draw';s.word=pick(Object.keys(drawings));}else{if(a.type!=='draw'||!Array.isArray(a.strokes)||!a.strokes.length)fail();const guess=sketchChoice(a.strokes);s.score[1]+=Number(guess===s.word);s.log=guess?'Bot menebak '+guess+' · Gambar '+s.word:'Bentuk belum dikenali · Gambar '+s.word;s.round++;if(s.round===3)finishScore(s);else{s.phase='guess';s.word=pick(Object.keys(drawings));}}}
 else fail();return s;}
 function memoryNext(raw){let s=copy(raw);if(s.g!=='memory'||s.open.length!==2||s.winner!==undefined)return s;let matched=s.b[s.open[0]]===s.b[s.open[1]];s.open=[];if(matched)return s;let free=range(16).filter(i=>!s.taken.includes(i));if(free.length<2){finishScore(s);return s;}let pair=null;if(s.d==='hard'||Math.random()<chance(s.d)){for(let i of free){let j=free.find(k=>k!==i&&s.seen[k]!==undefined&&s.seen[k]===s.seen[i]);if(j!==undefined&&s.seen[i]!==undefined){pair=[i,j];break;}}}if(!pair&&s.d==='hard'){
  const unknown=shuf(free.filter(i=>s.seen[i]===undefined));
@@ -58,7 +134,7 @@ function visibleState(g,s,options){
  if(['c4','gomo','reversi','kotak','catur','ttt'].includes(g))return s;
  throw Error('Papan tidak didukung.');
 }
-const pure={visibleState,gridStep,gridMoves,drop,extra,levels,start,action,memoryNext,wordClue,lines,bingoWin,bingoLines,boardBot,chooseExisting};if(typeof module!=='undefined'&&module.exports){module.exports=pure;return;}
+const pure={sketchChoice,quizChoice,wordChoice,templates:drawings,visibleState,gridStep,gridMoves,drop,extra,levels,start,action,memoryNext,wordClue,lines,bingoWin,bingoLines,boardBot,chooseExisting};if(typeof module!=='undefined'&&module.exports){module.exports=pure;return;}
 let active=null,timeout=null;function stop(){clearTimeout(timeout);active=null;}
 function render(el,s,on){active=s;clearTimeout(timeout);let h='',g=s.g,done=s.winner!==undefined;const btn=(t,a,disabled=false)=>'<button type="button" '+(disabled||done?'disabled ':'')+'data-bot="'+encodeURIComponent(JSON.stringify(a))+'">'+t+'</button>';const grid=(arr,n)=>'<div class="v135grid" style="--cols:'+n+'">'+arr.join('')+'</div>';h='<p role="status">'+(done?(s.winner===0?'Kamu menang!':s.winner===1?'Bot menang.':'Seri.'):'AI Papan • '+s.d)+' | Kamu '+s.score[0]+' : '+s.score[1]+' Bot</p><p>'+s.log+'</p>';
 if(['bingo75','multi','kilat'].includes(g)){if(g==='multi')h+='<p>Garis kamu: '+Math.min(5,bingoLines(s.cards[0],s.marked[0]))+'/5 · Bot: '+Math.min(5,bingoLines(s.cards[1],s.marked[1]))+'/5</p>';h+=btn('Panggil angka berikutnya',{type:'call'})+(s.called.length?'<div class="x142-called" aria-label="Angka terakhir">'+s.called.at(-1)+'</div>':'')+'<p>Keluar: '+s.called.join(', ')+'</p>'+grid(s.cards[0].map(n=>btn(n===0?'★':s.marked[0].includes(n)?'✓ '+n:n,{type:'mark',i:n},n===0||!s.called.includes(n)||s.marked[0].includes(n))),Math.sqrt(s.cards[0].length));}
@@ -68,7 +144,7 @@ if(g==='memory'){h+=grid(s.b.map((v,i)=>btn(s.taken.includes(i)?'✓':s.open.inc
 if(g==='tebak')h+='<p>Tebak antara '+s.lo+' dan '+s.hi+'</p><input id="v135input" type="number" min="'+s.lo+'" max="'+s.hi+'" placeholder="Angka">'+btn('Tebak',{type:'guess'});
 if(g==='kuis'||g==='emo'){let q=s.questions[s.round];if(q)h+='<h3>Soal '+(s.round+1)+': '+q[0]+'</h3>'+q[1].map((v,i)=>btn(v,{type:'answer',i})).join('');}
 if(g==='kata'){h+=s.tries.map(t=>grid(t.v.split('').map((x,i)=>'<span class="clue-'+t.c[i]+'">'+x+'</span>'),5)).join('')+'<p>Percobaan '+s.tries.length+'/6. Hijau tepat, kuning salah posisi.</p><input id="v135input" maxlength="5" placeholder="Kata 5 huruf">'+btn('Tebak',{type:'word'});}
-if(g==='gambar'){h+='<p>Ronde '+Math.min(s.round+1,3)+'/3. '+(s.phase==='draw'?'Gambar: '+s.word:'Tebak gambar bot.')+' Bot memakai gambar pola dan simulasi tebakan, bukan AI pengenal gambar.</p><canvas id="v135canvas" width="400" height="280"></canvas>';h+=s.phase==='guess'?'<input id="v135input" maxlength="40" placeholder="Tebakan">'+btn('Tebak',{type:'guess'}):btn('Kirim gambar',{type:'draw'})+btn('Hapus',{type:'clear'});}
+if(g==='gambar'){h+='<p>Ronde '+Math.min(s.round+1,3)+'/3. '+(s.phase==='draw'?'Gambar: '+s.word:'Tebak gambar bot.')+' Bot mencocokkan goresan dengan enam pola lokal.</p><canvas id="v135canvas" width="400" height="280"></canvas>';h+=s.phase==='guess'?'<input id="v135input" maxlength="40" placeholder="Tebakan">'+btn('Tebak',{type:'guess'}):btn('Kirim gambar',{type:'draw'})+btn('Hapus',{type:'clear'});}
 el.innerHTML=h;root.XMS142?.decorate(el,g,done&&s.winner===0);let strokes=[];let cv=el.querySelector('canvas');if(cv){let c=cv.getContext('2d');const draw=()=>{c.fillStyle='#fff';c.fillRect(0,0,400,280);c.strokeStyle='#111';c.lineWidth=3;for(let l of strokes){c.beginPath();l.forEach((p,i)=>i?c.lineTo(p[0]*.4,p[1]*.28):c.moveTo(p[0]*.4,p[1]*.28));c.stroke();}};if(s.phase==='guess')strokes=drawings[s.word];else if(!done){let down=false,pt=e=>{let r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*1000];};cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);strokes.push([pt(e)]);};cv.onpointermove=e=>{if(down){strokes.at(-1).push(pt(e));draw();}};cv.onpointerup=cv.onpointercancel=()=>{down=false;};}draw();el.querySelectorAll('[data-bot]').forEach(b=>b.onclick=()=>{let a=JSON.parse(decodeURIComponent(b.dataset.bot));if(a.type==='clear'){strokes=[];draw();}else try{if(a.type==='draw')a.strokes=strokes;else if(a.type==='guess')a.text=el.querySelector('input').value;on(action(s,a));}catch(e){root.pesan('pesanRoom',e.message);}});return;}
 el.querySelectorAll('[data-bot]').forEach(b=>b.onclick=()=>{let a=JSON.parse(decodeURIComponent(b.dataset.bot));let input=el.querySelector('input');if(input){a.i=Number(input.value);a.text=input.value;}try{
  if(!root.XMSOnline?.allowed()||active!==s)return;
