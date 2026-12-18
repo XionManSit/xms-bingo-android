@@ -20,9 +20,11 @@ for (const env of ['FIREBASE_AUTH_EMULATOR_HOST', 'FIREBASE_DATABASE_EMULATOR_HO
 const app = initializeApp({ projectId, databaseURL: 'https://' + namespace + '.firebaseio.com' });
 const auth = getAuth(app);
 const db = getDatabase(app);
-const staticRoot = path.resolve(__dirname, '../www');
+const staticRoot = path.resolve(process.env.XMS_QA_WEB_ROOT || path.join(__dirname, '../www'));
 let appOrigin = 'https://localhost';
 const streamMode = process.argv.includes('--sse');
+const boardsMode = process.argv.includes('--boards');
+const selectedBoards = process.argv.find(option => option.startsWith('--board-titles='))?.split('=')[1].split(',');
 const transport = streamMode ? 'SSE' : 'polling';
 
 async function localStreamRelay() {
@@ -256,16 +258,88 @@ async function multi(north, south) {
   console.log('PASS Bingo Multiplayer via Auth and RTDB emulator: two players, ready, alternating draws, reconnect and five-line proof (' + transport + ')');
 }
 
+async function boardGames(host, player) {
+  const games = ['ular', 'ludo', 'gaple', 'kapal', 'kotak', 'catur'];
+  assert(!selectedBoards || selectedBoards.every(game => games.includes(game)), 'unknown board title');
+  const gameplay = state => JSON.stringify([state.status, state.giliran, state.pemenang, state.baru, state.posisi, state.dadu]);
+  const h = await open(host, 'papan');
+  let p = await open(player, 'papan');
+  for (const [index, game] of games.entries()) {
+    if (selectedBoards && !selectedBoards.includes(game)) continue;
+    const code = await h.evaluate(async ({ game, digits }) => {
+      xmsPapanPilih(game);
+      await buatRoom(game, digits);
+      return document.getElementById('kodeRoom').textContent;
+    }, { game, digits: String(8350 + index) });
+    assert.match(code, /^[A-Z]{2}835\d$/, game + ' create ' + host.denied.join(', '));
+    const root = db.ref('rooms-papan/' + code);
+    const read = async () => (await root.get()).val();
+    await p.evaluate(async ({ game, code }) => { xmsPapanPilih(game); await gabungRoom(code); }, { game, code });
+    assert.deepEqual(Object.keys((await read()).pemain).sort(), [host.name, player.name].sort(), game + ' join');
+    await h.evaluate(() => segarkan());
+    await h.waitForFunction(() => Object.keys(data?.pemain || {}).length === 2);
+    await h.evaluate(() => mulai());
+    let state = await until(read, value => value?.status === 'main', game + ' not started');
+    let moves = 0;
+    while (state.status === 'main') {
+      assert(moves < 600, game + ' exceeded QA match move cap');
+      const active = state.giliran === host.name ? h : p;
+      await active.evaluate(() => segarkan());
+      await active.waitForFunction(name => data?.giliran === name, state.giliran);
+      await active.evaluate(async n => {
+        if (data.game === 'ular') return lemparDadu();
+        const options = () => [...document.querySelectorAll('#areaBaru button[data-action]:not(:disabled)')];
+        if (data.game === 'catur') {
+          const [from, to] = [[101, 85], [20, 52], [102, 70], [3, 71]][n];
+          await options().find(button => JSON.parse(button.dataset.action).i === from)?.onclick();
+          const target = options().find(button => JSON.parse(button.dataset.action).i === to);
+          if (!target) throw Error('Chess fixture square is not playable');
+          return target.onclick();
+        }
+        const choice = options()[0];
+        if (!choice) throw Error('No legal fixture action available for ' + data.game);
+        return choice.onclick();
+      }, moves);
+      const before = gameplay(state);
+      state = await until(read, value => value && gameplay(value) !== before,
+        game + ' move did not persist: ' + [...host.denied, ...player.denied].join(', '));
+      moves++;
+      if (moves === 1 && game === 'catur') {
+        await p.evaluate(() => segarkan());
+        p = await reconnect(player, 'papan', code);
+        assert.equal((await read()).putaran, state.putaran);
+      }
+    }
+    assert.equal(state.status, 'selesai');
+    assert([host.name, player.name, 'seri'].includes(state.pemenang), game + ': unexpected winner');
+    console.log('PASS', game, 'two authenticated browser players, create/join, terminal result, moves', moves);
+    await h.evaluate(() => bersihkan(true));
+    await p.evaluate(() => bersihkan(true));
+  }
+}
+
 (async () => {
-  const accounts = await Promise.all(['bingohost', 'bingoplayer', 'multinorth', 'multisouth'].map(account));
+  const names = boardsMode ? ['boardnorth', 'boardsouth'] : ['bingohost', 'bingoplayer', 'multinorth', 'multisouth'];
+  const accounts = await Promise.all(names.map(account));
   const browser = await chromium.launch({ executablePath: process.env.XMS_CHROMIUM_PATH,
     args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
   const relay = streamMode ? await localStreamRelay() : null;
   try {
     const players = await Promise.all(accounts.map(account => browserPlayer(browser, account)));
-    await classic(players[0], players[1]);
-    await multi(players[2], players[3]);
+    if (boardsMode) await boardGames(players[0], players[1]);
+    else {
+      await classic(players[0], players[1]);
+      await multi(players[2], players[3]);
+    }
     for (const player of players) assert.deepEqual(player.errors, []);
+    const counters = await Promise.all(players.map(player => player.page.evaluate(() => XMSHealth.snapshot().rtdb)));
+    const totals = {};
+    for (const metric of ['requests', 'reads', 'writes', 'bodyBytes', 'totalMs']) {
+      totals[metric] = counters.reduce((sum, row) => sum + (row?.[metric] || 0), 0);
+    }
+    assert.equal(totals.reads + totals.writes, totals.requests);
+    console.log(JSON.stringify({ scope: boardsMode ? 'boards' : 'bingo', transport, clients: players.length,
+      ...totals, meanRequestMs: Math.round(totals.totalMs / totals.requests) }));
   } finally {
     await browser.close();
     relay?.close();

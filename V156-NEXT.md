@@ -1,5 +1,5 @@
-# V156 · T06k · Audit bukti dan kebijakan distribusi
+# V156 · T03l · Enam papan multiplayer tuntas di emulator
 
-Lanjutkan hasil uji papan, run signed terbaru, soak dan QA fisik. Fitur sensitif tetap terkunci selama target Rp0 belum terverifikasi.
+Uji HP fisik dan jaringan nyata tetap terbuka. Pantau signed terbaru dan soak, serta jangan aktifkan ekonomi atau ranking resmi sebelum backend Rp0 terverifikasi.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

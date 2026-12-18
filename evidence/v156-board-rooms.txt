@@ -1,0 +1,7 @@
+PASS ular two authenticated browser players, create/join, terminal result, moves 223
+PASS ludo two authenticated browser players, create/join, terminal result, moves 325
+PASS gaple two authenticated browser players, create/join, terminal result, moves 17
+PASS kapal two authenticated browser players, create/join, terminal result, moves 70
+PASS kotak two authenticated browser players, create/join, terminal result, moves 24
+PASS catur two authenticated browser players, create/join, terminal result, moves 4
+{"scope":"boards","transport":"polling","clients":2,"requests":642,"reads":493,"writes":149,"bodyBytes":350269,"totalMs":68194,"meanRequestMs":106}

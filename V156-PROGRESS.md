@@ -1,5 +1,11 @@
 # Progres V156
 
+## T03l · Enam papan multiplayer tuntas di emulator
+
+Dua sesi Chromium dengan Firebase Auth/RTDB Emulator serta Rules repo menuntaskan enam papan aktif. Catur juga pulih di tengah pertandingan.
+
+Ular Tangga, Ludo, Gaple, Perang Kapal, Sambung Kotak dan Catur lulus. Empat judul tercatat 642 permintaan RTDB sukses. Bukti di evidence/v156-board-rooms.txt.
+
 ## T06k · Audit bukti dan kebijakan distribusi
 
 Perbarui matriks berdasarkan bukti checkout untuk backup, slot, koneksi, tema, Force Update, dan upgrade. Catat kebijakan Google Play mengenai rating konten dan iklan perjudian.

@@ -97,3 +97,7 @@ Uji tambahan memproses satu putaran berbiaya untuk setiap tema Zeus, Aztec, Kipa
 Audit mendukung koin V155, EXP V156, serta ekspor koin V156 yang mencakup grant, return dan tanda terima spin. Audit menolak wallet dan rencana grant yang keluar dari cakupan akun arsip. Uji Firestore Emulator memulihkan 11 entri dari arsip terenkripsi, dan uji file menolak penulisan jika saldo tidak konsisten. Operasi restore database, retensi dan jadwal otomatis belum teruji. [Bukti Smart Restore](evidence/v156-smart-restore.txt)
 
 Perintah `node tools/v156-backup-file.cjs plan-retention <key> <directory> <days> <minimum-copies>` menilai file arsip sintetis `.xms` atau `.xmsbackup` dari umur timestamp terautentikasi. Hanya arsip yang lolos audit dihitung dalam jumlah cadangan minimum. Arsip dengan timestamp mendatang atau data bermasalah dilaporkan sebagai belum terverifikasi. Perintah menghasilkan daftar lokal untuk peninjauan tanpa menghapus file. [Bukti retensi](evidence/v156-retention.txt)
+
+### Enam pertandingan papan di emulator
+
+Dua konteks Chromium menggunakan token Firebase Auth Emulator dan RTDB Rules repo. Ular Tangga, Ludo, Domino Gaple, Perang Kapal, Sambung Kotak, dan Catur masing-masing membuka room, mengikutsertakan lawan, menyimpan langkah, dan mencapai hasil akhir. Catur juga memulihkan room di tengah pertandingan. Jalur santai ini terpisah dari hasil ranking resmi. HP fisik dan penggunaan lintas jaringan masih terbuka. [Bukti enam papan](evidence/v156-board-rooms.txt)

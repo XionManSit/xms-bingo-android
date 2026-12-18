@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T03l · Enam papan multiplayer tuntas di emulator
+
+Basis terverifikasi 51491b5e22fd6cc6e9e16f2d62744d209e195679. SHA checkpoint ini tersedia dari git log -1.
+
+Dua sesi Chromium dengan Firebase Auth/RTDB Emulator serta Rules repo menuntaskan enam papan aktif. Catur juga pulih di tengah pertandingan.
+
+Berkas perubahan termasuk V156-API.md, V156-COST.md, V156-RELEASE-CHECKLIST.md, evidence/v156-board-rooms.txt, tools/v156-bingo-rooms.cjs.
+
+Ular Tangga, Ludo, Gaple, Perang Kapal, Sambung Kotak dan Catur lulus. Empat judul tercatat 642 permintaan RTDB sukses. Bukti di evidence/v156-board-rooms.txt.
+
+Lanjutan berikutnya. Uji HP fisik dan jaringan nyata tetap terbuka. Pantau signed terbaru dan soak, serta jangan aktifkan ekonomi atau ranking resmi sebelum backend Rp0 terverifikasi.
+
 ## T06k · Audit bukti dan kebijakan distribusi
 
 Basis terverifikasi 8c6a4acfb3dc89736ed8046563aeca3bdab4b8ce. SHA checkpoint ini tersedia dari git log -1.

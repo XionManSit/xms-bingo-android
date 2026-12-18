@@ -1,5 +1,9 @@
 # Uji V156
 
+## T03l · Enam papan multiplayer tuntas di emulator
+
+Ular Tangga, Ludo, Gaple, Perang Kapal, Sambung Kotak dan Catur lulus. Empat judul tercatat 642 permintaan RTDB sukses. Bukti di evidence/v156-board-rooms.txt.
+
 ## T06k · Audit bukti dan kebijakan distribusi
 
 Bukti yang sudah ada dipetakan ke butir spesifikasi. Rujukan resmi ditinjau. Rating, kelayakan wilayah dan publikasi masih menunggu verifikasi dan persetujuan.
