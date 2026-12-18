@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06b · APK debug V156 terverifikasi
+
+Basis terverifikasi aa1444567f93c17b47e808b4438265c155da6953. SHA checkpoint ini tersedia dari git log -1.
+
+Build Gradle assembleDebug berhasil dari aa14445. aapt dan apksigner memastikan 1.56.0 (15601), paket .test dan sertifikat Android Debug.
+
+Berkas perubahan termasuk V156-TRANSITION.md, evidence/v156-debug-apk.txt.
+
+113 aset APK cocok byte per byte dengan aset tertanam. SHA-256 dicatat di evidence/v156-debug-apk.txt. Tidak ada uji instalasi, rilis signed atau upgrade.
+
+Lanjutan berikutnya. Verifikasi APK privat dengan sertifikat asli dan uji upgrade V154/V155. Lanjutkan Bingo end-to-end, HP fisik dan soak serta backend tepercaya Rp0 sebelum persetujuan rilis.
+
 ## T06a · Identitas Android V156 dan Force Update
 
 Basis terverifikasi e8ceaadc804ebd4b26e3e094a2a96af0d63c4b38. SHA checkpoint ini tersedia dari git log -1.

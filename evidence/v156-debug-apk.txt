@@ -1,0 +1,8 @@
+BUILD SUCCESSFUL in 1m 51s
+package: name='io.github.xionmansit.twa.test' versionCode='15601' versionName='1.56.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+application-debuggable
+Verified using v2 scheme (APK Signature Scheme v2): true
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: d442075857ebe3d3287549cae83c297b158d74f399608d84c9d016df7af01a7b
+APK verified: all 113 embedded web files, hash equality, no remote server URL.
+54275040f777885810e66643ae9336e7b73ca507f233839021129786e69c4930  XMS-Bingo-V156-debug.apk

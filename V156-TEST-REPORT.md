@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06b · APK debug V156 terverifikasi
+
+113 aset APK cocok byte per byte dengan aset tertanam. SHA-256 dicatat di evidence/v156-debug-apk.txt. Tidak ada uji instalasi, rilis signed atau upgrade.
+
 ## T06a · Identitas Android V156 dan Force Update
 
 Konfigurasi proyek native baru serta kesamaan versi aset lulus. Chromium lulus gerbang versi, penolakan update tak tersedia, konfirmasi admin dan rollback. Percobaan APK debug berhenti pada unduhan Gradle; signed APK dan upgrade belum diuji. Bukti di evidence/v156-build-identity.txt.

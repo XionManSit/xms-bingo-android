@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06b · APK debug V156 terverifikasi
+
+Build Gradle assembleDebug berhasil dari aa14445. aapt dan apksigner memastikan 1.56.0 (15601), paket .test dan sertifikat Android Debug.
+
+113 aset APK cocok byte per byte dengan aset tertanam. SHA-256 dicatat di evidence/v156-debug-apk.txt. Tidak ada uji instalasi, rilis signed atau upgrade.
+
 ## T06a · Identitas Android V156 dan Force Update
 
 Konfigurasi Android dan aset tertanam memakai 1.56.0 (15601), dengan package asli untuk rilis dan .test untuk debug. Publikasi tetap false.

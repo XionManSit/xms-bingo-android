@@ -26,3 +26,7 @@ Katalog tertanam V156 menahan menu pertandingan terverifikasi selama layanan int
 ## Identitas kandidat Android V156
 
 Metadata APK dan shell tertanam memakai 1.56.0 (15601), di atas V154 dan V155. Konfigurasi baru mempertahankan `io.github.xionmansit.twa` dengan akhiran `.test` pada debug. Flag publikasi tetap false. Uji Chromium menjalankan pemblokiran versi minimum, penolakan tawaran terlalu lama, konfirmasi admin, audit, dan rollback dengan policy sintetis. Identitas belum diperiksa pada APK signed. Pemasangan upgrade dengan sertifikat asli dan verifikasi data masih terbuka. [Bukti konfigurasi](evidence/v156-build-identity.txt)
+
+### APK debug kandidat
+
+Gradle `assembleDebug` berhasil dari checkpoint `aa1444567f93c17b47e808b4438265c155da6953` setelah Gradle 8.14.3, JDK 21, SDK 36 dan Build Tools 35/36 tersedia di workspace. APK diuji secara statis dengan `aapt`, `apksigner`, dan `verify-android.py`. Paket debug terpisah, sertifikat Android Debug, 113 aset lokal mempunyai hash yang sama, dan konfigurasi Capacitor tidak memuat URL server. APK disimpan di workspace untuk QA. Instalasi di HP, upgrade dengan sertifikat asli dan penandatanganan paket resmi masih menunggu verifikasi. [Identitas dan SHA-256 APK debug](evidence/v156-debug-apk.txt)
