@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M39 · R16 R21 R28 R29 Verifikasi M36 dan mulai build signed privat
+
+Basis terverifikasi 58157ef32e4b4347ad7fcebc187b5d55e7136288. SHA checkpoint ini tersedia dari git log -1.
+
+Aset runtime M36 tidak berubah pada M37 dan M38. Verifikasi SHA-256 ZIP, 58 gambar, 39 tampilan unik, kondisi layar kecil, lima reel, tombol Back, Force Update dan rollback pada WebView AVD. Mulai signed 15501 dan uji V154 15401 dalam isolasi.
+
+Berkas perubahan termasuk V155-PERFORMANCE.md, evidence/v155-m39.txt, tools/v155-signed-review.json.
+
+HIJAU Android M36 50234922369. KUNING signed menunggu. MERAH 28,55 FPS Low dan 27,89 Auto. Startup dan p95 gabungan lebih lambat. Lihat evidence/v155-m39.txt.
+
+Lanjutan berikutnya. Periksa kedua APK, sertifikat, UID Android, data upgrade serta hash. Siapkan changelog, laporan dan penyerahan lokal. Lanjutkan pemantauan durasi.
+
 ## M38 · R20 R24 Bukti tiga Bingo, pemulihan kebijakan dan ranking
 
 Basis terverifikasi 70d0bb42a0f3f4b0b9d3599e55bb756cbfcba034. SHA checkpoint ini tersedia dari git log -1.

@@ -134,3 +134,19 @@ Uji terpisah mesin Node dari versi 0b1aee2 menyelesaikan 10.800 detik. Reversi s
 ## M36 · respon lambat
 
 Pada M35, posisi reel Low tidak berubah lagi pada jendela 570–910 ms. Jumlah iterasi lama hanya dua. Pertahankan animasi satu lapisan sampai balasan tiba, Stop, penutupan atau batas waktu. Pada 20 respons simulasi tertunda 1.050 ms, semua mode bergerak memenuhi minimal tiga posisi sampel akhir. Mode pengurangan gerak tetap satu posisi. [Data regresi](evidence/v155-m36.txt). Durasi animasi saat jawaban cepat tetap diatur mesin. Hasil DOM ini tidak mengukur FPS GPU Android.
+
+## M39 · hasil Android M36
+
+[Run Android 50234922369](https://github.com/XionManSit/xms-bingo-android/actions/runs/50234922369), [catatan](evidence/v155-m39.txt). AVD API 35 320 × 640, landscape 640 × 320, perangkat lunak Lavapipe. Pemeriksaan 58 PNG termasuk 39 tampilan unik, dialog Force Update serta pemulihan ketika batas dicabut. Skenario gameplay sintetis. Perbandingan empat putaran per mode dengan jeda antarputaran yang sama.
+
+| Pengukuran | M33 | M36 |
+|---|---:|---:|
+| FPS kompositor Low | 27,104 | 28,547 |
+| FPS kompositor Auto | 27,012 | 27,886 |
+| Frame Low tersendat | 37/97 | 31/102 |
+| Frame Auto tersendat | 39/98 | 32/102 |
+| Startup dingin, ms | 2202 | 3425 |
+| PSS akhir, KiB | 119402 | 104069 |
+| P95 seluruh aktivitas, ms | 150 | 250 |
+
+Sampel pendek mencakup jeda diam dan tidak membuktikan kestabilan 30 FPS. Angka startup dan p95 gabungan memburuk. Skenario gabungan M36 juga memuat pemeriksaan dialog tambahan. Perlu sampel berulang di perangkat nyata. Jangan menafsirkan 59–60 callback JS per detik sebagai FPS kompositor.
