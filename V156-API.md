@@ -23,3 +23,15 @@ Implementasi awal ada di `functions/experience156.js`. Fungsi perhitungan murni 
 - Koleksi `officialResults156` hanya dapat diisi oleh pemverifikasi server yang akan dihubungkan setelah cakupan game siap. `settleExperience` membaca hasil dari Firestore berdasarkan ID resmi. Firestore Rules menolak akses langsung klien. Tidak ada handler yang menerima hasil pertandingan V156 dari klien.
 - Satu transaksi membuat entri per peserta, memperbarui total dan urutan, serta menyimpan bukti pemrosesan di `experienceReceipts156`. Dua proses dengan ID sama mendapat hasil identik. Perubahan hasil setelah pencatatan ditolak. Pertandingan yang ditinggalkan tidak diproses. Saldo akun yang belum dibuat berawal dari nol. Tidak ada tulis ke jalur V155.
 - `tools/v156/backup-envelope.cjs` mengenkripsi byte dengan AES-256-GCM, IV acak, dan metadata terautentikasi. Pemulihan menguji tag dan membandingkan SHA-256 sebelum mengembalikan byte. Kunci disediakan pemanggil, tidak berasal dari database atau Sheets. Uji saat ini hanya payload sintetis. Adapter ekspor, integritas lintas ledger, retensi, rotasi kunci, Sheets dan jadwal per jam masih terbuka.
+
+## Berkas cadangan lokal
+
+Gunakan fixture sintetis. Perintah memakai berkas kunci biner 32 byte berizin 0600. Kunci tidak dicetak atau diteruskan dalam argumen sebagai nilai. Simpan kunci dan arsip di luar repository dan pisahkan penyimpanannya.
+
+```sh
+node tools/v156-backup-file.cjs seal /path/test.key /path/fixture.json /path/fixture.xmsbak
+node tools/v156-backup-file.cjs preview /path/test.key /path/fixture.xmsbak
+node tools/v156-backup-file.cjs restore /path/test.key /path/fixture.xmsbak /path/fixture-restored.json
+```
+
+Pratinjau membaca metadata terverifikasi tanpa menulis snapshot. Restore hanya membuat berkas baru berizin 0600 dan berhenti jika nama sudah ada. Format versi 1 memuat penanda, panjang header, metadata, IV, tag dan ciphertext. Pengujian membandingkan byte snapshot, memeriksa proteksi overwrite dan menolak header rusak tanpa membuat berkas. Tidak ada impor ke database. Langkah selanjutnya memerlukan format snapshot lintas koleksi, verifikasi rekonsiliasi, dan adapter backend.

@@ -1,1 +1,2 @@
 PASS synthetic backup, distinct IV, authenticated manifest, restore round-trip and eight invalid inputs
+PASS backup file round-trip, preview without write, file permissions, overwrite protection and invalid header

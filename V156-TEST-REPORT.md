@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01c · Pratinjau dan pemulihan berkas cadangan sintetis
+
+HIJAU byte pulih identik, pratinjau tanpa penulisan, izin 0600, penolakan overwrite dan header rusak. KUNING arsip lintas koleksi, adapter Sheets, jadwal dan validasi Rp0.
+
 ## T01b · Ledger EXP atomik dan enkripsi cadangan
 
 HIJAU Firestore Emulator terisolasi. Empat replay konsisten, rollback overflow, delapan kasus tidak sah, isolasi data V155 berdasarkan jalur. Cadangan sintetis dipulihkan setelah verifikasi tag, hash dan sumber. KUNING pemverifikasi pertandingan V156, integrasi backup, jadwal dan kuota.

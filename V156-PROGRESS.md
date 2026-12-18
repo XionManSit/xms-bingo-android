@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01c · Pratinjau dan pemulihan berkas cadangan sintetis
+
+Terapkan format terenkripsi dan tiga perintah lokal untuk membuat, memeriksa dan memulihkan arsip. Gunakan tujuan baru berizin terbatas. Kontrak tetap memisahkan cadangan dari Firebase.
+
+HIJAU byte pulih identik, pratinjau tanpa penulisan, izin 0600, penolakan overwrite dan header rusak. KUNING arsip lintas koleksi, adapter Sheets, jadwal dan validasi Rp0.
+
 ## T01b · Ledger EXP atomik dan enkripsi cadangan
 
 Tambahkan settlement internal dari hasil resmi, bukti pemrosesan per ID dan ledger peserta. Tambahkan enkripsi dan validasi cadangan sintetis. Tidak ada endpoint publik, koneksi Sheets atau perubahan produksi.

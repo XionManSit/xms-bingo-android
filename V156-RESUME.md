@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01c · Pratinjau dan pemulihan berkas cadangan sintetis
+
+Basis terverifikasi e741d2ff8d9aa655d228f20e15c2dab0825ec934. SHA checkpoint ini tersedia dari git log -1.
+
+Terapkan format terenkripsi dan tiga perintah lokal untuk membuat, memeriksa dan memulihkan arsip. Gunakan tujuan baru berizin terbatas. Kontrak tetap memisahkan cadangan dari Firebase.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-backup.txt, tools/v156-backup-file.cjs, tools/v156-backup.cjs.
+
+HIJAU byte pulih identik, pratinjau tanpa penulisan, izin 0600, penolakan overwrite dan header rusak. KUNING arsip lintas koleksi, adapter Sheets, jadwal dan validasi Rp0.
+
+Lanjutan berikutnya. Definisikan format snapshot Firebase dan validasi konsistensinya. Uji ekspor dan restore terisolasi sebelum penjadwalan. Layanan resmi dan gerbang Gold Master masih terbuka.
+
 ## T01b · Ledger EXP atomik dan enkripsi cadangan
 
 Basis terverifikasi 69b3bec3f355f95dff72b9f31c4d930d65354c65. SHA checkpoint ini tersedia dari git log -1.
