@@ -1,0 +1,2 @@
+Android runtime exceptions 0 app crash or ANR records 0
+PASS runtime and app exit history during offline upgrade
