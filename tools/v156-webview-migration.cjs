@@ -12,6 +12,8 @@ const origin = 'https://localhost';
 const project = 'demo-xms-v156';
 const namespace = project + '-default-rtdb';
 const testAccount = process.argv.includes('--account');
+const legacyLink = process.argv.includes('--legacy-link');
+assert(!legacyLink || testAccount, '--legacy-link requires --account');
 const preferences = {
   xms_tema: 'retro',
   xms_suara: 'OFF',
@@ -41,7 +43,14 @@ async function accountFixture() {
       'statistik/' + username, 'xms155/balances/' + uid];
     const values = [{ username, authUid: uid, email, role: 'player', emailVerified: true, createdAt: 15401 },
       { username, uid }, { game: { bingo75: { w: 3, m: 9 } } }, { balance: 45, seq: 1 }];
-    await db.ref().update(Object.fromEntries(recordPaths.map((key, index) => [key, values[index]])));
+    const seed = structuredClone(values);
+    if (legacyLink) {
+      delete seed[0].authUid;
+      delete seed[0].emailVerified;
+      seed[0].nama = values[0].nama = 'Pemain QA Lama';
+      seed[1] = null;
+    }
+    await db.ref().update(Object.fromEntries(recordPaths.map((key, index) => [key, seed[index]])));
     return { email, password, uid, username, values,
       read: () => Promise.all(recordPaths.map(key => db.ref(key).get().then(row => row.val()))),
       count: () => auth.listUsers().then(result => result.users.length), close: () => deleteApp(app) };
@@ -80,6 +89,19 @@ async function emulatorRequest(route, url) {
       .map(key => [key, response.headers.get(key)])) } });
 }
 
+async function login(page, account, identifier, version) {
+  const landing = page.frames().find(frame => new URL(frame.url()).pathname === '/landing.html');
+  await landing.evaluate(async ({ identifier, password }) => {
+    await xmsAuthSiap;
+    document.getElementById('masukUser').value = identifier;
+    document.getElementById('masukPass').value = password;
+    await xmsMasukEmail();
+  }, { identifier, password: account.password });
+  const session = await landing.evaluate(() => ({ uid: parent.xmsUid(), username: parent.getAuthUser()?.username,
+    message: document.getElementById('msgMasuk').textContent }));
+  assert.ok(session.uid === account.uid && session.username === account.username, version + ' login: ' + session.message);
+}
+
 (async () => {
   let active = path.resolve(oldDir);
   const browser = await chromium.launch({ executablePath: process.env.XMS_CHROMIUM_PATH,
@@ -109,18 +131,7 @@ async function emulatorRequest(route, url) {
       return { backup: XMS141Core.encode(localStorage), device: getDeviceId() };
     }, preferences);
     assert.deepEqual(JSON.parse(legacy.backup).settings, preferences);
-    if (account) {
-      const landing = page.frames().find(frame => new URL(frame.url()).pathname === '/landing.html');
-      await landing.evaluate(async ({ email, password }) => {
-        await xmsAuthSiap;
-        document.getElementById('masukUser').value = email;
-        document.getElementById('masukPass').value = password;
-        await xmsMasukEmail();
-      }, { email: account.email, password: account.password });
-      const login = await landing.evaluate(() => ({ uid: parent.xmsUid(), username: parent.getAuthUser()?.username,
-        message: document.getElementById('msgMasuk').textContent }));
-      assert.ok(login.uid === account.uid && login.username === account.username, 'V154 login: ' + login.message);
-    }
+    if (account && !legacyLink) await login(page, account, account.email, 'V154');
 
     active = path.resolve(candidateDir);
     await page.reload();
@@ -133,6 +144,10 @@ async function emulatorRequest(route, url) {
     assert.equal(after.device, legacy.device);
     assert.deepEqual(JSON.parse(after.backup).settings, preferences);
     if (account) {
+      if (legacyLink) {
+        assert.equal(after.allowed, false);
+        await login(page, account, account.username, 'V156 legacy repair');
+      }
       await page.waitForFunction(() => XMSOnline.allowed());
       assert.deepEqual(await page.evaluate(() => [xmsUid(), getAuthUser()?.username]), [account.uid, account.username]);
       assert.deepEqual(await account.read(), account.values);
@@ -141,7 +156,9 @@ async function emulatorRequest(route, url) {
         xmsApi('GET', '/statistik/' + username + '.json'), xmsApi('GET', '/xms155/balances/' + uid + '.json'),
       ]), { username: account.username, uid: account.uid });
       assert.deepEqual(legacyData, account.values.slice(2));
-      console.log('PASS V154 to V156 Chromium retains Firebase Emulator UID and original profile, statistics and legacy balance');
+      console.log(legacyLink
+        ? 'PASS V156 repairs verified legacy username with missing profile UID and index; original fields and history retained'
+        : 'PASS V154 to V156 Chromium retains Firebase Emulator UID and original profile, statistics and legacy balance');
     } else {
       assert.equal(after.allowed, false);
     }

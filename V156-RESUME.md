@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06h · Pemulihan tautan akun lama V156
+
+Basis terverifikasi 097fd1fb1eb3c0b1d6789c33a0682c5bf9284bab. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan skenario akun terverifikasi dengan profil warisan tanpa UID dan tanpa indeks, diuji melalui formulir login V156 dan Rules emulator asli.
+
+Berkas perubahan termasuk V156-TRANSITION.md, evidence/v156-legacy-link.txt, tools/v156-webview-migration.cjs.
+
+Login username memperbaiki UID dan indeks. Nama profil, statistik, saldo lama, dan satu akun tetap terjaga. Bukti di evidence/v156-legacy-link.txt.
+
+Lanjutan berikutnya. Lanjutkan ledger penuh, soak dan HP fisik. Kelayakan backend resmi dalam target Rp0 dan persetujuan pemilik masih menjadi gerbang rilis.
+
 ## T06g · Retensi akun sintetis V154 ke V156
 
 Basis terverifikasi c2b10a830375e87a4a34a51eb82ce8a54f112867. SHA checkpoint ini tersedia dari git log -1.

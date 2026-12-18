@@ -50,3 +50,5 @@ Actions 50338544441 berstatus sukses pada commit sumber `4ff244d`. Verifikasi AP
 ### Retensi akun sintetis saat berganti aset
 
 Mode `--account` pada `tools/v156-webview-migration.cjs` membuka kedua aset APK di origin Chromium yang sama. SDK Auth diarahkan ke emulator dan Rules repo tetap dievaluasi di RTDB Emulator. Akun sintetis masuk melalui alur V154 dan sesi dipulihkan saat aset V156 dimuat. UID, profil, pemetaan email, statistik, saldo lama, preferensi dan jumlah akun tetap sama. Uji ini mencakup satu akun yang sudah tertaut. Skenario akun historis tanpa tautan, seluruh entri ledger, serta integrasi native dengan data server tetap menjadi gerbang tersendiri. [Bukti akun](evidence/v156-account-migration.txt)
+
+Mode `--account --legacy-link` meniru akun terverifikasi yang memiliki profil lama tanpa pengikat UID dan tanpa indeks email. Login V156 memakai username lama melalui SDK Auth Emulator. UI menautkan UID dan membuat indeks sambil mempertahankan nama profil, statistik, saldo historis, dan satu identitas akun. [Bukti pemulihan tautan](evidence/v156-legacy-link.txt)

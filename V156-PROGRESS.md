@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06h · Pemulihan tautan akun lama V156
+
+Tambahkan skenario akun terverifikasi dengan profil warisan tanpa UID dan tanpa indeks, diuji melalui formulir login V156 dan Rules emulator asli.
+
+Login username memperbaiki UID dan indeks. Nama profil, statistik, saldo lama, dan satu akun tetap terjaga. Bukti di evidence/v156-legacy-link.txt.
+
 ## T06g · Retensi akun sintetis V154 ke V156
 
 Pengujian Chromium menukar aset APK pada origin yang sama. Auth dan RTDB Emulator mempertahankan sesi dan mengevaluasi Rules repo.

@@ -1,0 +1,1 @@
+PASS V156 repairs verified legacy username with missing profile UID and index; original fields and history retained

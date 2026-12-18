@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06h · Pemulihan tautan akun lama V156
+
+Login username memperbaiki UID dan indeks. Nama profil, statistik, saldo lama, dan satu akun tetap terjaga. Bukti di evidence/v156-legacy-link.txt.
+
 ## T06g · Retensi akun sintetis V154 ke V156
 
 Akun bertaut mempertahankan UID, profil, indeks, statistik, saldo lama, lima preferensi dan ID perangkat. Jumlah akun tetap satu. Bukti di evidence/v156-account-migration.txt. Changelog kandidat tersedia.
