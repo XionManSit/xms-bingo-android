@@ -38,7 +38,7 @@ function createSheet(rows) { return {
   },
 }; }
 const spreadsheet = {
-  getName: () => 'Synthetic V156',
+  getName: () => 'XMS Bingo V156 Database',
   getSheetByName: name => tables.has(name) ? createSheet(tables.get(name)) : null,
   insertSheet(name) { const data = []; tables.set(name, data); return createSheet(data); },
 };
@@ -143,6 +143,18 @@ try {
   assert.equal(context.v156PreviewRetention().eligible.length, 0);
   assert.equal(context.v156RemoveHourly().removed, 1);
   assert.equal(triggers.length, 0);
+  assert.throws(() => context.v156ProvisionSynthetic(), /Matikan penghapusan/);
+  const provision = vm.createContext(Object.fromEntries(
+    ['SpreadsheetApp', 'Session', 'ScriptApp', 'LockService', 'Utilities'].map(name => [name, context[name]])));
+  vm.runInContext(fs.readFileSync('ops/v156-sheets/Backup.gs', 'utf8')
+    .replace("V156_SHEET_ID = ''", "V156_SHEET_ID = 'test_sheet_identifier'")
+    .replace("V156_OPERATOR_EMAIL = ''", "V156_OPERATOR_EMAIL = 'operator@example.invalid'"), provision);
+  assert.equal(provision.v156ProvisionSynthetic().trigger, 'INSTALLED');
+  const rowCount = rows.length;
+  assert.equal(provision.v156ProvisionSynthetic().trigger, 'EXISTS');
+  assert.equal(rows.length, rowCount);
+  assert.equal(triggers.length, 1);
+  console.log('PASS single-run synthetic verification before trigger creation, without retention deletion');
   console.log('PASS owner-only, one hourly trigger, processed queue, 30-day retention preserves 3, restore preview and stale export clearing');
   assert.equal(holding, false);
   console.log('PASS Sheets contract mock: multi-cell archive, replay, encrypted round-trip, 5 invalid archives and lock release');

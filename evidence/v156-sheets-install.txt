@@ -1,0 +1,4 @@
+PASS single-run synthetic verification before trigger creation, without retention deletion
+PASS owner-only, one hourly trigger, processed queue, 30-day retention preserves 3, restore preview and stale export clearing
+PASS Sheets contract mock: multi-cell archive, replay, encrypted round-trip, 5 invalid archives and lock release
+PASS official API mock: dry run, conflict guard, private backup, single-file change, read-back and replay

@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01h · Pemasang Apps Script API dan verifikasi sintetis
+
+Basis terverifikasi 0ff4fddf26595f14e2730c1960aef134ab07699a. SHA checkpoint ini tersedia dari git log -1.
+
+Tambah pemasang resmi yang mempertahankan file lain, backup sebelum tulis, pemeriksaan edit bersamaan dan verifikasi read-back. Sediakan sekali jalan untuk uji Google sintetis sebelum trigger dengan retensi penghapusan mati.
+
+Berkas perubahan termasuk evidence/v156-sheets-install.txt, ops/v156-sheets/Backup.gs, ops/v156-sheets/README.md, ops/v156-sheets/install.cjs, tools/v156-sheets-backup.cjs, tools/v156-sheets-install.cjs.
+
+HIJAU API dan Apps Script pada simulasi lokal. KUNING akses browser tidak tersedia, Script ID dan persetujuan OAuth proyek belum terverifikasi. Tidak ada unggahan atau trigger Google yang dibuat dari sesi ini.
+
+Lanjutan berikutnya. Lanjutkan kontrak peluncuran katalog V156. Jalankan pemasangan Google hanya setelah akses resmi dan Script ID tersedia.
+
 ## T03a · Kontrak katalog 13 judul dan mode
 
 Basis terverifikasi 9394af171bf06635fef9c89f335ec0f529df1cc4. SHA checkpoint ini tersedia dari git log -1.

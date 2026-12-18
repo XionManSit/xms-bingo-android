@@ -1,5 +1,5 @@
-# V156 · T03a · Kontrak katalog 13 judul dan mode
+# V156 · T01h · Pemasang Apps Script API dan verifikasi sintetis
 
-Sambungkan katalog V156 ke kandidat UI tanpa mengubah data historis. Uji peluncuran room dan permainan terpilih. Validasi layanan resmi tetap terbuka.
+Lanjutkan kontrak peluncuran katalog V156. Jalankan pemasangan Google hanya setelah akses resmi dan Script ID tersedia.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

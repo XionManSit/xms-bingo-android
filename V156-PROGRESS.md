@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01h · Pemasang Apps Script API dan verifikasi sintetis
+
+Tambah pemasang resmi yang mempertahankan file lain, backup sebelum tulis, pemeriksaan edit bersamaan dan verifikasi read-back. Sediakan sekali jalan untuk uji Google sintetis sebelum trigger dengan retensi penghapusan mati.
+
+HIJAU API dan Apps Script pada simulasi lokal. KUNING akses browser tidak tersedia, Script ID dan persetujuan OAuth proyek belum terverifikasi. Tidak ada unggahan atau trigger Google yang dibuat dari sesi ini.
+
 ## T03a · Kontrak katalog 13 judul dan mode
 
 Tentukan ID dan kategori 13 judul. Gunakan kontrak yang sama dalam pemeriksaan EXP dan pertahankan pengenal V155.

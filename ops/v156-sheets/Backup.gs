@@ -205,6 +205,34 @@ function v156BackupHourly() {
   return summary;
 }
 
+// This ciphertext contains a repository test fixture with zero player accounts.
+// The fixture key is not installed or used by Apps Script.
+const V156_PROVISION_FIXTURE = 'WE1TQjE1NgoAAACReyJmb3JtYXQiOjEsInNvdXJjZSI6InN5bnRoZXRpYyIsImNyZWF0ZWRBdCI6MTc5NzU5NDA2MzQ1OSwic2l6ZSI6NzYsInNoYTI1NiI6ImYzYTMyZDQ4ODExMmFlOTMxNjMwYzVlZDg5MzM3YzE0MTM3OTgzNGYxZTM2NDUxMzE1ODRlYTA2ODE2ZDYwZjgifTxpSDoz7dDbP+WwX2kU2xILKA505xOI8WKCKoHDPEm+mpePZ4QMR3euB+ajWHvneKvDT4EuMIOnH0dO/JGML6OXiDMnjAM3rKxSu9tJRlkHOq4uCuHd/TXzKuC3ZzH4waOKJIm4pn9L';
+
+function v156ProvisionSynthetic() {
+  v156TestKoneksi();
+  if (v156Spreadsheet_().getName() !== 'XMS Bingo V156 Database') throw new Error('Spreadsheet tidak sesuai');
+  if (V156_AUTO_RETENTION) throw new Error('Matikan penghapusan otomatis sebelum pengujian');
+  v156Setup();
+  const checked = readOpaqueArchive_(V156_PROVISION_FIXTURE);
+  const first = saveSyntheticBackup(V156_PROVISION_FIXTURE, checked.id);
+  const second = saveSyntheticBackup(V156_PROVISION_FIXTURE, checked.id);
+  const preview = previewSyntheticBackup(checked.id);
+  if (!preview || first.capturedAt !== second.capturedAt ||
+      exportSyntheticBackup(checked.id) !== V156_PROVISION_FIXTURE) {
+    throw new Error('Backup, deduplikasi atau pratinjau restore gagal');
+  }
+  const retention = v156PreviewRetention();
+  if (retention.automatic) throw new Error('Penghapusan otomatis tidak boleh aktif');
+  // Only reached after checks run in this Google project. This test does not
+  // overwrite a pending restore request or consume queued work.
+  const trigger = v156InstallHourly();
+  const result = { status: 'PASS', syntheticArchive: checked.id, code: 'V156',
+    trigger: trigger.status, retentionDryRun: true };
+  console.log(JSON.stringify(result));
+  return result;
+}
+
 function v156InstallHourly() {
   v156Setup();
   return backupLock_(() => {

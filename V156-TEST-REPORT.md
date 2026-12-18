@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01h · Pemasang Apps Script API dan verifikasi sintetis
+
+HIJAU API dan Apps Script pada simulasi lokal. KUNING akses browser tidak tersedia, Script ID dan persetujuan OAuth proyek belum terverifikasi. Tidak ada unggahan atau trigger Google yang dibuat dari sesi ini.
+
 ## T03a · Kontrak katalog 13 judul dan mode
 
 HIJAU kontrak 13 judul, 6 AI dengan empat tingkat, 2 Bingo manusia dan 5 tema slot. Regresi EXP 116 kasus sah dan 57 penolakan lulus. KUNING integrasi UI, lintas perangkat dan permainan end-to-end.
