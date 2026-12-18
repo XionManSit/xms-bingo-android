@@ -1,0 +1,20 @@
+PASS complete local match: gaple (20 transitions)
+PASS complete local match: warna (28 transitions)
+PASS complete local match: kapal (62 transitions)
+PASS complete local match: kotak (24 transitions)
+PASS complete local match: reversi (60 transitions)
+PASS complete local chess checkmate
+PASS complete local match simulations 21/21 (deterministic engine paths; not browser multiplayer).
+PASS legacy login verification guidance (6 helper cases; not end-to-end authentication)
+PASS emo 10 questions x 4 orders, player response independent
+PASS kuis 10 questions x 4 orders, player response independent
+PASS six drawing templates with rotation of stroke order, scaling, translation, jitter, unrelated labels and 4 invalid inputs
+PASS 11 word targets using feedback only, maximum guesses 2
+PASS Reversi, interrupted TTT worker, one legal reply, account clearing and closed private dialog
+PASS routes, login, synthetic session, board gate, disconnect, reconnect, logout
+PASS Tic Tac Toe, grid history and four legal worker decisions
+PASS 21 authenticated fixture lobbies and 18 bot starts. No multiplayer match result asserted.
+PASS browser 10 rounds each Kuis and Emoji with history, drawing of a house by pointer
+PASS shortcut 10 Penghapusan akun
+PASS shortcut 11 Diagnostik
+PASS security and moderation

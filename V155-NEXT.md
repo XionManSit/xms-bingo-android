@@ -1,5 +1,5 @@
-# V155 · M25 · R14 R16 R22 Pengurangan beban animasi dan data HWUI
+# V155 · M26 · R06 R19 R24 Pemulihan papan dan riwayat AI
 
-Tambahkan jeda dan pemulihan AI, jalankan debug Android dengan perubahan M25–26, periksa HWUI serta ulangi uji signed pada versi terkini.
+Periksa Actions debug M26 sebelum uji signed. Lanjutkan beban sintetis, keamanan akun, pengukuran operasi backend dan soak.
 
 Lihat V155-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V155-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

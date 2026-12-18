@@ -36,7 +36,9 @@ function lock(reason){
   document.querySelector('#resume155')?.remove();
   window.dispatchEvent(new Event('xms-pause'));
   for(const doc of [document,landing()?.document])doc?.querySelectorAll('dialog.u-dialog[open]').forEach(v=>v.close());
-  if(document.getElementById('v134BotBoard'))window.XMS134?.close();
+  // Remove account-specific dialogs as soon as verification is lost.
+  window.XMS138?.close();
+  window.XMS134?.suspend(was.uid,was.name);
   if(protectedPages.includes(window.xmsViewAktif))window.switchView('landing');
   for(const id of protectedPages){
    const frame=document.getElementById('frame-'+id);
@@ -45,6 +47,7 @@ function lock(reason){
    }
   }
  }
+ if(!profile()||!window.xmsUid?.())window.XMS134?.forgetBoard();
  const indicator=document.getElementById('network155');
  if(indicator)indicator.textContent=reason?'Jaringan terputus':'Perlu verifikasi';
  const status=document.getElementById('session155');

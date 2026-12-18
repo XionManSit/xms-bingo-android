@@ -79,6 +79,43 @@ fs.mkdirSync(out,{recursive:true});
   await p.evaluate(()=>xmsGame132Action({type:'rev',i:19}));
   await p.waitForFunction(()=>document.querySelector('#v134BotInfo').textContent==='Giliran kamu');
   assert.equal(await p.evaluate(()=>liveWorkers),0);
+  const interrupt=async()=>{
+   await c.setOffline(true);
+   await p.waitForFunction(()=>!XMSOnline.allowed()&&!document.getElementById('v134BotBoard')&&liveWorkers===0);
+   await c.setOffline(false);
+   await p.waitForFunction(()=>XMSOnline.allowed());
+   await p.evaluate(()=>XMS134.aiBoard());
+   await p.locator('#v155ContinueAI').click();
+  };
+  await interrupt();
+  assert.equal(await p.locator('#aiHistory155 li').count(),2);
+  assert.equal(await p.locator('#v134BotGame').inputValue(),'reversi');
+  assert.equal(await p.locator('#v134BotInfo').innerText(),'Giliran kamu');
+  await p.selectOption('#v134BotGame','ttt');
+  await p.click('#v134BotStart');
+  await p.evaluate(()=>{
+   document.querySelector('#v134BotBoard [data-i="4"]').click();
+   if(!liveWorkers)throw Error('Expected pending decision');
+   XMSOnline.lock('Jeda');
+  });
+  await interrupt();
+  await p.waitForFunction(()=>document.querySelectorAll('#aiHistory155 li').length===2&&liveWorkers===0);
+  assert.equal(await p.locator('#v134BotBoard [data-i]').filter({hasText:'O'}).count(),1);
+  assert.equal(await p.locator('#v134BotBoard [data-i="4"]').innerText(),'X');
+  await p.evaluate(()=>XMSOnline.lock('Jeda'));
+  await p.evaluate(async()=>{
+   clearAuthUser();setAuthUser({username:'Demo'});await XMSOnline.changed();XMS134.aiBoard();
+  });
+  await p.waitForFunction(()=>XMSOnline.allowed());
+  assert.equal(await p.locator('#v155ContinueAI').count(),0);
+  await p.evaluate(()=>XMS134.close());
+  await p.evaluate(()=>XMS138.ranked());
+  await p.locator('#xms138Dialog[open]').waitFor();
+  await c.setOffline(true);
+  await p.waitForFunction(()=>!XMSOnline.allowed()&&!document.querySelector('#xms138Dialog[open]'));
+  await c.setOffline(false);
+  await p.waitForFunction(()=>XMSOnline.allowed());
+  console.log('PASS Reversi, interrupted TTT worker, one legal reply, account clearing and closed private dialog');
   await p.evaluate(()=>{openPapan();});
   await p.waitForFunction(()=>document.querySelector('#frame-papan').contentWindow.document.documentElement?.dataset.ui==='papan');
   await p.evaluate(()=>{

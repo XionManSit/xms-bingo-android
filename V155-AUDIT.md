@@ -69,3 +69,7 @@ Sebelum perbaikan, kegagalan RTDB yang terlambat dapat memutus sesi baru. Nomor 
     firebase emulators:exec --project demo-xms-v155 --only auth,firestore,database "node tools/v155-slots.cjs && node tools/v155-emulator.cjs && node tools/v155-http.cjs --browser"
 
 Jalankan dari root setelah npm run prepare:embedded, dengan Chromium, Playwright, Java 21 dan paket functions tersedia. Batasi tujuan emulator ke loopback. Integrasi browser mengganti URL layanan hanya di memori. Produksi tetap terkunci. Data Firestore mendapat lastByGame per UID yang ditulis atomik dan menunjuk entri immutable per judul. Versi lama tanpa referensi masih bisa membaca 30 entri terbaru. Snapshot lama memerlukan pengisian indeks dari riwayat lengkap saat migrasi. Jangan mengimpor tanpa audit.
+
+## M23–26 · kelanjutan M22
+
+Bukti upgrade signed M22 dan 60 menit disimpan di M23. R29 menambah migrasi V154 dari tag terverifikasi dalam satu konteks Chromium. Uji tidak menyentuh produksi. Perubahan M25 menyatukan ukuran petak, membatasi lapisan animasi dan menambah pengukuran frame. M26 menyimpan status sementara AI di memori setelah putus jaringan. Dialog sesi sebelumnya ditutup, peran dan sesi diverifikasi sebelum lanjut. Tidak ada koleksi, izin atau perubahan aset biner baru. APK M22 mendahului kedua perubahan runtime.

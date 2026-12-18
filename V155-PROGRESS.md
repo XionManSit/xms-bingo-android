@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M26 · R06 R19 R24 Pemulihan papan dan riwayat AI
+
+Jeda AI ketika sesi perlu diperiksa. Tawarkan lanjutkan hanya untuk akun yang sama selama lima menit. Tutup dialog privat. Jalankan Android debug dengan pengukuran HWUI dari M25.
+
+HIJAU putus saat worker Tic Tac Toe berpikir, satu balasan setelah lanjut, giliran dan riwayat Reversi, logout, 18 start AI, 21 lobi dan simulasi mesin, dua kuis penuh dan uji pointer. KUNING penghentian proses Android dan perangkat fisik.
+
 ## M25 · R14 R16 R22 Pengurangan beban animasi dan data HWUI
 
 Gabungkan pengukuran geometri, batasi kanvas dan gerakan per simbol pada Low dan Medium. Tambahkan pembacaan durasi Android terpisah dari RAF tanpa mereset statistik.

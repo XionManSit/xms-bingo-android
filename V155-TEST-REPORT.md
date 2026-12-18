@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M26 · R06 R19 R24 Pemulihan papan dan riwayat AI
+
+HIJAU putus saat worker Tic Tac Toe berpikir, satu balasan setelah lanjut, giliran dan riwayat Reversi, logout, 18 start AI, 21 lobi dan simulasi mesin, dua kuis penuh dan uji pointer. KUNING penghentian proses Android dan perangkat fisik.
+
 ## M25 · R14 R16 R22 Pengurangan beban animasi dan data HWUI
 
 HIJAU empat viewport, lima dunia, audio, 40 putaran serta semua petak Medium dan Ultra. Tes awal jumlah panggilan Medium gagal setelah pengelompokan, diperluas dengan cakupan tiap kolom dan seluruh pengujian Ultra. KUNING efek perubahan pada Android.

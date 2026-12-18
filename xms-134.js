@@ -67,9 +67,44 @@ if(src){
 r.append(star,play);body.append(r);star.onclick=action(async()=>{await api(f[g]?'DELETE':'PUT',base+'favorites/'+uid()+'/'+g+'.json',f[g]?undefined:true);f[g]=!f[g];star.textContent=(f[g]?'★ ':'☆ ')+names[g];});play.onclick=()=>{close();if(g==='bingo75')root.openBingo75Home();else if(g==='multi')root.openMultiPlayer();else root.openPapan('',g);};});}
 async function invitations(){let n=requireUser(),t=open('Notifikasi undangan');let rows=await api('GET','/undangan/'+encodeURIComponent(n)+'.json')||{};if(t!==screen)return;let entries=Object.entries(rows).filter(([k,v])=>now()-v.waktu<600000&&!root.XMS135?.blocked(v.dari)).sort((a,b)=>b[1].waktu-a[1].waktu);if(!entries.length)body.textContent='Tidak ada undangan aktif.';for(let [k,v] of entries){let g=root.XMSRoom.game(v.kode)||v.game||'ttt',r=document.createElement('div');r.className='v134item';r.innerHTML='<b>'+safe(v.dari)+'</b> · '+safe(names[g]||g)+' · '+safe(v.kode)+'<div class="v134row"><button data-ok>Gabung</button><button data-no>Abaikan</button></div>';body.append(r);let path='/undangan/'+encodeURIComponent(n)+'/'+encodeURIComponent(k)+'.json';r.querySelector('[data-no]').onclick=action(async()=>{await api('DELETE',path);r.remove();});r.querySelector('[data-ok]').onclick=action(async()=>{await api('DELETE',path);close();if(g==='bingo75')root.openBingo75Player(v.kode);else if(g==='multi')root.openMultiPlayer(v.kode);else root.openPapan(v.kode,g);});}}
 async function pollInvites(){if(!uid()||!me()?.username){let b=document.getElementById('v134InviteAlert');if(b)b.hidden=true;return;}if(document.hidden||!navigator.onLine)return;await root.XMS135?.loadBlocks();let n=me().username;if(inviteAccount!==uid()){inviteSeen.clear();inviteAccount=uid();}try{let rows=await api('GET','/undangan/'+encodeURIComponent(n)+'.json')||{},items=Object.entries(rows).filter(([k,v])=>now()-v.waktu<600000&&!root.XMS135?.blocked(v.dari));if(me()?.username!==n||inviteAccount!==uid()||document.hidden)return;let b=document.getElementById('v134InviteAlert');if(!b){b=document.createElement('button');b.id='v134InviteAlert';b.onclick=()=>action(invitations)();document.body.append(b);}b.textContent='🔔 '+items.length+' undangan';b.hidden=!items.length;for(let [k,v] of items){if(!inviteSeen.has(k))root.XMS137?.notify('invite',inviteAccount+'|'+k);inviteSeen.add(k);}}catch(e){}}
+// One unfinished board in memory only. Never serialize private hands or put them into Firebase.
+let paused=null,expiry=0;
+function forgetBoard(){
+ clearTimeout(expiry);paused=null;
+ document.getElementById('v155ContinueAI')?.remove();
+}
+function suspend(owner,name){
+ if(bot&&owner===uid()&&name===me()?.username){
+  const {g,d,s}=bot;
+  const ended=g==='ttt'?!!tttWin(s):g==='suit'?s.you>=2||s.bot>=2:s.winner!==undefined;
+  forgetBoard();
+  if(!ended){
+   paused={owner,name,g,d,s,until:Date.now()+300000,
+    history:Array.from(document.querySelectorAll('#aiHistory155 li'),li=>li.textContent).slice(0,80)};
+   expiry=setTimeout(forgetBoard,300000);
+  }
+ }
+ if(paused&&(paused.owner!==uid()||paused.name!==me()?.username))forgetBoard();
+ close();
+}
+function canContinue(){
+ return paused&&paused.until>Date.now()&&paused.owner===uid()&&paused.name===me()?.username&&root.XMSOnline?.allowed();
+}
+root.addEventListener('xms-ready',()=>{if(!canContinue())forgetBoard();});
 function aiBoard(){
  if(!root.XMSOnline?.allowed())return root.XMS155?.notify('Periksa login dan koneksi.',true);
  open('AI Papan');body.innerHTML='<p>Extreme · Tic Tac Toe, Catur, Reversi, Sambung Kotak, Connect Four dan Gomoku. Strategi lokal untuk Ludo, Gaple, Kartu Warna dan Perang Kapal. Bot kuis membaca soal, bot gambar membandingkan pola. Hasil AI tidak masuk ranking.</p>'+select('v134BotGame',botGames)+btn('v134BotStart','Mulai')+'<div id="v134BotInfo" role="status"></div><div id="v134BotBoard"></div><details hidden id="aiHistory155"><summary>Riwayat langkah</summary><ol></ol></details>';
+ if(canContinue()){
+  const button=document.createElement('button');button.id='v155ContinueAI';
+  button.textContent='Lanjutkan '+names[paused.g];
+  button.onclick=()=>{
+   if(!canContinue()){forgetBoard();return;}
+   const saved=paused;forgetBoard();
+   q('#v134BotGame').value=saved.g;
+   startBot(saved.g,saved.d,saved);
+  };
+  q('#v134BotGame').before(button);
+ }
  bind('v134BotStart',()=>startBot(q('#v134BotGame').value));root.XMS142?.picker();
 }
 function recordStep155(b,actor,action){
@@ -79,20 +114,24 @@ function recordStep155(b,actor,action){
  const ol=host.querySelector('ol'),item=document.createElement('li');
  const cell=i=>String.fromCharCode(97+i%16)+(8-Math.floor(i/16));
  const labels={roll:'Lempar dadu',piece:'Bidak',draw:'Ambil',pass:'Lewati',card:'Kartu',tile:'Domino',edge:'Sisi',rev:'Petak',shot:'Target',place:'Posisi'};
- const text=action.type==='chess'?cell(action.f)+' → '+cell(action.t):
-  (labels[action.type]||'Langkah')+(Number.isInteger(action.i)?' '+(action.i+1):'');
+ const text=action.summary||(action.type==='chess'?cell(action.f)+' → '+cell(action.t):
+  (labels[action.type]||'Langkah')+(Number.isInteger(action.i)?' '+(action.i+1):''));
  item.textContent=(actor?'Bot':'Kamu')+' · '+text;
  ol.prepend(item);host.hidden=false;
  if(ol.childElementCount>80)ol.lastElementChild.remove();
 }
-function startBot(g,d='hard'){cancelSearch();if(!root.XMSOnline?.allowed()||!botGames.includes(g))return;const log=q('#aiHistory155');if(log){log.hidden=true;log.open=false;log.querySelector('ol').replaceChildren();}
-q('#v134BotBoard').inert=false;root.XMS144?.reset(q('#v134BotBoard'));root.XMS142?.setGame(g,q('#v134BotBoard'));clearTimeout(botTimer);root.XMSBot135?.stop();let ur=['Kamu','Bot'];if(root.XMSBot135.extra.includes(g)){let b={g,d,s:root.XMSBot135.start(g,d)};bot=b;let el=q('#v134BotBoard');q('#v134BotInfo').textContent='AI · '+names[g];const paint=async()=>{
+function startBot(g,d='hard',saved){cancelSearch();forgetBoard();if(!root.XMSOnline?.allowed()||!botGames.includes(g))return;const log=q('#aiHistory155');if(log){log.hidden=true;log.open=false;log.querySelector('ol').replaceChildren();}
+if(saved?.history.length&&log){
+ for(const t of saved.history){const li=document.createElement('li');li.textContent=t;log.querySelector('ol').append(li);}
+ log.hidden=false;
+}
+q('#v134BotBoard').inert=false;root.XMS144?.reset(q('#v134BotBoard'));root.XMS142?.setGame(g,q('#v134BotBoard'));clearTimeout(botTimer);root.XMSBot135?.stop();let ur=['Kamu','Bot'];if(root.XMSBot135.extra.includes(g)){let b={g,d,s:saved?.s??root.XMSBot135.start(g,d)};bot=b;let el=q('#v134BotBoard');q('#v134BotInfo').textContent='AI · '+names[g];const paint=async()=>{
  const state=b.s,thinking=['gomo','c4'].includes(g)&&state.turn===1&&state.winner===undefined;
  root.XMSBot135.render(el,state,s=>{if(!root.XMSOnline?.allowed()||bot!==b)return;
   if(['gomo','c4'].includes(g)){
    const index=state.b.findIndex((v,i)=>v!==s.b[i]);
    if(index>=0)recordStep155(b,0,{type:'place',i:g==='c4'?index%7:index});
-  }
+  }else if(s.log&&s.log!==state.log)recordStep155(b,1,{summary:s.log.slice(-120)});
   b.s=s;paint();});
  el.inert=thinking;
  q('#v134BotInfo').textContent=thinking?'AI berpikir…':'AI · '+names[g];
@@ -101,7 +140,7 @@ q('#v134BotBoard').inert=false;root.XMS144?.reset(q('#v134BotBoard'));root.XMS14
   const a=await aiMove(g,b);
   if(root.XMSOnline?.allowed()&&bot===b&&b.s===state){b.s=root.XMSBot135.gridStep(state,a.i);recordStep155(b,1,a);paint();}
  }catch(e){if(bot===b)note(e.message);}
-};paint();return;}bot={g,d,ur,id:Date.now()+Math.random(),s:g==='ttt'?Array(9).fill(''):g==='suit'?{you:0,bot:0}:root.XMS132.init(g,ur)};paintBot();}
+};paint();return;}bot={g,d,ur,id:Date.now()+Math.random(),s:saved?.s??(g==='ttt'?Array(9).fill(''):g==='suit'?{you:0,bot:0}:root.XMS132.init(g,ur))};paintBot();}
 function botActions(k,s,strategic=false){let i=s.turn;switch(k){case'ludo':return s.die?root.XMS132.ludoMoves(s).map(i=>({type:'piece',i})):[{type:'roll'}];case'gaple':{let a=s.hands[i].flatMap((v,i)=>root.XMS132.gapOptions(s,v).map(end=>({type:'tile',i,end})));return a.length?a:[{type:s.stock.length?'draw':'pass'}];}case'warna':{let t=s.pile[s.pile.length-1],a=s.hands[i].flatMap((v,i)=>v.c===-1?[{type:'card',i,color:strategic?0:Math.floor(Math.random()*4)}]:v.c===s.color||v.v===t.v?[{type:'card',i}]:[]);return a.length?a:[{type:'draw'}];}case'kapal':return Array.from({length:49},(_,i)=>i).filter(i=>!s.shots[s.turn].includes(i)).map(i=>({type:'shot',i}));case'kotak':return s.edges.flatMap((v,i)=>v===-1?[{type:'edge',i}]:[]);case'reversi':return root.XMS132.revMoves(s.b,s.turn).map(i=>({type:'rev',i}));case'catur':return root.XMS132.chLegal(s.chess).map(m=>({type:'chess',f:m.f,t:m.t,p:m.p}));default:return [];}}
 let cancelSearch=()=>{};
 function aiMove(g,b,opts){
@@ -126,22 +165,21 @@ function paintBot(){if(!bot||!body)return;let b=bot,g=b.g,el=q('#v134BotBoard'),
  if(!root.XMSOnline?.allowed()||bot!==b||el.inert||tttWin(b.s)||b.s[+x.dataset.i])return;
  const pos=+x.dataset.i;
  b.s[pos]='X';x.textContent='X';recordStep155(b,0,{type:'place',i:pos});
- if(!tttWin(b.s)){
-  el.inert=true;info.textContent='AI berpikir…';
-  try{
-   const move=await aiMove(g,b);
-   if(bot!==b||!root.XMSOnline?.allowed())return;
-   if(!Number.isInteger(move.i)||b.s[move.i]!=='' )throw Error('Langkah tidak sah.');
-   b.s[move.i]='O';recordStep155(b,1,move);
-  }catch(e){if(bot===b)note(e.message);return;}
-  finally{if(bot===b)el.inert=false;}
- }
  paintBot();
-});root.XMS142?.decorate(el,g,w==='X');return;}if(g==='suit'){let s=b.s,done=s.you>=2||s.bot>=2;info.textContent='Kamu '+s.you+' — '+s.bot+' Bot'+(done?(s.you>=2?' · Kamu menang!':' · Bot menang.'):'')+(s.log?' · '+s.log:'');el.innerHTML=['Batu','Gunting','Kertas'].map((x,i)=>'<button data-i="'+i+'" '+(done?'disabled':'')+'>'+x+'</button>').join('');el.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{if(!root.XMSOnline?.allowed()||bot!==b||s.you>=2||s.bot>=2)return;Object.assign(s,suitRound(s,+x.dataset.i,b.d));paintBot();});root.XMS142?.decorate(el,g,done&&s.you>=2);return;}let s=b.s,done=s.winner!==undefined;info.textContent=done?(s.winner<0?'Seri':s.winner===0?'Kamu menang!':'Bot menang.'):(s.turn===0?'Giliran kamu':'Bot berpikir…');root.XMS132.render(el,g,s,b.ur,'Kamu','aiBoard-'+b.id,done);if(!done&&s.turn===1)botTimer=setTimeout(async()=>{if(!root.XMSOnline?.allowed()||bot!==b)return;try{let opts=botActions(g,b.s,true);if(!opts.length)throw Error('Bot tidak memiliki langkah.');let a=await aiMove(g,b,opts);if(!root.XMSOnline?.allowed()||bot!==b)return;b.s=root.XMS132.move(g,b.s,1,2,a);recordStep155(b,1,a);paintBot();}catch(e){if(bot===b)note(e.message);}},200);}
+});
+ if(!w&&b.s.filter(Boolean).length%2===1){
+  el.inert=true;info.textContent='AI berpikir…';
+  aiMove(g,b).then(move=>{
+   if(bot!==b||!root.XMSOnline?.allowed())return;
+   if(!Number.isInteger(move.i)||b.s[move.i]!=='')throw Error('Langkah tidak sah.');
+   b.s[move.i]='O';recordStep155(b,1,move);el.inert=false;paintBot();
+  }).catch(e=>{if(bot===b)note(e.message);});
+ }
+ root.XMS142?.decorate(el,g,w==='X');return;}if(g==='suit'){let s=b.s,done=s.you>=2||s.bot>=2;info.textContent='Kamu '+s.you+' — '+s.bot+' Bot'+(done?(s.you>=2?' · Kamu menang!':' · Bot menang.'):'')+(s.log?' · '+s.log:'');el.innerHTML=['Batu','Gunting','Kertas'].map((x,i)=>'<button data-i="'+i+'" '+(done?'disabled':'')+'>'+x+'</button>').join('');el.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{if(!root.XMSOnline?.allowed()||bot!==b||s.you>=2||s.bot>=2)return;Object.assign(s,suitRound(s,+x.dataset.i,b.d));recordStep155(b,0,{summary:x.textContent});recordStep155(b,1,{summary:s.log});paintBot();});root.XMS142?.decorate(el,g,done&&s.you>=2);return;}let s=b.s,done=s.winner!==undefined;info.textContent=done?(s.winner<0?'Seri':s.winner===0?'Kamu menang!':'Bot menang.'):(s.turn===0?'Giliran kamu':'Bot berpikir…');root.XMS132.render(el,g,s,b.ur,'Kamu','aiBoard-'+b.id,done);if(!done&&s.turn===1)botTimer=setTimeout(async()=>{if(!root.XMSOnline?.allowed()||bot!==b)return;try{let opts=botActions(g,b.s,true);if(!opts.length)throw Error('Bot tidak memiliki langkah.');let a=await aiMove(g,b,opts);if(!root.XMSOnline?.allowed()||bot!==b)return;b.s=root.XMS132.move(g,b.s,1,2,a);recordStep155(b,1,a);paintBot();}catch(e){if(bot===b)note(e.message);}},200);}
 root.xmsGame132Action=async a=>{if(!root.XMSOnline?.allowed()||!bot||!root.XMS132)throw Error('Permainan belum dimulai.');bot.s=root.XMS132.move(bot.g,bot.s,0,2,a);recordStep155(bot,0,a);paintBot();};root.pesan=(id,s)=>note(s);
 async function tournaments(){await identity();let t=open('Turnamen 4 pemain');body.innerHTML='<p>Turnamen eliminasi 4 pemain. Bagan otomatis saat penyelenggara membuka bagan dengan 4 peserta (atau backend aktif). Hasil diperiksa penyelenggara dari room selesai; seri harus diulang. Tidak ada biaya atau hadiah uang.</p><input id="v134TourName" maxlength="50" placeholder="Nama turnamen">'+select('v134TourGame',tourGames)+btn('v134TourCreate','Buat turnamen')+btn('v134TourReload','Muat ulang')+'<div id="v134Tours">Memuat…</div>';root.XMS154?.roomSelect(q('#v134TourGame'));bind('v134TourCreate',async()=>{let title=q('#v134TourName').value.trim(),game=q('#v134TourGame').value;if(!title)throw Error('Isi nama turnamen.');await api('POST',base+'tournaments.json',{title,game,owner:uid(),host:requireUser(),status:'open',created:{'.sv':'timestamp'}});await load();});bind('v134TourReload',()=>load());async function load(){let rows=await api('GET',base+'tournaments.json?orderBy=%22created%22&limitToLast=40')||{};if(t!==screen)return;let el=q('#v134Tours');el.innerHTML='';for(let [id,x] of Object.entries(rows).sort((a,b)=>b[1].created-a[1].created)){let item=document.createElement('div');item.className='v134item';item.innerHTML='<b>'+safe(x.title)+'</b><p>'+safe(names[x.game])+' · '+safe(x.status)+'</p><button>Buka bagan</button>';el.append(item);item.querySelector('button').onclick=action(()=>tournament(id));}if(!Object.keys(rows).length)el.textContent='Belum ada turnamen.';}await load();}
 async function tournament(id){let token=open('Bagan turnamen');let p=base+'tournaments/'+id+'.json',signup=base+'signup/'+id;async function load(){let [t,rows]=await Promise.all([api('GET',p),api('GET',signup+'.json')]);if(token!==screen)return;if(!t)throw Error('Turnamen tidak ada.');let roster=Object.values(rows||{}).sort((a,b)=>a.time-b.time),owner=t.owner===uid();if(owner&&t.status==='open'&&new Set(roster.map(x=>x.name)).size>=4){let ok=await txn(p,old=>old?.status==='open'?seedTournament(old,rows,now()):undefined);if(token!==screen)return;if(ok)return load();}body.innerHTML='<h3>'+safe(t.title)+'</h3><p>'+safe(names[t.game])+' · '+safe(t.status)+'</p><p>Peserta: '+roster.map(x=>safe(x.name)).join(', ')+'</p>'+btn('v134TourRefresh','Muat ulang');bind('v134TourRefresh',load);if(t.status==='open'){body.innerHTML+=btn('v134TourJoin',rows?.[uid()]?'Sudah terdaftar':'Daftar (4 pertama masuk bagan)')+(owner?btn('v134TourStart','Mulai semifinal'):'');bind('v134TourRefresh',load);q('#v134TourJoin').disabled=!!rows?.[uid()];bind('v134TourJoin',async()=>{await api('PUT',signup+'/'+uid()+'.json',{name:requireUser(),time:{'.sv':'timestamp'}});await load();});if(owner)bind('v134TourStart',async()=>{await txn(p,old=>seedTournament(old,rows,now()));await load();});return;}for(let [k,m] of Object.entries(t.matches||{})){let item=document.createElement('div');item.className='v134item';item.innerHTML='<b>'+safe(k==='final'?'Final':k==='s1'?'Semifinal 1':'Semifinal 2')+'</b><p>'+safe(m.a)+' vs '+safe(m.b)+'</p>'+(m.winner?'<p>Menang: '+safe(m.winner)+' · '+safe(m.code)+'</p>':owner&&t.status==='playing'?'<input maxlength="8" placeholder="Kode room hasil"><button>Konfirmasi hasil</button>':'<p>Menunggu hasil pertandingan.</p>');body.append(item);if(item.querySelector('button'))item.querySelector('button').onclick=action(async()=>{let code=root.XMSRoom.normalize(item.querySelector('input').value);if(root.XMSRoom.game(code)!==t.game)throw Error('Kode room tidak sesuai game turnamen.');let r=await fetchRoom(roomRefFrom(t.game,code)),w=matchWinner(t,k,r);await txn(p,old=>{let w2=matchWinner(old,k,r);if(w2!==w)throw Error('Bagan berubah.');return advanceTournament(old,k,w,code);});await load();});}if(t.champion)body.innerHTML+='<h2>🏆 '+safe(t.champion)+'</h2>';bind('v134TourRefresh',load);}await load();}
 let heartbeatBusy=false;async function heartbeat(){if(document.hidden||!navigator.onLine||heartbeatBusy||!uid())return;let ref=view();let roomBtn=document.getElementById('v134RoomTools');roomBtn.hidden=!ref||!ref.code;if(!ref||!ref.code||!root.XMSRoom.game(ref.code))return;heartbeatBusy=true;try{let d=await api('GET',base+'directory/'+ref.code+'.json');if(d&&d.hostUid===uid()){let r=await fetchRoom(ref);if(!r||r.hostKeluar||r.status==='ditutup'||d.session!==(r.createdAt||r.dibuat)){await api('DELETE',base+'directory/'+ref.code+'.json');return;}let m=roomMeta(ref.game,ref.code,r,now());if(m)await api('PUT',base+'directory/'+ref.code+'.json',m);}}catch(e){}finally{heartbeatBusy=false;}}
 function mount(){let b=document.createElement('button');b.id='v134RoomTools';b.textContent='💬 Room+';b.hidden=true;b.onclick=action(roomTools);document.body.append(b);setInterval(()=>{if(document.hidden)return;let r=view();b.hidden=!r||!r.code;},2500);setInterval(heartbeat,45000);setInterval(pollInvites,45000);window.addEventListener('online',()=>{pollInvites();heartbeat();});document.addEventListener('visibilitychange',()=>{if(!document.hidden){let f=root.frameWindow('frame-'+(root.xmsViewAktif||'landing'));try{f?.xmsSambungUlang?.();}catch(e){}pollInvites();heartbeat();}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal)close();});}
-root.XMS134={...pure,identity,dashboard,resume,rooms,roomTools,aiBoard,profile,rankings,hist,favorites,tournaments,invitations,close,join,publish};root.xms134Open=()=>action(dashboard)();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+root.XMS134={...pure,suspend,forgetBoard,identity,dashboard,resume,rooms,roomTools,aiBoard,profile,rankings,hist,favorites,tournaments,invitations,close,join,publish};root.xms134Open=()=>action(dashboard)();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })(typeof window!=='undefined'?window:globalThis);

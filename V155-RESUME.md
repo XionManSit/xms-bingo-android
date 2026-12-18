@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M26 · R06 R19 R24 Pemulihan papan dan riwayat AI
+
+Basis terverifikasi 0aa86ba4925d5885f51a13011d945a9abc2be33f. SHA checkpoint ini tersedia dari git log -1.
+
+Jeda AI ketika sesi perlu diperiksa. Tawarkan lanjutkan hanya untuk akun yang sama selama lima menit. Tutup dialog privat. Jalankan Android debug dengan pengukuran HWUI dari M25.
+
+Berkas perubahan termasuk V155-AI.md, V155-AUDIT.md, evidence/v155-m26.txt, tools/v155-beta-build.json, tools/v155-games.cjs, tools/v155-online.cjs, xms-134.js, xms-bot135.js, xms-online155.js.
+
+HIJAU putus saat worker Tic Tac Toe berpikir, satu balasan setelah lanjut, giliran dan riwayat Reversi, logout, 18 start AI, 21 lobi dan simulasi mesin, dua kuis penuh dan uji pointer. KUNING penghentian proses Android dan perangkat fisik.
+
+Lanjutan berikutnya. Periksa Actions debug M26 sebelum uji signed. Lanjutkan beban sintetis, keamanan akun, pengukuran operasi backend dan soak.
+
 ## M25 · R14 R16 R22 Pengurangan beban animasi dan data HWUI
 
 Basis terverifikasi 9e17320e77d8f16caa2a26ee88913b7c061d7e01. SHA checkpoint ini tersedia dari git log -1.

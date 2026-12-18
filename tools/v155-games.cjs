@@ -58,6 +58,22 @@ fs.mkdirSync(out,{recursive:true});
     await p.waitForFunction(()=>!document.querySelector('#v134BotBoard').inert&&/[🔴⚪]/u.test(document.querySelector('#v134BotBoard').innerText));
    }
    if(['c4','gomo'].includes(id))assert.equal(await p.locator('#aiHistory155 li').count(),2);
+   if(id==='kuis'||id==='emo'){
+    for(let i=0;i<10;i++)await p.locator('#v134BotBoard [data-bot]').first().click();
+    assert.match(await p.locator('#v134BotBoard [role=status]').innerText(),/Bot menang.*10 Bot/);
+    assert.equal(await p.locator('#aiHistory155 li').count(),10);
+   }
+   if(id==='gambar'){
+    await p.fill('#v134BotBoard input','rumah');
+    await p.locator('#v134BotBoard [data-bot]').first().click();
+    const box=await p.locator('#v135canvas').boundingBox();
+    await p.mouse.move(box.x+box.width*.1,box.y+box.height*.4);
+    await p.mouse.down();
+    for(const [x,y] of [[.5,.08],[.9,.4],[.1,.4],[.1,.9],[.9,.9],[.9,.4]])await p.mouse.move(box.x+box.width*x,box.y+box.height*y,{steps:8});
+    await p.mouse.up();
+    await p.getByRole('button',{name:'Kirim gambar',exact:true}).click();
+    await p.locator('#v134BotBoard').getByText(/Bot menebak rumah/).waitFor();
+   }
    await shot('ai-'+id);
   }
   for(const g of ['ludo','gaple','warna','kapal']){
