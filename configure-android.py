@@ -1,12 +1,15 @@
 from pathlib import Path
-import os,re,shutil,xml.etree.ElementTree as ET
+import json,os,re,shutil,xml.etree.ElementTree as ET
 from PIL import Image
 base=Path(__file__).resolve().parent
 app=base/'android/app'; g=app/'build.gradle'; s=g.read_text()
-code=int(os.environ.get('XMS_VERSION_CODE','15501'))
+release=json.loads((base/'.xms-release.json').read_text())
+name=release['versionName']
+assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',name)
+code=int(os.environ.get('XMS_VERSION_CODE',str(release['versionCode'])))
 assert 1<=code<=2100000000
 s,n=re.subn(r'versionCode\s+\d+',f'versionCode {code}',s,count=1);assert n==1
-s,n=re.subn(r'versionName\s+"[^"]+"','versionName "1.55.0"',s,count=1);assert n==1
+s,n=re.subn(r'versionName\s+"[^"]+"',f'versionName "{name}"',s,count=1);assert n==1
 # Optional signing from environment only, no passwords in source files.
 if 'XMS_KEYSTORE' in os.environ:
     s=s.replace('android {','android {\n    signingConfigs {\n        release {\n            storeFile file(System.getenv("XMS_KEYSTORE"))\n            storePassword System.getenv("XMS_STORE_PASSWORD")\n            keyAlias System.getenv("XMS_KEY_ALIAS")\n            keyPassword System.getenv("XMS_KEY_PASSWORD")\n        }\n    }',1)

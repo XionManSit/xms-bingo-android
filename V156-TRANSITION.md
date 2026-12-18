@@ -22,3 +22,7 @@ Pemilik mengeluarkan Google Sheets dan Apps Script dari cakupan V156 setelah uji
 ## Jalur ranking kandidat
 
 Katalog tertanam V156 menahan menu pertandingan terverifikasi selama layanan internal belum terhubung. Menu tidak meminta konfigurasi ranking V155. Jalur pertandingan santai yang diterima katalog tetap tersedia. [Bukti Chromium](evidence/v156-rank-gate.txt)
+
+## Identitas kandidat Android V156
+
+Metadata APK dan shell tertanam memakai 1.56.0 (15601), di atas V154 dan V155. Konfigurasi baru mempertahankan `io.github.xionmansit.twa` dengan akhiran `.test` pada debug. Flag publikasi tetap false. Uji Chromium menjalankan pemblokiran versi minimum, penolakan tawaran terlalu lama, konfirmasi admin, audit, dan rollback dengan policy sintetis. Identitas belum diperiksa pada APK signed. Pemasangan upgrade dengan sertifikat asli dan verifikasi data masih terbuka. [Bukti konfigurasi](evidence/v156-build-identity.txt)

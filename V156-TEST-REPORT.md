@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06a · Identitas Android V156 dan Force Update
+
+Konfigurasi proyek native baru serta kesamaan versi aset lulus. Chromium lulus gerbang versi, penolakan update tak tersedia, konfirmasi admin dan rollback. Percobaan APK debug berhenti pada unduhan Gradle; signed APK dan upgrade belum diuji. Bukti di evidence/v156-build-identity.txt.
+
 ## T04f · Penyelesaian slot atomik di emulator
 
 Firestore Emulator lulus empat retry, dua permintaan berbeda bersamaan, isolasi UID, kontrol jeda, Free Spin tertunda, batas saldo, arsip dan regresi grant/return. Bukti di evidence/v156-slot-settle.txt.

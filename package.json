@@ -1,6 +1,6 @@
 {
-  "name": "xms-bingo-v155",
-  "version": "1.55.0",
+  "name": "xms-bingo-v156",
+  "version": "1.56.0",
   "private": true,
   "scripts": {
     "prepare:spark": "node tools/prepare-web154.cjs",

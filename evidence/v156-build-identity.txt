@@ -1,0 +1,5 @@
+Embedded www: 113 files. Local Firebase SDK and 60 V154 bitmaps included.
+PASS minimum, session lock, Bingo unload, Escape, simulated native offer, rollback without autoplay, malformed config
+PASS admin cancellation, unavailable release refusal, confirmed activation, audit and deactivation
+PASS fresh Android config and embedded shell match version 1.56.0 (15601), original package and isolated debug suffix
+PASS explicit versionCode override matches embedded shell and default restored

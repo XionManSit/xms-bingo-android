@@ -27,7 +27,7 @@ function record(err){
   last=now;
   const page=document.documentElement.dataset.ui;
   const android=/Android (\d{1,2})/.exec(navigator.userAgent);
-  const data={time:now,version:'1.55.0',android:android?+android[1]:null,
+  const data={time:now,version:window.XMS_BUILD?.versionName||window.parent.XMS_BUILD?.versionName,android:android?+android[1]:null,
    page:pages.includes(page)?page:'unknown',online:navigator.onLine,
    kind:classes.includes(err?.name)?err.name:'Unknown',
    memoryMB:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null,

@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06a · Identitas Android V156 dan Force Update
+
+Konfigurasi Android dan aset tertanam memakai 1.56.0 (15601), dengan package asli untuk rilis dan .test untuk debug. Publikasi tetap false.
+
+Konfigurasi proyek native baru serta kesamaan versi aset lulus. Chromium lulus gerbang versi, penolakan update tak tersedia, konfirmasi admin dan rollback. Percobaan APK debug berhenti pada unduhan Gradle; signed APK dan upgrade belum diuji. Bukti di evidence/v156-build-identity.txt.
+
 ## T04f · Penyelesaian slot atomik di emulator
 
 Layanan internal menulis saldo, hasil, ledger dan status Free Spin secara atomik. Rekonsiliasi dibatasi UID dan audit merekonstruksi urutan dari tanda terima.

@@ -23,7 +23,7 @@ function allowed(route){
  return !!ticket && navigator.onLine && !document.hidden && Date.now()<ticket.until &&
   ticket.uid===window.xmsUid?.() && ticket.name===profile() && (route!=='admin'||ticket.admin);
 }
-const build=15501;
+const {versionCode:build,versionName}=window.XMS_BUILD;
 function requireUpdate(minCode){
  lock();
  const {el,button}=window.XMS155;
@@ -49,7 +49,7 @@ function requireUpdate(minCode){
    await plugin.downloadUpdate();
   }catch{notes.textContent='Pembaruan belum berhasil. Periksa jaringan, lalu coba lagi.';}
  },'gold');
- body.append(el('h2','','Pembaruan wajib'),el('p','','Versi terpasang 1.55.0 ('+build+'). Untuk bermain, gunakan versi dengan kode minimal '+minCode+'.'),
+ body.append(el('h2','','Pembaruan wajib'),el('p','','Versi terpasang '+versionName+' ('+build+'). Untuk bermain, gunakan versi dengan kode minimal '+minCode+'.'),
   notes,update,button('Periksa lagi',changed),button('Keluar akun',async()=>{
    modal.close();await window.keluarAkunShell();await changed();
   }));
