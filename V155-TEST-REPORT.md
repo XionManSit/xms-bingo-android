@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M18 · R22 Isolasi audio beranda dan ukur frame Android
+
+HIJAU sintaks, 112 berkas, 30 presentasi, 5 transisi dua arah, mute, nol node tertunda setelah penutupan, 40 putaran, 5 slot dan sesi sintetis. Bukti evidence/v155-m18.txt. MERAH pengukuran Android campuran M14. KUNING R22 Android, AI, soak dan migrasi data. Layanan berbiaya TERKUNCI.
+
 ## M17 · R20 Ekspor dan pemulihan tiga emulator
 
 HIJAU ekspor 24 detik dan impor sampai shutdown 19 detik. Dua UID, poin lama, tiga transaksi, satu pembatalan, replay dan transaksi baru lulus. KUNING ukuran produksi dan pemulihan akun perangkat.

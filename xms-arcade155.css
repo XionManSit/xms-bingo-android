@@ -179,3 +179,16 @@ html[data-ui] dialog#arcade155.u-game[open]{overflow:clip}
 #arcade155[data-detail=eco] :is(.a-board,.a-column,.a-cell,.a-win){box-shadow:none!important;filter:none!important}
 #arcade155[data-detail=eco] .a-sky{transition:none}
 #arcade155[data-detail=off] *{animation:none!important;transition:none!important}
+
+/* Keep Auth alive while the native compositor only needs the foreground dialog. */
+html.reels-open155 iframe.xms-frame.aktif{visibility:hidden;pointer-events:none}
+#arcade155 .a-stage{isolation:isolate}
+#arcade155 .a-column{contain:layout paint}
+@media(prefers-reduced-motion:no-preference){
+ #arcade155[data-detail=balanced] .rolling i{animation:none}
+ #arcade155[data-detail=balanced] .rolling .a-column{animation:column155 .24s ease-in-out infinite alternate}
+ #arcade155[data-detail=balanced] .rolling .a-column:nth-child(even){animation-delay:-.12s}
+ @keyframes column155{from{transform:translateY(-5%)}to{transform:translateY(5%)}}
+}
+#arcade155[data-detail=eco] .a-sky{inset:0}
+#arcade155[data-detail=eco] .a-sky::after{background:linear-gradient(#04081eb0,transparent 24% 76%,#04081eb0)}

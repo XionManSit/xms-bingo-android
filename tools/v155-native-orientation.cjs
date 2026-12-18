@@ -144,10 +144,17 @@ assert.equal(games.length,21);
   for(const key of ['saver','lowBattery','hot','lowMemory'])assert.equal(typeof flags[key],'boolean');
   console.log('PASS native power and thermal flags',JSON.stringify(flags));
   // Do not mix emulator capture/rotation overhead into WebView frame intervals.
+  // Snapshot cumulative counters without resetting Android's mixed-run report.
+  function frameStats(){
+   const raw=execFileSync('adb',['shell','dumpsys','gfxinfo','io.github.xionmansit.twa.test'],{encoding:'utf8'});
+   const counts=[/Total frames rendered:\s*(\d+)/,/Janky frames:\s*(\d+)/].map(re=>re.exec(raw));
+   return counts.every(Boolean)?counts.map(m=>Number(m[1])):null;
+  }
   for(const mode of ['eco','auto']){
    await evaluate("XMS144.setMode('"+mode+"');XMSSlots.open('mega');true");
    await until("innerWidth>innerHeight&&!!document.querySelector('#arcade155 footer .gold:enabled')");
    await sleep(550);
+   const before=frameStats();
    const sample=await evaluate(`(async()=>{
     const v=document.querySelector('#arcade155'),btn=v.querySelector('footer .gold');
     const frames=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -169,6 +176,10 @@ assert.equal(games.length,21);
     return {mode:v.dataset.detail,frames:frames.length,spins:(await XMSWallet.request()).wallet.seq-initial,
      p50:at(.5),p95:at(.95),max:at(.999),fps:Math.round(1000*frames.length/frames.reduce((a,b)=>a+b,0))};
    })()`);
+   const after=frameStats();
+   if(before&&after&&after[0]>before[0]&&after[1]>=before[1]){
+    sample.androidFrames=after[0]-before[0];sample.androidJanky=after[1]-before[1];
+   }
    console.log('Frame sample',mode,JSON.stringify(sample));
    assert.equal(sample.spins,4);assert(sample.frames>0);
    if(mode==='eco')assert.equal(sample.mode,'eco');

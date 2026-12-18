@@ -78,3 +78,11 @@ Chromium 40 putaran dengan pemeriksaan ketuk ganda, 1225 interval, median dan p9
 [Run 50154845988](https://github.com/XionManSit/xms-bingo-android/actions/runs/50154845988) berhasil. SHA arsip dan hasil mentah di evidence/v155-m14.txt. Layar 640 × 320, kelima reel utuh. Kembali ke potret, 21 lobi, 18 halaman AI, dua giliran worker, putus sambung dan larangan Auto Spin sesudah reconnect diperiksa.
 
 Empat putaran sintetik per sampel, p50 16,7 ms, p95 16,8 ms di kedua mode. Low mencapai 58 callback per detik dan Auto 57 saat memilih Low. Pengukuran requestAnimationFrame tidak menjamin gambar tersaji pada layar dengan laju yang sama. Pengukuran gfxinfo menyeluruh mencatat 678 dari 1.630 frame terlambat (41,60 persen), p95 150 ms, PSS akhir 118.976 KiB. M10 mencatat 51,01 persen dan p95 300 ms dengan beban berbeda. Belum ada bukti perbaikan setara atau kelulusan 30 FPS pada perangkat rendah.
+
+## M18 · R22 setelah 389e265
+
+Sinkronisasi sampai 0b1aee2 memuat 10 commit baru. Uji pertama menemukan satu nada saat mute. Ketukan di papan memulai musik beranda lewat listener pointerdown di root. Saat dibuka, papan sekarang menghentikan musik beranda dan menyembunyikan iframe katalog. Saat keluar, musik dilanjutkan hanya bila sebelumnya aktif dan sesi masih sah. Hentikan juga nada yang masih terjadwal ketika konteks ditutup.
+
+Hasil ulang Chromium di evidence/v155-m18.txt. Tiga putaran memakai 30 osilator, 30 gain dan 6 panner dengan nol koneksi tersisa setelah selesai. Sesudah musik, mute dan keluar, dua konteks tertutup dan nol node tertunda. Lima dunia dua arah dan pengaturan mute lulus. Sampel desktop 40 spin menghasilkan 1.194 interval, p50 16,7 ms dan p95 16,8 ms. Bukti Android M14 masih berlaku sebagai pembanding. Sampel tambahan gfxinfo Android sekarang memakai selisih penghitung sebelum dan sesudah putaran tanpa menghapus pengukuran keseluruhan.
+
+Soak dengan kode 3dd82c2 dari sesi awal menyelesaikan 1 dan 3 jam. Mesin lama belum mencakup 10 item. Uji terpisah kode 0b1aee2 berjalan lokal dengan RNG baru di lima judul dan Reversi. Periksa status complete pada log masing-masing sebelum memberikan penilaian. CPU, RSS dan heap Node tidak mewakili WebView.

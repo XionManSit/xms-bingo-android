@@ -410,7 +410,7 @@ function xmsMusikAktif(){ try{ return localStorage.getItem('xms_musik') === 'ON'
 function mulaiMusikShell(){
 try{
 if(window.XMS137?.battery())return;
-if(_musikCtx) return;
+if(_musikCtx||document.hidden||document.querySelector('#arcade155[open]'))return;
 var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
 _musikCtx = new AC();
 _musikGain = _musikCtx.createGain(); _musikGain.gain.value = 0.045;
@@ -425,6 +425,7 @@ g.gain.setValueAtTime(0.0001, _musikCtx.currentTime);
 g.gain.exponentialRampToValueAtTime(1, _musikCtx.currentTime + 0.4);
 g.gain.exponentialRampToValueAtTime(0.0001, _musikCtx.currentTime + 2.2);
 o.connect(g); g.connect(_musikGain);
+o.onended=()=>{o.disconnect();g.disconnect();};
 o.start(); o.stop(_musikCtx.currentTime + 2.4);
 }catch(e){}
 }
@@ -434,7 +435,8 @@ _musikTimer = setInterval(mainSatu, 1400);
 }
 function stopMusikShell(){
 try{ if(_musikTimer) clearInterval(_musikTimer); _musikTimer = null; }catch(e){}
-try{ if(_musikCtx) _musikCtx.close(); _musikCtx = null; }catch(e){}
+try{ _musikGain?.disconnect();_musikCtx?.close().catch(()=>{}); }catch(e){}
+_musikGain=null;_musikCtx=null;
 }
 function xmsMusikToggle(){
 try{ localStorage.setItem('xms_musik', xmsMusikAktif() ? 'OFF' : 'ON'); }catch(e){}

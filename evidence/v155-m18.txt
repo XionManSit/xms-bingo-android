@@ -1,0 +1,22 @@
+PASS completed voices, gain and shared stereo nodes released {"active":0,"pending":0,"contexts":["running"],"counts":{"OscillatorNode":30,"GainNode":30,"StereoPannerNode":6}}
+PASS music-only, mute without extra AudioContext, close, catalog visible {"active":0,"pending":0,"contexts":["closed","closed"],"counts":{"OscillatorNode":33,"GainNode":33,"StereoPannerNode":6}}
+PASS dragon {"notes":12,"moves":20,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation dragon [["Normal Win",10,12,21],["Big Win",25,15,29],["Mega Win",60,15,29],["Super Win",120,16,40],["Scatter",0,13,0],["Bonus",20,14,0]]
+PASS pharaoh {"notes":11,"moves":25,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation pharaoh [["Normal Win",10,10,26],["Big Win",25,12,34],["Mega Win",60,13,34],["Super Win",120,16,45],["Scatter",0,12,0],["Bonus",20,12,0]]
+PASS golden {"notes":9,"moves":30,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation golden [["Normal Win",10,9,31],["Big Win",25,10,39],["Mega Win",60,10,39],["Super Win",120,14,50],["Scatter",0,11,0],["Bonus",20,10,0]]
+PASS double {"notes":11,"moves":29,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation double [["Normal Win",10,11,30],["Big Win",25,12,38],["Mega Win",60,12,38],["Super Win",120,15,49],["Scatter",0,13,0],["Bonus",20,13,0]]
+PASS mega {"notes":9,"moves":35,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation mega [["Normal Win",10,9,36],["Big Win",25,11,44],["Mega Win",60,10,44],["Super Win",120,13,55],["Scatter",0,11,0],["Bonus",20,11,0]]
+PASS five account screens, rules, synthetic history, Web Audio and motion
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio dragon {"bg":"arc-dragon-bonus.webp","width":1280,"notes":22,"frame":true,"name":"Istana Naga Kerajaan"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio pharaoh {"bg":"arc-pharaoh-bonus.webp","width":1280,"notes":20,"frame":true,"name":"Ruang Rahasia Piramida"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio golden {"bg":"arc-golden-bonus.webp","width":1280,"notes":28,"frame":true,"name":"Istana Harta Karun"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio double {"bg":"arc-double-bonus.webp","width":1280,"notes":20,"frame":true,"name":"Taman Keberuntungan"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio mega {"bg":"arc-mega-bonus.webp","width":1280,"notes":18,"frame":true,"name":"Dimensi Galaksi"}
+PASS 15 distinct tier scenes, skip, retrigger, mute, battery saver, old local record ignored, synthetic wallet restored
+PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, ranking, no legacy shortcut. Zero ledger and chat writes.
+Chromium 156.0.8078.79 {"spins":40,"duration":21379,"toAtlasAndTwoFrames":{"n":5,"median":39.29999999701977,"p95":45.8999999910593},"clickDispatch":{"n":40,"median":1.7000000029802322,"p95":6.700000002980232},"frameInterval":{"n":1194,"median":16.69999999999891,"p95":16.799999999999272},"remainingBoards":0}
+PASS routes, login, synthetic session, board gate, disconnect, reconnect, logout

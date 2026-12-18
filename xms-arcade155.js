@@ -98,16 +98,19 @@ function open(id){
   const active=new Set(S.tracks(id,phase).flat());
   glyphs.forEach((glyph,i)=>{
    const cell=glyph.parentElement,n=symbols[i];
-   glyph.dataset.tile=n;
-   glyph.classList.toggle('natural',n>=5);
-   glyph.style.setProperty('--symbol',(n%5*25)+'%');
-   cell.dataset.family=S.family(n);
-   cell.classList.toggle('special',n>=1&&n<=3);
+   if(glyph.dataset.tile!==String(n)){
+    glyph.dataset.tile=n;
+    glyph.classList.toggle('natural',n>=5);
+    glyph.style.setProperty('--symbol',(n%5*25)+'%');
+    cell.dataset.family=S.family(n);
+    cell.classList.toggle('special',n>=1&&n<=3);
+    cell.dataset.special=n===0?'Wild':n===4?'Scatter':'';
+    glyph.setAttribute('role','img');
+   }
    cell.classList.toggle('match',!preview&&r.hits?.includes(i));
    cell.classList.toggle('inactive',!active.has(i));
-   cell.dataset.special=n===0?'Wild':n===4?'Scatter':'';
-   glyph.setAttribute('role','img');
-   glyph.setAttribute('aria-label',S.labels[id][n]+' · '+S.family(n)+(active.has(i)?'':' di luar garis'));
+   const label=S.labels[id][n]+' · '+S.family(n)+(active.has(i)?'':' di luar garis');
+   if(glyph.getAttribute('aria-label')!==label)glyph.setAttribute('aria-label',label);
   });
  }
  paint({symbols:Array.from({length:g.cols*g.h},(_,i)=>(i*3+1)%10)},true);
@@ -218,12 +221,18 @@ function open(id){
  header.append(el('strong','',g.title),balance,button('Aturan',()=>{stop();settings(g,fx);}),button('Keluar',v.xmsExit));
  footer.append(button('Riwayat',history),spin,repeat,halt,skipButton);
  footer.append(button('Cek',()=>{if(!running)return load();}));
- v.append(header,status,stage,footer,badge,summary);d.body.append(v);v.showModal();w.XMS137?.arm();orientation(true);scale();
+ v.append(header,status,stage,footer,badge,summary);d.body.append(v);v.showModal();
+ // Stop painting the covered catalog, without unloading Auth or the active session.
+ const resumeMusic=!!w._musikCtx;
+ w.stopMusikShell?.();
+ d.documentElement.classList.add('reels-open155');w.XMS137?.arm();orientation(true);scale();
  fx=w.XMSArcadeFX(v,g);
  const reminder=setInterval(()=>{stop();U.notify('Sudah 15 menit. Luangkan waktu untuk beristirahat.');},900000);
  w.addEventListener('xms-pause',close);w.addEventListener('slot-balance',onBalance);
  v.addEventListener('close',()=>{
+  d.documentElement.classList.remove('reels-open155');
   closed=true;stop();endReel();resize.disconnect();d.removeEventListener('visibilitychange',hide);clearInterval(reminder);fx.stop();v.remove();orientation(false);
+  if(resumeMusic&&w.xmsMusikAktif?.()&&!d.hidden&&w.XMSOnline.allowed())w.mulaiMusikShell?.();
   w.removeEventListener('xms-pause',close);w.removeEventListener('slot-balance',onBalance);
  },{once:true});
  load();

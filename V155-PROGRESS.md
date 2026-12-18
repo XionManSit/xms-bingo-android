@@ -1,5 +1,17 @@
 # Progres kandidat V155
 
+## M18 · R22 Isolasi audio beranda dan ukur frame Android
+
+Basis 0b1aee202fa87bd2f6b1d950cb012c558665a6ca. Melanjutkan 10 commit baru hingga 0b1aee2. Tidak ada perubahan di Private Beta atau main. Uji regresi 389e265 mengungkap satu bunyi saat mute serta dua node tertunda. Hentikan musik latar yang tertutup dan lepaskan simpul saat konteks ditutup. Render kolom lebih ringan.
+
+Berkas V155-PERFORMANCE.md, index.html, sw.js, tools/v155-native-orientation.cjs, xms-arcade-fx155.js, xms-arcade155.css, xms-arcade155.js, evidence/v155-m18.txt, tools/v155-audio.cjs. Juga RESUME, PROGRESS, TEST-REPORT dan NEXT.
+
+Uji. HIJAU sintaks, 112 berkas, 30 presentasi, 5 transisi dua arah, mute, nol node tertunda setelah penutupan, 40 putaran, 5 slot dan sesi sintetis. Bukti evidence/v155-m18.txt.
+
+Kendala. MERAH pengukuran Android campuran M14. KUNING R22 Android, AI, soak dan migrasi data. Layanan berbiaya TERKUNCI.
+
+Berikutnya. Uji formulir Auth di emulator, ulangi APK debug dan upgrade signed terisolasi untuk JS terbaru. Pantau soak mesin baru.
+
 ## M17 · R20 Ekspor dan pemulihan tiga emulator
 
 Tambahkan simulasi terisolasi dua proses, pemeriksaan checksum, ledger dan kontinuitas akun. Seluruh ekspor sementara disimpan di luar Git.
