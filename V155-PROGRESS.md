@@ -1,5 +1,11 @@
 # Progres kandidat V155
 
+## M25 · R14 R16 R22 Pengurangan beban animasi dan data HWUI
+
+Gabungkan pengukuran geometri, batasi kanvas dan gerakan per simbol pada Low dan Medium. Tambahkan pembacaan durasi Android terpisah dari RAF tanpa mereset statistik.
+
+HIJAU empat viewport, lima dunia, audio, 40 putaran serta semua petak Medium dan Ultra. Tes awal jumlah panggilan Medium gagal setelah pengelompokan, diperluas dengan cakupan tiap kolom dan seluruh pengujian Ultra. KUNING efek perubahan pada Android.
+
 ## M24 · R05 R10 R29 Migrasi profil V154 di tiga emulator
 
 Uji aplikasi dari tag V154 dan V155 dengan penyimpanan browser sama, registrasi nyata pada Auth Emulator, RTDB Rules dan ledger Firestore terpisah.

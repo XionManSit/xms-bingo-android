@@ -82,17 +82,24 @@ function open(id){
   const col=el('div','a-column');
   for(let y=0;y<g.h;y++){
    const cell=el('div','a-cell'),glyph=el('i','a-glyph');
-   cell.style.setProperty('--row',y);cell.append(glyph);col.append(cell);glyphs[g.cols*y+x]=glyph;
+   glyph.setAttribute('role','img');cell.style.setProperty('--row',y);cell.append(glyph);col.append(cell);glyphs[g.cols*y+x]=glyph;
   }
   board.append(col);columns.push(col);
  }
  const stage=el('div','a-stage'),badge=el('div','a-win');
  stage.append(board);v.dataset.mode='account';
- function scale(){
-  const px=Math.floor(Math.min((stage.clientWidth-10)/g.cols,(stage.clientHeight-10)/g.h));
-  board.style.setProperty('--edge',Math.max(1,px)+'px');
- }
- const resize=new ResizeObserver(scale);resize.observe(stage);
+ // The same size controls the cell and the sprite. Avoid a second layout read after rotation.
+ let edge=0;
+ const resize=new ResizeObserver(([entry])=>{
+  if(!v.open)return;
+  const {width,height}=entry.contentRect;
+  const px=Math.max(1,Math.floor(Math.min((width-10)/g.cols,(height-10)/g.h)));
+  if(edge===px)return;
+  edge=px;
+  board.style.setProperty('--edge',px+'px');
+  board.style.setProperty('--a-side',Math.max(1,px-6)+'px');
+ });
+ resize.observe(stage);
  function paint(r,preview=false){
   const {symbols,phase=0}=r;
   const active=new Set(S.tracks(id,phase).flat());
@@ -105,7 +112,6 @@ function open(id){
     cell.dataset.family=S.family(n);
     cell.classList.toggle('special',n>=1&&n<=3);
     cell.dataset.special=n===0?'Wild':n===4?'Scatter':'';
-    glyph.setAttribute('role','img');
    }
    cell.classList.toggle('match',!preview&&r.hits?.includes(i));
    cell.classList.toggle('inactive',!active.has(i));
@@ -119,8 +125,10 @@ function open(id){
  const update=wallet=>{
   if(!Number.isSafeInteger(wallet.free?.[id]??0)||(wallet.free?.[id]??0)<0)throw Error('Periksa riwayat.');
   free=wallet.free[id]??0;
-  balance.textContent='Koin '+wallet.balance+(free?' · Free '+free:'');
-  spin.textContent=free?'Free Spin':'Spin · 10';
+  const amount='Koin '+wallet.balance+(free?' · Free '+free:'');
+  const label=free?'Free Spin':'Spin · 10';
+  if(balance.textContent!==amount)balance.textContent=amount;
+  if(spin.textContent!==label)spin.textContent=label;
  };
  function scene(){
   v.dataset.world=free?'bonus':'main';
@@ -180,7 +188,7 @@ function open(id){
     if(check.prize!==r.prize||check.freeAward!==r.freeAward||Boolean(r.free)!==(beforeFree>0)||
        r.remaining!==beforeFree-Number(beforeFree>0)+check.freeAward)throw Error('Hasil tidak sesuai tabel. Periksa riwayat.');
     tally(r);paint(check);board.classList.remove('rolling');
-    if(!skipped)columns.forEach((col,i)=>fx.animate(col,1+i*.15));
+    if(!skipped&&v.dataset.detail!=='eco')columns.forEach((col,i)=>fx.animate(col,1+i*.15));
     update({balance:entry.after,free:{[id]:r.remaining}});
     w.dispatchEvent(new CustomEvent('slot-balance',{detail:{balance:entry.after,free:{[id]:r.remaining},seq:entry.seq}}));
     const bonus=check.scatter>=4?'Bonus +20':check.scatter>=3?'Scatter':'';
@@ -225,7 +233,7 @@ function open(id){
  // Stop painting the covered catalog, without unloading Auth or the active session.
  const resumeMusic=!!w._musikCtx;
  w.stopMusikShell?.();
- d.documentElement.classList.add('reels-open155');w.XMS137?.arm();orientation(true);scale();
+ d.documentElement.classList.add('reels-open155');w.XMS137?.arm();orientation(true);
  fx=w.XMSArcadeFX(v,g);
  const reminder=setInterval(()=>{stop();U.notify('Sudah 15 menit. Luangkan waktu untuk beristirahat.');},900000);
  w.addEventListener('xms-pause',close);w.addEventListener('slot-balance',onBalance);

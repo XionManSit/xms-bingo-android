@@ -92,3 +92,11 @@ Soak dengan kode 3dd82c2 dari sesi awal menyelesaikan 1 dan 3 jam. Mesin lama be
 [Log Node](evidence/v155-soak-60m.jsonl) berisi 60 sampel berurutan dalam 3.600 detik. Mesin yang diuji tidak berubah antara M17 dan M22. Sebanyak 3.595 keputusan Reversi menyelesaikan 60 laga. RNG melakukan 71.900 undian per judul, 359.500 total. Pencarian terlama 107 ms. RSS rerata 95.699.906 byte, puncak 115.933.184 byte. Waktu CPU pengguna 97,2 detik dan sistem 1,44 detik. RSS naik lalu mendatar pada sampel akhir. Ini belum membuktikan bebas kebocoran memori. Sesi terpisah tiga jam sedang diukur. Pengukuran Node tidak mencakup WebView, radio atau daya.
 
 [Android M19](evidence/v155-m23.txt) mencatat 694/1.750 frame terlambat, p95 150 ms dan PSS akhir 110.252 KiB. Low 12/44 dan Auto 12/42 frame Android terlambat selama sampel putaran. RAF 60 dan 59 Hz hanya mengukur callback JS. Nilai ini tidak cukup untuk meluluskan target perangkat.
+
+## M25 · beban grafis reel
+
+Satu ResizeObserver menghitung ukuran sel dan atlas bersamaan. Tidak ada alokasi konteks Canvas 2D untuk partikel yang dimatikan sejak awal. Low memakai transform kolom selama 490 ms, tanpa animasi penyelesaian terpisah atau pergantian opacity reel. Saat jawaban lebih lambat, status Memutar dan kunci tombol tetap berlaku hingga respons atau timeout. Medium menganimasikan kolom bersama. Ultra mempertahankan animasi per simbol. Hindari menulis ulang label dan saldo yang tetap sama.
+
+Uji pertama menghitung jumlah pemanggilan Element.animate di Medium sehingga gagal ketika enam kolom menggantikan 30 animasi Mega. Tes baru menghitung elemen yang benar-benar dicakup, memeriksa setiap kolom dan semua petak di Medium, dan mempertahankan batas satu animasi per petak di Ultra. Uji audio terpisah memeriksa mute dan pembersihan node. Keluaran JS 40 putaran dibandingkan sampel M18 tidak menunjukkan perbaikan p95 yang terukur. P95 klik sampel ini 12,9 ms.
+
+Skrip Android mengukur selisih penghitung HWUI dan menambahkan distribusi durasi dari IntendedVsync sampai FrameCompleted untuk rekaman baru yang tersedia di buffer framestats. SwapBuffers hingga GpuCompleted juga dicatat bila valid. Interval ini juga meliputi antrean. Frame yang tertimpa di buffer tidak diperkirakan. Pertahankan pengukuran keseluruhan dan p95, termasuk navigasi dan rotasi.

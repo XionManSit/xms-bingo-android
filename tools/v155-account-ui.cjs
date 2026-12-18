@@ -25,10 +25,15 @@ fs.mkdirSync(out,{recursive:true});
   await p.evaluate(()=>{
    XMS144.setMode('balanced');
    localStorage.setItem('slot155.music','26');localStorage.setItem('xms_suara','ON');localStorage.setItem('xms_musik','ON');
-   window.moves=0;window.notes=[];window.traces=[];
+   window.moves=0;window.animated=new Set();window.columnsMoved=new Set();window.notes=[];window.traces=[];
    const play=OscillatorNode.prototype.start,move=Element.prototype.animate;
    OscillatorNode.prototype.start=function(...args){notes.push(this.frequency.value);return play.apply(this,args);};
-   Element.prototype.animate=function(...args){moves++;return move.apply(this,args);};
+   Element.prototype.animate=function(...args){
+    moves++;
+    if(this.matches('.a-column')){columnsMoved.add(this);this.querySelectorAll('.a-glyph').forEach(g=>animated.add(g));}
+    if(this.matches('.a-glyph'))animated.add(this);
+    return move.apply(this,args);
+   };
    XMS144.setMode('balanced');localStorage.setItem('slot155.music','30');localStorage.setItem('xms_suara','ON');localStorage.setItem('xms_musik','ON');
   });
   for(const g of require('../xms-arcade155.js').games){
@@ -50,7 +55,14 @@ fs.mkdirSync(out,{recursive:true});
    await v.getByText('Aturan',{exact:true}).click();await p.locator('table.prizes').waitFor();
    assert.equal(await p.locator('.slot-legend i').count(),10);
    await shot(g.id+'-table');await p.evaluate(()=>XMS155.backTarget()());
-   await p.evaluate(()=>{notes.length=0;moves=0;});
+   await p.evaluate(()=>{notes.length=0;moves=0;animated.clear();columnsMoved.clear();});
+   await v.getByText('Spin · 10',{exact:true}).click();
+   await p.waitForFunction(()=>document.querySelector('.a-status')?.textContent.includes('Hadiah'));
+   const coverage=await p.evaluate(()=>[columnsMoved.size,animated.size,notes.length]);
+   assert.equal(coverage[0],g.cols);assert.equal(coverage[1],g.cols*g.h);assert(coverage[2]>=2);
+   console.log('PASS balanced column coverage',g.id,coverage[0],coverage[1]);
+   await p.waitForTimeout(600);
+   await p.evaluate(()=>{XMS144.setMode('ultra');notes.length=0;moves=0;animated.clear();columnsMoved.clear();});
    await v.getByText('Spin · 10',{exact:true}).click();
    // Let normal effects run. Skip is checked in v155-world-ui.cjs.
    await p.waitForFunction(()=>document.querySelector('.a-status')?.textContent.includes('Hadiah'));
@@ -66,6 +78,8 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(m.tier,m.expected);assert.equal(m.won,m.actual>0);
    assert.equal(Number(m.shown.match(/Hadiah (\d+)/)[1]),m.actual);
    assert(m.notes>=2&&m.moves>=g.h*g.cols);
+   assert.equal(await p.evaluate(()=>animated.size),g.h*g.cols);
+   await p.evaluate(()=>XMS144.setMode('balanced'));
    console.log('PASS',g.id,JSON.stringify(m));
    await v.getByText('Riwayat',{exact:true}).click();const latest=p.locator('.u-dialog details[data-kind=spin]').first();await latest.waitFor();assert((await latest.innerText()).includes(g.id));
    await p.evaluate(()=>XMS155.backTarget()());

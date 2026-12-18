@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
+const metrics=require('./v155-frames.cjs');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const games=Object.keys(require('../xms-room133.js').prefixes);
 assert.equal(games.length,21);
@@ -146,9 +147,7 @@ assert.equal(games.length,21);
   // Do not mix emulator capture/rotation overhead into WebView frame intervals.
   // Snapshot cumulative counters without resetting Android's mixed-run report.
   function frameStats(){
-   const raw=execFileSync('adb',['shell','dumpsys','gfxinfo','io.github.xionmansit.twa.test'],{encoding:'utf8'});
-   const counts=[/Total frames rendered:\s*(\d+)/,/Janky frames:\s*(\d+)/].map(re=>re.exec(raw));
-   return counts.every(Boolean)?counts.map(m=>Number(m[1])):null;
+   return metrics.parse(execFileSync('adb',['shell','dumpsys','gfxinfo','io.github.xionmansit.twa.test','framestats'],{encoding:'utf8',maxBuffer:4*1024*1024}));
   }
   for(const mode of ['eco','auto']){
    await evaluate("XMS144.setMode('"+mode+"');XMSSlots.open('mega');true");
@@ -177,9 +176,7 @@ assert.equal(games.length,21);
      p50:at(.5),p95:at(.95),max:at(.999),fps:Math.round(1000*frames.length/frames.reduce((a,b)=>a+b,0))};
    })()`);
    const after=frameStats();
-   if(before&&after&&after[0]>before[0]&&after[1]>=before[1]){
-    sample.androidFrames=after[0]-before[0];sample.androidJanky=after[1]-before[1];
-   }
+   Object.assign(sample,metrics.delta(before,after));
    console.log('Frame sample',mode,JSON.stringify(sample));
    assert.equal(sample.spins,4);assert(sample.frames>0);
    if(mode==='eco')assert.equal(sample.mode,'eco');

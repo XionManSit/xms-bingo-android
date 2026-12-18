@@ -1,5 +1,17 @@
 # V155 Gold Master
 
+## M25 · R14 R16 R22 Pengurangan beban animasi dan data HWUI
+
+Basis terverifikasi 9e17320e77d8f16caa2a26ee88913b7c061d7e01. SHA checkpoint ini tersedia dari git log -1.
+
+Gabungkan pengukuran geometri, batasi kanvas dan gerakan per simbol pada Low dan Medium. Tambahkan pembacaan durasi Android terpisah dari RAF tanpa mereset statistik.
+
+Berkas perubahan termasuk V155-PERFORMANCE.md, evidence/v155-m25.txt, sw.js, tools/v155-account-ui.cjs, tools/v155-frames.cjs, tools/v155-native-orientation.cjs, xms-arcade-fx155.js, xms-arcade155.css, xms-arcade155.js.
+
+HIJAU empat viewport, lima dunia, audio, 40 putaran serta semua petak Medium dan Ultra. Tes awal jumlah panggilan Medium gagal setelah pengelompokan, diperluas dengan cakupan tiap kolom dan seluruh pengujian Ultra. KUNING efek perubahan pada Android.
+
+Lanjutan berikutnya. Tambahkan jeda dan pemulihan AI, jalankan debug Android dengan perubahan M25–26, periksa HWUI serta ulangi uji signed pada versi terkini.
+
 ## M24 · R05 R10 R29 Migrasi profil V154 di tiga emulator
 
 Basis terverifikasi a7f9fb00f31ab146e44aaa3d6960d95d69f15107. SHA checkpoint ini tersedia dari git log -1.

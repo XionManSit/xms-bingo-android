@@ -1,0 +1,28 @@
+PASS Android framestats deltas, reused records, incomplete GPU and counter reset
+PASS 26 catalog cards, 5 slots x 4 viewports, Back, response loss reconciliation, Auto Stop and disconnect
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio dragon {"bg":"arc-dragon-bonus.webp","width":1280,"notes":21,"frame":true,"name":"Istana Naga Kerajaan"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio pharaoh {"bg":"arc-pharaoh-bonus.webp","width":1280,"notes":20,"frame":true,"name":"Ruang Rahasia Piramida"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio golden {"bg":"arc-golden-bonus.webp","width":1280,"notes":27,"frame":true,"name":"Istana Harta Karun"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio double {"bg":"arc-double-bonus.webp","width":1280,"notes":20,"frame":true,"name":"Taman Keberuntungan"}
+PASS world, both directions, two scatters rejected, portrait, restoration, 3 free = 35, audio mega {"bg":"arc-mega-bonus.webp","width":1280,"notes":18,"frame":true,"name":"Dimensi Galaksi"}
+PASS 15 distinct tier scenes, skip, retrigger, mute, battery saver, old local record ignored, synthetic wallet restored
+PASS shell, chat, profile, QR, Back through two nested dialogs, 5 catalog links, ranking, no legacy shortcut. Zero ledger and chat writes.
+Chromium 156.0.8078.79 {"spins":40,"duration":21736,"toAtlasAndTwoFrames":{"n":5,"median":75.30000000447035,"p95":126.5},"clickDispatch":{"n":40,"median":3.1999999955296516,"p95":12.900000005960464},"frameInterval":{"n":1184,"median":16.69999999999891,"p95":16.80000000000109},"remainingBoards":0}
+PASS completed voices, gain and shared stereo nodes released {"active":0,"pending":0,"contexts":["running"],"counts":{"OscillatorNode":30,"GainNode":30,"StereoPannerNode":6}}
+PASS music-only, mute without extra AudioContext, close, catalog visible {"active":0,"pending":0,"contexts":["closed","closed"],"counts":{"OscillatorNode":33,"GainNode":33,"StereoPannerNode":6}}
+PASS balanced column coverage dragon 5 15
+PASS dragon {"notes":12,"moves":32,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation dragon [["Normal Win",10,12,6],["Big Win",25,14,19],["Mega Win",60,14,19],["Super Win",120,16,30],["Scatter",0,13,0],["Bonus",20,14,0]]
+PASS balanced column coverage pharaoh 5 20
+PASS pharaoh {"notes":10,"moves":37,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation pharaoh [["Normal Win",10,10,11],["Big Win",25,12,14],["Mega Win",60,12,19],["Super Win",120,14,30],["Scatter",0,11,0],["Bonus",20,12,0]]
+PASS balanced column coverage golden 5 25
+PASS golden {"notes":8,"moves":42,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation golden [["Normal Win",10,8,11],["Big Win",25,10,14],["Mega Win",60,10,19],["Super Win",120,12,30],["Scatter",0,9,0],["Bonus",20,10,0]]
+PASS balanced column coverage double 6 24
+PASS double {"notes":10,"moves":41,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation double [["Normal Win",10,10,12],["Big Win",25,12,14],["Mega Win",60,12,20],["Super Win",120,14,31],["Scatter",0,11,0],["Bonus",20,12,0]]
+PASS balanced column coverage mega 6 30
+PASS mega {"notes":8,"moves":47,"actual":10,"shown":"Spin · Hadiah 10","tier":"Normal Win","expected":"Normal Win","won":true}
+PASS fixed outcome presentation mega [["Normal Win",10,8,6],["Big Win",25,10,20],["Mega Win",60,10,14],["Super Win",120,12,31],["Scatter",0,9,0],["Bonus",20,10,0]]
+PASS five account screens, rules, synthetic history, Web Audio and motion

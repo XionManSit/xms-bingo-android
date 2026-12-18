@@ -1,5 +1,9 @@
 # Bukti uji V155
 
+## M25 · R14 R16 R22 Pengurangan beban animasi dan data HWUI
+
+HIJAU empat viewport, lima dunia, audio, 40 putaran serta semua petak Medium dan Ultra. Tes awal jumlah panggilan Medium gagal setelah pengelompokan, diperluas dengan cakupan tiap kolom dan seluruh pengujian Ultra. KUNING efek perubahan pada Android.
+
 ## M24 · R05 R10 R29 Migrasi profil V154 di tiga emulator
 
 HIJAU UID Firebase, profil, preferensi, peran, ID perangkat lokal, dua item dan statistik tetap sama. Dua reload, saldo awal nol, alokasi idempoten. Satu HTTP 400 jam lama V154. KUNING login dan upgrade bersamaan pada Android.
