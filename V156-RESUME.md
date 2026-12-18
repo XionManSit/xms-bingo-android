@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01e · Sesi terverifikasi dan audit arsip lintas ledger
+
+Basis terverifikasi e926a0f2c54081ad8d056a55989bb8deef758639. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan gerbang sesi kandidat yang membaca status Firebase terbaru, profil UID dan hak admin. Rekonsiliasi arsip EXP V156 dan koin warisan V155 tanpa menggabungkan saldo.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-archive-audit.txt, evidence/v156-session.txt, functions/backup-audit156.js, functions/session156.js, tools/v156-archive-audit.cjs, tools/v156-session.cjs.
+
+HIJAU Auth dan RTDB Emulator: lima konteks sah, 12 penolakan, dan login ulang setelah pencabutan. Audit arsip sintetis: tujuh ketidakkonsistenan terdeteksi. Tidak ada deployment atau akses akun nyata.
+
+Lanjutan berikutnya. Lanjut adapter cadangan terenkripsi dan aturan penyimpanan. Integrasi transaksi resmi tetap menunggu pemverifikasi dan jalur tepercaya dalam target Rp0.
+
 ## T01d · Rekonsiliasi snapshot EXP dan aturan akses
 
 Basis terverifikasi 3f5d71100ec78594d9764338ae0815ba07535043. SHA checkpoint ini tersedia dari git log -1.

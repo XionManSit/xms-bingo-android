@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01e · Sesi terverifikasi dan audit arsip lintas ledger
+
+HIJAU Auth dan RTDB Emulator: lima konteks sah, 12 penolakan, dan login ulang setelah pencabutan. Audit arsip sintetis: tujuh ketidakkonsistenan terdeteksi. Tidak ada deployment atau akses akun nyata.
+
 ## T01d · Rekonsiliasi snapshot EXP dan aturan akses
 
 HIJAU snapshot terenkripsi lolos rekonsiliasi, enam perubahan ditolak, 32 percobaan akses klien ditolak, replay dan overflow tetap lulus. KUNING cadangan lintas akun, Sheets, Apps Script dan jadwal belum diuji.

@@ -1,5 +1,5 @@
-# V156 · T01d · Rekonsiliasi snapshot EXP dan aturan akses
+# V156 · T01e · Sesi terverifikasi dan audit arsip lintas ledger
 
-Lanjut tahap 1 pada audit lintas koleksi, verifikasi email dan sesi, lalu adapter cadangan. Jangan klaim akses Google, layanan tepercaya Rp0 atau HP fisik telah tersedia.
+Lanjut adapter cadangan terenkripsi dan aturan penyimpanan. Integrasi transaksi resmi tetap menunggu pemverifikasi dan jalur tepercaya dalam target Rp0.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

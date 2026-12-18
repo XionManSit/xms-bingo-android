@@ -1,0 +1,1 @@
+PASS Firebase Auth and RTDB demo session: 5 verified contexts, 12 denied, revoked session recovers with new sign-in

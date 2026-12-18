@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01e · Sesi terverifikasi dan audit arsip lintas ledger
+
+Tambahkan gerbang sesi kandidat yang membaca status Firebase terbaru, profil UID dan hak admin. Rekonsiliasi arsip EXP V156 dan koin warisan V155 tanpa menggabungkan saldo.
+
+HIJAU Auth dan RTDB Emulator: lima konteks sah, 12 penolakan, dan login ulang setelah pencabutan. Audit arsip sintetis: tujuh ketidakkonsistenan terdeteksi. Tidak ada deployment atau akses akun nyata.
+
 ## T01d · Rekonsiliasi snapshot EXP dan aturan akses
 
 Audit hasil resmi, tanda terima, peserta, urutan dan saldo sebelum restore. Uji empat konteks klien pada Rules Firestore kandidat.
