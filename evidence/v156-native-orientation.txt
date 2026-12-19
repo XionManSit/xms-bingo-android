@@ -9,3 +9,4 @@ PASS native portrait bridge, WebView 480 × 806 CSS px, screenshot 1080 × 1920 
 Run failed after orientation at Runtime.evaluate timeout. AI timings and runtime after the workload were not verified in this run.
 The same catalog and screenshot dimensions also passed in run 50440396165.
 Run https://github.com/XionManSit/xms-bingo-android/actions/runs/50442462720 completed the guest check and passed the synthetic login before timing out at Runtime.evaluate. No FPS or AI sample was produced.
+Run https://github.com/XionManSit/xms-bingo-android/actions/runs/50443182321 passed the catalog, guest gate and synthetic online session; the baseline and the frame callback were initialized. Runtime.evaluate timed out during the first Catur board sequence before AI and frame metrics could be reported.

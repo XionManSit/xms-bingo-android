@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06u · Pisahkan metrik AI dari tahap pemuatan Catur
+
+Run 50443182321 membuktikan katalog, gerbang tamu, sesi sintetis, pengambilan memori awal dan pemasangan callback frame. Timeout terjadi pada urutan pembukaan papan Catur. Probe baru memakai grafis Eco dan mencatat pembukaan pemilih game, pilihan papan dan permintaan balasan secara terpisah.
+
+Simpan bukti timeout dan verifikasi sintaks. Tidak ada hasil FPS Android sah dari run tersebut. Soak Chromium 30 menit tetap sah untuk jalur Chromium.
+
 ## T06t · Diagnostik pengukuran AI Android
 
 Percobaan terkini meluluskan katalog, gerbang tamu dan sesi sintetis sebelum macet di Runtime.evaluate. Hapus pengubahan latensi CDP dan GC paksa dari jalur pengukuran. Fixture hanya mengatur indikator online WebView, sementara emulator tetap di airplane mode dan lalu lintas eksternal tetap diblokir.

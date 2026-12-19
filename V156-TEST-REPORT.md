@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06u · Pisahkan metrik AI dari tahap pemuatan Catur
+
+Simpan bukti timeout dan verifikasi sintaks. Tidak ada hasil FPS Android sah dari run tersebut. Soak Chromium 30 menit tetap sah untuk jalur Chromium.
+
 ## T06t · Diagnostik pengukuran AI Android
 
 Run 50442462720 attempt 2 membuktikan login sintetis masuk gerbang online Android. Pembacaan FPS dan AI belum dihasilkan. Sintaks probe yang dipersempit lulus.

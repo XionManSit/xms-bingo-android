@@ -155,6 +155,14 @@ async function main() {
     }))));
     await until(() => XMSOnline.allowed(), undefined, 15_000);
     console.log('PASS synthetic session verified by the packaged online guard');
+    await evaluate(() => XMS144.setMode('eco'));
+    console.log('Starting Android AI smoke check in Eco');
+    assert.equal(await evaluate(() => {
+      XMS134.aiBoard();
+      return !!document.querySelector('#v134BotGame');
+    }), true);
+    console.log('PASS native AI game picker');
+    await evaluate(() => XMS134.close());
     await send('Performance.enable');
     const snapshot = async () => {
       const { metrics } = await send('Performance.getMetrics');
@@ -184,6 +192,7 @@ async function main() {
       const game = boards[opened % boards.length];
       if (opened < boards.length) console.log('Opening native AI board', game);
       await evaluate(() => { XMS134.close(); XMS134.aiBoard(); });
+      if (opened === 0) console.log('Selecting the first native AI board');
       assert.equal(await evaluate(id => {
         const gamePicker = document.querySelector('#v134BotGame');
         const levelPicker = document.querySelector('#v156Difficulty');
@@ -199,6 +208,7 @@ async function main() {
         return board?.dataset.game142 === id && board.childElementCount > 0;
       }, game);
       if (game === 'catur') {
+        if (opened === 0) console.log('Requesting the first native Catur reply');
         const moveStarted = performance.now();
         await evaluate(() => {
           const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu', 'Bot']))[0];
@@ -226,7 +236,7 @@ async function main() {
     assert(intervals.length > 100 && caturMs.length > 0 && android.androidFrames > 0);
     intervals.sort((a, b) => a - b);
     const result = {
-      seconds, opened, caturMs, baseline, end, android,
+      graphics: 'eco', seconds, opened, caturMs, baseline, end, android,
       rafMs: { count: intervals.length, p50: intervals[Math.ceil(intervals.length * 0.5) - 1],
         p95: intervals[Math.ceil(intervals.length * 0.95) - 1], max: intervals.at(-1) },
     };

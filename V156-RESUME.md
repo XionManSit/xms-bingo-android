@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06u · Pisahkan metrik AI dari tahap pemuatan Catur
+
+Basis terverifikasi 9ea97a8b8a1ada3e9ffac11051534373eb448e46. SHA checkpoint ini tersedia dari git log -1.
+
+Run 50443182321 membuktikan katalog, gerbang tamu, sesi sintetis, pengambilan memori awal dan pemasangan callback frame. Timeout terjadi pada urutan pembukaan papan Catur. Probe baru memakai grafis Eco dan mencatat pembukaan pemilih game, pilihan papan dan permintaan balasan secara terpisah.
+
+Berkas perubahan termasuk evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Simpan bukti timeout dan verifikasi sintaks. Tidak ada hasil FPS Android sah dari run tersebut. Soak Chromium 30 menit tetap sah untuk jalur Chromium.
+
+Lanjutan berikutnya. Pantau percobaan Eco. Lanjutkan bukti native sesuai hasil dan pertahankan gerbang rilis terbuka sampai FPS perangkat fisik, APK slot dan backend tervalidasi.
+
 ## T06t · Diagnostik pengukuran AI Android
 
 Basis terverifikasi badecd8d26f98db8cedef01ce4e14d6263634ef5. SHA checkpoint ini tersedia dari git log -1.
