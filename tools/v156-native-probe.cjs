@@ -136,7 +136,10 @@ async function main() {
     assert.equal(await evaluate(() => !!document.querySelector('#frame-papan[src], #v134BotBoard')), false);
     console.log('PASS packaged catalog, five slots closed and guest access denied');
 
-    console.log('Starting local synthetic session');
+    await evaluate(async () => {
+      await frameWindow('frame-landing').xmsAuthSiap;
+    });
+    console.log('Starting local synthetic session after Firebase Auth initialization');
     await evaluate(() => {
       // This fixture changes only the WebView's reported connection state. The
       // emulator stays in airplane mode and CDP still blocks external requests.

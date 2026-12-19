@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06w · Sinkronisasi fixture Auth Android
+
+Run 50444285567 lulus katalog dan pemeriksaan runtime dengan nol crash/ANR, sementara profil sintetis hilang sebelum pengukuran. Probe sekarang menunggu inisialisasi Firebase Auth asli selesai sebelum memasang fixture sintetis.
+
+Simpan status profile=false dan hasil runtime. Pemeriksaan sintaks perbaikan lulus.
+
 ## T06v · Metrik Android tanpa domain Performance CDP
 
 AVD lulus pemilih game AI dalam mode Eco setelah sesi sintetis diverifikasi. Probe tertahan pada Performance.enable. Ganti pembacaan melalui domain itu dengan PSS/RSS dan HWUI dari ADB, serta interval callback frame lokal.

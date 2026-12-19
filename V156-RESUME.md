@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06w · Sinkronisasi fixture Auth Android
+
+Basis terverifikasi 85829764fb7245f6a1d05379332608ca87a5d1d7. SHA checkpoint ini tersedia dari git log -1.
+
+Run 50444285567 lulus katalog dan pemeriksaan runtime dengan nol crash/ANR, sementara profil sintetis hilang sebelum pengukuran. Probe sekarang menunggu inisialisasi Firebase Auth asli selesai sebelum memasang fixture sintetis.
+
+Berkas perubahan termasuk evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Simpan status profile=false dan hasil runtime. Pemeriksaan sintaks perbaikan lulus.
+
+Lanjutan berikutnya. Pantau hasil uji AI setelah menghilangkan race startup. Simpan metrik yang benar-benar tercatat, lalu pertahankan gerbang wajib yang belum terpenuhi.
+
 ## T06v · Metrik Android tanpa domain Performance CDP
 
 Basis terverifikasi e4ca189e5db4c773f931b77448737ae3f6f71089. SHA checkpoint ini tersedia dari git log -1.
