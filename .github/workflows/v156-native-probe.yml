@@ -58,6 +58,7 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > "$RUNNER_TEMP/xms-native-badging.txt"
           grep -F "name='io.github.xionmansit.twa.test' versionCode='15601' versionName='1.56.0'" "$RUNNER_TEMP/xms-native-badging.txt"
           git rev-parse HEAD > native-evidence/source.txt
+          printf 'Graphics backend: swangle\nDisplay override: 720x1600 @ 320 dpi\n' >> native-evidence/source.txt
       - name: Exercise Android WebView with a local synthetic session
         timeout-minutes: 15
         shell: bash
@@ -89,7 +90,7 @@ jobs:
           if [[ ! -f "$ANDROID_AVD_HOME/xms-native.ini" && -f "$ANDROID_USER_HOME/avd/xms-native.ini" ]]; then cp "$ANDROID_USER_HOME/avd/xms-native.ini" "$ANDROID_AVD_HOME/xms-native.ini"; fi
           if [[ ! -f "$ANDROID_AVD_HOME/xms-native.ini" && -f "$HOME/.android/avd/xms-native.ini" ]]; then cp "$HOME/.android/avd/xms-native.ini" "$ANDROID_AVD_HOME/xms-native.ini"; fi
           test -f "$ANDROID_AVD_HOME/xms-native.ini"
-          emulator -avd xms-native -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -memory 3072 -no-snapshot > "$RUNNER_TEMP/xms-native-emulator.log" 2>&1 &
+          emulator -avd xms-native -no-window -no-audio -no-boot-anim -gpu swangle -feature -Vulkan -memory 3072 -no-snapshot > "$RUNNER_TEMP/xms-native-emulator.log" 2>&1 &
           EMU_PID=$!
           trap 'kill "$EMU_PID" 2>/dev/null || true' EXIT
           adb() { timeout --kill-after=5s 90 "$ANDROID_HOME/platform-tools/adb" "$@"; }
@@ -107,8 +108,8 @@ jobs:
             exit 1
           fi
           adb shell input keyevent 82
-          adb shell wm size 1080x2160
-          adb shell wm density 360
+          adb shell wm size 720x1600
+          adb shell wm density 320
           sleep 3
           PKG=io.github.xionmansit.twa.test
           timeout 200 python3 tools/v155-device-settings.py isolate | tee native-evidence/isolation.txt
@@ -135,6 +136,8 @@ jobs:
              ! timeout 15 adb shell am force-stop "$PKG" ||
              ! timeout 15 adb shell dumpsys activity exit-info "$PKG" > "$RUNNER_TEMP/xms-native-exit.txt"; then
             echo 'Android runtime evidence unavailable: ADB did not respond' | tee native-evidence/runtime.txt
+            ps -p "$EMU_PID" -o pid=,stat=,rss=,etime= | tee native-evidence/emulator-process.txt || true
+            grep -Ei 'fatal|out of memory|gpu error|vulkan error|gfxstream.*(failure|error)' "$RUNNER_TEMP/xms-native-emulator.log" | tail -15 || true
             exit 1
           fi
           python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/xms-native-runtime.log" "$RUNNER_TEMP/xms-native-exit.txt" | tee native-evidence/runtime.txt

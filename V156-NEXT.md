@@ -1,5 +1,5 @@
-# V156 · T06z · Pisahkan gameplay Android dari HWUI
+# V156 · T06za · Uji jalur grafis alternatif Android
 
-Tunggu hasil gameplay API 36 tanpa perintah HWUI. Cadence WebView dan FPS compositor adalah pengukuran berbeda. Rilis tetap tertahan sampai HP fisik, APK signed V155 dan backend Rp0 dapat diuji.
+Pantau run SWANGLE. Jika perangkat berhenti lagi, simpan batas bukti. Jangan menyetarakan interval callback WebView dengan FPS fisik.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

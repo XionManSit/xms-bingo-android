@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06za · Uji jalur grafis alternatif Android
+
+Timeout ADB dan WebView kembali terjadi di urutan Catur meski probe sudah tidak meminta data HWUI atau memori. Coba SWANGLE dengan tampilan 720×1600, mulai dari Ludo, dan pisahkan pemilihan dari tombol mulai.
+
+Run 50449433100 lulus katalog, sesi dan pemilih Eco. Papan pertama dan pemeriksaan runtime akhir belum terverifikasi. Sintaks Node dan shell pengulangan lulus.
+
 ## T06z · Pisahkan gameplay Android dari HWUI
 
 API 36 dengan WebView 133 membuka katalog dan sesi sintetis. Perintah HWUI awal timeout sebelum papan dibuka dan transport ADB ikut berhenti. Hapus pembacaan HWUI dan memori dari jalur pengujian gameplay. Probe tetap mencatat interval callback WebView dan balasan Catur secara langsung.

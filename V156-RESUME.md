@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06za · Uji jalur grafis alternatif Android
+
+Basis terverifikasi 99d3bdf2b17b17c1dd4b41a7672a09de25e24fa8. SHA checkpoint ini tersedia dari git log -1.
+
+Timeout ADB dan WebView kembali terjadi di urutan Catur meski probe sudah tidak meminta data HWUI atau memori. Coba SWANGLE dengan tampilan 720×1600, mulai dari Ludo, dan pisahkan pemilihan dari tombol mulai.
+
+Berkas perubahan termasuk .github/workflows/v156-native-probe.yml, evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Run 50449433100 lulus katalog, sesi dan pemilih Eco. Papan pertama dan pemeriksaan runtime akhir belum terverifikasi. Sintaks Node dan shell pengulangan lulus.
+
+Lanjutan berikutnya. Pantau run SWANGLE. Jika perangkat berhenti lagi, simpan batas bukti. Jangan menyetarakan interval callback WebView dengan FPS fisik.
+
 ## T06z · Pisahkan gameplay Android dari HWUI
 
 Basis terverifikasi da44560db5e62bcaf20aaba8401422bc062dcff1. SHA checkpoint ini tersedia dari git log -1.

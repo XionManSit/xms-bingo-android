@@ -8,7 +8,7 @@ const { catalog } = require('../functions/catalog156');
 
 const origin = 'https://localhost';
 const output = 'native-evidence';
-const boards = ['catur', 'gaple', 'kapal', 'kotak', 'ludo', 'ular'];
+const boards = ['ludo', 'catur', 'gaple', 'kapal', 'kotak', 'ular'];
 
 function adb(...args) {
   return execFileSync('adb', args, { maxBuffer: 16_000_000, timeout: 20_000 });
@@ -178,15 +178,16 @@ async function main() {
         gamePicker.dispatchEvent(new Event('change', { bubbles: true }));
         levelPicker.value = 'extreme';
         levelPicker.dispatchEvent(new Event('change', { bubbles: true }));
-        document.querySelector('#v134BotStart').click();
         return gamePicker.value === id && levelPicker.value === 'extreme';
       }, game), true);
+      if (opened < boards.length) console.log('Starting selected native AI board', game);
+      await evaluate(() => document.querySelector('#v134BotStart').click());
       await until(id => {
         const board = document.querySelector('#v134BotBoard');
         return board?.dataset.game142 === id && board.childElementCount > 0;
       }, game);
       if (game === 'catur') {
-        if (opened === 0) console.log('Requesting the first native Catur reply');
+        if (!caturMs.length) console.log('Requesting the first native Catur reply');
         const moveStarted = performance.now();
         await evaluate(() => {
           const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu', 'Bot']))[0];
