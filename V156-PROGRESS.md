@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06zd · Bandingkan jalur Worker Catur dalam APK
+
+Worker Catur masih timeout meski intersepsi DevTools dilepas dan aset JavaScript tersedia. Tambahkan pembanding sintetis antara URL aset langsung dan Blob berisi dependensi yang sama. Pengujian tetap melaporkan kegagalan gameplay yang asli.
+
+Run 50467434938: aset Worker HTTP 200, emulator tetap terisolasi, nol crash/ANR, balasan Catur belum muncul. Chromium loopback menghasilkan langkah legal pada kedua pengaturan intersepsi. Sintaks probe pembanding lulus.
+
 ## T06zc · Uji pemuatan Worker tanpa intersepsi CDP
 
 Run diagnostik melihat satu langkah pemain, sesi tetap valid, dan Worker Catur dihentikan tanpa pesan balasan. Lepas intersepsi Fetch sebelum gameplay pada AVD yang sudah terisolasi. Verifikasi isolasi kembali setelah uji dan catat respons aset Worker.

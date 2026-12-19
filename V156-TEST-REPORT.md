@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06zd · Bandingkan jalur Worker Catur dalam APK
+
+Run 50467434938: aset Worker HTTP 200, emulator tetap terisolasi, nol crash/ANR, balasan Catur belum muncul. Chromium loopback menghasilkan langkah legal pada kedua pengaturan intersepsi. Sintaks probe pembanding lulus.
+
 ## T06zc · Uji pemuatan Worker tanpa intersepsi CDP
 
 Run 50466940165 kembali membuka Ludo dan papan Catur dan lulus gerbang runtime. Balasan AI gagal. Pemeriksaan sintaks Node dan shell lulus setelah perubahan probe.

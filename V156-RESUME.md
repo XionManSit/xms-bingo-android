@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06zd · Bandingkan jalur Worker Catur dalam APK
+
+Basis terverifikasi abfa49ddb4805a44804816cdeffd4993e840c8dc. SHA checkpoint ini tersedia dari git log -1.
+
+Worker Catur masih timeout meski intersepsi DevTools dilepas dan aset JavaScript tersedia. Tambahkan pembanding sintetis antara URL aset langsung dan Blob berisi dependensi yang sama. Pengujian tetap melaporkan kegagalan gameplay yang asli.
+
+Berkas perubahan termasuk evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Run 50467434938: aset Worker HTTP 200, emulator tetap terisolasi, nol crash/ANR, balasan Catur belum muncul. Chromium loopback menghasilkan langkah legal pada kedua pengaturan intersepsi. Sintaks probe pembanding lulus.
+
+Lanjutan berikutnya. Periksa hasil pembanding URL dan Blob di API 36. Terapkan perubahan runtime hanya jika hasil menunjukkan perbaikan yang bisa diuji ulang. Gerbang rilis lain tetap terbuka.
+
 ## T06zc · Uji pemuatan Worker tanpa intersepsi CDP
 
 Basis terverifikasi 43ef2e7c51d575c6f8aa031878738a9c305d045b. SHA checkpoint ini tersedia dari git log -1.

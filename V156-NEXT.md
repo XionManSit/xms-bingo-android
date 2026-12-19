@@ -1,5 +1,5 @@
-# V156 · T06zc · Uji pemuatan Worker tanpa intersepsi CDP
+# V156 · T06zd · Bandingkan jalur Worker Catur dalam APK
 
-Periksa hasil pemuatan Worker. Jika balasan pulih, dokumentasikan efek alat uji dan simpan sampel. Jika tetap gagal, diagnosis jalur Worker di APK sebelum keputusan rilis.
+Periksa hasil pembanding URL dan Blob di API 36. Terapkan perubahan runtime hanya jika hasil menunjukkan perbaikan yang bisa diuji ulang. Gerbang rilis lain tetap terbuka.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

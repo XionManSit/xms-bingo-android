@@ -94,6 +94,56 @@ async function connect() {
   return { send, evaluate, until, errors, close: () => socket.close() };
 }
 
+async function compareWorkerTransport(evaluate) {
+  const results = {};
+  for (const mode of ['path', 'blob']) {
+    results[mode] = await evaluate(async variant => {
+      const game = 'catur';
+      const initial = XMS132.init(game, ['Kamu', 'Bot']);
+      const { f, t, p } = XMS132.chLegal(initial.chess)[0];
+      const position = XMS132.move(game, initial, 0, 2, { type: 'chess', f, t, ...(p ? { p } : {}) });
+      const legal = XMS134.botActions(game, position, true);
+      const state = XMSBot135.visibleState(game, position, legal);
+      let url = 'xms-extreme155.js';
+      if (variant === 'blob') {
+        const sources = await Promise.all(['xms-game132.js', 'xms-bot135.js', url].map(async name => {
+          const response = await fetch(name);
+          if (!response.ok) throw Error('Missing packaged script: ' + name);
+          return response.text();
+        }));
+        const imports = "if(!node)importScripts('xms-game132.js','xms-bot135.js');";
+        if (!sources[2].includes(imports)) throw Error('Unexpected Worker import bootstrap');
+        sources[2] = sources[2].replace(imports, '');
+        url = URL.createObjectURL(new Blob(sources.map(source => source + '\n;\n'),
+          { type: 'application/javascript' }));
+      }
+      const start = performance.now();
+      try {
+        return await new Promise(resolve => {
+          const worker = new Worker(url);
+          const timer = setTimeout(() => finish('timeout'), 6000);
+          function finish(status, detail) {
+            clearTimeout(timer);
+            worker.terminate();
+            resolve({ status, elapsedMs: Math.round(performance.now() - start), detail });
+          }
+          worker.onerror = event => finish('error', event.message?.slice(0, 160));
+          worker.onmessage = event => {
+            const action = event.data?.action;
+            const valid = action && legal.some(move => move.f === action.f && move.t === action.t &&
+              (move.p || '') === (action.p || ''));
+            finish(valid ? 'legal' : 'invalid');
+          };
+          worker.postMessage({ g: game, state, budget: 200, difficulty: 'extreme' });
+        });
+      } finally {
+        if (variant === 'blob') URL.revokeObjectURL(url);
+      }
+    }, mode);
+  }
+  return results;
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const { send, evaluate, until, errors, close } = await connect();
@@ -239,6 +289,13 @@ async function main() {
           }));
           fs.writeFileSync(output + '/catur-diagnosis.json', JSON.stringify(diagnosis, null, 2) + '\n');
           console.error('Android Catur diagnosis', JSON.stringify(diagnosis));
+          try {
+            const transport = await compareWorkerTransport(evaluate);
+            fs.writeFileSync(output + '/worker-transport.json', JSON.stringify(transport, null, 2) + '\n');
+            console.error('Android Catur Worker transport', JSON.stringify(transport));
+          } catch (diagnosticError) {
+            console.error('Android Worker transport diagnostic failed', diagnosticError.message);
+          }
           throw error;
         }
         caturMs.push(Math.round(performance.now() - moveStarted));
