@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06zb · Ludo dan papan Catur native lulus pembukaan
+
+Basis terverifikasi 5b29b2f4585e5498aa8685f85c11e53c54d7be4c. SHA checkpoint ini tersedia dari git log -1.
+
+SWANGLE API 36 membuka Ludo dan Catur melalui APK debug serta meluluskan pemeriksaan runtime. Tambahkan pengamatan Worker di alat uji Catur dan simpan status UI bila balasan gagal.
+
+Berkas perubahan termasuk V156-RELEASE-CHECKLIST.md, evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Run 50449892435 mencatat nol crash/ANR dan timeout pada balasan AI pertama setelah papan Catur siap. Belum ada sampel frame 60 detik. Sintaks probe lulus.
+
+Lanjutan berikutnya. Periksa status Worker Catur di CI sebelum mengubah kode game. APK slot, backend Rp0, upgrade signed V155 dan perangkat fisik tetap terbuka.
+
 ## T06za · Uji jalur grafis alternatif Android
 
 Basis terverifikasi 99d3bdf2b17b17c1dd4b41a7672a09de25e24fa8. SHA checkpoint ini tersedia dari git log -1.

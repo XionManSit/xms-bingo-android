@@ -144,7 +144,29 @@ async function main() {
     }))));
     await until(() => XMSOnline.allowed(), undefined, 15_000);
     console.log('PASS synthetic session verified by the packaged online guard');
-    await evaluate(() => XMS144.setMode('eco'));
+    await evaluate(() => {
+      XMS144.setMode('eco');
+      const NativeWorker = window.Worker;
+      const events = window.qaAiWorkerEvents = [];
+      window.Worker = class ObservedWorker extends NativeWorker {
+        constructor(url, options) {
+          const record = { source: new URL(url, location.href).pathname, events: [] };
+          if (events.length === 12) events.shift();
+          events.push(record);
+          super(url, options);
+          this.eventsForQa = record.events;
+          this.addEventListener('message', () => record.events.push('response'), { once: true });
+          this.addEventListener('messageerror', () => record.events.push('invalid response'), { once: true });
+          this.addEventListener('error', event => {
+            record.events.push(event.message?.slice(0, 160) || 'worker error without message');
+          }, { once: true });
+        }
+        terminate() {
+          this.eventsForQa.push('terminate');
+          return super.terminate();
+        }
+      };
+    });
     console.log('Starting Android AI smoke check in Eco');
     assert.equal(await evaluate(() => {
       XMS134.aiBoard();
@@ -189,12 +211,24 @@ async function main() {
       if (game === 'catur') {
         if (!caturMs.length) console.log('Requesting the first native Catur reply');
         const moveStarted = performance.now();
-        await evaluate(() => {
-          const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu', 'Bot']))[0];
-          void xmsGame132Action(first);
-        });
-        await until(() => document.querySelectorAll('#aiHistory155 li').length >= 2,
-          undefined);
+        try {
+          await evaluate(async () => {
+            const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu', 'Bot']))[0];
+            await xmsGame132Action(first);
+          });
+          await until(() => document.querySelectorAll('#aiHistory155 li').length >= 2);
+        } catch (error) {
+          const diagnosis = await evaluate(() => ({
+            history: document.querySelectorAll('#aiHistory155 li').length,
+            boardStatus: document.querySelector('#v134BotInfo')?.textContent.trim(),
+            message: document.querySelector('.v134msg')?.textContent.trim(),
+            online: XMSOnline.allowed(),
+            workers: window.qaAiWorkerEvents,
+          }));
+          fs.writeFileSync(output + '/catur-diagnosis.json', JSON.stringify(diagnosis, null, 2) + '\n');
+          console.error('Android Catur diagnosis', JSON.stringify(diagnosis));
+          throw error;
+        }
         caturMs.push(Math.round(performance.now() - moveStarted));
       }
       if (opened < boards.length) console.log('PASS native AI board', game);

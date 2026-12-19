@@ -16,7 +16,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
   - Catur Normal pulih di Chromium. Hasil dan EXP Catur serta Sambung Kotak lulus pada layanan internal emulator. Uji pemulihan Android dan endpoint aktif masih terbuka.
 - [ ] Admin dan fitur sosial
 - [ ] FPS stabil, RAM, baterai, jaringan, soak
-  - Soak Chromium 30 menit lulus pada sumber APK signed terbaru. Probe Android API 35 membuka pemilih AI, lalu ADB macet ketika membaca memori. FPS Android, soak Android dan HP fisik masih terbuka. [Bukti Android](evidence/v156-native-orientation.txt) [Bukti soak](evidence/v156-soak-30m.txt)
+  - Soak Chromium 30 menit lulus pada sumber APK signed terbaru. API 36 dengan SWANGLE membuka Ludo dan Catur tanpa catatan crash/ANR pada probe. Balasan Catur melewati batas waktu sebelum sampel frame terkumpul. FPS Android, soak Android dan HP fisik masih terbuka. [Bukti Android](evidence/v156-native-orientation.txt) [Bukti soak](evidence/v156-soak-30m.txt)
 - [ ] Spark Rp0 dan kuota seluruh layanan
   - Firebase mendokumentasikan batas 100 koneksi RTDB serentak di Spark dan Blaze untuk deployment Cloud Functions. Perhitungan akses transaksi dan gerbang backend dicatat di [kajian Rp0](V156-COST.md).
 - [ ] HP fisik, rotasi, touch, haptic, reconnect

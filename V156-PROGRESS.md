@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06zb · Ludo dan papan Catur native lulus pembukaan
+
+SWANGLE API 36 membuka Ludo dan Catur melalui APK debug serta meluluskan pemeriksaan runtime. Tambahkan pengamatan Worker di alat uji Catur dan simpan status UI bila balasan gagal.
+
+Run 50449892435 mencatat nol crash/ANR dan timeout pada balasan AI pertama setelah papan Catur siap. Belum ada sampel frame 60 detik. Sintaks probe lulus.
+
 ## T06za · Uji jalur grafis alternatif Android
 
 Timeout ADB dan WebView kembali terjadi di urutan Catur meski probe sudah tidak meminta data HWUI atau memori. Coba SWANGLE dengan tampilan 720×1600, mulai dari Ludo, dan pisahkan pemilihan dari tombol mulai.

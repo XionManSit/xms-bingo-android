@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06zb · Ludo dan papan Catur native lulus pembukaan
+
+Run 50449892435 mencatat nol crash/ANR dan timeout pada balasan AI pertama setelah papan Catur siap. Belum ada sampel frame 60 detik. Sintaks probe lulus.
+
 ## T06za · Uji jalur grafis alternatif Android
 
 Run 50449433100 lulus katalog, sesi dan pemilih Eco. Papan pertama dan pemeriksaan runtime akhir belum terverifikasi. Sintaks Node dan shell pengulangan lulus.
