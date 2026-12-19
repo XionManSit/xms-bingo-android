@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06zg · Pisahkan inisialisasi dari pencarian AI
+
+Basis terverifikasi eb4d1269f9001e2004b7defd5c784756b1f29f17. SHA checkpoint ini tersedia dari git log -1.
+
+Bundle terbaru membuka enam papan dan mendapat satu balasan Catur, tetapi Worker baru pada siklus berikutnya kembali timeout. Pisahkan batas startup Worker dari anggaran pencarian dengan sinyal ready. Pilihan tingkat, strategi dan validasi langkah tidak diubah.
+
+Berkas perubahan termasuk .github/workflows/v156-native-probe.yml, evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs, xms-134.js, xms-extreme155.js.
+
+Run 50468450201 meluluskan isolasi dan gerbang runtime serta pembukaan enam papan. Sampel 60 detik belum tuntas. Node memeriksa sintaks dan build 113 aset lulus. Chromium serta Android dijalankan pada koreksi ini.
+
+Lanjutan berikutnya. Pantau sampel Android setelah sinyal ready. Versi signed sebelumnya berasal dari bundle sebelum pemisahan startup dan belum mencakup perbaikan terakhir.
+
 ## T06zf · Regresi Worker gabungan dan verifikasi signed privat
 
 Basis terverifikasi fd2c9d54dfdf070836b6b5067cfba64d6e56d61f. SHA checkpoint ini tersedia dari git log -1.

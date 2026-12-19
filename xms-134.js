@@ -152,17 +152,33 @@ function aiMove(g,b,opts){
  const ceiling=navigator.hardwareConcurrency>=6&&!root.XMS137?.battery()?450:200;
  const budget=Math.min(ceiling,({easy:20,normal:70,hard:160,extreme:450})[b.d]||200);
  return new Promise((resolve,reject)=>{
-  const worker=new Worker('xms-extreme155.js');
-  const timer=setTimeout(()=>finish(),budget+1500);
+  const worker=new Worker('xms-extreme155.js?v=15601');
+  let ready=false,finished=false;
+  let timer=setTimeout(()=>finish(),6000);
   function finish(result){
-   clearTimeout(timer);worker.terminate();cancelSearch=()=>{};
-   if(!result)return reject(Error('AI berhenti. Mulai ulang pertandingan.'));
+   if(finished)return;
+   finished=true;
+   clearTimeout(timer);
+   worker.terminate();
+   cancelSearch=()=>{};
+   if(!result?.action)return reject(Error('AI berhenti. Mulai ulang pertandingan.'));
    resolve(result.action);
   }
   cancelSearch=()=>finish();
   worker.onerror=()=>finish();
-  worker.onmessage=e=>finish(e.data);
-  worker.postMessage({g,state:view,budget,difficulty:b.d});
+  worker.onmessageerror=()=>finish();
+  worker.onmessage=({data})=>{
+   if(finished)return;
+   if(!ready&&data?.ready===true){
+    ready=true;
+    clearTimeout(timer);
+    timer=setTimeout(()=>finish(),budget+1500);
+    try{worker.postMessage({g,state:view,budget,difficulty:b.d});}catch{finish();}
+    return;
+   }
+   finish(data);
+  };
+  worker.postMessage({prepare:true});
  });
 }
 function paintBot(){if(!bot||!body)return;let b=bot,g=b.g,el=q('#v134BotBoard'),info=q('#v134BotInfo');if(!el)return;clearTimeout(botTimer);if(g==='ttt'){let w=tttWin(b.s);info.textContent=w?(w==='seri'?'Seri':w==='X'?'Kamu menang!':'Bot menang.'):'Giliran kamu (X)';el.innerHTML='<div class="v134board" style="grid-template-columns:repeat(3,1fr)">'+b.s.map((v,i)=>'<button data-i="'+i+'" '+(v||w?'disabled':'')+'>'+safe(v||'·')+'</button>').join('')+'</div>';el.querySelectorAll('[data-i]').forEach(x=>x.onclick=async()=>{

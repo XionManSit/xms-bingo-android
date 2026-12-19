@@ -221,7 +221,9 @@ async function main() {
           events.push(record);
           super(url, options);
           this.eventsForQa = record.events;
-          this.addEventListener('message', () => record.events.push('response'), { once: true });
+          this.addEventListener('message', ({ data }) => {
+            record.events.push(data?.ready === true ? 'ready' : 'response');
+          });
           this.addEventListener('messageerror', () => record.events.push('invalid response'), { once: true });
           this.addEventListener('error', event => {
             record.events.push(event.message?.slice(0, 160) || 'worker error without message');
@@ -282,7 +284,7 @@ async function main() {
             const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu', 'Bot']))[0];
             await xmsGame132Action(first);
           });
-          await until(() => document.querySelectorAll('#aiHistory155 li').length >= 2);
+          await until(() => document.querySelectorAll('#aiHistory155 li').length >= 2, undefined, 11_000);
         } catch (error) {
           const diagnosis = await evaluate(() => ({
             history: document.querySelectorAll('#aiHistory155 li').length,

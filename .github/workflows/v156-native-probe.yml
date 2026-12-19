@@ -2,7 +2,7 @@ name: V156 isolated Android WebView probe
 on:
   push:
     branches: [v156-ultimate-smart-candidate]
-    paths: ['.github/workflows/v156-native-probe.yml', 'tools/v156-native-probe.cjs', 'prepare-android.cjs']
+    paths: ['.github/workflows/v156-native-probe.yml', 'tools/v156-native-probe.cjs', 'prepare-android.cjs', 'xms-134.js', 'xms-extreme155.js']
 permissions:
   contents: read
 jobs:

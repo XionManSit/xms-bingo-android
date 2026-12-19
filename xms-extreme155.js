@@ -245,4 +245,10 @@ function decide(g,state,budget,difficulty='extreme'){
  return search(g,state,budget,difficulty==='normal'?1:difficulty==='hard'?3:12);
 }
 if(node)module.exports={search,moves,decide};
-else self.onmessage=({data})=>self.postMessage(decide(data.g,data.state,data.budget,data.difficulty));
+else self.onmessage=({data})=>{
+ if(data?.prepare===true){
+  self.postMessage({ready:true});
+  return;
+ }
+ self.postMessage(decide(data.g,data.state,data.budget,data.difficulty));
+};

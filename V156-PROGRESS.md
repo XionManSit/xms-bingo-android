@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06zg · Pisahkan inisialisasi dari pencarian AI
+
+Bundle terbaru membuka enam papan dan mendapat satu balasan Catur, tetapi Worker baru pada siklus berikutnya kembali timeout. Pisahkan batas startup Worker dari anggaran pencarian dengan sinyal ready. Pilihan tingkat, strategi dan validasi langkah tidak diubah.
+
+Run 50468450201 meluluskan isolasi dan gerbang runtime serta pembukaan enam papan. Sampel 60 detik belum tuntas. Node memeriksa sintaks dan build 113 aset lulus. Chromium serta Android dijalankan pada koreksi ini.
+
 ## T06zf · Regresi Worker gabungan dan verifikasi signed privat
 
 Build embedded baru memverifikasi bundle Worker yang sama dengan APK. Workflow signed rutin memperhitungkan perubahan pada persiapan aset Android dan menjalankan verifikasi kandidat privat beserta soak.
