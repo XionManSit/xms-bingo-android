@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06m · Pengukuran WebView Android terisolasi
+
+Tambahkan workflow kandidat untuk APK debug dan AVD offline. Probe mengukur pembukaan enam papan, respons Catur Extreme, interval rAF, HWUI dan PSS/RSS serta mengambil bukti orientasi.
+
+Sintaks Node dan shell, pembatasan branch dan uji parser HWUI lulus. Pengukuran Android menunggu hasil GitHub Actions.
+
 ## T01g · Pemulihan sintetis di Firestore Emulator
 
 Smart Restore memvalidasi arsip terenkripsi dan menyimpan staging secara atomik di Firestore Emulator. Replay memakai salinan yang sama dan rekonsiliasi membaca kembali potongan.

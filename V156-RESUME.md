@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06m · Pengukuran WebView Android terisolasi
+
+Basis terverifikasi 01628d98c2b75316210a95c16560f4f3fc508b03. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan workflow kandidat untuk APK debug dan AVD offline. Probe mengukur pembukaan enam papan, respons Catur Extreme, interval rAF, HWUI dan PSS/RSS serta mengambil bukti orientasi.
+
+Berkas perubahan termasuk .github/workflows/v156-native-probe.yml, tools/v156-native-probe.cjs.
+
+Sintaks Node dan shell, pembatasan branch dan uji parser HWUI lulus. Pengukuran Android menunggu hasil GitHub Actions.
+
+Lanjutan berikutnya. Verifikasi hasil AVD, perbaiki dan ulang bila perlu, lalu simpan artefak pengukuran. Tes perangkat fisik dan jalur resmi tetap terbuka.
+
 ## T01g · Pemulihan sintetis di Firestore Emulator
 
 Basis terverifikasi 18c2250ecb4cf24fdfaa2a85d654cf99123fed36. SHA checkpoint ini tersedia dari git log -1.

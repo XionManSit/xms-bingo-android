@@ -1,0 +1,131 @@
+name: V156 isolated Android WebView probe
+on:
+  push:
+    branches: [v156-ultimate-smart-candidate]
+    paths: ['.github/workflows/v156-native-probe.yml', 'tools/v156-native-probe.cjs']
+permissions:
+  contents: read
+jobs:
+  android:
+    if: github.ref == 'refs/heads/v156-ultimate-smart-candidate' && github.repository == 'XionManSit/xms-bingo-android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      XMS_VERSION_CODE: '15601'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install SDK and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$SDKMANAGER" ]]; then
+            SDKMANAGER=$(find "$SDK/cmdline-tools" -type f -name sdkmanager -print -quit)
+          fi
+          if [[ -z "$SDKMANAGER" || ! -x "$SDKMANAGER" ]]; then
+            echo 'Android sdkmanager not found'; exit 1
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          dirname "$SDKMANAGER" >> "$GITHUB_PATH"
+          "$SDKMANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;35.0.0' 'build-tools;36.0.0'
+      - name: Build debug APK without release credentials
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          python3 -m venv "$RUNNER_TEMP/xms-python"
+          "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
+          npm run prepare:embedded
+          npx --no-install cap add android
+          npx --no-install cap sync android
+          "$RUNNER_TEMP/xms-python/bin/python" configure-android.py
+          chmod +x android/gradlew
+          (cd android && ./gradlew --no-daemon :app:assembleDebug)
+          mkdir -p native-evidence
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          python3 verify-android.py "$APK" | tee native-evidence/embedded.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > "$RUNNER_TEMP/xms-native-badging.txt"
+          grep -F "name='io.github.xionmansit.twa.test' versionCode='15601' versionName='1.56.0'" "$RUNNER_TEMP/xms-native-badging.txt"
+          git rev-parse HEAD > native-evidence/source.txt
+      - name: Exercise Android WebView with a local synthetic session
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/native-sdk-$attempt.txt"
+            if sdkmanager --sdk_root="$ANDROID_HOME" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$log"; then
+              test -x "$ANDROID_HOME/emulator/emulator"
+              test -f "$ANDROID_HOME/system-images/android-35/google_apis/x86_64/system.img"
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eqi 'Error on ZipFile|unknown archive|unexpected end|connection reset|timed out|checksum|HTTP (429|50[0234])' "$log"; then
+              exit 1
+            fi
+            sleep $((15 * attempt))
+          done
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/xms-native-avds"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/xms-native-user"
+          mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
+          printf 'no\n' | avdmanager create avd --force --name xms-native --path "$ANDROID_AVD_HOME/xms-native.avd" --package 'system-images;android-35;google_apis;x86_64'
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-native.ini" && -f "$ANDROID_USER_HOME/avd/xms-native.ini" ]]; then cp "$ANDROID_USER_HOME/avd/xms-native.ini" "$ANDROID_AVD_HOME/xms-native.ini"; fi
+          if [[ ! -f "$ANDROID_AVD_HOME/xms-native.ini" && -f "$HOME/.android/avd/xms-native.ini" ]]; then cp "$HOME/.android/avd/xms-native.ini" "$ANDROID_AVD_HOME/xms-native.ini"; fi
+          test -f "$ANDROID_AVD_HOME/xms-native.ini"
+          emulator -avd xms-native -no-window -no-audio -no-boot-anim -gpu swiftshader -feature -Vulkan -memory 3072 -no-snapshot > "$RUNNER_TEMP/xms-native-emulator.log" 2>&1 &
+          EMU_PID=$!
+          trap 'kill "$EMU_PID" 2>/dev/null || true' EXIT
+          adb start-server
+          booted=false
+          for attempt in $(seq 1 90); do
+            kill -0 "$EMU_PID" || exit 1
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then booted=true; break; fi
+            sleep 5
+          done
+          [[ "$booted" == true ]]
+          adb shell input keyevent 82
+          adb shell wm size 1080x2160
+          adb shell wm density 360
+          sleep 3
+          PKG=io.github.xionmansit.twa.test
+          timeout 200 python3 tools/v155-device-settings.py isolate | tee native-evidence/isolation.txt
+          adb shell dumpsys webviewupdate | sed -n '/Current WebView package/p' | tee -a native-evidence/source.txt
+          adb logcat -c
+          adb install android/app/build/outputs/apk/debug/app-debug.apk
+          adb shell am start -W -n "$PKG/io.github.xionmansit.twa.MainActivity" | tee native-evidence/launch.txt
+          grep -E '^Status: ok' native-evidence/launch.txt
+          grep -E '^TotalTime: [0-9]+' native-evidence/launch.txt
+          for attempt in $(seq 1 30); do
+            PID=$(adb shell pidof -s "$PKG" | tr -d '\r' || true)
+            if [[ "$PID" =~ ^[0-9]+$ ]]; then
+              adb forward tcp:9226 "localabstract:webview_devtools_remote_$PID"
+              if curl --fail --silent http://127.0.0.1:9226/json/list > "$RUNNER_TEMP/xms-webviews.json" &&
+                grep -Fq 'https://localhost/' "$RUNNER_TEMP/xms-webviews.json"; then break; fi
+            fi
+            if [[ "$attempt" == 30 ]]; then exit 1; fi
+            sleep 1
+          done
+          probe_status=0
+          timeout 180 node tools/v156-native-probe.cjs | tee native-evidence/probe.txt || probe_status=$?
+          adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-native-runtime.log"
+          adb shell dumpsys activity exit-info "$PKG" > "$RUNNER_TEMP/xms-native-exit.txt"
+          python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/xms-native-runtime.log" "$RUNNER_TEMP/xms-native-exit.txt" | tee native-evidence/runtime.txt
+          exit "$probe_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: V156-isolated-Android-WebView-evidence
+          path: native-evidence/
+          if-no-files-found: warn
+          retention-days: 14

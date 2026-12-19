@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06m · Pengukuran WebView Android terisolasi
+
+Sintaks Node dan shell, pembatasan branch dan uji parser HWUI lulus. Pengukuran Android menunggu hasil GitHub Actions.
+
 ## T01g · Pemulihan sintetis di Firestore Emulator
 
 Audit arsip lokal dan uji Firestore demo lulus. Dua permintaan bersamaan memakai satu staging, arsip ledger cacat tidak menulis, dan perubahan potongan ditolak.
