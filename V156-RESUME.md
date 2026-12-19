@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04h · Jalur HTTP slot khusus emulator
+
+Basis terverifikasi 1a21fc9a786290ace0112a0cd96efcb8237125cd. SHA checkpoint ini tersedia dari git log -1.
+
+Adapter loopback menautkan kontrak spin dan rekonsiliasi ke Auth, RTDB dan Firestore demo. APK dan endpoint produksi tetap terpisah.
+
+Berkas perubahan termasuk V156-API.md, evidence/v156-demo-slot-http.txt, tools/v156-demo-slot-http.cjs, tools/v156/demo-slot-http.cjs.
+
+Pembatasan HTTP, input, identitas, penolakan saldo nol, pengulangan paralel, isolasi UID, pengembalian dan akun diblokir lulus. Project non-demo ditolak. Bukti di evidence/v156-demo-slot-http.txt.
+
+Lanjutan berikutnya. HP fisik dan backend tepercaya berbiaya Rp0 masih perlu diverifikasi. Pertahankan slot terkunci dan tahan publikasi.
+
 ## T05c · Keyboard dan navigasi responsif
 
 Basis terverifikasi eb4eb27a4237c0d350aced2695e2c32fbf6b5ae8. SHA checkpoint ini tersedia dari git log -1.

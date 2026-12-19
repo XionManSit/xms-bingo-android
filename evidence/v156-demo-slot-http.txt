@@ -1,0 +1,4 @@
+PASS loopback slot HTTP round trip, four protocol errors, malformed/oversize input, unauthenticated denial and zero initial balance
+PASS verified admin grant, parallel spin replay returns one receipt, cross-UID isolation and matching player return
+PASS blocked profile denied at HTTP recovery, with rules and service limited to demo
+PASS demo HTTP refuses a project other than the pinned emulator project

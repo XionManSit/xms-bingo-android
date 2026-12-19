@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04h · Jalur HTTP slot khusus emulator
+
+Pembatasan HTTP, input, identitas, penolakan saldo nol, pengulangan paralel, isolasi UID, pengembalian dan akun diblokir lulus. Project non-demo ditolak. Bukti di evidence/v156-demo-slot-http.txt.
+
 ## T05c · Keyboard dan navigasi responsif
 
 Dialog login muat tanpa overflow horizontal. Lima target navigasi berada dalam viewport dengan tinggi minimal 44 CSS px. Bukti di evidence/v156-responsive.txt.

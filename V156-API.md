@@ -101,3 +101,9 @@ Perintah `node tools/v156-backup-file.cjs plan-retention <key> <directory> <days
 ### Enam pertandingan papan di emulator
 
 Dua konteks Chromium menggunakan token Firebase Auth Emulator dan RTDB Rules repo. Ular Tangga, Ludo, Domino Gaple, Perang Kapal, Sambung Kotak, dan Catur masing-masing membuka room, mengikutsertakan lawan, menyimpan langkah, dan mencapai hasil akhir. Catur juga memulihkan room di tengah pertandingan. Jalur santai ini terpisah dari hasil ranking resmi. HP fisik dan penggunaan lintas jaringan masih terbuka. [Bukti enam papan](evidence/v156-board-rooms.txt)
+
+## Jalur HTTP demo untuk slot
+
+`tools/v156/demo-slot-http.cjs` membuka listener loopback pada proyek demo yang ditetapkan dan menuntut Auth, RTDB, serta Firestore Emulator. `POST /slot/spin` memakai token Firebase pemilik sesi dan menerima ID permintaan, tema, serta versi model. `POST /slot/reconcile` mencari tanda terima berdasarkan ID milik sesi itu. Payload kecil dan respons tanpa cache merupakan bagian dari kontrak demo. Kesalahan internal tidak ditampilkan ke pemanggil.
+
+Uji mencakup pemberian saldo oleh admin, penolakan saldo nol, dua klien yang mengulang ID secara bersamaan, pemulihan tanda terima, isolasi UID, pengembalian ke operator yang dikonfigurasi, dan penolakan akun diblokir. Adapter berada pada alat QA dan belum terhubung ke APK atau gateway tepercaya dengan biaya Rp0. [Bukti HTTP demo](evidence/v156-demo-slot-http.txt)

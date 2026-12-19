@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04h · Jalur HTTP slot khusus emulator
+
+Adapter loopback menautkan kontrak spin dan rekonsiliasi ke Auth, RTDB dan Firestore demo. APK dan endpoint produksi tetap terpisah.
+
+Pembatasan HTTP, input, identitas, penolakan saldo nol, pengulangan paralel, isolasi UID, pengembalian dan akun diblokir lulus. Project non-demo ditolak. Bukti di evidence/v156-demo-slot-http.txt.
+
 ## T05c · Keyboard dan navigasi responsif
 
 Uji UI pada 320×640, 390×844, 844×390 dan 820×1024. Keyboard membuka login dan fokus awal masuk ke username.
