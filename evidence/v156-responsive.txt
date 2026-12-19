@@ -1,0 +1,2 @@
+PASS keyboard opens login and focuses username; dialog fits four portrait, landscape and tablet viewports
+PASS five lobby navigation targets fit four viewports with at least 44 CSS px height

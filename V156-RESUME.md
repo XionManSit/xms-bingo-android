@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T05c · Keyboard dan navigasi responsif
+
+Basis terverifikasi eb4eb27a4237c0d350aced2695e2c32fbf6b5ae8. SHA checkpoint ini tersedia dari git log -1.
+
+Uji UI pada 320×640, 390×844, 844×390 dan 820×1024. Keyboard membuka login dan fokus awal masuk ke username.
+
+Berkas perubahan termasuk V156-RELEASE-CHECKLIST.md, evidence/v156-responsive.txt, tools/v156-theme-ui.cjs.
+
+Dialog login muat tanpa overflow horizontal. Lima target navigasi berada dalam viewport dengan tinggi minimal 44 CSS px. Bukti di evidence/v156-responsive.txt.
+
+Lanjutan berikutnya. HP fisik, ukuran font Android dan TalkBack masih terbuka. Lanjutkan integrasi demo yang terisolasi.
+
 ## T06l · Signed terbaru, soak 30 menit dan jaringan Bingo
 
 Basis terverifikasi d98d41c3a1cd199c73b8d914148092030aa6a633. SHA checkpoint ini tersedia dari git log -1.

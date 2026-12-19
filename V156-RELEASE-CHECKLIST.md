@@ -9,7 +9,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
 - [ ] Auth, Rules, ledger, EXP, anti-duplikasi, backend tepercaya
 - [ ] Backup lokal terenkripsi, restore terisolasi dan retensi
 - [ ] Dua tema seluruh layar, kontras dan aksesibilitas
-  - Dua palet tersedia. Warna semantik, pilihan tema dan indikator online lulus di enam layar Chromium. Kontras semua state, font scaling dan perangkat masih terbuka. [Bukti tema](evidence/v156-themes.txt)
+  - Dua palet tersedia. Warna semantik, pilihan tema dan indikator online lulus di enam layar Chromium. Keyboard membuka login dan memfokuskan username. Dialog dan lima tombol navigasi muat pada empat viewport Chromium. Seluruh state kontras, pengaturan ukuran font Android dan TalkBack masih terbuka. [Bukti tema](evidence/v156-themes.txt) · [Bukti layout](evidence/v156-responsive.txt)
 - [ ] Recovery AI/multiplayer/transaksi
   - Catur Normal pulih di Chromium. Hasil dan EXP Catur serta Sambung Kotak lulus pada layanan internal emulator. Uji pemulihan Android dan endpoint aktif masih terbuka.
 - [ ] Admin dan fitur sosial

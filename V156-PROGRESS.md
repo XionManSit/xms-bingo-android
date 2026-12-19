@@ -1,5 +1,11 @@
 # Progres V156
 
+## T05c · Keyboard dan navigasi responsif
+
+Uji UI pada 320×640, 390×844, 844×390 dan 820×1024. Keyboard membuka login dan fokus awal masuk ke username.
+
+Dialog login muat tanpa overflow horizontal. Lima target navigasi berada dalam viewport dengan tinggi minimal 44 CSS px. Bukti di evidence/v156-responsive.txt.
+
 ## T06l · Signed terbaru, soak 30 menit dan jaringan Bingo
 
 APK 1.56.0 (15601) dari 8c6a4ac lulus upgrade V154 di AVD offline. Soak Chromium 30 menit pada sumber yang sama selesai. Polling dan SSE diukur dengan beban Bingo sebanding.

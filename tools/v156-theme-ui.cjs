@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const origin = 'https://localhost';
 const webRoot = path.resolve(process.argv[2] || path.join(__dirname, '../www'));
 const evidenceDir = process.argv[3] && path.resolve(process.argv[3]);
+const responsive = process.env.XMS_QA_RESPONSIVE === '1';
 const roles = [
   { theme: 'obsidian', background: '#08090d', surface: '#191b23', text: '#fff4d6', accent: '#d4af37' },
   { theme: 'sapphire', background: '#050d20', surface: '#102a56', text: '#e5efff', accent: '#287bff' },
@@ -21,6 +22,48 @@ function luminance(hex) {
 function contrast(color, background) {
   const [light, dark] = [luminance(color), luminance(background)].sort((a, b) => b - a);
   return (light + 0.05) / (dark + 0.05);
+}
+
+const viewports = [{ width: 320, height: 640 }, { width: 390, height: 844 },
+  { width: 844, height: 390 }, { width: 820, height: 1024 }];
+
+async function checkLoginLayout(page, frame) {
+  const entry = frame.locator('#areaTombolLoginDaftar').getByRole('button', { name: 'Masuk', exact: true });
+  const dialog = frame.locator('#modalMasuk');
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    await entry.press('Enter');
+    await dialog.waitFor();
+    await frame.waitForFunction(() => document.activeElement?.id === 'masukUser');
+    const modal = await dialog.locator(':scope > div').evaluate(element => {
+      const box = element.getBoundingClientRect();
+      return { left: box.left, right: box.right, width: innerWidth,
+        scroll: element.scrollWidth, client: element.clientWidth };
+    });
+    assert(modal.left >= 0 && modal.right <= modal.width && modal.scroll <= modal.client + 1,
+      'login dialog horizontal overflow at ' + viewport.width + '×' + viewport.height);
+    await frame.evaluate(() => tutupPopupMasuk());
+    await dialog.waitFor({ state: 'hidden' });
+  }
+  await page.setViewportSize(viewports[1]);
+  console.log('PASS keyboard opens login and focuses username; dialog fits four portrait, landscape and tablet viewports');
+}
+
+async function checkNavigationLayout(page, frame) {
+  const nav = frame.locator('.arena-nav');
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    await nav.waitFor();
+    const buttons = await nav.locator('button').evaluateAll(items => items.map(item => {
+      const { left, right, height } = item.getBoundingClientRect();
+      return { left, right, height, width: innerWidth };
+    }));
+    assert.equal(buttons.length, 5);
+    assert(buttons.every(({ left, right, width, height }) => left >= 0 && right <= width + 1 && height >= 44),
+      'navigation is clipped or shorter than 44 CSS px at ' + viewport.width + '×' + viewport.height);
+  }
+  await page.setViewportSize(viewports[1]);
+  console.log('PASS five lobby navigation targets fit four viewports with at least 44 CSS px height');
 }
 
 async function checkStyle(frame, palette) {
@@ -69,6 +112,7 @@ async function checkStyle(frame, palette) {
     await checkStyle(page, roles[0]);
     const locate = id => page.frames().find(frame => new URL(frame.url()).pathname === '/' + id + '.html');
     await checkStyle(locate('landing'), roles[0]);
+    if (responsive) await checkLoginLayout(page, locate('landing'));
     await capture('landing-guest-obsidian');
     const menu = await page.evaluate(() => {
       xmsGambarTema();
@@ -88,6 +132,7 @@ async function checkStyle(frame, palette) {
       return XMSOnline.changed();
     }, admin);
     assert(await signIn(false));
+    if (responsive) await checkNavigationLayout(page, locate('landing'));
     const hero = page.frameLocator('#frame-landing').locator('.v134entry');
     assert.equal(await hero.locator('b').textContent(), '13 permainan dalam katalog');
     assert.equal(await hero.getByRole('button', { name: 'Buka Arena', exact: true }).count(), 1);
