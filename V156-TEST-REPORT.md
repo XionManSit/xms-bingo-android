@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04i · Beban lima tema slot sintetis
+
+Percobaan pertama menghasilkan HTTP 503 karena lock timeout emulator. Uji ulang dengan pemulihan terbatas berdasarkan ID lulus dengan satu respons 503 dan tanpa entri ganda. P95 penyelesaian dua kelompok 3.785/5.433 ms. P95 pemulihan 73 ms.
+
 ## T06n · Transport debug Android WebView
 
 Run 50439155598 memverifikasi APK dan startup 4.042 ms pada satu AVD. Probe pengukuran gagal di koneksi Playwright. Node memvalidasi sintaks perbaikan.

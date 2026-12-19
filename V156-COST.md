@@ -35,3 +35,7 @@ Empat konteks Chromium mengulang beban yang sama dengan kartu sintetis, lima und
 ## Soak kandidat
 
 Soak Chromium GitHub Actions berjalan 1.800 detik pada sumber APK signed terbaru. Uji membuka 14.576 papan AI dan menyelesaikan 2.430 balasan Catur, dengan nol error tak tertangani dan tanpa papan tertinggal. Heap setelah garbage collection berubah dari 7.118.316 menjadi 8.118.328 byte dan listener dari 366 menjadi 430. Dua sampel belum menunjukkan tren pertumbuhan. FPS, penggunaan RAM sistem, termal, dan baterai Android tetap perlu diukur. [Bukti 30 menit](evidence/v156-soak-30m.txt)
+
+## Beban sintetis lima tema
+
+Lima akun mengirim 30 ID spin unik, masing-masing dua permintaan bersamaan. Total ada 60 panggilan logis spin, 30 pembacaan tanda terima milik sendiri dan 30 pemeriksaan isolasi UID. Emulator mengembalikan 503 akibat lock timeout pada percobaan pertama. Uji ulang dengan pemulihan berdasarkan ID mencatat satu 503 dan memverifikasi 30 tanda terima serta 30 entri spin, tanpa duplikasi. P95 penyelesaian dua kelompok permintaan yang berlomba tercatat 3.785 dan 5.433 ms. P95 pembacaan tanda terima tercatat 73 ms. Sampel mencakup Auth, RTDB, Firestore, loopback dan waktu tunggu pemulihan. Angka JSON mewakili permintaan dan hasil logis yang sukses pada tiga kelompok, tanpa header, permintaan lintas UID, atau lalu lintas pemulihan tambahan. Angka emulator belum cukup untuk menyatakan latensi atau biaya produksi. [Bukti lima tema](evidence/v156-demo-slot-load.txt)

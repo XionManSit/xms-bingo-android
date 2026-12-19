@@ -1,5 +1,5 @@
-# V156 · T06n · Transport debug Android WebView
+# V156 · T04i · Beban lima tema slot sintetis
 
-Pantau pengulangan AVD sampai probe selesai. Catat hasil render, stabilitas, dan keterbatasan perangkat.
+Tunggu hasil probe WebView Android yang sedang berjalan, lalu simpan bukti. Integrasi slot APK, strategi backend Rp0, serta verifikasi HP fisik masih terbuka.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

@@ -1,0 +1,7 @@
+Project demo-xms-v156; Auth, RTDB, Firestore and HTTP bound to loopback. Synthetic data only.
+Command: node tools/v156-demo-slot-http.cjs --load (Firebase Emulator Suite)
+First run: HTTP 503 from Firestore transaction lock timeout.
+Retest: bounded same-ID recovery, with ledger and receipt checks.
+{"summary":[{"game":"zeus","rounds":6},{"game":"aztec","rounds":6},{"game":"kipas","rounds":6},{"game":"naga","rounds":6},{"game":"phoenix","rounds":6}],"traffic":{"clientA":{"count":30,"p50ms":2916,"p95ms":3785,"successfulJsonBytes":17675},"clientB":{"count":30,"p50ms":2307,"p95ms":5433,"successfulJsonBytes":17675},"recovery":{"count":30,"p50ms":34,"p95ms":73,"successfulJsonBytes":16775}},"extraCrossUidRequests":30,"maxConcurrentSpinRequests":10,"busyResponses":1}
+PASS 30 unique rounds across all five themes, with replay, official demo recovery, UID isolation and final ledger reconciliation
+✔  Script exited successfully (code 0)

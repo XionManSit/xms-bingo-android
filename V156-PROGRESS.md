@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04i · Beban lima tema slot sintetis
+
+Uji lima akun pada lima tema, 30 spin unik dan 60 panggilan logis spin berpasangan. Validasi tanda terima, isolasi UID dan ledger akhir.
+
+Percobaan pertama menghasilkan HTTP 503 karena lock timeout emulator. Uji ulang dengan pemulihan terbatas berdasarkan ID lulus dengan satu respons 503 dan tanpa entri ganda. P95 penyelesaian dua kelompok 3.785/5.433 ms. P95 pemulihan 73 ms.
+
 ## T06n · Transport debug Android WebView
 
 Build debug M15601 berhasil dan AVD membuka aplikasi terisolasi. Ganti koneksi Playwright desktop dengan CDP WebView langsung setelah emulator menolak operasi pengelolaan konteks browser. Catat exit history setelah proses dihentikan oleh harness.

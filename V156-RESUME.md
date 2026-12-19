@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04i · Beban lima tema slot sintetis
+
+Basis terverifikasi e3d9296c85c3cd51a5056191156c36ba85483387. SHA checkpoint ini tersedia dari git log -1.
+
+Uji lima akun pada lima tema, 30 spin unik dan 60 panggilan logis spin berpasangan. Validasi tanda terima, isolasi UID dan ledger akhir.
+
+Berkas perubahan termasuk V156-CHANGELOG.md, V156-COST.md, V156-RELEASE-CHECKLIST.md, evidence/v156-demo-slot-load.txt, tools/v156-demo-slot-http.cjs.
+
+Percobaan pertama menghasilkan HTTP 503 karena lock timeout emulator. Uji ulang dengan pemulihan terbatas berdasarkan ID lulus dengan satu respons 503 dan tanpa entri ganda. P95 penyelesaian dua kelompok 3.785/5.433 ms. P95 pemulihan 73 ms.
+
+Lanjutan berikutnya. Tunggu hasil probe WebView Android yang sedang berjalan, lalu simpan bukti. Integrasi slot APK, strategi backend Rp0, serta verifikasi HP fisik masih terbuka.
+
 ## T06n · Transport debug Android WebView
 
 Basis terverifikasi 14c2328b8eb14e5c533c1938b794cf58ab704b06. SHA checkpoint ini tersedia dari git log -1.
