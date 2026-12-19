@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06n · Transport debug Android WebView
+
+Build debug M15601 berhasil dan AVD membuka aplikasi terisolasi. Ganti koneksi Playwright desktop dengan CDP WebView langsung setelah emulator menolak operasi pengelolaan konteks browser. Catat exit history setelah proses dihentikan oleh harness.
+
+Run 50439155598 memverifikasi APK dan startup 4.042 ms pada satu AVD. Probe pengukuran gagal di koneksi Playwright. Node memvalidasi sintaks perbaikan.
+
 ## T06m · Pengukuran WebView Android terisolasi
 
 Tambahkan workflow kandidat untuk APK debug dan AVD offline. Probe mengukur pembukaan enam papan, respons Catur Extreme, interval rAF, HWUI dan PSS/RSS serta mengambil bukti orientasi.

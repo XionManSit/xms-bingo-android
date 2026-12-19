@@ -3,7 +3,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
-const { chromium } = require('playwright');
 const { setTimeout: delay } = require('node:timers/promises');
 const { catalog } = require('../functions/catalog156');
 const frames = require('./v155-frames.cjs');
@@ -39,46 +38,106 @@ function memory() {
   return { pssKiB: pss, rssKiB: rss };
 }
 
+async function connect() {
+  const targets = await fetch('http://127.0.0.1:9226/json/list', {
+    signal: AbortSignal.timeout(5_000),
+  }).then(response => response.json());
+  const target = targets.find(item => item.type === 'page' && item.url.startsWith(origin + '/'));
+  assert(target?.webSocketDebuggerUrl, 'Packaged Android WebView missing');
+  const socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(Error('WebView debug connection timeout')), 10_000);
+    socket.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once: true });
+    socket.addEventListener('error', () => { clearTimeout(timer); reject(Error('WebView debug connection failed')); },
+      { once: true });
+  });
+  const pending = new Map();
+  const errors = [];
+  let id = 0;
+  function send(method, params = {}) {
+    return new Promise((resolve, reject) => {
+      const key = ++id;
+      const timer = setTimeout(() => {
+        pending.delete(key);
+        reject(Error('WebView debug timeout ' + method));
+      }, 10_000);
+      pending.set(key, { resolve, reject, timer });
+      socket.send(JSON.stringify({ id: key, method, params }));
+    });
+  }
+  socket.addEventListener('message', event => {
+    const message = JSON.parse(event.data);
+    if (message.method === 'Fetch.requestPaused') {
+      const { request, requestId } = message.params;
+      const url = new URL(request.url);
+      const local = url.origin === origin || url.protocol === 'data:';
+      const operation = local
+        ? send('Fetch.continueRequest', { requestId })
+        : send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+      operation.catch(error => errors.push(error.message));
+    }
+    if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
+    const waiting = pending.get(message.id);
+    if (waiting) {
+      pending.delete(message.id);
+      clearTimeout(waiting.timer);
+      if (message.error) waiting.reject(Error(message.error.message));
+      else waiting.resolve(message.result);
+    }
+  });
+  async function evaluate(fn, arg) {
+    const expression = '(' + fn.toString() + ')(' + (arg === undefined ? '' : JSON.stringify(arg)) + ')';
+    const response = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (response.exceptionDetails) {
+      throw Error(response.exceptionDetails.exception?.description || response.exceptionDetails.text);
+    }
+    return response.result.value;
+  }
+  async function until(fn, arg, timeout = 8_000) {
+    const deadline = performance.now() + timeout;
+    do {
+      if (await evaluate(fn, arg)) return;
+      await delay(100);
+    } while (performance.now() < deadline);
+    throw Error('WebView condition timeout: ' + fn.toString());
+  }
+  return { send, evaluate, until, errors, close: () => socket.close() };
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
-  const browser = await chromium.connectOverCDP('http://127.0.0.1:9226', { timeout: 30_000 });
+  const { send, evaluate, until, errors, close } = await connect();
   try {
-    const context = browser.contexts()[0];
-    const page = context.pages().find(candidate => candidate.url().startsWith(origin + '/'));
-    assert(page, 'Packaged Android WebView missing');
-    await context.route('**/*', route => {
-      const url = new URL(route.request().url());
-      return url.origin === origin || url.protocol === 'data:' ? route.continue() : route.abort();
+    await send('Runtime.enable');
+    await send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
+    await until(() => window.XMSOnline && window.XMSSlots &&
+      window.Capacitor?.Plugins?.XmsNative && frameWindow('frame-landing')?.firebase, undefined, 20_000);
+    assert.equal(await evaluate(() => XMS145.embedded), true);
+    assert.equal(await evaluate(() => XMSOnline.allowed()), false);
+    const catalogState = await evaluate(() => {
+      const cards = [...frameWindow('frame-landing').document.querySelectorAll('.arena-game-grid .arena-game')];
+      return { ids: cards.map(item => item.dataset.game).sort(),
+        disabled: cards.filter(item => item.querySelector('button:disabled')).length };
     });
-    const errors = [];
-    page.on('pageerror', error => errors.push(error.name));
-    const cdp = await context.newCDPSession(page);
-    await page.waitForFunction(() => window.XMSOnline && window.XMSSlots &&
-      window.Capacitor?.Plugins?.XmsNative && frameWindow('frame-landing')?.firebase);
-    assert.equal(await page.evaluate(() => XMS145.embedded), true);
-    assert.equal(await page.evaluate(() => XMSOnline.allowed()), false);
-    const landing = page.frameLocator('#frame-landing');
-    const cards = landing.locator('.arena-game-grid .arena-game');
-    assert.deepEqual((await cards.evaluateAll(elements => elements.map(item => item.dataset.game))).sort(),
-      catalog.map(game => game.id).sort());
-    assert.equal(await landing.locator('.arena-game-grid .arena-game button:disabled').count(), 5);
-    await page.evaluate(() => { openPapan(null, 'catur'); XMS134.aiBoard(); });
-    assert.equal(await page.locator('#frame-papan[src], #v134BotBoard').count(), 0);
+    assert.deepEqual(catalogState.ids, catalog.map(game => game.id).sort());
+    assert.equal(catalogState.disabled, 5);
+    await evaluate(() => { openPapan(null, 'catur'); XMS134.aiBoard(); });
+    assert.equal(await evaluate(() => !!document.querySelector('#frame-papan[src], #v134BotBoard')), false);
     console.log('PASS packaged catalog, five slots closed and guest access denied');
 
     for (const landscape of [true, false]) {
-      await page.evaluate(enable => Capacitor.Plugins.XmsNative.slotMode({ enable }), landscape);
-      await page.waitForFunction(enable => (innerWidth > innerHeight) === enable, landscape);
+      await evaluate(enable => Capacitor.Plugins.XmsNative.slotMode({ enable }), landscape);
+      await until(enable => (innerWidth > innerHeight) === enable, landscape);
       await delay(900);
-      const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+      const viewport = await evaluate(() => ({ width: innerWidth, height: innerHeight }));
       console.log('PASS native orientation bridge', JSON.stringify({ landscape, viewport, screenshot: capture(landscape) }));
     }
 
-    await cdp.send('Network.enable');
-    await cdp.send('Network.emulateNetworkConditions', {
+    await send('Network.enable');
+    await send('Network.emulateNetworkConditions', {
       offline: false, latency: 1, downloadThroughput: -1, uploadThroughput: -1,
     });
-    await page.evaluate(async () => {
+    await evaluate(async () => {
       const landing = frameWindow('frame-landing');
       landing.firebase.auth = () => ({ currentUser: { uid: 'demo', email: 'demo@example.invalid' } });
       window.xmsUid = () => 'demo';
@@ -88,18 +147,18 @@ async function main() {
       landing.renderTampilanUser({ username: 'Demo' });
       await XMSOnline.changed();
     });
-    await page.waitForFunction(() => XMSOnline.allowed());
-    await cdp.send('Performance.enable');
+    await until(() => XMSOnline.allowed());
+    await send('Performance.enable');
     const snapshot = async () => {
-      await cdp.send('HeapProfiler.collectGarbage');
-      const { metrics } = await cdp.send('Performance.getMetrics');
+      await send('HeapProfiler.collectGarbage');
+      const { metrics } = await send('Performance.getMetrics');
       return { ...memory(), ...Object.fromEntries(metrics.filter(({ name }) =>
         ['JSHeapUsedSize', 'JSEventListeners', 'Nodes', 'TaskDuration'].includes(name))
         .map(({ name, value }) => [name, value])) };
     };
     const baseline = await snapshot();
     const hwui = frameStats();
-    await page.evaluate(() => {
+    await evaluate(() => {
       const sample = { last: null, intervals: [], request: null };
       function tick(time) {
         if (sample.last !== null) sample.intervals.push(time - sample.last);
@@ -115,30 +174,37 @@ async function main() {
     let opened = 0;
     while (performance.now() - started < 60_000 || opened < boards.length) {
       const game = boards[opened % boards.length];
-      await page.evaluate(() => { XMS134.close(); XMS134.aiBoard(); });
-      await page.selectOption('#v134BotGame', game, { timeout: 8_000 });
-      await page.selectOption('#v156Difficulty', 'extreme', { timeout: 8_000 });
-      await page.click('#v134BotStart', { timeout: 8_000 });
-      await page.waitForFunction(id => {
+      await evaluate(() => { XMS134.close(); XMS134.aiBoard(); });
+      assert.equal(await evaluate(id => {
+        const gamePicker = document.querySelector('#v134BotGame');
+        const levelPicker = document.querySelector('#v156Difficulty');
+        gamePicker.value = id;
+        gamePicker.dispatchEvent(new Event('change', { bubbles: true }));
+        levelPicker.value = 'extreme';
+        levelPicker.dispatchEvent(new Event('change', { bubbles: true }));
+        document.querySelector('#v134BotStart').click();
+        return gamePicker.value === id && levelPicker.value === 'extreme';
+      }, game), true);
+      await until(id => {
         const board = document.querySelector('#v134BotBoard');
         return board?.dataset.game142 === id && board.childElementCount > 0;
-      }, game, { timeout: 8_000 });
+      }, game);
       if (game === 'catur') {
         const moveStarted = performance.now();
-        await page.evaluate(async () => {
+        await evaluate(async () => {
           const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu', 'Bot']))[0];
           await xmsGame132Action(first);
         });
-        await page.waitForFunction(() => document.querySelectorAll('#aiHistory155 li').length >= 2,
-          undefined, { timeout: 8_000 });
+        await until(() => document.querySelectorAll('#aiHistory155 li').length >= 2,
+          undefined);
         caturMs.push(Math.round(performance.now() - moveStarted));
       }
-      await page.evaluate(() => XMS134.close());
-      assert.equal(await page.locator('#v134BotBoard').count(), 0);
+      await evaluate(() => XMS134.close());
+      assert.equal(await evaluate(() => !!document.querySelector('#v134BotBoard')), false);
       assert.deepEqual(errors, []);
       opened++;
     }
-    const intervals = await page.evaluate(() => {
+    const intervals = await evaluate(() => {
       const sample = window.qaAndroidFrames;
       cancelAnimationFrame(sample.request);
       delete window.qaAndroidFrames;
@@ -158,7 +224,7 @@ async function main() {
     console.log(JSON.stringify(result));
     console.log('PASS Android WebView AI Extreme timing on isolated emulator');
   } finally {
-    await browser.close();
+    close();
   }
 }
 

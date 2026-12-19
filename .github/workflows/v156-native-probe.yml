@@ -42,7 +42,7 @@ jobs:
       - name: Build debug APK without release credentials
         run: |
           set -euo pipefail
-          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npm install --no-audit --no-fund
           python3 -m venv "$RUNNER_TEMP/xms-python"
           "$RUNNER_TEMP/xms-python/bin/pip" install Pillow==11.3.0
           npm run prepare:embedded
@@ -119,6 +119,7 @@ jobs:
           probe_status=0
           timeout 180 node tools/v156-native-probe.cjs | tee native-evidence/probe.txt || probe_status=$?
           adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-native-runtime.log"
+          adb shell am force-stop "$PKG"
           adb shell dumpsys activity exit-info "$PKG" > "$RUNNER_TEMP/xms-native-exit.txt"
           python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/xms-native-runtime.log" "$RUNNER_TEMP/xms-native-exit.txt" | tee native-evidence/runtime.txt
           exit "$probe_status"

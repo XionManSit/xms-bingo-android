@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06n · Transport debug Android WebView
+
+Basis terverifikasi 14c2328b8eb14e5c533c1938b794cf58ab704b06. SHA checkpoint ini tersedia dari git log -1.
+
+Build debug M15601 berhasil dan AVD membuka aplikasi terisolasi. Ganti koneksi Playwright desktop dengan CDP WebView langsung setelah emulator menolak operasi pengelolaan konteks browser. Catat exit history setelah proses dihentikan oleh harness.
+
+Berkas perubahan termasuk .github/workflows/v156-native-probe.yml, tools/v156-native-probe.cjs.
+
+Run 50439155598 memverifikasi APK dan startup 4.042 ms pada satu AVD. Probe pengukuran gagal di koneksi Playwright. Node memvalidasi sintaks perbaikan.
+
+Lanjutan berikutnya. Pantau pengulangan AVD sampai probe selesai. Catat hasil render, stabilitas, dan keterbatasan perangkat.
+
 ## T06m · Pengukuran WebView Android terisolasi
 
 Basis terverifikasi 01628d98c2b75316210a95c16560f4f3fc508b03. SHA checkpoint ini tersedia dari git log -1.

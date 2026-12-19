@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06n · Transport debug Android WebView
+
+Run 50439155598 memverifikasi APK dan startup 4.042 ms pada satu AVD. Probe pengukuran gagal di koneksi Playwright. Node memvalidasi sintaks perbaikan.
+
 ## T06m · Pengukuran WebView Android terisolasi
 
 Sintaks Node dan shell, pembatasan branch dan uji parser HWUI lulus. Pengukuran Android menunggu hasil GitHub Actions.
