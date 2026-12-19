@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T04j · Gabungkan spin identik dalam satu proses demo
+
+Basis terverifikasi 85e3b98b803b22f945df5c3f702d69162a8af396. SHA checkpoint ini tersedia dari git log -1.
+
+Permintaan spin paralel dengan token dan body identik berbagi operasi Firestore yang sama. Setiap pemanggil tetap diverifikasi. Firestore memegang idempotensi dan ledger.
+
+Berkas perubahan termasuk V156-API.md, V156-COST.md, V156-RELEASE-CHECKLIST.md, evidence/v156-demo-slot-coalesced.txt, tools/v156-demo-slot-http.cjs, tools/v156/demo-slot-http.cjs.
+
+Uji protokol dan beban loopback lulus pada Auth, RTDB dan Firestore Emulator. Lima tema, 30 spin unik, 30 duplikat digabung, nol 503, dan saldo cocok. P95 kedua kelompok 312 ms pada sampel ini.
+
+Lanjutan berikutnya. Pantau Android API 36. Integrasi slot APK, strategi backend tepercaya Rp0, HP fisik dan upgrade APK signed dari V155 masih terbuka.
+
 ## T06y · Probe alternatif Android API 36
 
 Basis terverifikasi bec8a08ed95e0d7601d51d1037ea7709e397cbd3. SHA checkpoint ini tersedia dari git log -1.

@@ -1,0 +1,11 @@
+Project demo-xms-v156; HTTP, Auth, RTDB and Firestore Emulator on loopback. Synthetic data only.
+Command: node tools/v156-demo-slot-http.cjs --protocol
+PASS loopback slot HTTP round trip, four protocol errors, malformed/oversize input, unauthenticated denial and zero initial balance
+PASS verified admin grant, parallel spin replay returns one receipt, cross-UID isolation and matching player return
+PASS blocked profile denied at HTTP recovery and replay after the in-flight result was removed
+✔  Script exited successfully (code 0)
+
+Command: node tools/v156-demo-slot-http.cjs --load
+{"summary":[{"game":"zeus","rounds":6},{"game":"aztec","rounds":6},{"game":"kipas","rounds":6},{"game":"naga","rounds":6},{"game":"phoenix","rounds":6}],"traffic":{"clientA":{"count":30,"p50ms":162,"p95ms":312,"successfulJsonBytes":17781},"clientB":{"count":30,"p50ms":162,"p95ms":312,"successfulJsonBytes":17781},"recovery":{"count":30,"p50ms":80,"p95ms":206,"successfulJsonBytes":16881}},"extraCrossUidRequests":30,"maxConcurrentSpinRequests":10,"busyResponses":0,"coalescedSpins":30,"pendingSpins":0}
+PASS 30 unique rounds across all five themes, with replay, official demo recovery, UID isolation and final ledger reconciliation
+✔  Script exited successfully (code 0)

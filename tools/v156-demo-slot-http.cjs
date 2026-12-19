@@ -74,6 +74,7 @@ async function run() {
       post(spin, player.token, input, 200), post(spin, player.token, input, 200),
     ]);
     assert.deepEqual(retry, first);
+    assert.deepEqual(demo.diagnostics(), { coalescedSpins: 1, pendingSpins: 0 });
     assert.equal(first.entry.uid, player.uid);
     assert.equal(first.entry.cost, 10);
     assert.equal(first.entry.after, 40 + first.round.payout);
@@ -87,10 +88,11 @@ async function run() {
     assert.equal(returned.after, first.entry.after - 5);
     await demo.configRoot.child('users/' + player.name + '/nonaktif').set(true);
     await post(lookup, player.token, { requestId: input.requestId }, 403);
+    await post(spin, player.token, input, 403);
 
     console.log('PASS loopback slot HTTP round trip, four protocol errors, malformed/oversize input, unauthenticated denial and zero initial balance');
     console.log('PASS verified admin grant, parallel spin replay returns one receipt, cross-UID isolation and matching player return');
-    console.log('PASS blocked profile denied at HTTP recovery, with rules and service limited to demo');
+    console.log('PASS blocked profile denied at HTTP recovery and replay after the in-flight result was removed');
   } finally {
     await demo.close();
   }
@@ -165,7 +167,11 @@ async function measureThemes(demo, owner, other, post) {
     return [stage, { count: observations.length, p50ms: percentile(0.5), p95ms: percentile(0.95),
       successfulJsonBytes: observations.reduce((bytes, observation) => bytes + observation.bytes, 0) }];
   }));
-  console.log(JSON.stringify({ summary, traffic, extraCrossUidRequests: 30, maxConcurrentSpinRequests: 10, busyResponses }));
+  const counts = demo.diagnostics();
+  assert(counts.coalescedSpins > 0);
+  assert.equal(counts.pendingSpins, 0);
+  console.log(JSON.stringify({ summary, traffic, extraCrossUidRequests: 30,
+    maxConcurrentSpinRequests: 10, busyResponses, ...counts }));
   console.log('PASS 30 unique rounds across all five themes, with replay, official demo recovery, UID isolation and final ledger reconciliation');
 }
 

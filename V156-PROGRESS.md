@@ -1,5 +1,11 @@
 # Progres V156
 
+## T04j · Gabungkan spin identik dalam satu proses demo
+
+Permintaan spin paralel dengan token dan body identik berbagi operasi Firestore yang sama. Setiap pemanggil tetap diverifikasi. Firestore memegang idempotensi dan ledger.
+
+Uji protokol dan beban loopback lulus pada Auth, RTDB dan Firestore Emulator. Lima tema, 30 spin unik, 30 duplikat digabung, nol 503, dan saldo cocok. P95 kedua kelompok 312 ms pada sampel ini.
+
 ## T06y · Probe alternatif Android API 36
 
 Ganti AVD API 35 ke API 36 dan simpan bukti AI sebelum diagnostik ADB akhir. Catat versi WebView serta hasil crash/ANR secara terpisah. APK signed dan jalur produksi tidak terpengaruh.

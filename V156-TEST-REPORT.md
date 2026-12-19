@@ -1,5 +1,9 @@
 # Uji V156
 
+## T04j · Gabungkan spin identik dalam satu proses demo
+
+Uji protokol dan beban loopback lulus pada Auth, RTDB dan Firestore Emulator. Lima tema, 30 spin unik, 30 duplikat digabung, nol 503, dan saldo cocok. P95 kedua kelompok 312 ms pada sampel ini.
+
 ## T06y · Probe alternatif Android API 36
 
 Pemeriksaan sintaks Node dan shell serta parser HWUI lulus. Hasil Android menunggu CI.

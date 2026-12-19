@@ -39,3 +39,9 @@ Soak Chromium GitHub Actions berjalan 1.800 detik pada sumber APK signed terbaru
 ## Beban sintetis lima tema
 
 Lima akun mengirim 30 ID spin unik, masing-masing dua permintaan bersamaan. Total ada 60 panggilan logis spin, 30 pembacaan tanda terima milik sendiri dan 30 pemeriksaan isolasi UID. Emulator mengembalikan 503 akibat lock timeout pada percobaan pertama. Uji ulang dengan pemulihan berdasarkan ID mencatat satu 503 dan memverifikasi 30 tanda terima serta 30 entri spin, tanpa duplikasi. P95 penyelesaian dua kelompok permintaan yang berlomba tercatat 3.785 dan 5.433 ms. P95 pembacaan tanda terima tercatat 73 ms. Sampel mencakup Auth, RTDB, Firestore, loopback dan waktu tunggu pemulihan. Angka JSON mewakili permintaan dan hasil logis yang sukses pada tiga kelompok, tanpa header, permintaan lintas UID, atau lalu lintas pemulihan tambahan. Angka emulator belum cukup untuk menyatakan latensi atau biaya produksi. [Bukti lima tema](evidence/v156-demo-slot-load.txt)
+
+### Penggabungan spin identik yang masih diproses
+
+Satu proses HTTP demo memakai pekerjaan Firestore yang sama untuk permintaan spin bersamaan dengan token sesi dan body identik. Otorisasi tetap dievaluasi untuk setiap pemanggil. Peta sementara dibatasi 128 entri dan segera dibersihkan setelah proses selesai. Firestore tetap memegang idempotensi lintas proses dan riwayat transaksi.
+
+Uji ulang memakai lima akun, 30 ID spin unik dan maksimum 10 permintaan spin bersamaan. Tiga puluh duplikat digabungkan dan semua saldo akhir cocok dengan ledger. Kedua kelompok mencatat P95 312 ms, dibanding 3.785 dan 5.433 ms pada sampel emulator sebelumnya. P95 rekonsiliasi tercatat 206 ms, dibanding 73 ms sebelumnya. Tidak ada respons 503 pada uji ulang ini. Kedua sampel berjalan terpisah dan hasilnya belum menentukan latensi atau biaya produksi. [Bukti](evidence/v156-demo-slot-coalesced.txt)

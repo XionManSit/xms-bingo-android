@@ -2,10 +2,12 @@
 
 const assert = require('node:assert/strict');
 const { createServer } = require('node:http');
+const { verifySession } = require('../../functions/session156');
 const { settleSlot156, findSlot156 } = require('../../functions/slot-settle156');
 
 const projectId = 'demo-xms-v156';
 const maxBytes = 2048;
+const maxInFlightSpins = 128;
 const invalidSlot = new Set(['Invalid slot command', 'Invalid slot request']);
 const unavailableSlot = new Set(['Slot request conflict', 'Unavailable slot balance', 'Slot wallet limit',
   'coin operations restricted']);
@@ -43,7 +45,7 @@ function reply(res, status, value) {
   res.end(body);
 }
 
-async function serve(services, req, res) {
+async function serve(services, spin, req, res) {
   try {
     if (!['/slot/spin', '/slot/reconcile'].includes(req.url)) throw new RequestError(404);
     if (req.method !== 'POST') {
@@ -54,7 +56,7 @@ async function serve(services, req, res) {
     if (!auth) throw new RequestError(401);
     const body = await readObject(req);
     if (req.url === '/slot/spin') {
-      reply(res, 200, await settleSlot156(services, auth[1], body));
+      reply(res, 200, await spin(auth[1], body));
       return;
     }
     if (Object.keys(body).length !== 1 || !Object.hasOwn(body, 'requestId')) throw new RequestError(400);
@@ -89,7 +91,28 @@ async function startDemoSlot() {
   const configRoot = getDatabase(app).ref('config');
   const services = { auth: getAuth(app), db: getFirestore(app),
     config: { read: async key => (await configRoot.child(key).get()).val() } };
-  const server = createServer({ requestTimeout: 10000 }, (req, res) => void serve(services, req, res));
+  const inFlight = new Map();
+  let coalescedSpins = 0;
+  async function spin(token, body) {
+    // Share only requests in progress from the exact same session and body.
+    // Firestore retains authority over outcomes and replays across processes.
+    const key = JSON.stringify([token, body]);
+    const ongoing = inFlight.get(key);
+    if (ongoing) {
+      await verifySession(services, token, 'player');
+      coalescedSpins++;
+      return ongoing;
+    }
+    if (inFlight.size >= maxInFlightSpins) return settleSlot156(services, token, body);
+    const operation = settleSlot156(services, token, body);
+    inFlight.set(key, operation);
+    try {
+      return await operation;
+    } finally {
+      inFlight.delete(key);
+    }
+  }
+  const server = createServer({ requestTimeout: 10000 }, (req, res) => void serve(services, spin, req, res));
   try {
     await new Promise((resolve, reject) => {
       server.once('error', reject);
@@ -100,6 +123,7 @@ async function startDemoSlot() {
     throw error;
   }
   return { base: 'http://127.0.0.1:' + server.address().port, services, configRoot,
+    diagnostics: () => ({ coalescedSpins, pendingSpins: inFlight.size }),
     close: async () => {
       await new Promise(resolve => server.close(resolve));
       await deleteApp(app);
