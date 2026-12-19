@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06zh · Uji signed untuk revisi handshake Worker
+
+Regresi Chromium lokal 60 detik pada handshake lulus dengan 355 pembukaan papan, 60 balasan Catur dan nol error. Build signed dan soak baru dipicu di branch kandidat.
+
 ## T01h · Audit status Free Spin dalam arsip
 
 Firestore Emulator lulus untuk lima tema, 11 entri ledger dan arsip terenkripsi. Status hilang, duplikat, jumlah Free Spin dan carry yang berubah ditolak. Tiga puluh dua akses langsung klien tetap ditolak.

@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06zh · Uji signed untuk revisi handshake Worker
+
+Basis terverifikasi 4986ba4462f5ca2c1f5c5a5d07ce61da54fa6bb3. SHA checkpoint ini tersedia dari git log -1.
+
+Workflow signed memantau perubahan sumber AI. Job signing tetap serial, sementara soak Chromium yang hanya membaca sumber dapat berjalan independen agar perbaikan tidak tertahan di belakang soak commit lama.
+
+Berkas perubahan termasuk .github/workflows/v156-signed-upgrade.yml, evidence/v156-ready-worker-chromium.txt.
+
+Regresi Chromium lokal 60 detik pada handshake lulus dengan 355 pembukaan papan, 60 balasan Catur dan nol error. Build signed dan soak baru dipicu di branch kandidat.
+
+Lanjutan berikutnya. Pantau probe Android dengan handshake serta build signed, upgrade V154 dan soak runtime yang sama. Artefak signed tetap privat dan terenkripsi.
+
 ## T01h · Audit status Free Spin dalam arsip
 
 Basis terverifikasi 5b75bfe978289a6dc2cd89e34a9caf95a5bc80b5. SHA checkpoint ini tersedia dari git log -1.

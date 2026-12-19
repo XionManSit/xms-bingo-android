@@ -3,17 +3,22 @@ run-name: V156 private signed upgrade and endurance · ${{ github.sha }}
 on:
   push:
     branches: [v156-ultimate-smart-candidate]
-    paths: ['.github/workflows/v156-signed-upgrade.yml', 'prepare-android.cjs', 'xms-premium149.js']
+    paths:
+      - '.github/workflows/v156-signed-upgrade.yml'
+      - 'prepare-android.cjs'
+      - 'xms-134.js'
+      - 'xms-extreme155.js'
+      - 'xms-premium149.js'
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: v156-private-signed-upgrade
-  cancel-in-progress: false
 jobs:
   android:
     if: github.ref == 'refs/heads/v156-ultimate-smart-candidate' && github.repository == 'XionManSit/xms-bingo-android'
     runs-on: ubuntu-24.04
+    concurrency:
+      group: v156-private-android-signing
+      cancel-in-progress: false
     timeout-minutes: 50
     env:
       XMS_VERSION_CODE: '15601'

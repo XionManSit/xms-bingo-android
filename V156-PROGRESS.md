@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06zh · Uji signed untuk revisi handshake Worker
+
+Workflow signed memantau perubahan sumber AI. Job signing tetap serial, sementara soak Chromium yang hanya membaca sumber dapat berjalan independen agar perbaikan tidak tertahan di belakang soak commit lama.
+
+Regresi Chromium lokal 60 detik pada handshake lulus dengan 355 pembukaan papan, 60 balasan Catur dan nol error. Build signed dan soak baru dipicu di branch kandidat.
+
 ## T01h · Audit status Free Spin dalam arsip
 
 Cocokkan status Free Spin dan carry per tema dalam ekspor dengan status hasil rekonstruksi tanda terima. Cadangan lama tanpa dokumen slotState tetap bisa diaudit dari ledger.
