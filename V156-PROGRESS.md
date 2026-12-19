@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06t · Diagnostik pengukuran AI Android
+
+Percobaan terkini meluluskan katalog, gerbang tamu dan sesi sintetis sebelum macet di Runtime.evaluate. Hapus pengubahan latensi CDP dan GC paksa dari jalur pengukuran. Fixture hanya mengatur indikator online WebView, sementara emulator tetap di airplane mode dan lalu lintas eksternal tetap diblokir.
+
+Run 50442462720 attempt 2 membuktikan login sintetis masuk gerbang online Android. Pembacaan FPS dan AI belum dihasilkan. Sintaks probe yang dipersempit lulus.
+
 ## T06s · Katalog dan rotasi Android terverifikasi
 
 APK debug 15601 pada API 35 menampilkan 13 judul, menolak tamu, dan memverifikasi screenshot 1920×1080 serta 1080×1920 saat native bridge berputar.

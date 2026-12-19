@@ -7,3 +7,5 @@ PASS catalog IDs aztec bingo75 catur gaple kapal kipas kotak ludo multi naga pho
 PASS native landscape bridge, WebView 854 × 480 CSS px, screenshot 1920 × 1080 px
 PASS native portrait bridge, WebView 480 × 806 CSS px, screenshot 1080 × 1920 px
 Run failed after orientation at Runtime.evaluate timeout. AI timings and runtime after the workload were not verified in this run.
+The same catalog and screenshot dimensions also passed in run 50440396165.
+Run https://github.com/XionManSit/xms-bingo-android/actions/runs/50442462720 completed the guest check and passed the synthetic login before timing out at Runtime.evaluate. No FPS or AI sample was produced.

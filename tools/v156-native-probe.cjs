@@ -136,12 +136,11 @@ async function main() {
     assert.equal(await evaluate(() => !!document.querySelector('#frame-papan[src], #v134BotBoard')), false);
     console.log('PASS packaged catalog, five slots closed and guest access denied');
 
-    await send('Network.enable');
-    await send('Network.emulateNetworkConditions', {
-      offline: false, latency: 1, downloadThroughput: -1, uploadThroughput: -1,
-    });
     console.log('Starting local synthetic session');
     await evaluate(() => {
+      // This fixture changes only the WebView's reported connection state. The
+      // emulator stays in airplane mode and CDP still blocks external requests.
+      Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => true });
       const landing = frameWindow('frame-landing');
       landing.firebase.auth = () => ({ currentUser: { uid: 'demo', email: 'demo@example.invalid' } });
       window.xmsUid = () => 'demo';
@@ -158,14 +157,15 @@ async function main() {
     console.log('PASS synthetic session verified by the packaged online guard');
     await send('Performance.enable');
     const snapshot = async () => {
-      await send('HeapProfiler.collectGarbage');
       const { metrics } = await send('Performance.getMetrics');
       return { ...memory(), ...Object.fromEntries(metrics.filter(({ name }) =>
         ['JSHeapUsedSize', 'JSEventListeners', 'Nodes', 'TaskDuration'].includes(name))
         .map(({ name, value }) => [name, value])) };
     };
+    console.log('Sampling Android baseline');
     const baseline = await snapshot();
     const hwui = frameStats();
+    console.log('Starting WebView frame callbacks');
     await evaluate(() => {
       const sample = { last: null, intervals: [], request: null };
       function tick(time) {
@@ -182,6 +182,7 @@ async function main() {
     let opened = 0;
     while (performance.now() - started < 60_000 || opened < boards.length) {
       const game = boards[opened % boards.length];
+      if (opened < boards.length) console.log('Opening native AI board', game);
       await evaluate(() => { XMS134.close(); XMS134.aiBoard(); });
       assert.equal(await evaluate(id => {
         const gamePicker = document.querySelector('#v134BotGame');
@@ -199,14 +200,15 @@ async function main() {
       }, game);
       if (game === 'catur') {
         const moveStarted = performance.now();
-        await evaluate(async () => {
+        await evaluate(() => {
           const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu', 'Bot']))[0];
-          await xmsGame132Action(first);
+          void xmsGame132Action(first);
         });
         await until(() => document.querySelectorAll('#aiHistory155 li').length >= 2,
           undefined);
         caturMs.push(Math.round(performance.now() - moveStarted));
       }
+      if (opened < boards.length) console.log('PASS native AI board', game);
       await evaluate(() => XMS134.close());
       assert.equal(await evaluate(() => !!document.querySelector('#v134BotBoard')), false);
       assert.deepEqual(errors, []);

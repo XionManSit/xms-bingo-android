@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06t · Diagnostik pengukuran AI Android
+
+Run 50442462720 attempt 2 membuktikan login sintetis masuk gerbang online Android. Pembacaan FPS dan AI belum dihasilkan. Sintaks probe yang dipersempit lulus.
+
 ## T06s · Katalog dan rotasi Android terverifikasi
 
 Run 50441795485 lulus pemeriksaan awal dan rotasi, lalu timeout di Runtime.evaluate. Ubah urutan probe agar AI diuji sebelum rotasi, pisahkan pemeriksaan sesi sintetis dan tambahkan diagnostik dialog. Sintaks lulus.

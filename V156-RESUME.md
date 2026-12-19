@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06t · Diagnostik pengukuran AI Android
+
+Basis terverifikasi badecd8d26f98db8cedef01ce4e14d6263634ef5. SHA checkpoint ini tersedia dari git log -1.
+
+Percobaan terkini meluluskan katalog, gerbang tamu dan sesi sintetis sebelum macet di Runtime.evaluate. Hapus pengubahan latensi CDP dan GC paksa dari jalur pengukuran. Fixture hanya mengatur indikator online WebView, sementara emulator tetap di airplane mode dan lalu lintas eksternal tetap diblokir.
+
+Berkas perubahan termasuk evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Run 50442462720 attempt 2 membuktikan login sintetis masuk gerbang online Android. Pembacaan FPS dan AI belum dihasilkan. Sintaks probe yang dipersempit lulus.
+
+Lanjutan berikutnya. Tunggu pengukuran Android dengan checkpoint terperinci. Verifikasi ulang startup, audit artefak dan catat risiko sebelum gerbang rilis.
+
 ## T06s · Katalog dan rotasi Android terverifikasi
 
 Basis terverifikasi 9248135e13c947ff65e768036dedc6debf12c06e. SHA checkpoint ini tersedia dari git log -1.
