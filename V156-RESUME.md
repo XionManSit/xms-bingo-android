@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06z · Pisahkan gameplay Android dari HWUI
+
+Basis terverifikasi da44560db5e62bcaf20aaba8401422bc062dcff1. SHA checkpoint ini tersedia dari git log -1.
+
+API 36 dengan WebView 133 membuka katalog dan sesi sintetis. Perintah HWUI awal timeout sebelum papan dibuka dan transport ADB ikut berhenti. Hapus pembacaan HWUI dan memori dari jalur pengujian gameplay. Probe tetap mencatat interval callback WebView dan balasan Catur secara langsung.
+
+Berkas perubahan termasuk evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Run 50448802128 lulus pemasangan APK, isolasi, katalog dan sesi sintetis. HWUI dan pemeriksaan runtime akhir belum terukur. Node memverifikasi sintaks probe yang dipisahkan.
+
+Lanjutan berikutnya. Tunggu hasil gameplay API 36 tanpa perintah HWUI. Cadence WebView dan FPS compositor adalah pengukuran berbeda. Rilis tetap tertahan sampai HP fisik, APK signed V155 dan backend Rp0 dapat diuji.
+
 ## T04j · Gabungkan spin identik dalam satu proses demo
 
 Basis terverifikasi 85e3b98b803b22f945df5c3f702d69162a8af396. SHA checkpoint ini tersedia dari git log -1.

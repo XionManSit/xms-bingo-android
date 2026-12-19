@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06z · Pisahkan gameplay Android dari HWUI
+
+API 36 dengan WebView 133 membuka katalog dan sesi sintetis. Perintah HWUI awal timeout sebelum papan dibuka dan transport ADB ikut berhenti. Hapus pembacaan HWUI dan memori dari jalur pengujian gameplay. Probe tetap mencatat interval callback WebView dan balasan Catur secara langsung.
+
+Run 50448802128 lulus pemasangan APK, isolasi, katalog dan sesi sintetis. HWUI dan pemeriksaan runtime akhir belum terukur. Node memverifikasi sintaks probe yang dipisahkan.
+
 ## T04j · Gabungkan spin identik dalam satu proses demo
 
 Permintaan spin paralel dengan token dan body identik berbagi operasi Firestore yang sama. Setiap pemanggil tetap diverifikasi. Firestore memegang idempotensi dan ledger.

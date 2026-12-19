@@ -1,5 +1,5 @@
-# V156 · T04j · Gabungkan spin identik dalam satu proses demo
+# V156 · T06z · Pisahkan gameplay Android dari HWUI
 
-Pantau Android API 36. Integrasi slot APK, strategi backend tepercaya Rp0, HP fisik dan upgrade APK signed dari V155 masih terbuka.
+Tunggu hasil gameplay API 36 tanpa perintah HWUI. Cadence WebView dan FPS compositor adalah pengukuran berbeda. Rilis tetap tertahan sampai HP fisik, APK signed V155 dan backend Rp0 dapat diuji.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

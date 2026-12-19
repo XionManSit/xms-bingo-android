@@ -5,21 +5,8 @@ const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const { setTimeout: delay } = require('node:timers/promises');
 const { catalog } = require('../functions/catalog156');
-const frames = require('./v155-frames.cjs');
 
-const pkg = 'io.github.xionmansit.twa.test';
 const origin = 'https://localhost';
-// Collect each ADB diagnostic independently. A wedged emulator must not erase
-// the results already obtained from the application through WebView.
-function diagnostic(label, read) {
-  try {
-    return read();
-  } catch (error) {
-    console.error(label + ': ' + (error.code || error.message));
-    return null;
-  }
-}
-
 const output = 'native-evidence';
 const boards = ['catur', 'gaple', 'kapal', 'kotak', 'ludo', 'ular'];
 
@@ -35,18 +22,6 @@ function capture(landscape) {
   assert(width > 0 && height > 0 && (width > height) === landscape);
   fs.writeFileSync(output + '/' + (landscape ? 'landscape' : 'portrait') + '.png', png);
   return { width, height };
-}
-
-function frameStats() {
-  return frames.parse(adb('shell', 'dumpsys', 'gfxinfo', pkg, 'framestats').toString());
-}
-
-function memory() {
-  const report = adb('shell', 'dumpsys', 'meminfo', pkg).toString();
-  const pss = Number(/TOTAL PSS:\s*(\d+)/.exec(report)?.[1]);
-  const rss = Number(/TOTAL RSS:\s*(\d+)/.exec(report)?.[1]);
-  assert(pss > 0 && rss > 0, 'Android memory counters missing');
-  return { pssKiB: pss, rssKiB: rss };
 }
 
 async function connect() {
@@ -169,10 +144,6 @@ async function main() {
     }))));
     await until(() => XMSOnline.allowed(), undefined, 15_000);
     console.log('PASS synthetic session verified by the packaged online guard');
-    console.log('Sampling Android baseline before opening a board');
-    const baseline = diagnostic('Baseline memory', memory);
-    const hwui = diagnostic('Baseline HWUI', frameStats);
-
     await evaluate(() => XMS144.setMode('eco'));
     console.log('Starting Android AI smoke check in Eco');
     assert.equal(await evaluate(() => {
@@ -245,11 +216,8 @@ async function main() {
       rafMs: { count: intervals.length, p50: intervals[Math.ceil(intervals.length * 0.5) - 1],
         p95: intervals[Math.ceil(intervals.length * 0.95) - 1], max: intervals.at(-1) },
     };
-    const saveMetrics = () => {
-      fs.writeFileSync(output + '/metrics.json', JSON.stringify(result, null, 2) + '\n');
-      console.log(JSON.stringify(result));
-    };
-    saveMetrics();
+    fs.writeFileSync(output + '/metrics.json', JSON.stringify(result, null, 2) + '\n');
+    console.log(JSON.stringify(result));
     console.log('PASS Android WebView AI Extreme timing on isolated emulator');
 
     for (const landscape of [true, false]) {
@@ -259,12 +227,6 @@ async function main() {
       const viewport = await evaluate(() => ({ width: innerWidth, height: innerHeight }));
       console.log('PASS native orientation bridge', JSON.stringify({ landscape, viewport, screenshot: capture(landscape) }));
     }
-    const finishFrames = diagnostic('Final HWUI', frameStats);
-    const android = hwui && finishFrames ? frames.delta(hwui, finishFrames) : null;
-    const end = diagnostic('Final memory', memory);
-    Object.assign(result, { baseline, end, android });
-    saveMetrics();
-    assert(baseline && end && android?.androidFrames > 0, 'Android memory or HWUI evidence missing');
     assert.deepEqual(errors, []);
   } finally {
     close();

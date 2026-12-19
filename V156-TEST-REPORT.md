@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06z · Pisahkan gameplay Android dari HWUI
+
+Run 50448802128 lulus pemasangan APK, isolasi, katalog dan sesi sintetis. HWUI dan pemeriksaan runtime akhir belum terukur. Node memverifikasi sintaks probe yang dipisahkan.
+
 ## T04j · Gabungkan spin identik dalam satu proses demo
 
 Uji protokol dan beban loopback lulus pada Auth, RTDB dan Firestore Emulator. Lima tema, 30 spin unik, 30 duplikat digabung, nol 503, dan saldo cocok. P95 kedua kelompok 312 ms pada sampel ini.
