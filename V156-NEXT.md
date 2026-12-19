@@ -1,5 +1,5 @@
-# V156 · T06q · Sinkronisasi pemuatan katalog Android
+# V156 · T06r · Batas waktu AVD dan diagnostik CI
 
-Pantau probe setelah sinkronisasi pemuatan. Catat hanya metrik yang lulus dan pertahankan rilis tertahan sampai verifikasi wajib lengkap.
+Pantau run 50440396165 dan run baru. Bedakan kegagalan runner dari hasil app. Simpan pengukuran Android bila probe selesai.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

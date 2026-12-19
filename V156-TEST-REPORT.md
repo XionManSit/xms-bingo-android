@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06r · Batas waktu AVD dan diagnostik CI
+
+Sintaks workflow dan shell lulus. Run 50440396165 melewati build debug tetapi masih berada di langkah AVD lebih dari 12 menit ketika checkpoint disimpan.
+
 ## T06q · Sinkronisasi pemuatan katalog Android
 
 Run 50439964625 masuk ke WebView dan melaporkan daftar kosong saat pemeriksaan awal. AVD mencatat nol crash/ANR. Perbaikan waktu tunggu lulus sintaks.

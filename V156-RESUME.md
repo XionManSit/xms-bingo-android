@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06r · Batas waktu AVD dan diagnostik CI
+
+Basis terverifikasi 3a3d8895ab0918ad47c0c384d070c9738e3f36f7. SHA checkpoint ini tersedia dari git log -1.
+
+Tambahkan batas waktu SDK, pembuatan dan boot AVD serta diagnostik startup loopback untuk runner yang tertahan. Run sebelumnya dibiarkan berjalan.
+
+Berkas perubahan termasuk .github/workflows/v156-native-probe.yml.
+
+Sintaks workflow dan shell lulus. Run 50440396165 melewati build debug tetapi masih berada di langkah AVD lebih dari 12 menit ketika checkpoint disimpan.
+
+Lanjutan berikutnya. Pantau run 50440396165 dan run baru. Bedakan kegagalan runner dari hasil app. Simpan pengukuran Android bila probe selesai.
+
 ## T06q · Sinkronisasi pemuatan katalog Android
 
 Basis terverifikasi d462095228979a33ae786c556fb5967e00689091. SHA checkpoint ini tersedia dari git log -1.

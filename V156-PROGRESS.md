@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06r · Batas waktu AVD dan diagnostik CI
+
+Tambahkan batas waktu SDK, pembuatan dan boot AVD serta diagnostik startup loopback untuk runner yang tertahan. Run sebelumnya dibiarkan berjalan.
+
+Sintaks workflow dan shell lulus. Run 50440396165 melewati build debug tetapi masih berada di langkah AVD lebih dari 12 menit ketika checkpoint disimpan.
+
 ## T06q · Sinkronisasi pemuatan katalog Android
 
 Probe menunggu iframe landing selesai dan splash ditutup agar pemeriksaan daftar game berjalan sesudah DOMContentLoaded. Tambahkan verifikasi kode WebView 15601 dan log kesiapan katalog.
