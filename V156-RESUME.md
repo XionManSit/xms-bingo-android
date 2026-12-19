@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01h · Audit status Free Spin dalam arsip
+
+Basis terverifikasi 5b75bfe978289a6dc2cd89e34a9caf95a5bc80b5. SHA checkpoint ini tersedia dari git log -1.
+
+Cocokkan status Free Spin dan carry per tema dalam ekspor dengan status hasil rekonstruksi tanda terima. Cadangan lama tanpa dokumen slotState tetap bisa diaudit dari ledger.
+
+Berkas perubahan termasuk V156-API.md, V156-RELEASE-CHECKLIST.md, evidence/v156-slot-state-archive.txt, functions/coin-audit156.js, tools/v156-coin-grants.cjs.
+
+Firestore Emulator lulus untuk lima tema, 11 entri ledger dan arsip terenkripsi. Status hilang, duplikat, jumlah Free Spin dan carry yang berubah ditolak. Tiga puluh dua akses langsung klien tetap ditolak.
+
+Lanjutan berikutnya. Lanjutkan pengujian AI Android dan kandidat signed. Audit ini tidak mengubah paket Android atau memulihkan data produksi.
+
 ## T06zg · Pisahkan inisialisasi dari pencarian AI
 
 Basis terverifikasi eb4d1269f9001e2004b7defd5c784756b1f29f17. SHA checkpoint ini tersedia dari git log -1.

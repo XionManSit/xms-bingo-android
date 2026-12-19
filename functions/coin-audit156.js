@@ -81,7 +81,7 @@ function auditCoins156({ wallets, grantBatches, grantAudit, returns, returnAudit
 
   const seen = new Set();
   let ledgerEntries = 0;
-  for (const { uid, units, seq, entries } of wallets) {
+  for (const { uid, units, seq, entries, slotStates } of wallets) {
     check(isUid(uid) && !seen.has(uid) && Array.isArray(entries) && entries.length === seq, 'invalid wallet');
     seen.add(uid);
     let before = 0;
@@ -94,10 +94,10 @@ function auditCoins156({ wallets, grantBatches, grantAudit, returns, returnAudit
       let delta;
       if (value.kind === 'spin') {
         const spin = slotSpins.get(id);
-        const prior = stateByGame.get(value.game) || { free: 0, carry: null };
-        check(before >= value.cost && spin.beforeFree === prior.free &&
+        const prior = stateByGame.get(value.game) || { freeRemaining: 0, carry: null };
+        check(before >= value.cost && spin.beforeFree === prior.freeRemaining &&
           isDeepStrictEqual(spin.beforeCarry, prior.carry), 'invalid spin balance or state sequence');
-        stateByGame.set(value.game, { free: spin.round.free.remaining, carry: spin.round.carry });
+        stateByGame.set(value.game, { freeRemaining: spin.round.free.remaining, carry: spin.round.carry });
         delta = value.payout - value.cost;
       } else {
         check(Number.isSafeInteger(value.amount) && value.amount > 0, 'invalid amount');
@@ -109,6 +109,15 @@ function auditCoins156({ wallets, grantBatches, grantAudit, returns, returnAudit
       ledgerEntries++;
     });
     check(units === before, 'wallet total mismatch');
+    // Older archives can reconstruct theme state from their audited receipts.
+    // If an export includes saved slotState documents, verify them before reuse.
+    if (slotStates !== undefined) {
+      check(Array.isArray(slotStates) && slotStates.length === stateByGame.size, 'incomplete slot state');
+      for (const { id, value } of slotStates) {
+        check(stateByGame.has(id) && isDeepStrictEqual(value, stateByGame.get(id)), 'slot state mismatch');
+        stateByGame.delete(id);
+      }
+    }
   }
   check(expected.size === 0, 'missing ledger entry');
   return { wallets: seen.size, ledgerEntries };

@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01h · Audit status Free Spin dalam arsip
+
+Cocokkan status Free Spin dan carry per tema dalam ekspor dengan status hasil rekonstruksi tanda terima. Cadangan lama tanpa dokumen slotState tetap bisa diaudit dari ledger.
+
+Firestore Emulator lulus untuk lima tema, 11 entri ledger dan arsip terenkripsi. Status hilang, duplikat, jumlah Free Spin dan carry yang berubah ditolak. Tiga puluh dua akses langsung klien tetap ditolak.
+
 ## T06zg · Pisahkan inisialisasi dari pencarian AI
 
 Bundle terbaru membuka enam papan dan mendapat satu balasan Catur, tetapi Worker baru pada siklus berikutnya kembali timeout. Pisahkan batas startup Worker dari anggaran pencarian dengan sinyal ready. Pilihan tingkat, strategi dan validasi langkah tidak diubah.

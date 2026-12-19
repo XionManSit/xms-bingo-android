@@ -180,6 +180,7 @@ async function run() {
     wallets: await Promise.all(['alice', 'bobby'].map(async uid => ({
       uid, ...(await read(uid)),
       entries: await capture(db.collection('coins156').doc(uid).collection('entries').orderBy('seq')),
+      slotStates: await capture(db.collection('coins156').doc(uid).collection('slotState')),
     }))),
     grantBatches: await capture(db.collection('coinGrantBatches156')),
     grantAudit: await capture(db.collection('coinGrantAudit156')),
@@ -189,13 +190,21 @@ async function run() {
   for (const alter of [
     copy => { copy.slotReceipts[0].value.round.payout++; },
     copy => { copy.slotReceipts.pop(); },
+    copy => { copy.wallets[0].slotStates[0].value.freeRemaining++; },
+    copy => { copy.wallets[0].slotStates[0].value.carry = { row: 2, column: 2, remaining: 1 }; },
+    copy => { copy.wallets[0].slotStates.pop(); },
+    copy => { copy.wallets[0].slotStates[1].id = copy.wallets[0].slotStates[0].id; },
   ]) {
     const changed = structuredClone(exported);
     alter(changed);
     assert.throws(() => auditCoins156(changed), /Coin integrity/);
   }
   console.log('PASS atomic demo coin ledger and official result, 4 retries, competing requests, UID isolation, lock and archive audit');
+  const olderArchive = structuredClone(exported);
+  for (const wallet of olderArchive.wallets) delete wallet.slotStates;
+  assert.deepEqual(auditCoins156(olderArchive), { wallets: 2, ledgerEntries: 11 });
   console.log('PASS one paid candidate round for each of the five themes and 11 audited ledger entries');
+  console.log('PASS archived theme state matches five receipts; altered free spins, carry, missing and duplicate states rejected; legacy export accepted');
 
   const { auditArchive } = require('../functions/backup-audit156');
   const { sealSnapshot, openSnapshot } = require('./v156/backup-envelope.cjs');
