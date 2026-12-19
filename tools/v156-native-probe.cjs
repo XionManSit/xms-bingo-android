@@ -110,8 +110,8 @@ async function main() {
   try {
     await send('Runtime.enable');
     await send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
-    await until(() => window.XMSOnline && window.XMSSlots &&
-      window.Capacitor?.Plugins?.XmsNative && frameWindow('frame-landing')?.firebase, undefined, 20_000);
+    await until(() => Boolean(window.XMSOnline && window.XMSSlots &&
+      window.Capacitor?.Plugins?.XmsNative && frameWindow('frame-landing')?.firebase), undefined, 20_000);
     assert.equal(await evaluate(() => XMS145.embedded), true);
     assert.equal(await evaluate(() => XMSOnline.allowed()), false);
     const catalogState = await evaluate(() => {

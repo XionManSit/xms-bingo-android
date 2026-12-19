@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06p · Pemeriksaan kesiapan WebView
+
+Basis terverifikasi 29958b7eb86480ba1f39c5db78eb9ba0b65e4232. SHA checkpoint ini tersedia dari git log -1.
+
+Sederhanakan hasil pemeriksaan kesiapan ke boolean. CDP sempat mencoba serialisasi objek Firebase yang bersiklus.
+
+Berkas perubahan termasuk tools/v156-native-probe.cjs.
+
+Run 50439539389 lulus build debug, isolasi dan pemeriksaan runtime dengan nol crash/ANR. Pengukuran terhenti di serialisasi objek sebelum pengujian papan. Sintaks perbaikan lulus.
+
+Lanjutan berikutnya. Tunggu probe AVD setelah koreksi, periksa metrik mentah dan gerbang keamanan. Pertahankan rilis tertahan.
+
 ## T06o · Verifikasi data akun dari V155
 
 Basis terverifikasi d3033b1191618ea579cf3b923a0f2965e70a7f44. SHA checkpoint ini tersedia dari git log -1.

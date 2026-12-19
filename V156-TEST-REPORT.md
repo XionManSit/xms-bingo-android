@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06p · Pemeriksaan kesiapan WebView
+
+Run 50439539389 lulus build debug, isolasi dan pemeriksaan runtime dengan nol crash/ANR. Pengukuran terhenti di serialisasi objek sebelum pengujian papan. Sintaks perbaikan lulus.
+
 ## T06o · Verifikasi data akun dari V155
 
 Uji ulang mengganti asumsi metadata XMS_BUILD yang belum tersedia di V155. Tiga pemeriksaan migrasi lulus, termasuk dua entri ledger tidak berubah dan saldo 45.

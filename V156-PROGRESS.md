@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06p · Pemeriksaan kesiapan WebView
+
+Sederhanakan hasil pemeriksaan kesiapan ke boolean. CDP sempat mencoba serialisasi objek Firebase yang bersiklus.
+
+Run 50439539389 lulus build debug, isolasi dan pemeriksaan runtime dengan nol crash/ANR. Pengukuran terhenti di serialisasi objek sebelum pengujian papan. Sintaks perbaikan lulus.
+
 ## T06o · Verifikasi data akun dari V155
 
 Sumber aset V155 dari checkpoint M44 dan aset V156 diuji dengan satu origin Chromium dan akun Firebase Emulator. UID, profil, statistik, ledger lama, saldo, lima preferensi serta ID perangkat bertahan.
