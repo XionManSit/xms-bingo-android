@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06o · Verifikasi data akun dari V155
+
+Uji ulang mengganti asumsi metadata XMS_BUILD yang belum tersedia di V155. Tiga pemeriksaan migrasi lulus, termasuk dua entri ledger tidak berubah dan saldo 45.
+
 ## T04i · Beban lima tema slot sintetis
 
 Percobaan pertama menghasilkan HTTP 503 karena lock timeout emulator. Uji ulang dengan pemulihan terbatas berdasarkan ID lulus dengan satu respons 503 dan tanpa entri ganda. P95 penyelesaian dua kelompok 3.785/5.433 ms. P95 pemulihan 73 ms.

@@ -1,0 +1,7 @@
+Baseline V155 embedded assets prepared from 7abf8cec828e3249e9021572daacd3783bb158e0
+Candidate V156 embedded assets prepared from d3033b1191618ea579cf3b923a0f2965e70a7f44
+Chromium asset swap on one origin with Firebase Auth and RTDB Emulator. Synthetic data only.
+PASS same UID reads two unchanged legacy ledger entries and their reconciled balance through RTDB Rules
+PASS V155 to V156 Chromium retains Firebase Emulator UID and original profile, statistics and legacy balance
+PASS V155 to V156 embedded asset swap: five preferences and device ID retained, old settings export restored
+✔  Script exited successfully (code 0)

@@ -9,7 +9,7 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 3 | Integrasi Apps Script | Di luar cakupan | Keputusan pemilik. Bukti historis tetap tersimpan |
 | 4 | Jadwal backup Google | Di luar cakupan | Keputusan pemilik. Trigger tidak diperlukan untuk kandidat |
 | 5 | Backup manual | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
-| 6 | Smart restore | Parsial | [Smart Restore](evidence/v156-smart-restore.txt) · Pemeriksaan saldo dan cakupan UID sebelum restore lokal |
+| 6 | Smart restore | Parsial | [Smart Restore](evidence/v156-demo-restore.txt) · Rekonsiliasi saldo, cakupan UID, staging atomik dan pemeriksaan arsip saat dibaca ulang |
 | 7 | Smart sync | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 8 | Database Control Center | Terbuka | [V155-RECOVERY.md](V155-RECOVERY.md) |
 | 9 | Integrity check | Parsial | [Audit arsip](evidence/v156-smart-restore.txt) · Integritas EXP, koin warisan dan koin V156 diperiksa |
@@ -28,7 +28,7 @@ Referensi warisan adalah titik awal. Setiap poin membutuhkan bukti V156.
 | 22 | Cek saldo | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 23 | Riwayat pemberian | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 24 | Riwayat pengembalian admin | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Pengembalian ke operator terverifikasi dan diaudit |
-| 25 | Deteksi duplikasi | Parsial | [Ledger slot](evidence/v156-slot-five.txt) · Empat retry identik menghasilkan satu tanda terima di Firestore Emulator |
+| 25 | Deteksi duplikasi | Parsial | [Ledger slot](evidence/v156-demo-slot-load.txt) · Tiga puluh ID unik diuji dengan permintaan berpasangan dan masing-masing menghasilkan satu tanda terima |
 | 26 | Aktivitas mencurigakan | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 27 | Anti manipulasi | Terbuka | [V155-SECURITY.md](V155-SECURITY.md) |
 | 28 | Rekonsiliasi | Parsial | [V155-SECURITY.md](V155-SECURITY.md) · Tahap sekarang Rekonsiliasi saldo dan audit V156 di emulator |

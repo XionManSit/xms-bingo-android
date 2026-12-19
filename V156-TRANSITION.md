@@ -58,3 +58,7 @@ Uji ledger menambah dua entri historis sintetis, pemberian 50 dan pengembalian 5
 ### Verifikasi signed setelah koreksi visual
 
 Android dan Chromium pada Actions 50389832618 lulus untuk sumber `8c6a4ac`. SHA-256 APK `84ada3342be01e047d9a947d33208dea2bf6586cda04f7c911a0a612d9004515`. Peningkatan V154 di AVD offline mempertahankan UID Android, direktori data, waktu pemasangan, serta suara OFF setelah buka ulang. Arsip APK tetap terenkripsi. [Bukti terbaru](evidence/v156-signed-upgrade-latest.txt)
+
+## T06o · Migrasi sintetis dari aset V155
+
+Aset V155 dibangun dari snapshot beku M44 dan dibandingkan dengan sumber kandidat V156 `d3033b1`. Uji Chromium mempertahankan UID Firebase Emulator, profil, statistik, dua entri ledger, saldo 45, lima preferensi, dan ID perangkat. Backup pengaturan lama dapat dibaca dan dipulihkan. Uji pergantian aset ini memakai satu origin Chromium. Pemasangan APK signed langsung dari V155 masih terbuka. [Bukti](evidence/v156-v155-account-migration.txt)

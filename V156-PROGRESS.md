@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06o · Verifikasi data akun dari V155
+
+Sumber aset V155 dari checkpoint M44 dan aset V156 diuji dengan satu origin Chromium dan akun Firebase Emulator. UID, profil, statistik, ledger lama, saldo, lima preferensi serta ID perangkat bertahan.
+
+Uji ulang mengganti asumsi metadata XMS_BUILD yang belum tersedia di V155. Tiga pemeriksaan migrasi lulus, termasuk dua entri ledger tidak berubah dan saldo 45.
+
 ## T04i · Beban lima tema slot sintetis
 
 Uji lima akun pada lima tema, 30 spin unik dan 60 panggilan logis spin berpasangan. Validasi tanda terima, isolasi UID dan ledger akhir.

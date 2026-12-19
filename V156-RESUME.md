@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06o · Verifikasi data akun dari V155
+
+Basis terverifikasi d3033b1191618ea579cf3b923a0f2965e70a7f44. SHA checkpoint ini tersedia dari git log -1.
+
+Sumber aset V155 dari checkpoint M44 dan aset V156 diuji dengan satu origin Chromium dan akun Firebase Emulator. UID, profil, statistik, ledger lama, saldo, lima preferensi serta ID perangkat bertahan.
+
+Berkas perubahan termasuk V156-CHANGELOG.md, V156-MATRIX.md, V156-RELEASE-CHECKLIST.md, V156-TRANSITION.md, evidence/v156-v155-account-migration.txt, tools/v156-webview-migration.cjs.
+
+Uji ulang mengganti asumsi metadata XMS_BUILD yang belum tersedia di V155. Tiga pemeriksaan migrasi lulus, termasuk dua entri ledger tidak berubah dan saldo 45.
+
+Lanjutan berikutnya. Tunggu bukti Android WebView. Pemasangan APK signed dari V155, HP fisik, slot APK lengkap dan backend tepercaya Rp0 masih terbuka.
+
 ## T04i · Beban lima tema slot sintetis
 
 Basis terverifikasi e3d9296c85c3cd51a5056191156c36ba85483387. SHA checkpoint ini tersedia dari git log -1.

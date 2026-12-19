@@ -7,12 +7,15 @@ const { chromium } = require('playwright');
 const { randomUUID } = require('node:crypto');
 
 const [, , oldDir, candidateDir] = process.argv;
-assert(oldDir && candidateDir, 'Supply the extracted assets/public directories from V154 and V156 APKs.');
+assert(oldDir && candidateDir, 'Supply baseline and V156 embedded asset directories.');
 const origin = 'https://localhost';
 const project = 'demo-xms-v156';
 const namespace = project + '-default-rtdb';
 const testAccount = process.argv.includes('--account');
 const legacyLink = process.argv.includes('--legacy-link');
+const fromV155 = process.argv.includes('--from-v155');
+const baselineVersion = fromV155 ? 'V155' : 'V154';
+const baselineCode = fromV155 ? 15501 : 15401;
 assert(!legacyLink || testAccount, '--legacy-link requires --account');
 const preferences = {
   xms_tema: 'retro',
@@ -46,7 +49,7 @@ async function accountFixture() {
     const recordPaths = ['config/users/' + username, 'config/emailIndex/migrasiqa_at_example,invalid',
       'statistik/' + username, 'xms155/balances/' + uid,
       'xms155/entries/' + firstEntry.id, 'xms155/entries/' + latestEntry.id];
-    const values = [{ username, authUid: uid, email, role: 'player', emailVerified: true, createdAt: 15401 },
+    const values = [{ username, authUid: uid, email, role: 'player', emailVerified: true, createdAt: baselineCode },
       { username, uid }, { game: { bingo75: { w: 3, m: 9 } } }, latestEntry, firstEntry, latestEntry];
     const seed = structuredClone(values);
     if (legacyLink) {
@@ -130,13 +133,13 @@ async function login(page, account, identifier, version) {
     const ready = () => page.waitForFunction(() => window.XMS141Core && window.XMS145?.embedded);
     await page.goto(origin + '/index.html');
     await ready();
-    assert.equal(await page.evaluate(() => VERSI_SHELL), 'V154');
+    assert.equal(await page.evaluate(() => VERSI_SHELL), baselineVersion);
     const legacy = await page.evaluate(settings => {
       for (const [key, value] of Object.entries(settings)) localStorage.setItem(key, value);
       return { backup: XMS141Core.encode(localStorage), device: getDeviceId() };
     }, preferences);
     assert.deepEqual(JSON.parse(legacy.backup).settings, preferences);
-    if (account && !legacyLink) await login(page, account, account.email, 'V154');
+    if (account && !legacyLink) await login(page, account, account.email, baselineVersion);
 
     active = path.resolve(candidateDir);
     await page.reload();
@@ -164,7 +167,7 @@ async function login(page, account, identifier, version) {
       console.log('PASS same UID reads two unchanged legacy ledger entries and their reconciled balance through RTDB Rules');
       console.log(legacyLink
         ? 'PASS V156 repairs verified legacy username with missing profile UID and index; original fields and history retained'
-        : 'PASS V154 to V156 Chromium retains Firebase Emulator UID and original profile, statistics and legacy balance');
+        : 'PASS ' + baselineVersion + ' to V156 Chromium retains Firebase Emulator UID and original profile, statistics and legacy balance');
     } else {
       assert.equal(after.allowed, false);
     }
@@ -174,7 +177,7 @@ async function login(page, account, identifier, version) {
       return { count, settings: JSON.parse(XMS141Core.encode(localStorage)).settings };
     }, legacy.backup);
     assert.deepEqual(restored, { count: 5, settings: preferences });
-    console.log('PASS V154 to V156 embedded asset swap: five preferences and device ID retained, old settings export restored' +
+    console.log('PASS ' + baselineVersion + ' to V156 embedded asset swap: five preferences and device ID retained, old settings export restored' +
       (account ? '' : ', guests remain locked'));
   } finally {
     await browser.close();
