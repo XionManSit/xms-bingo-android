@@ -132,6 +132,9 @@ jobs:
           done
           probe_status=0
           timeout --kill-after=5s 180 node tools/v156-native-probe.cjs | tee native-evidence/probe.txt || probe_status=$?
+          isolation_status=0
+          timeout 90 python3 -c 'import runpy; runpy.run_path("tools/v155-device-settings.py")["offline"](); print("PASS emulator still isolated after WebView probe")' |
+            tee -a native-evidence/isolation.txt || isolation_status=$?
           if ! timeout 15 adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-native-runtime.log" ||
              ! timeout 15 adb shell am force-stop "$PKG" ||
              ! timeout 15 adb shell dumpsys activity exit-info "$PKG" > "$RUNNER_TEMP/xms-native-exit.txt"; then
@@ -141,6 +144,7 @@ jobs:
             exit 1
           fi
           python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/xms-native-runtime.log" "$RUNNER_TEMP/xms-native-exit.txt" | tee native-evidence/runtime.txt
+          if [[ "$isolation_status" != 0 ]]; then exit "$isolation_status"; fi
           exit "$probe_status"
       - uses: actions/upload-artifact@v4
         if: always()

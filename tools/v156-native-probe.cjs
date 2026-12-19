@@ -144,6 +144,18 @@ async function main() {
     }))));
     await until(() => XMSOnline.allowed(), undefined, 15_000);
     console.log('PASS synthetic session verified by the packaged online guard');
+
+    // The AVD remains physically isolated before and after this probe.
+    // Do not pause Worker script loads through the debug transport.
+    await send('Fetch.disable');
+    const workerAsset = await evaluate(async () => {
+      const response = await fetch('xms-extreme155.js', { cache: 'no-store' });
+      return { status: response.status, contentType: response.headers.get('content-type'),
+        bytes: (await response.arrayBuffer()).byteLength };
+    });
+    console.log('Packaged Worker asset', JSON.stringify(workerAsset));
+    assert.equal(workerAsset.status, 200);
+    assert(workerAsset.bytes > 0);
     await evaluate(() => {
       XMS144.setMode('eco');
       const NativeWorker = window.Worker;

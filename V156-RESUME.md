@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06zc · Uji pemuatan Worker tanpa intersepsi CDP
+
+Basis terverifikasi 43ef2e7c51d575c6f8aa031878738a9c305d045b. SHA checkpoint ini tersedia dari git log -1.
+
+Run diagnostik melihat satu langkah pemain, sesi tetap valid, dan Worker Catur dihentikan tanpa pesan balasan. Lepas intersepsi Fetch sebelum gameplay pada AVD yang sudah terisolasi. Verifikasi isolasi kembali setelah uji dan catat respons aset Worker.
+
+Berkas perubahan termasuk .github/workflows/v156-native-probe.yml, evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Run 50466940165 kembali membuka Ludo dan papan Catur dan lulus gerbang runtime. Balasan AI gagal. Pemeriksaan sintaks Node dan shell lulus setelah perubahan probe.
+
+Lanjutan berikutnya. Periksa hasil pemuatan Worker. Jika balasan pulih, dokumentasikan efek alat uji dan simpan sampel. Jika tetap gagal, diagnosis jalur Worker di APK sebelum keputusan rilis.
+
 ## T06zb · Ludo dan papan Catur native lulus pembukaan
 
 Basis terverifikasi 5b29b2f4585e5498aa8685f85c11e53c54d7be4c. SHA checkpoint ini tersedia dari git log -1.

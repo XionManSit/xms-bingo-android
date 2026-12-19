@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06zc · Uji pemuatan Worker tanpa intersepsi CDP
+
+Run diagnostik melihat satu langkah pemain, sesi tetap valid, dan Worker Catur dihentikan tanpa pesan balasan. Lepas intersepsi Fetch sebelum gameplay pada AVD yang sudah terisolasi. Verifikasi isolasi kembali setelah uji dan catat respons aset Worker.
+
+Run 50466940165 kembali membuka Ludo dan papan Catur dan lulus gerbang runtime. Balasan AI gagal. Pemeriksaan sintaks Node dan shell lulus setelah perubahan probe.
+
 ## T06zb · Ludo dan papan Catur native lulus pembukaan
 
 SWANGLE API 36 membuka Ludo dan Catur melalui APK debug serta meluluskan pemeriksaan runtime. Tambahkan pengamatan Worker di alat uji Catur dan simpan status UI bila balasan gagal.

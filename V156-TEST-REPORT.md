@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06zc · Uji pemuatan Worker tanpa intersepsi CDP
+
+Run 50466940165 kembali membuka Ludo dan papan Catur dan lulus gerbang runtime. Balasan AI gagal. Pemeriksaan sintaks Node dan shell lulus setelah perubahan probe.
+
 ## T06zb · Ludo dan papan Catur native lulus pembukaan
 
 Run 50449892435 mencatat nol crash/ANR dan timeout pada balasan AI pertama setelah papan Catur siap. Belum ada sampel frame 60 detik. Sintaks probe lulus.
