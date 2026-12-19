@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06y · Probe alternatif Android API 36
+
+Ganti AVD API 35 ke API 36 dan simpan bukti AI sebelum diagnostik ADB akhir. Catat versi WebView serta hasil crash/ANR secara terpisah. APK signed dan jalur produksi tidak terpengaruh.
+
+Pemeriksaan sintaks Node dan shell serta parser HWUI lulus. Hasil Android menunggu CI.
+
 ## T06x · Rekap bukti Android dan gerbang rilis
 
 Run 50444702156 lulus pemasangan debug, katalog, sesi sintetis setelah inisialisasi Firebase dan pemilih AI Eco. ADB berhenti saat membaca memori setelah pemilih dibuka, kemudian pemeriksaan runtime akhir ikut timeout. Bukti rotasi dan soak Chromium dari run lain tetap berlaku.

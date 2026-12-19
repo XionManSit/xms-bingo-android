@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 25
     env:
       XMS_VERSION_CODE: '15601'
+      XMS_AVD_IMAGE: 'system-images;android-36;google_apis;x86_64'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,9 +66,9 @@ jobs:
           for attempt in 1 2 3; do
             echo "Installing emulator image, attempt $attempt"
             log="$RUNNER_TEMP/native-sdk-$attempt.txt"
-            if timeout --kill-after=10s 150 sdkmanager --sdk_root="$ANDROID_HOME" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$log"; then
+            if timeout --kill-after=10s 150 sdkmanager --sdk_root="$ANDROID_HOME" --install 'platform-tools' 'emulator' "$XMS_AVD_IMAGE" 2>&1 | tee "$log"; then
               test -x "$ANDROID_HOME/emulator/emulator"
-              test -f "$ANDROID_HOME/system-images/android-35/google_apis/x86_64/system.img"
+              test -f "$ANDROID_HOME/system-images/android-36/google_apis/x86_64/system.img"
               break
             else
               sdk_status=${PIPESTATUS[0]}
@@ -84,7 +85,7 @@ jobs:
           export ANDROID_AVD_HOME="$RUNNER_TEMP/xms-native-avds"
           export ANDROID_USER_HOME="$RUNNER_TEMP/xms-native-user"
           mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
-          printf 'no\n' | timeout --kill-after=5s 60 avdmanager create avd --force --name xms-native --path "$ANDROID_AVD_HOME/xms-native.avd" --package 'system-images;android-35;google_apis;x86_64'
+          printf 'no\n' | timeout --kill-after=5s 60 avdmanager create avd --force --name xms-native --path "$ANDROID_AVD_HOME/xms-native.avd" --package "$XMS_AVD_IMAGE"
           if [[ ! -f "$ANDROID_AVD_HOME/xms-native.ini" && -f "$ANDROID_USER_HOME/avd/xms-native.ini" ]]; then cp "$ANDROID_USER_HOME/avd/xms-native.ini" "$ANDROID_AVD_HOME/xms-native.ini"; fi
           if [[ ! -f "$ANDROID_AVD_HOME/xms-native.ini" && -f "$HOME/.android/avd/xms-native.ini" ]]; then cp "$HOME/.android/avd/xms-native.ini" "$ANDROID_AVD_HOME/xms-native.ini"; fi
           test -f "$ANDROID_AVD_HOME/xms-native.ini"
@@ -111,6 +112,7 @@ jobs:
           sleep 3
           PKG=io.github.xionmansit.twa.test
           timeout 200 python3 tools/v155-device-settings.py isolate | tee native-evidence/isolation.txt
+          printf 'Android API %s\n' "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" | tee -a native-evidence/source.txt
           adb shell dumpsys webviewupdate | sed -n '/Current WebView package/p' | tee -a native-evidence/source.txt
           adb logcat -c
           adb install android/app/build/outputs/apk/debug/app-debug.apk
@@ -128,10 +130,13 @@ jobs:
             sleep 1
           done
           probe_status=0
-          timeout 180 node tools/v156-native-probe.cjs | tee native-evidence/probe.txt || probe_status=$?
-          adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-native-runtime.log"
-          adb shell am force-stop "$PKG"
-          adb shell dumpsys activity exit-info "$PKG" > "$RUNNER_TEMP/xms-native-exit.txt"
+          timeout --kill-after=5s 180 node tools/v156-native-probe.cjs | tee native-evidence/probe.txt || probe_status=$?
+          if ! timeout 15 adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/xms-native-runtime.log" ||
+             ! timeout 15 adb shell am force-stop "$PKG" ||
+             ! timeout 15 adb shell dumpsys activity exit-info "$PKG" > "$RUNNER_TEMP/xms-native-exit.txt"; then
+            echo 'Android runtime evidence unavailable: ADB did not respond' | tee native-evidence/runtime.txt
+            exit 1
+          fi
           python3 tools/v155-runtime-gate.py "$RUNNER_TEMP/xms-native-runtime.log" "$RUNNER_TEMP/xms-native-exit.txt" | tee native-evidence/runtime.txt
           exit "$probe_status"
       - uses: actions/upload-artifact@v4

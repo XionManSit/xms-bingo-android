@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06y · Probe alternatif Android API 36
+
+Basis terverifikasi bec8a08ed95e0d7601d51d1037ea7709e397cbd3. SHA checkpoint ini tersedia dari git log -1.
+
+Ganti AVD API 35 ke API 36 dan simpan bukti AI sebelum diagnostik ADB akhir. Catat versi WebView serta hasil crash/ANR secara terpisah. APK signed dan jalur produksi tidak terpengaruh.
+
+Berkas perubahan termasuk .github/workflows/v156-native-probe.yml, tools/v156-native-probe.cjs.
+
+Pemeriksaan sintaks Node dan shell serta parser HWUI lulus. Hasil Android menunggu CI.
+
+Lanjutan berikutnya. Periksa hasil API 36. Pertahankan gerbang performa HP fisik, upgrade signed V155, lima slot APK dan backend tepercaya Rp0 sampai lulus.
+
 ## T06x · Rekap bukti Android dan gerbang rilis
 
 Basis terverifikasi f6fc7d2da203045bb8b35bad963ce80879fa50af. SHA checkpoint ini tersedia dari git log -1.

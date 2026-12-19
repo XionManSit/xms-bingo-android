@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06y · Probe alternatif Android API 36
+
+Pemeriksaan sintaks Node dan shell serta parser HWUI lulus. Hasil Android menunggu CI.
+
 ## T06x · Rekap bukti Android dan gerbang rilis
 
 Paket signed tetap cocok dengan 118 masukan runtime dan konfigurasi build. Metadata 1.56.0 (15601) menetapkan publish=false. Tidak ada HP fisik pada daftar ADB. FPS dan hasil AI Android dari run terakhir belum terukur.
