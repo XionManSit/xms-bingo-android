@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06q · Sinkronisasi pemuatan katalog Android
+
+Probe menunggu iframe landing selesai dan splash ditutup agar pemeriksaan daftar game berjalan sesudah DOMContentLoaded. Tambahkan verifikasi kode WebView 15601 dan log kesiapan katalog.
+
+Run 50439964625 masuk ke WebView dan melaporkan daftar kosong saat pemeriksaan awal. AVD mencatat nol crash/ANR. Perbaikan waktu tunggu lulus sintaks.
+
 ## T06p · Pemeriksaan kesiapan WebView
 
 Sederhanakan hasil pemeriksaan kesiapan ke boolean. CDP sempat mencoba serialisasi objek Firebase yang bersiklus.

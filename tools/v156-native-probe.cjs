@@ -112,13 +112,19 @@ async function main() {
     await send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
     await until(() => Boolean(window.XMSOnline && window.XMSSlots &&
       window.Capacitor?.Plugins?.XmsNative && frameWindow('frame-landing')?.firebase), undefined, 20_000);
+    await until(() => frameWindow('frame-landing')?.document.readyState === 'complete' &&
+      document.querySelector('#splash')?.style.display === 'none', undefined, 20_000);
     assert.equal(await evaluate(() => XMS145.embedded), true);
+    assert.equal(await evaluate(() => XMS_BUILD.versionCode), 15601);
     assert.equal(await evaluate(() => XMSOnline.allowed()), false);
     const catalogState = await evaluate(() => {
       const cards = [...frameWindow('frame-landing').document.querySelectorAll('.arena-game-grid .arena-game')];
       return { ids: cards.map(item => item.dataset.game).sort(),
-        disabled: cards.filter(item => item.querySelector('button:disabled')).length };
+        disabled: cards.filter(item => item.querySelector('button:disabled')).length,
+        catalogModule: typeof frameWindow('frame-landing').XMSCatalog156,
+      };
     });
+    console.log('Android catalog readiness', JSON.stringify(catalogState));
     assert.deepEqual(catalogState.ids, catalog.map(game => game.id).sort());
     assert.equal(catalogState.disabled, 5);
     await evaluate(() => { openPapan(null, 'catur'); XMS134.aiBoard(); });

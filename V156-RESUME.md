@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06q · Sinkronisasi pemuatan katalog Android
+
+Basis terverifikasi d462095228979a33ae786c556fb5967e00689091. SHA checkpoint ini tersedia dari git log -1.
+
+Probe menunggu iframe landing selesai dan splash ditutup agar pemeriksaan daftar game berjalan sesudah DOMContentLoaded. Tambahkan verifikasi kode WebView 15601 dan log kesiapan katalog.
+
+Berkas perubahan termasuk tools/v156-native-probe.cjs.
+
+Run 50439964625 masuk ke WebView dan melaporkan daftar kosong saat pemeriksaan awal. AVD mencatat nol crash/ANR. Perbaikan waktu tunggu lulus sintaks.
+
+Lanjutan berikutnya. Pantau probe setelah sinkronisasi pemuatan. Catat hanya metrik yang lulus dan pertahankan rilis tertahan sampai verifikasi wajib lengkap.
+
 ## T06p · Pemeriksaan kesiapan WebView
 
 Basis terverifikasi 29958b7eb86480ba1f39c5db78eb9ba0b65e4232. SHA checkpoint ini tersedia dari git log -1.

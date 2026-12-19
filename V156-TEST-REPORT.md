@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06q · Sinkronisasi pemuatan katalog Android
+
+Run 50439964625 masuk ke WebView dan melaporkan daftar kosong saat pemeriksaan awal. AVD mencatat nol crash/ANR. Perbaikan waktu tunggu lulus sintaks.
+
 ## T06p · Pemeriksaan kesiapan WebView
 
 Run 50439539389 lulus build debug, isolasi dan pemeriksaan runtime dengan nol crash/ANR. Pengukuran terhenti di serialisasi objek sebelum pengujian papan. Sintaks perbaikan lulus.

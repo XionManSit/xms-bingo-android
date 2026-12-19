@@ -1,5 +1,5 @@
-# V156 · T06p · Pemeriksaan kesiapan WebView
+# V156 · T06q · Sinkronisasi pemuatan katalog Android
 
-Tunggu probe AVD setelah koreksi, periksa metrik mentah dan gerbang keamanan. Pertahankan rilis tertahan.
+Pantau probe setelah sinkronisasi pemuatan. Catat hanya metrik yang lulus dan pertahankan rilis tertahan sampai verifikasi wajib lengkap.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
