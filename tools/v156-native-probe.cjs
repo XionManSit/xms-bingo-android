@@ -77,6 +77,10 @@ async function connect() {
       operation.catch(error => errors.push(error.message));
     }
     if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
+    if (message.method === 'Page.javascriptDialogOpening') {
+      errors.push('Unexpected dialog: ' + message.params.type);
+      send('Page.handleJavaScriptDialog', { accept: false }).catch(error => errors.push(error.message));
+    }
     const waiting = pending.get(message.id);
     if (waiting) {
       pending.delete(message.id);
@@ -108,6 +112,7 @@ async function main() {
   fs.mkdirSync(output, { recursive: true });
   const { send, evaluate, until, errors, close } = await connect();
   try {
+    await send('Page.enable');
     await send('Runtime.enable');
     await send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
     await until(() => Boolean(window.XMSOnline && window.XMSSlots &&
@@ -131,19 +136,12 @@ async function main() {
     assert.equal(await evaluate(() => !!document.querySelector('#frame-papan[src], #v134BotBoard')), false);
     console.log('PASS packaged catalog, five slots closed and guest access denied');
 
-    for (const landscape of [true, false]) {
-      await evaluate(enable => Capacitor.Plugins.XmsNative.slotMode({ enable }), landscape);
-      await until(enable => (innerWidth > innerHeight) === enable, landscape);
-      await delay(900);
-      const viewport = await evaluate(() => ({ width: innerWidth, height: innerHeight }));
-      console.log('PASS native orientation bridge', JSON.stringify({ landscape, viewport, screenshot: capture(landscape) }));
-    }
-
     await send('Network.enable');
     await send('Network.emulateNetworkConditions', {
       offline: false, latency: 1, downloadThroughput: -1, uploadThroughput: -1,
     });
-    await evaluate(async () => {
+    console.log('Starting local synthetic session');
+    await evaluate(() => {
       const landing = frameWindow('frame-landing');
       landing.firebase.auth = () => ({ currentUser: { uid: 'demo', email: 'demo@example.invalid' } });
       window.xmsUid = () => 'demo';
@@ -151,9 +149,13 @@ async function main() {
       localStorage.setItem('xms_suara', 'OFF');
       setAuthUser({ username: 'Demo' });
       landing.renderTampilanUser({ username: 'Demo' });
-      await XMSOnline.changed();
+      void XMSOnline.changed();
     });
-    await until(() => XMSOnline.allowed());
+    console.log('Synthetic session state', JSON.stringify(await evaluate(() => ({
+      online: navigator.onLine, visible: !document.hidden, profile: !!getAuthUser()?.username,
+    }))));
+    await until(() => XMSOnline.allowed(), undefined, 15_000);
+    console.log('PASS synthetic session verified by the packaged online guard');
     await send('Performance.enable');
     const snapshot = async () => {
       await send('HeapProfiler.collectGarbage');
@@ -229,6 +231,16 @@ async function main() {
     fs.writeFileSync(output + '/metrics.json', JSON.stringify(result, null, 2) + '\n');
     console.log(JSON.stringify(result));
     console.log('PASS Android WebView AI Extreme timing on isolated emulator');
+
+    for (const landscape of [true, false]) {
+      await evaluate(enable => Capacitor.Plugins.XmsNative.slotMode({ enable }), landscape);
+      await until(enable => (innerWidth > innerHeight) === enable, landscape);
+      await delay(900);
+      const viewport = await evaluate(() => ({ width: innerWidth, height: innerHeight }));
+      console.log('PASS native orientation bridge', JSON.stringify({ landscape, viewport, screenshot: capture(landscape) }));
+    }
+    assert.deepEqual(errors, []);
+
   } finally {
     close();
   }
@@ -236,5 +248,5 @@ async function main() {
 
 main().catch(error => {
   console.error(error);
-  process.exitCode = 1;
+  process.exit(1);
 });

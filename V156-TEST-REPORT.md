@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06s · Katalog dan rotasi Android terverifikasi
+
+Run 50441795485 lulus pemeriksaan awal dan rotasi, lalu timeout di Runtime.evaluate. Ubah urutan probe agar AI diuji sebelum rotasi, pisahkan pemeriksaan sesi sintetis dan tambahkan diagnostik dialog. Sintaks lulus.
+
 ## T06r · Batas waktu AVD dan diagnostik CI
 
 Sintaks workflow dan shell lulus. Run 50440396165 melewati build debug tetapi masih berada di langkah AVD lebih dari 12 menit ketika checkpoint disimpan.

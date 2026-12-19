@@ -20,6 +20,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
 - [ ] Spark Rp0 dan kuota seluruh layanan
   - Firebase mendokumentasikan batas 100 koneksi RTDB serentak di Spark dan Blaze untuk deployment Cloud Functions. Perhitungan akses transaksi dan gerbang backend dicatat di [kajian Rp0](V156-COST.md).
 - [ ] HP fisik, rotasi, touch, haptic, reconnect
+  - AVD debug memverifikasi katalog 13 judul, gerbang tamu dan rotasi landscape–portrait dengan screenshot. Sesi sintetis untuk pengukuran AI perlu pengulangan. [Bukti Android](evidence/v156-native-orientation.txt)
 - [ ] APK signed, SHA-256, upgrade V154/V155 yang relevan, data utuh
   - APK signed terbaru dan upgrade offline V154 lulus. UID akun sintetis dan ledger lama lulus untuk V154 dan V155 di Chromium dengan Firebase Emulator. Uji APK signed dari V155 dan verifikasi data pada HP fisik masih terbuka. [Bukti V155](evidence/v156-v155-account-migration.txt) [Bukti signed](evidence/v156-signed-upgrade-latest.txt)
 - [ ] Privasi, klasifikasi dan distribusi

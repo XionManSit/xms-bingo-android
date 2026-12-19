@@ -1,0 +1,9 @@
+Android debug 1.56.0 (15601), API 35 AVD, offline isolation; WebView 124.0.6367.219.
+Workflow https://github.com/XionManSit/xms-bingo-android/actions/runs/50441795485
+Source 9248135e13c947ff65e768036dedc6debf12c06e
+PASS two consecutive emulator isolation checks before installation
+Android am start TotalTime: 4750 ms (single debug sample)
+PASS catalog IDs aztec bingo75 catur gaple kapal kipas kotak ludo multi naga phoenix ular zeus; five disabled; guest denied
+PASS native landscape bridge, WebView 854 × 480 CSS px, screenshot 1920 × 1080 px
+PASS native portrait bridge, WebView 480 × 806 CSS px, screenshot 1080 × 1920 px
+Run failed after orientation at Runtime.evaluate timeout. AI timings and runtime after the workload were not verified in this run.

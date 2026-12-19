@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06s · Katalog dan rotasi Android terverifikasi
+
+Basis terverifikasi 9248135e13c947ff65e768036dedc6debf12c06e. SHA checkpoint ini tersedia dari git log -1.
+
+APK debug 15601 pada API 35 menampilkan 13 judul, menolak tamu, dan memverifikasi screenshot 1920×1080 serta 1080×1920 saat native bridge berputar.
+
+Berkas perubahan termasuk V156-RELEASE-CHECKLIST.md, evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Run 50441795485 lulus pemeriksaan awal dan rotasi, lalu timeout di Runtime.evaluate. Ubah urutan probe agar AI diuji sebelum rotasi, pisahkan pemeriksaan sesi sintetis dan tambahkan diagnostik dialog. Sintaks lulus.
+
+Lanjutan berikutnya. Tunggu pengujian ulang AI WebView. Rotasi bridge sudah terbukti. FPS fisik, slot aktif dan backend Rp0 masih menjadi gerbang rilis.
+
 ## T06r · Batas waktu AVD dan diagnostik CI
 
 Basis terverifikasi 3a3d8895ab0918ad47c0c384d070c9738e3f36f7. SHA checkpoint ini tersedia dari git log -1.

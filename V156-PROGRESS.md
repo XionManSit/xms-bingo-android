@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06s · Katalog dan rotasi Android terverifikasi
+
+APK debug 15601 pada API 35 menampilkan 13 judul, menolak tamu, dan memverifikasi screenshot 1920×1080 serta 1080×1920 saat native bridge berputar.
+
+Run 50441795485 lulus pemeriksaan awal dan rotasi, lalu timeout di Runtime.evaluate. Ubah urutan probe agar AI diuji sebelum rotasi, pisahkan pemeriksaan sesi sintetis dan tambahkan diagnostik dialog. Sintaks lulus.
+
 ## T06r · Batas waktu AVD dan diagnostik CI
 
 Tambahkan batas waktu SDK, pembuatan dan boot AVD serta diagnostik startup loopback untuk runner yang tertahan. Run sebelumnya dibiarkan berjalan.
