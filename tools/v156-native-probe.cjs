@@ -162,16 +162,8 @@ async function main() {
       return !!document.querySelector('#v134BotGame');
     }), true);
     console.log('PASS native AI game picker');
-    await evaluate(() => XMS134.close());
-    await send('Performance.enable');
-    const snapshot = async () => {
-      const { metrics } = await send('Performance.getMetrics');
-      return { ...memory(), ...Object.fromEntries(metrics.filter(({ name }) =>
-        ['JSHeapUsedSize', 'JSEventListeners', 'Nodes', 'TaskDuration'].includes(name))
-        .map(({ name, value }) => [name, value])) };
-    };
     console.log('Sampling Android baseline');
-    const baseline = await snapshot();
+    const baseline = memory();
     const hwui = frameStats();
     console.log('Starting WebView frame callbacks');
     await evaluate(() => {
@@ -191,7 +183,7 @@ async function main() {
     while (performance.now() - started < 60_000 || opened < boards.length) {
       const game = boards[opened % boards.length];
       if (opened < boards.length) console.log('Opening native AI board', game);
-      await evaluate(() => { XMS134.close(); XMS134.aiBoard(); });
+      if (opened > 0) await evaluate(() => XMS134.aiBoard());
       if (opened === 0) console.log('Selecting the first native AI board');
       assert.equal(await evaluate(id => {
         const gamePicker = document.querySelector('#v134BotGame');
@@ -232,7 +224,7 @@ async function main() {
     });
     const seconds = Math.round((performance.now() - started) / 1000);
     const android = frames.delta(hwui, frameStats());
-    const end = await snapshot();
+    const end = memory();
     assert(intervals.length > 100 && caturMs.length > 0 && android.androidFrames > 0);
     intervals.sort((a, b) => a - b);
     const result = {

@@ -10,3 +10,4 @@ Run failed after orientation at Runtime.evaluate timeout. AI timings and runtime
 The same catalog and screenshot dimensions also passed in run 50440396165.
 Run https://github.com/XionManSit/xms-bingo-android/actions/runs/50442462720 completed the guest check and passed the synthetic login before timing out at Runtime.evaluate. No FPS or AI sample was produced.
 Run https://github.com/XionManSit/xms-bingo-android/actions/runs/50443182321 passed the catalog, guest gate and synthetic online session; the baseline and the frame callback were initialized. Runtime.evaluate timed out during the first Catur board sequence before AI and frame metrics could be reported.
+Run https://github.com/XionManSit/xms-bingo-android/actions/runs/50443793494 passed opening the native AI game picker in Eco with a synthetic session. The run timed out on the CDP Performance.enable command before gameplay or a frame sample.

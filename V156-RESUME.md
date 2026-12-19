@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06v · Metrik Android tanpa domain Performance CDP
+
+Basis terverifikasi e4ca189e5db4c773f931b77448737ae3f6f71089. SHA checkpoint ini tersedia dari git log -1.
+
+AVD lulus pemilih game AI dalam mode Eco setelah sesi sintetis diverifikasi. Probe tertahan pada Performance.enable. Ganti pembacaan melalui domain itu dengan PSS/RSS dan HWUI dari ADB, serta interval callback frame lokal.
+
+Berkas perubahan termasuk evidence/v156-native-orientation.txt, tools/v156-native-probe.cjs.
+
+Run 50443793494 memberi bukti pemilih AI native dan timeout Performance.enable. Perubahan alat uji lulus pemeriksaan sintaks.
+
+Lanjutan berikutnya. Pantau pengukuran berbasis ADB. FPS Android, kelengkapan slot APK, backend Rp0 dan perangkat fisik tetap gerbang rilis.
+
 ## T06u · Pisahkan metrik AI dari tahap pemuatan Catur
 
 Basis terverifikasi 9ea97a8b8a1ada3e9ffac11051534373eb448e46. SHA checkpoint ini tersedia dari git log -1.

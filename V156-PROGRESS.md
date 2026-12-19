@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06v · Metrik Android tanpa domain Performance CDP
+
+AVD lulus pemilih game AI dalam mode Eco setelah sesi sintetis diverifikasi. Probe tertahan pada Performance.enable. Ganti pembacaan melalui domain itu dengan PSS/RSS dan HWUI dari ADB, serta interval callback frame lokal.
+
+Run 50443793494 memberi bukti pemilih AI native dan timeout Performance.enable. Perubahan alat uji lulus pemeriksaan sintaks.
+
 ## T06u · Pisahkan metrik AI dari tahap pemuatan Catur
 
 Run 50443182321 membuktikan katalog, gerbang tamu, sesi sintetis, pengambilan memori awal dan pemasangan callback frame. Timeout terjadi pada urutan pembukaan papan Catur. Probe baru memakai grafis Eco dan mencatat pembukaan pemilih game, pilihan papan dan permintaan balasan secara terpisah.

@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06v · Metrik Android tanpa domain Performance CDP
+
+Run 50443793494 memberi bukti pemilih AI native dan timeout Performance.enable. Perubahan alat uji lulus pemeriksaan sintaks.
+
 ## T06u · Pisahkan metrik AI dari tahap pemuatan Catur
 
 Simpan bukti timeout dan verifikasi sintaks. Tidak ada hasil FPS Android sah dari run tersebut. Soak Chromium 30 menit tetap sah untuk jalur Chromium.

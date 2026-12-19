@@ -1,5 +1,5 @@
-# V156 · T06u · Pisahkan metrik AI dari tahap pemuatan Catur
+# V156 · T06v · Metrik Android tanpa domain Performance CDP
 
-Pantau percobaan Eco. Lanjutkan bukti native sesuai hasil dan pertahankan gerbang rilis terbuka sampai FPS perangkat fisik, APK slot dan backend tervalidasi.
+Pantau pengukuran berbasis ADB. FPS Android, kelengkapan slot APK, backend Rp0 dan perangkat fisik tetap gerbang rilis.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
