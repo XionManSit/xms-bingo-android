@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06zf · Regresi Worker gabungan dan verifikasi signed privat
+
+Regresi Chromium 60 detik lulus pada 374 pembukaan papan, 63 balasan Catur dan nol error. Katalog, penolakan tamu, gerbang room dan lima kartu slot terkunci lulus.
+
 ## T06ze · Bundel dependensi Worker di APK
 
 Run 50467885744 memberi diagnosis cold-start. Build embedded menghasilkan 113 aset dan Node memverifikasi sintaks Worker gabungan. QA Chromium dan Android berjalan.

@@ -1,0 +1,7 @@
+Runtime source fd2c9d54dfdf070836b6b5067cfba64d6e56d61f.
+Commands: npm run prepare:embedded; node tools/v156-catalog-ui.cjs --soak-seconds 60.
+Local Chromium, packaged assets with the bundled Worker and synthetic session.
+{"seconds":60,"opened":374,"caturReplies":63,"baseline":{"JSEventListeners":366,"Nodes":1949,"TaskDuration":0.038544,"JSHeapUsedSize":7109332},"end":{"JSEventListeners":326,"Nodes":2041,"TaskDuration":20.759845,"JSHeapUsedSize":7702564},"errors":0}
+PASS Chromium AI cycling with no uncaught errors and no orphan board
+PASS embedded catalog 13 cards, 5 locked slots, guest rejection and 6 board/AI options
+PASS prefixed and numeric room for Catur, inactive and conflicting room rejection, no writes

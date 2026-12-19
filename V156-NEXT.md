@@ -1,5 +1,5 @@
-# V156 · T06ze · Bundel dependensi Worker di APK
+# V156 · T06zf · Regresi Worker gabungan dan verifikasi signed privat
 
-Pastikan Catur membalas pada pembukaan pertama di API 36. Setelah koreksi lulus, buat ulang APK signed privat, verifikasi upgrade dan soak pada sumber runtime yang baru.
+Periksa probe API 36, APK signed terbaru, upgrade V154 dan soak runtime baru. Pertahankan syarat native HP fisik, V155 signed dan backend Rp0.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

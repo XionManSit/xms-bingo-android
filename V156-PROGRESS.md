@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06zf · Regresi Worker gabungan dan verifikasi signed privat
+
+Build embedded baru memverifikasi bundle Worker yang sama dengan APK. Workflow signed rutin memperhitungkan perubahan pada persiapan aset Android dan menjalankan verifikasi kandidat privat beserta soak.
+
+Regresi Chromium 60 detik lulus pada 374 pembukaan papan, 63 balasan Catur dan nol error. Katalog, penolakan tamu, gerbang room dan lima kartu slot terkunci lulus.
+
 ## T06ze · Bundel dependensi Worker di APK
 
 Probe Android menemukan importScripts gagal memuat xms-bot135.js saat Worker Catur pertama dibuka. Worker satu paket menghasilkan langkah legal pada AVD. Build Android sekarang menggabungkan dua dependensi ke aset Worker yang sama. Kode sumber mesin permainan tidak berubah.

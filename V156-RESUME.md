@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06zf · Regresi Worker gabungan dan verifikasi signed privat
+
+Basis terverifikasi fd2c9d54dfdf070836b6b5067cfba64d6e56d61f. SHA checkpoint ini tersedia dari git log -1.
+
+Build embedded baru memverifikasi bundle Worker yang sama dengan APK. Workflow signed rutin memperhitungkan perubahan pada persiapan aset Android dan menjalankan verifikasi kandidat privat beserta soak.
+
+Berkas perubahan termasuk .github/workflows/v156-signed-upgrade.yml, evidence/v156-bundled-worker-chromium.txt.
+
+Regresi Chromium 60 detik lulus pada 374 pembukaan papan, 63 balasan Catur dan nol error. Katalog, penolakan tamu, gerbang room dan lima kartu slot terkunci lulus.
+
+Lanjutan berikutnya. Periksa probe API 36, APK signed terbaru, upgrade V154 dan soak runtime baru. Pertahankan syarat native HP fisik, V155 signed dan backend Rp0.
+
 ## T06ze · Bundel dependensi Worker di APK
 
 Basis terverifikasi f496f590942ac8879c990c48c6352adcd1510f97. SHA checkpoint ini tersedia dari git log -1.
