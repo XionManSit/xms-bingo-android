@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06l · Signed terbaru, soak 30 menit dan jaringan Bingo
+
+Actions 50389832618 lulus. APK SHA-256 84ada3342be01e047d9a947d33208dea2bf6586cda04f7c911a0a612d9004515. Soak 14.576 pembukaan, 2.430 balasan Catur, nol error. SSE 232 dibanding 276 REST, payload total 126.312 dibanding 115.782 byte.
+
 ## T03m · Perbandingan AI Extreme dengan Normal
 
 Extreme menang 16, Normal menang 3, dan satu Catur mencapai batas langkah uji. Waktu keputusan host dicatat. Bukti di evidence/v156-ai-duels.txt.

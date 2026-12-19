@@ -1,0 +1,17 @@
+Run https://github.com/XionManSit/xms-bingo-android/actions/runs/50389832618
+Source 8c6a4acfb3dc89736ed8046563aeca3bdab4b8ce
+Android job success
+Encrypted artifact https://github.com/XionManSit/xms-bingo-android/actions/runs/50389832618/artifacts/17269723506
+Encrypted ZIP SHA-256 712b2e7d6ab97d2054f6da10987169dfd8b7dfa3f88ca94c11666fe93a828be0
+APK verified: all 113 embedded web files, hash equality, no remote server URL.
+PASS pinned baseline 1.54.0 (15401), original package and signer, SHA-256 f9725d152af8f4cdc8b5f237e5232313114e692f912b45f815daa80623086719
+PASS upgrade preflight 1.56.0 (15601), original package and signer, SHA-256 84ada3342be01e047d9a947d33208dea2bf6586cda04f7c911a0a612d9004515
+PASS offline Android sound changed ON to OFF in V154
+uid: preserved
+firstInstallTime: preserved
+dataDir: preserved
+versionCode: updated
+PASS in-place installation; package UID, first install time and data directory preserved. WebView sound is checked separately. No Firebase data migration test.
+PASS offline Android sound remained OFF after signed upgrade
+PASS offline Android sound remained OFF after signed upgrade
+PASS runtime and app exit history during offline upgrade

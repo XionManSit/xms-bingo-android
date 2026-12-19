@@ -1,5 +1,5 @@
-# V156 · T03m · Perbandingan AI Extreme dengan Normal
+# V156 · T06l · Signed terbaru, soak 30 menit dan jaringan Bingo
 
-Uji lawan bot warisan dan kinerja di HP fisik tetap terbuka. Lanjutkan pemantauan soak dan antrian signed.
+Lanjutkan aksesibilitas dan QA perangkat. Pertahankan slot dan ranking terkunci sambil menunggu backend tepercaya Rp0, pengujian fisik, dan persetujuan rilis.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06l · Signed terbaru, soak 30 menit dan jaringan Bingo
+
+Basis terverifikasi d98d41c3a1cd199c73b8d914148092030aa6a633. SHA checkpoint ini tersedia dari git log -1.
+
+APK 1.56.0 (15601) dari 8c6a4ac lulus upgrade V154 di AVD offline. Soak Chromium 30 menit pada sumber yang sama selesai. Polling dan SSE diukur dengan beban Bingo sebanding.
+
+Berkas perubahan termasuk V156-CHANGELOG.md, V156-COST.md, V156-RELEASE-CHECKLIST.md, V156-TRANSITION.md, evidence/v156-bingo-traffic.txt, evidence/v156-signed-upgrade-latest.txt, evidence/v156-soak-30m.txt, tools/v156-bingo-rooms.cjs.
+
+Actions 50389832618 lulus. APK SHA-256 84ada3342be01e047d9a947d33208dea2bf6586cda04f7c911a0a612d9004515. Soak 14.576 pembukaan, 2.430 balasan Catur, nol error. SSE 232 dibanding 276 REST, payload total 126.312 dibanding 115.782 byte.
+
+Lanjutan berikutnya. Lanjutkan aksesibilitas dan QA perangkat. Pertahankan slot dan ranking terkunci sambil menunggu backend tepercaya Rp0, pengujian fisik, dan persetujuan rilis.
+
 ## T03m · Perbandingan AI Extreme dengan Normal
 
 Basis terverifikasi 48ac07c6d2a520e0de2a91817d6f49dd4acf527c. SHA checkpoint ini tersedia dari git log -1.

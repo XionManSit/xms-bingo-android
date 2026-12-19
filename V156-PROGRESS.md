@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06l · Signed terbaru, soak 30 menit dan jaringan Bingo
+
+APK 1.56.0 (15601) dari 8c6a4ac lulus upgrade V154 di AVD offline. Soak Chromium 30 menit pada sumber yang sama selesai. Polling dan SSE diukur dengan beban Bingo sebanding.
+
+Actions 50389832618 lulus. APK SHA-256 84ada3342be01e047d9a947d33208dea2bf6586cda04f7c911a0a612d9004515. Soak 14.576 pembukaan, 2.430 balasan Catur, nol error. SSE 232 dibanding 276 REST, payload total 126.312 dibanding 115.782 byte.
+
 ## T03m · Perbandingan AI Extreme dengan Normal
 
 Lima judul diuji dalam 20 pertandingan berpasangan dengan dua benih dan kedua posisi pemain. Legalitas diperiksa pada setiap langkah.

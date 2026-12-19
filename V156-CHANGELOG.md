@@ -1,6 +1,6 @@
 # XMS Bingo V156 · 1.56.0 (15601)
 
-Kandidat privat. Kode sumber APK signed `4ff244de97fada663ee470808f4cf885e557d760`. [Build dan bukti upgrade](evidence/v156-signed-upgrade.txt)
+Kandidat privat. Kode sumber APK signed `8c6a4acfb3dc89736ed8046563aeca3bdab4b8ce`. [Build dan bukti upgrade](evidence/v156-signed-upgrade-latest.txt)
 
 ## Perubahan kandidat
 
@@ -16,4 +16,4 @@ Kandidat privat. Kode sumber APK signed `4ff244de97fada663ee470808f4cf885e557d76
 
 ## Bukti rilis yang masih terbuka
 
-Pemasangan pada HP fisik, soak V156, verifikasi native akun dan ledger, serta kelayakan backend tepercaya dalam target Rp0. [Checklist rilis](V156-RELEASE-CHECKLIST.md)
+Pemasangan pada HP fisik, pengukuran performa Android, verifikasi native akun dan ledger, serta kelayakan backend tepercaya dalam target Rp0. [Checklist rilis](V156-RELEASE-CHECKLIST.md)

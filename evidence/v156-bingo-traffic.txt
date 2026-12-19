@@ -1,0 +1,8 @@
+PASS Bingo 75 via Auth and RTDB emulator: host, pending approval, five draws, reconnect and winner (SSE)
+PASS Bingo Multiplayer via Auth and RTDB emulator: two players, ready, alternating draws, reconnect and five-line proof (SSE)
+{"scenario":"bingo-matches","classicDraws":5,"multiDraws":20}
+{"scope":"bingo","transport":"SSE","clients":4,"requests":232,"reads":162,"writes":70,"bodyBytes":84081,"totalMs":45579,"meanRequestMs":196,"streams":{"connections":7,"bytes":42231}}
+PASS Bingo 75 via Auth and RTDB emulator: host, pending approval, five draws, reconnect and winner (polling)
+PASS Bingo Multiplayer via Auth and RTDB emulator: two players, ready, alternating draws, reconnect and five-line proof (polling)
+{"scenario":"bingo-matches","classicDraws":5,"multiDraws":20}
+{"scope":"bingo","transport":"polling","clients":4,"requests":276,"reads":209,"writes":67,"bodyBytes":115782,"totalMs":43209,"meanRequestMs":157,"streams":{"connections":0,"bytes":0}}

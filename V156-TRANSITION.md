@@ -54,3 +54,7 @@ Mode `--account` pada `tools/v156-webview-migration.cjs` membuka kedua aset APK 
 Mode `--account --legacy-link` meniru akun terverifikasi yang memiliki profil lama tanpa pengikat UID dan tanpa indeks email. Login V156 memakai username lama melalui SDK Auth Emulator. UI menautkan UID dan membuat indeks sambil mempertahankan nama profil, statistik, saldo historis, dan satu identitas akun. [Bukti pemulihan tautan](evidence/v156-legacy-link.txt)
 
 Uji ledger menambah dua entri historis sintetis, pemberian 50 dan pengembalian 5. UID yang sama membaca entri dan saldo 45 melalui Rules RTDB setelah aset V156 dimuat. Rekonsiliasi dan perbandingan snapshot utuh lulus untuk fixture ini. [Bukti ledger](evidence/v156-legacy-ledger.txt)
+
+### Verifikasi signed setelah koreksi visual
+
+Android dan Chromium pada Actions 50389832618 lulus untuk sumber `8c6a4ac`. SHA-256 APK `84ada3342be01e047d9a947d33208dea2bf6586cda04f7c911a0a612d9004515`. Peningkatan V154 di AVD offline mempertahankan UID Android, direktori data, waktu pemasangan, serta suara OFF setelah buka ulang. Arsip APK tetap terenkripsi. [Bukti terbaru](evidence/v156-signed-upgrade-latest.txt)

@@ -25,7 +25,9 @@ let appOrigin = 'https://localhost';
 const streamMode = process.argv.includes('--sse');
 const boardsMode = process.argv.includes('--boards');
 const selectedBoards = process.argv.find(option => option.startsWith('--board-titles='))?.split('=')[1].split(',');
+const measureMode = process.argv.includes('--measure');
 const transport = streamMode ? 'SSE' : 'polling';
+const streams = { connections: 0, bytes: 0 };
 
 async function localStreamRelay() {
   const relay = http.createServer((req, res) => {
@@ -40,6 +42,10 @@ async function localStreamRelay() {
     const connection = http.get(upstream, { headers: { accept: 'text/event-stream' } }, response => {
       res.writeHead(response.statusCode, { 'content-type': response.headers['content-type'] || 'text/event-stream' });
       res.flushHeaders();
+      if (response.statusCode === 200) {
+        streams.connections++;
+        response.on('data', chunk => { streams.bytes += chunk.length; });
+      }
       response.pipe(res);
     });
     connection.on('error', () => res.destroy());
@@ -173,12 +179,28 @@ async function verifyStream(frame) {
   if (streamMode) await frame.waitForFunction(() => window.qaRoomEvents > 0);
 }
 
+async function fixedCard(frame, seed) {
+  if (!measureMode) return;
+  await frame.evaluate(seed => {
+    const shuffleCard = acakKartu;
+    window.acakKartu = function () {
+      const random = Math.random;
+      Math.random = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 0x100000000;
+      };
+      try { return shuffleCard(); } finally { Math.random = random; }
+    };
+  }, seed);
+}
+
 async function classic(host, player) {
   const code = 'BG6156';
   const root = db.ref('rooms/' + code);
   const read = async () => (await root.get()).val();
   const h = await open(host, 'bingo75');
   let p = await open(player, 'bingo75');
+  await fixedCard(p, 6175);
   await h.evaluate(() => {
     document.getElementById('inputKodeRoom').value = '6156';
     return konfirmasiPinHost();
@@ -221,6 +243,8 @@ async function multi(north, south) {
   const read = async () => (await root.get()).val();
   const a = await open(north, 'multi');
   let b = await open(south, 'multi');
+  await fixedCard(a, 7310);
+  await fixedCard(b, 7311);
   await a.evaluate(() => {
     document.getElementById('kodeBuat').value = '7156';
     return buatRoom();
@@ -256,6 +280,7 @@ async function multi(north, south) {
   assert.equal(Object.keys(state.buktiBingo || {}).length, 5);
   assert.equal(new Set(state.riwayat).size, state.riwayat.length);
   console.log('PASS Bingo Multiplayer via Auth and RTDB emulator: two players, ready, alternating draws, reconnect and five-line proof (' + transport + ')');
+  if (measureMode) console.log(JSON.stringify({ scenario: 'bingo-matches', classicDraws: 5, multiDraws: state.riwayat.length }));
 }
 
 async function boardGames(host, player) {
@@ -339,7 +364,7 @@ async function boardGames(host, player) {
     }
     assert.equal(totals.reads + totals.writes, totals.requests);
     console.log(JSON.stringify({ scope: boardsMode ? 'boards' : 'bingo', transport, clients: players.length,
-      ...totals, meanRequestMs: Math.round(totals.totalMs / totals.requests) }));
+      ...totals, meanRequestMs: Math.round(totals.totalMs / totals.requests), streams }));
   } finally {
     await browser.close();
     relay?.close();
