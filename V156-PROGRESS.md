@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06x · Rekap bukti Android dan gerbang rilis
+
+Run 50444702156 lulus pemasangan debug, katalog, sesi sintetis setelah inisialisasi Firebase dan pemilih AI Eco. ADB berhenti saat membaca memori setelah pemilih dibuka, kemudian pemeriksaan runtime akhir ikut timeout. Bukti rotasi dan soak Chromium dari run lain tetap berlaku.
+
+Paket signed tetap cocok dengan 118 masukan runtime dan konfigurasi build. Metadata 1.56.0 (15601) menetapkan publish=false. Tidak ada HP fisik pada daftar ADB. FPS dan hasil AI Android dari run terakhir belum terukur.
+
 ## T06w · Sinkronisasi fixture Auth Android
 
 Run 50444285567 lulus katalog dan pemeriksaan runtime dengan nol crash/ANR, sementara profil sintetis hilang sebelum pengukuran. Probe sekarang menunggu inisialisasi Firebase Auth asli selesai sebelum memasang fixture sintetis.

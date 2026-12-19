@@ -62,3 +62,7 @@ Android dan Chromium pada Actions 50389832618 lulus untuk sumber `8c6a4ac`. SHA-
 ## T06o · Migrasi sintetis dari aset V155
 
 Aset V155 dibangun dari snapshot beku M44 dan dibandingkan dengan sumber kandidat V156 `d3033b1`. Uji Chromium mempertahankan UID Firebase Emulator, profil, statistik, dua entri ledger, saldo 45, lima preferensi, dan ID perangkat. Backup pengaturan lama dapat dibaca dan dipulihkan. Uji pergantian aset ini memakai satu origin Chromium. Pemasangan APK signed langsung dari V155 masih terbuka. [Bukti](evidence/v156-v155-account-migration.txt)
+
+## T06x · Verifikasi Android sebelum rilis
+
+AVD API 35 memverifikasi APK debug 15601, katalog 13 judul, penolakan tamu, sesi sintetis, pemilih AI, serta perubahan dimensi landscape dan portrait. Run terakhir melewati inisialisasi Auth lalu berhenti di `adb dumpsys meminfo`; pemeriksaan runtime setelah aktivitas itu ikut timeout. Bukti 30 menit Chromium tetap berlaku untuk Chromium. Perangkat fisik belum tersedia melalui ADB. Masukan build runtime masih sama dengan sumber APK signed yang lulus upgrade V154. [Bukti Android](evidence/v156-native-orientation.txt) · [Bukti APK signed](evidence/v156-signed-upgrade-latest.txt)

@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06x · Rekap bukti Android dan gerbang rilis
+
+Paket signed tetap cocok dengan 118 masukan runtime dan konfigurasi build. Metadata 1.56.0 (15601) menetapkan publish=false. Tidak ada HP fisik pada daftar ADB. FPS dan hasil AI Android dari run terakhir belum terukur.
+
 ## T06w · Sinkronisasi fixture Auth Android
 
 Simpan status profile=false dan hasil runtime. Pemeriksaan sintaks perbaikan lulus.

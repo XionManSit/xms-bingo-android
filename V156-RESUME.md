@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06x · Rekap bukti Android dan gerbang rilis
+
+Basis terverifikasi f6fc7d2da203045bb8b35bad963ce80879fa50af. SHA checkpoint ini tersedia dari git log -1.
+
+Run 50444702156 lulus pemasangan debug, katalog, sesi sintetis setelah inisialisasi Firebase dan pemilih AI Eco. ADB berhenti saat membaca memori setelah pemilih dibuka, kemudian pemeriksaan runtime akhir ikut timeout. Bukti rotasi dan soak Chromium dari run lain tetap berlaku.
+
+Berkas perubahan termasuk V156-RELEASE-CHECKLIST.md, V156-TRANSITION.md, evidence/v156-native-orientation.txt.
+
+Paket signed tetap cocok dengan 118 masukan runtime dan konfigurasi build. Metadata 1.56.0 (15601) menetapkan publish=false. Tidak ada HP fisik pada daftar ADB. FPS dan hasil AI Android dari run terakhir belum terukur.
+
+Lanjutan berikutnya. V156 masih kandidat privat. Lanjutkan diagnosis WebView/ADB di AVD dengan WebView berbeda atau HP fisik, lalu uji slot APK dan backend tepercaya Rp0 sebelum keputusan rilis. Baca RELEASE-CHECKLIST untuk gerbang yang tersisa.
+
 ## T06w · Sinkronisasi fixture Auth Android
 
 Basis terverifikasi 85829764fb7245f6a1d05379332608ca87a5d1d7. SHA checkpoint ini tersedia dari git log -1.

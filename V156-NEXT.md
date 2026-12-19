@@ -1,5 +1,5 @@
-# V156 · T06w · Sinkronisasi fixture Auth Android
+# V156 · T06x · Rekap bukti Android dan gerbang rilis
 
-Pantau hasil uji AI setelah menghilangkan race startup. Simpan metrik yang benar-benar tercatat, lalu pertahankan gerbang wajib yang belum terpenuhi.
+V156 masih kandidat privat. Lanjutkan diagnosis WebView/ADB di AVD dengan WebView berbeda atau HP fisik, lalu uji slot APK dan backend tepercaya Rp0 sebelum keputusan rilis. Baca RELEASE-CHECKLIST untuk gerbang yang tersisa.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
