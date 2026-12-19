@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T01g · Pemulihan sintetis di Firestore Emulator
+
+Basis terverifikasi 18c2250ecb4cf24fdfaa2a85d654cf99123fed36. SHA checkpoint ini tersedia dari git log -1.
+
+Smart Restore memvalidasi arsip terenkripsi dan menyimpan staging secara atomik di Firestore Emulator. Replay memakai salinan yang sama dan rekonsiliasi membaca kembali potongan.
+
+Berkas perubahan termasuk V156-API.md, V156-RELEASE-CHECKLIST.md, evidence/v156-demo-restore.txt, tools/v156-archive-audit.cjs, tools/v156-backup-file.cjs, tools/v156/demo-restore.cjs.
+
+Audit arsip lokal dan uji Firestore demo lulus. Dua permintaan bersamaan memakai satu staging, arsip ledger cacat tidak menulis, dan perubahan potongan ditolak.
+
+Lanjutan berikutnya. Ukur performa WebView Android dan konfirmasi gerbang akun, gameplay lokal, serta orientasi pada AVD. Penyatuan data hasil restore ke koleksi resmi masih terbuka.
+
 ## T04h · Jalur HTTP slot khusus emulator
 
 Basis terverifikasi 1a21fc9a786290ace0112a0cd96efcb8237125cd. SHA checkpoint ini tersedia dari git log -1.

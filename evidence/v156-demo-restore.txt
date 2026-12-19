@@ -1,0 +1,5 @@
+PASS encrypted archive scope, legacy coin replay and V156 EXP reconciliation; 7 inconsistent archives denied
+PASS file Smart Restore audits before writing, previews without writing, and refuses overwrite
+PASS retention preview keeps minimum verified copies, excludes unsafe archives and does not delete files
+PASS demo Firestore staged restore audits legacy coins, EXP and V156 coins; concurrent retry shares one two-part restore
+PASS invalid archive yields no writes, altered staged bytes fail verification, and original wallet is untouched

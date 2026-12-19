@@ -1,5 +1,9 @@
 # Uji V156
 
+## T01g · Pemulihan sintetis di Firestore Emulator
+
+Audit arsip lokal dan uji Firestore demo lulus. Dua permintaan bersamaan memakai satu staging, arsip ledger cacat tidak menulis, dan perubahan potongan ditolak.
+
 ## T04h · Jalur HTTP slot khusus emulator
 
 Pembatasan HTTP, input, identitas, penolakan saldo nol, pengulangan paralel, isolasi UID, pengembalian dan akun diblokir lulus. Project non-demo ditolak. Bukti di evidence/v156-demo-slot-http.txt.

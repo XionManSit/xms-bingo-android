@@ -1,5 +1,11 @@
 # Progres V156
 
+## T01g · Pemulihan sintetis di Firestore Emulator
+
+Smart Restore memvalidasi arsip terenkripsi dan menyimpan staging secara atomik di Firestore Emulator. Replay memakai salinan yang sama dan rekonsiliasi membaca kembali potongan.
+
+Audit arsip lokal dan uji Firestore demo lulus. Dua permintaan bersamaan memakai satu staging, arsip ledger cacat tidak menulis, dan perubahan potongan ditolak.
+
 ## T04h · Jalur HTTP slot khusus emulator
 
 Adapter loopback menautkan kontrak spin dan rekonsiliasi ke Auth, RTDB dan Firestore demo. APK dan endpoint produksi tetap terpisah.

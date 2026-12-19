@@ -1,5 +1,5 @@
-# V156 · T04h · Jalur HTTP slot khusus emulator
+# V156 · T01g · Pemulihan sintetis di Firestore Emulator
 
-HP fisik dan backend tepercaya berbiaya Rp0 masih perlu diverifikasi. Pertahankan slot terkunci dan tahan publikasi.
+Ukur performa WebView Android dan konfirmasi gerbang akun, gameplay lokal, serta orientasi pada AVD. Penyatuan data hasil restore ke koleksi resmi masih terbuka.
 
 Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.

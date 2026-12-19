@@ -110,3 +110,61 @@ try {
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }
+
+async function testDemoRestore() {
+  const { openDemoRestore } = require('./v156/demo-restore.cjs');
+  const demo = await openDemoRestore();
+  const stagingDir = fs.mkdtempSync(path.join(os.tmpdir(), 'xms-v156-restore-demo-'));
+  try {
+    const keyFile = path.join(stagingDir, 'key');
+    const source = path.join(stagingDir, 'archive.json');
+    const good = path.join(stagingDir, 'valid.xms');
+    const bad = path.join(stagingDir, 'bad.xms');
+    fs.writeFileSync(keyFile, key, { mode: 0o600 });
+    const batch = digest('grant156');
+    const row = { uid, seq: 1, amount: 20, before: 0, after: 20 };
+    const ledgerEntry = { ...row, actor: operator, batch, kind: 'grant', time: 10 };
+    const sourceArchive = { ...archive, testPadding: 'x'.repeat(240000), coins156: {
+      wallets: [{ uid, seq: 1, units: 20, entries: [{ id: batch, value: ledgerEntry }] }],
+      grantBatches: [{ id: batch, value: { actor: operator, state: 'confirmed', rows: [row], confirmedAt: 10, expiresAt: 20 } }],
+      grantAudit: [{ id: batch, value: { actor: operator, batch, time: 10, count: 1 } }],
+      returns: [], returnAudit: [],
+    } };
+    fs.writeFileSync(source, JSON.stringify(sourceArchive), { mode: 0o600 });
+    const { sha256 } = run('seal', keyFile, source, good);
+    const altered = structuredClone(sourceArchive);
+    altered.coins156.wallets[0].units++;
+    fs.writeFileSync(source, JSON.stringify(altered));
+    run('seal', keyFile, source, bad);
+    const sentinel = demo.db.collection('coins156').doc('qaExistingRestoreSentinel');
+    const staging = demo.db.collection('qaRestores156');
+    await sentinel.create({ units: 125, seq: 1 });
+
+    await assert.rejects(demo.restore(keyFile, bad), /integrity/i);
+    assert.equal((await staging.get()).size, 0);
+    const [first, second] = await Promise.all([demo.restore(keyFile, good), demo.restore(keyFile, good)]);
+    assert.deepEqual(first, second);
+    assert.equal(first.parts, 2);
+    assert.equal(first.sha256, sha256);
+    assert.deepEqual(first.audit, auditArchive(sourceArchive));
+    assert.equal((await staging.get()).size, 1);
+    assert.deepEqual((await sentinel.get()).data(), { units: 125, seq: 1 });
+    assert.equal((await demo.db.collection('experience156').get()).size, 0);
+
+    const firstChunk = staging.doc(sha256).collection('parts').doc('000');
+    const changed = Buffer.from((await firstChunk.get()).get('bytes'));
+    changed[0] ^= 1;
+    await firstChunk.update({ bytes: changed });
+    await assert.rejects(demo.verify(sha256), /digest mismatch/);
+    await assert.rejects(demo.restore(keyFile, good), /digest mismatch/);
+    console.log('PASS demo Firestore staged restore audits legacy coins, EXP and V156 coins; concurrent retry shares one two-part restore');
+    console.log('PASS invalid archive yields no writes, altered staged bytes fail verification, and original wallet is untouched');
+  } finally {
+    fs.rmSync(stagingDir, { recursive: true, force: true });
+    await demo.close();
+  }
+}
+
+if (process.argv.includes('--emulator-restore')) {
+  testDemoRestore().catch(error => { console.error(error.message); process.exitCode = 1; });
+}

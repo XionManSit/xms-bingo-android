@@ -8,6 +8,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
 - [ ] Lima slot simulasi dan paytable transparan
 - [ ] Auth, Rules, ledger, EXP, anti-duplikasi, backend tepercaya
 - [ ] Backup lokal terenkripsi, restore terisolasi dan retensi
+  - Staging di Firestore Emulator, pemeriksaan ulang, retry dan penolakan arsip cacat lulus. Pemulihan ke koleksi resmi dan jadwal otomatis masih terbuka. [Bukti staging](evidence/v156-demo-restore.txt)
 - [ ] Dua tema seluruh layar, kontras dan aksesibilitas
   - Dua palet tersedia. Warna semantik, pilihan tema dan indikator online lulus di enam layar Chromium. Keyboard membuka login dan memfokuskan username. Dialog dan lima tombol navigasi muat pada empat viewport Chromium. Seluruh state kontras, pengaturan ukuran font Android dan TalkBack masih terbuka. [Bukti tema](evidence/v156-themes.txt) · [Bukti layout](evidence/v156-responsive.txt)
 - [ ] Recovery AI/multiplayer/transaksi

@@ -49,6 +49,15 @@ function decode(data) {
   };
 }
 
+function readSyntheticArchive(keyPath, input) {
+  const key = readBounded(keyPath, 32);
+  try {
+    return openSnapshot(decode(readBounded(input, limit + 552)), key, source);
+  } finally {
+    key.fill(0);
+  }
+}
+
 function planRetention(key, directory, days, keep, now = Date.now()) {
   if (!Number.isSafeInteger(days) || days < 1 || !Number.isSafeInteger(keep) || keep < 1) {
     throw new Error('Retention needs positive whole days and copies');
@@ -103,7 +112,7 @@ function run(command, keyPath, input, output, keep) {
   }
 }
 
-module.exports = { run };
+module.exports = { run, readSyntheticArchive };
 if (require.main === module) {
   try {
     console.log(JSON.stringify(run(...process.argv.slice(2))));

@@ -94,7 +94,7 @@ Uji tambahan memproses satu putaran berbiaya untuk setiap tema Zeus, Aztec, Kipa
 
 `node tools/v156-backup-file.cjs preview-archive <key> <archive>` memeriksa arsip terenkripsi sintetis dan mengembalikan ringkasan audit. `restore-archive <key> <archive> <output>` menjalankan pemeriksaan yang sama sebelum membuat file keluaran baru dengan izin 0600. File yang sudah ada dilindungi dari overwrite. Kedua operasi bekerja pada file lokal.
 
-Audit mendukung koin V155, EXP V156, serta ekspor koin V156 yang mencakup grant, return dan tanda terima spin. Audit menolak wallet dan rencana grant yang keluar dari cakupan akun arsip. Uji Firestore Emulator memulihkan 11 entri dari arsip terenkripsi, dan uji file menolak penulisan jika saldo tidak konsisten. Operasi restore database, retensi dan jadwal otomatis belum teruji. [Bukti Smart Restore](evidence/v156-smart-restore.txt)
+Audit mendukung koin V155, EXP V156, serta ekspor koin V156 yang mencakup grant, return dan tanda terima spin. Audit menolak wallet dan rencana grant yang keluar dari cakupan akun arsip. Uji Firestore Emulator memulihkan 11 entri dari arsip terenkripsi, dan uji file menolak penulisan jika saldo tidak konsisten. Pemulihan ke koleksi resmi, penerapan retensi otomatis dan jadwal backup belum teruji. [Bukti Smart Restore](evidence/v156-smart-restore.txt)
 
 Perintah `node tools/v156-backup-file.cjs plan-retention <key> <directory> <days> <minimum-copies>` menilai file arsip sintetis `.xms` atau `.xmsbackup` dari umur timestamp terautentikasi. Hanya arsip yang lolos audit dihitung dalam jumlah cadangan minimum. Arsip dengan timestamp mendatang atau data bermasalah dilaporkan sebagai belum terverifikasi. Perintah menghasilkan daftar lokal untuk peninjauan tanpa menghapus file. [Bukti retensi](evidence/v156-retention.txt)
 
@@ -107,3 +107,9 @@ Dua konteks Chromium menggunakan token Firebase Auth Emulator dan RTDB Rules rep
 `tools/v156/demo-slot-http.cjs` membuka listener loopback pada proyek demo yang ditetapkan dan menuntut Auth, RTDB, serta Firestore Emulator. `POST /slot/spin` memakai token Firebase pemilik sesi dan menerima ID permintaan, tema, serta versi model. `POST /slot/reconcile` mencari tanda terima berdasarkan ID milik sesi itu. Payload kecil dan respons tanpa cache merupakan bagian dari kontrak demo. Kesalahan internal tidak ditampilkan ke pemanggil.
 
 Uji mencakup pemberian saldo oleh admin, penolakan saldo nol, dua klien yang mengulang ID secara bersamaan, pemulihan tanda terima, isolasi UID, pengembalian ke operator yang dikonfigurasi, dan penolakan akun diblokir. Adapter berada pada alat QA dan belum terhubung ke APK atau gateway tepercaya dengan biaya Rp0. [Bukti HTTP demo](evidence/v156-demo-slot-http.txt)
+
+## Staging restore di Firestore Emulator
+
+`node tools/v156/demo-restore.cjs <key-file> <synthetic-archive>` memverifikasi enkripsi, cakupan, dan isi ledger sebelum membuat salinan bertahap di `qaRestores156`. Satu transaksi menyimpan manifest dan potongan. ID berdasarkan SHA-256 arsip membuat dua permintaan identik memakai satu hasil. Pembacaan kembali menyusun potongan dan mengulang pemeriksaan hash serta rekonsiliasi. Batas 4 MiB menjaga ukuran transaksi Firestore. Perintah hanya terbuka pada proyek demo yang ditetapkan dan host emulator loopback.
+
+Uji menyimpan dua potongan dari arsip dengan koin V155, EXP, dan koin V156. Saldo sintetis yang sudah ada tetap sama. Arsip dengan saldo cacat tidak menulis apa pun, sedangkan potongan staging yang berubah tidak lolos verifikasi. Penyatuan data hasil restore ke koleksi resmi tetap menjadi gerbang tersendiri. [Bukti staging restore](evidence/v156-demo-restore.txt)
