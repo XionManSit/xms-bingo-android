@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06ze · Bundel dependensi Worker di APK
+
+Run 50467885744 memberi diagnosis cold-start. Build embedded menghasilkan 113 aset dan Node memverifikasi sintaks Worker gabungan. QA Chromium dan Android berjalan.
+
 ## T06zd · Bandingkan jalur Worker Catur dalam APK
 
 Run 50467434938: aset Worker HTTP 200, emulator tetap terisolasi, nol crash/ANR, balasan Catur belum muncul. Chromium loopback menghasilkan langkah legal pada kedua pengaturan intersepsi. Sintaks probe pembanding lulus.

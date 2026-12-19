@@ -1,5 +1,17 @@
 # Lanjutkan V156
 
+## T06ze · Bundel dependensi Worker di APK
+
+Basis terverifikasi f496f590942ac8879c990c48c6352adcd1510f97. SHA checkpoint ini tersedia dari git log -1.
+
+Probe Android menemukan importScripts gagal memuat xms-bot135.js saat Worker Catur pertama dibuka. Worker satu paket menghasilkan langkah legal pada AVD. Build Android sekarang menggabungkan dua dependensi ke aset Worker yang sama. Kode sumber mesin permainan tidak berubah.
+
+Berkas perubahan termasuk .github/workflows/v156-native-probe.yml, evidence/v156-native-orientation.txt, prepare-android.cjs, tools/v156-native-probe.cjs.
+
+Run 50467885744 memberi diagnosis cold-start. Build embedded menghasilkan 113 aset dan Node memverifikasi sintaks Worker gabungan. QA Chromium dan Android berjalan.
+
+Lanjutan berikutnya. Pastikan Catur membalas pada pembukaan pertama di API 36. Setelah koreksi lulus, buat ulang APK signed privat, verifikasi upgrade dan soak pada sumber runtime yang baru.
+
 ## T06zd · Bandingkan jalur Worker Catur dalam APK
 
 Basis terverifikasi abfa49ddb4805a44804816cdeffd4993e840c8dc. SHA checkpoint ini tersedia dari git log -1.

@@ -1,5 +1,11 @@
 # Progres V156
 
+## T06ze · Bundel dependensi Worker di APK
+
+Probe Android menemukan importScripts gagal memuat xms-bot135.js saat Worker Catur pertama dibuka. Worker satu paket menghasilkan langkah legal pada AVD. Build Android sekarang menggabungkan dua dependensi ke aset Worker yang sama. Kode sumber mesin permainan tidak berubah.
+
+Run 50467885744 memberi diagnosis cold-start. Build embedded menghasilkan 113 aset dan Node memverifikasi sintaks Worker gabungan. QA Chromium dan Android berjalan.
+
 ## T06zd · Bandingkan jalur Worker Catur dalam APK
 
 Worker Catur masih timeout meski intersepsi DevTools dilepas dan aset JavaScript tersedia. Tambahkan pembanding sintetis antara URL aset langsung dan Blob berisi dependensi yang sama. Pengujian tetap melaporkan kegagalan gameplay yang asli.

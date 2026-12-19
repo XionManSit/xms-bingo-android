@@ -112,10 +112,12 @@ async function compareWorkerTransport(evaluate) {
           return response.text();
         }));
         const imports = "if(!node)importScripts('xms-game132.js','xms-bot135.js');";
-        if (!sources[2].includes(imports)) throw Error('Unexpected Worker import bootstrap');
-        sources[2] = sources[2].replace(imports, '');
-        url = URL.createObjectURL(new Blob(sources.map(source => source + '\n;\n'),
-          { type: 'application/javascript' }));
+        let contents = sources[2];
+        if (!contents.includes('/* XMS embedded AI dependencies */')) {
+          if (!contents.includes(imports)) throw Error('Unexpected Worker import bootstrap');
+          contents = [sources[0], sources[1], contents.replace(imports, '')].join('\n;\n');
+        }
+        url = URL.createObjectURL(new Blob([contents], { type: 'application/javascript' }));
       }
       const start = performance.now();
       try {
@@ -200,12 +202,14 @@ async function main() {
     await send('Fetch.disable');
     const workerAsset = await evaluate(async () => {
       const response = await fetch('xms-extreme155.js', { cache: 'no-store' });
+      const body = await response.text();
       return { status: response.status, contentType: response.headers.get('content-type'),
-        bytes: (await response.arrayBuffer()).byteLength };
+        bundled: body.includes('/* XMS embedded AI dependencies */'),
+        imports: body.includes("importScripts('xms-game132.js','xms-bot135.js')") };
     });
     console.log('Packaged Worker asset', JSON.stringify(workerAsset));
     assert.equal(workerAsset.status, 200);
-    assert(workerAsset.bytes > 0);
+    assert(workerAsset.bundled && !workerAsset.imports, 'Embedded AI Worker must carry its own dependencies');
     await evaluate(() => {
       XMS144.setMode('eco');
       const NativeWorker = window.Worker;
