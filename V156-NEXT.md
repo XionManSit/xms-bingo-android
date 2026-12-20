@@ -1,5 +1,5 @@
-# V156 · T06zh · Uji signed untuk revisi handshake Worker
+# V156 · T06zi · Perbaikan lifecycle Worker AI — verifikasi Android tertunda
 
-Pantau probe Android dengan handshake serta build signed, upgrade V154 dan soak runtime yang sama. Artefak signed tetap privat dan terenkripsi.
+Lanjutkan review di checkout terpisah `hermes-v156-worker-fix`. Jalankan probe `tools/v156-native-probe.cjs` dan build runtime dari sumber branch ini pada AVD Android API 36/WebView yang tersedia. Uji empat giliran Catur per sesi, sesi buka/tutup berulang, timeout per fase, ID permintaan, dan teardown; simpan diagnosis lengkap. Workflow repo saat ini dibatasi ke branch kandidat, jadi jangan memindahkan atau menerbitkan patch untuk memicu CI tanpa koordinasi.
 
-Lihat V156-RELEASE-CHECKLIST.md untuk seluruh gerbang terbuka dan V156-RESUME.md untuk riwayat. Hanya branch kandidat. Tanpa perubahan produksi, publikasi atau merge main.
+Build signed/upgrade dan soak pada sumber perbaikan belum diverifikasi. Jangan push/merge, ubah Firebase, atau menutup gate rilis tanpa persetujuan dan bukti yang sesuai.

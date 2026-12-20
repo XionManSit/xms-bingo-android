@@ -24,6 +24,9 @@ const workerParts = ['xms-game132.js', 'xms-bot135.js']
   .map(name => fs.readFileSync(path.join(out, name), 'utf8'));
 workerParts.push(worker.replace(imports, ''));
 fs.writeFileSync(workerPath, "'use strict';\n/* XMS embedded AI dependencies */\n" + workerParts.join('\n;\n'));
+const bundledWorker = fs.readFileSync(workerPath, 'utf8');
+if (!bundledWorker.includes('/* XMS embedded AI dependencies */') || bundledWorker.includes(imports))
+  throw Error('AI Worker embedding verification failed');
 
 // Android redraws entire boards on each move. Package one lossless bitmap
 // per design so WebView can reuse it for every matching piece, tile or die.

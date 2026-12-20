@@ -14,6 +14,12 @@ if (soakArg >= 0) assert(Number.isInteger(soakSeconds) && soakSeconds >= 60 && s
 
 async function soakAI(context, page, boards, errors) {
   const cdp = await context.newCDPSession(page);
+  await page.evaluate(() => {
+    window.qaAiLifecycleEvents = [];
+    window.addEventListener('xms-ai-worker', event => {
+      window.qaAiLifecycleEvents.push(event.detail);
+    });
+  });
   await cdp.send('Performance.enable');
   await cdp.send('HeapProfiler.collectGarbage');
   const snapshot = async () => {
@@ -29,11 +35,13 @@ async function soakAI(context, page, boards, errors) {
   while (performance.now() - start < soakSeconds * 1000) {
     const game = boards[opened % boards.length];
     await page.evaluate(() => { XMS134.close(); XMS134.aiBoard(); });
+    const diagnosticStart = await page.evaluate(() => window.qaAiLifecycleEvents.length);
     await page.selectOption('#v134BotGame', game);
     await page.selectOption('#v156Difficulty', 'extreme');
     await page.click('#v134BotStart');
     await page.waitForFunction(id => document.querySelector('#v134BotBoard').dataset.game142 === id &&
       document.querySelector('#v134BotBoard').childElementCount > 0, game);
+    let workerSessionId = null;
     if (game === 'catur') {
       await page.evaluate(async () => {
         const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu','Bot']))[0];
@@ -41,9 +49,23 @@ async function soakAI(context, page, boards, errors) {
       });
       await page.waitForFunction(() => document.querySelectorAll('#aiHistory155 li').length >= 2);
       caturReplies++;
+      const events = await page.evaluate(start => window.qaAiLifecycleEvents.slice(start), diagnosticStart);
+      const created = events.filter(event => event.phase === 'create');
+      assert.equal(created.length, 1, 'One Worker should serve one Catur board session');
+      workerSessionId = created[0].sessionId;
+      const sessionEvents = events.filter(event => event.sessionId === workerSessionId);
+      for (const phase of ['create', 'ready', 'request', 'response'])
+        assert(sessionEvents.some(event => event.phase === phase), 'Missing Worker phase ' + phase);
+      assert.equal(sessionEvents.filter(event => event.phase === 'ready').length, 1);
+      assert.equal(sessionEvents.filter(event => event.phase === 'request').length, 1);
     }
     await page.evaluate(() => XMS134.close());
     assert.equal(await page.locator('#v134BotBoard').count(), 0);
+    if (workerSessionId) {
+      assert(await page.evaluate(id => window.qaAiLifecycleEvents.some(event =>
+        event.sessionId === id && event.phase === 'terminated'), workerSessionId),
+        'Closing the Catur board must terminate its Worker');
+    }
     assert.equal(await page.evaluate(() => XMSOnline.allowed()), true);
     assert.deepEqual(errors, []);
     opened++;

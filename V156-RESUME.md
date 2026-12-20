@@ -1,5 +1,15 @@
 # Lanjutkan V156
 
+## T06zi · Branch review Worker Android
+
+Checkout kerja terpisah: `hermes-v156-worker-fix`, basis `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc`; branch kandidat setelah `git fetch` tetap pada SHA yang sama. Perubahan lokal belum di-commit atau di-push. Checkout `hermes-v156-review` tidak disentuh.
+
+Implementasi meliputi Worker per sesi papan, protokol init/ready/move/result/error dengan ID sesi dan request, satu permintaan aktif, diagnostik fase, timeout terpisah, teardown, dan guard respons basi. Probe Android menguji empat giliran Catur per sesi; test Node menjalankan Worker sumber dan bundel delapan giliran berurutan.
+
+Uji Node/sintaks dan regresi AI murni lulus. Android AVD, Chromium, dan build APK belum dijalankan karena `adb`, Chromium, node_modules, dan aset `www` tidak tersedia di Termux. Referensi: `evidence/v156-worker-fix-termux.txt`.
+
+Langkah berikutnya: review diff, lalu jalankan probe Android API 36/WebView dan soak pada APK yang dibangun dari branch ini di runner/emulator yang tersedia. Jangan menutup gate rilis sebelum bukti Android hasil nyata tersedia.
+
 ## T06zh · Uji signed untuk revisi handshake Worker
 
 Basis terverifikasi 4986ba4462f5ca2c1f5c5a5d07ce61da54fa6bb3. SHA checkpoint ini tersedia dari git log -1.

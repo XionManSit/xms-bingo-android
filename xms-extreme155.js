@@ -245,10 +245,42 @@ function decide(g,state,budget,difficulty='extreme'){
  return search(g,state,budget,difficulty==='normal'?1:difficulty==='hard'?3:12);
 }
 if(node)module.exports={search,moves,decide};
-else self.onmessage=({data})=>{
- if(data?.prepare===true){
-  self.postMessage({ready:true});
-  return;
- }
- self.postMessage(decide(data.g,data.state,data.budget,data.difficulty));
-};
+else{
+ let activeSessionId=null,lastRequestId=0;
+ const messageText=e=>String(e?.message||e||'Worker error').slice(0,200);
+ const sendError=(sessionId,requestId,error)=>self.postMessage({
+  type:'error',sessionId:sessionId??activeSessionId,requestId:requestId??null,
+  error:{name:String(error?.name||'Error').slice(0,80),message:messageText(error)},
+ });
+ self.onmessage=({data})=>{
+  if(!data||typeof data!=='object'||Array.isArray(data)){
+   sendError(null,null,Error('Invalid Worker message'));return;
+  }
+  if(data.type==='init'){
+   if(typeof data.sessionId!=='string'||!data.sessionId||data.sessionId.length>96){
+    sendError(data.sessionId,null,Error('Invalid Worker session'));return;
+   }
+   if(activeSessionId&&activeSessionId!==data.sessionId){
+    sendError(data.sessionId,null,Error('Worker session mismatch'));return;
+   }
+   activeSessionId=data.sessionId;
+   self.postMessage({type:'ready',sessionId:activeSessionId});
+   return;
+  }
+  if(data.type!=='move'||!Number.isSafeInteger(data.requestId)||data.requestId<1){
+   sendError(data.sessionId,data.requestId,Error('Invalid Worker request'));return;
+  }
+  if(!activeSessionId||data.sessionId!==activeSessionId){
+   sendError(data.sessionId,data.requestId,Error('Worker session mismatch'));return;
+  }
+  if(data.requestId<=lastRequestId){
+   sendError(activeSessionId,data.requestId,Error('Duplicate or stale Worker request'));return;
+  }
+  lastRequestId=data.requestId;
+  try{
+   const result=decide(data.g,data.state,data.budget,data.difficulty);
+   if(!result?.action)throw Error('AI returned no legal action');
+   self.postMessage({type:'result',sessionId:activeSessionId,requestId:data.requestId,result});
+  }catch(error){sendError(activeSessionId,data.requestId,error);}
+ };
+}

@@ -120,23 +120,46 @@ async function compareWorkerTransport(evaluate) {
         url = URL.createObjectURL(new Blob([contents], { type: 'application/javascript' }));
       }
       const start = performance.now();
+      const sessionId = 'probe-' + variant + '-' + Date.now();
+      const requestId = 1;
       try {
         return await new Promise(resolve => {
           const worker = new Worker(url);
-          const timer = setTimeout(() => finish('timeout'), 6000);
+          let stage = 'startup', finished = false;
+          let timer = setTimeout(() => finish('startup-timeout'), 6000);
           function finish(status, detail) {
+            if (finished) return;
+            finished = true;
             clearTimeout(timer);
             worker.terminate();
             resolve({ status, elapsedMs: Math.round(performance.now() - start), detail });
           }
           worker.onerror = event => finish('error', event.message?.slice(0, 160));
+          worker.onmessageerror = () => finish('message-error');
           worker.onmessage = event => {
-            const action = event.data?.action;
+            const data = event.data;
+            if (data?.sessionId !== sessionId) return finish('session-mismatch');
+            if (data.type === 'ready' && stage === 'startup') {
+              stage = 'request';
+              clearTimeout(timer);
+              timer = setTimeout(() => finish('request-timeout'), 1700);
+              try {
+                worker.postMessage({ type: 'move', sessionId, requestId, g: game, state,
+                  budget: 200, difficulty: 'extreme' });
+              } catch (error) {
+                finish('request-error', error.message?.slice(0, 160));
+              }
+              return;
+            }
+            if (data.type === 'error') return finish('worker-error', data.error?.message?.slice(0, 160));
+            if (data.type !== 'result' || data.requestId !== requestId)
+              return finish('invalid-response');
+            const action = data.result?.action;
             const valid = action && legal.some(move => move.f === action.f && move.t === action.t &&
               (move.p || '') === (action.p || ''));
             finish(valid ? 'legal' : 'invalid');
           };
-          worker.postMessage({ g: game, state, budget: 200, difficulty: 'extreme' });
+          worker.postMessage({ type: 'init', sessionId });
         });
       } finally {
         if (variant === 'blob') URL.revokeObjectURL(url);
@@ -214,6 +237,13 @@ async function main() {
       XMS144.setMode('eco');
       const NativeWorker = window.Worker;
       const events = window.qaAiWorkerEvents = [];
+      window.qaAiLifecycleEvents = [];
+      window.addEventListener('xms-ai-worker', event => {
+        const entry = event.detail;
+        if (!entry) return;
+        if (window.qaAiLifecycleEvents.length === 80) window.qaAiLifecycleEvents.shift();
+        window.qaAiLifecycleEvents.push(entry);
+      });
       window.Worker = class ObservedWorker extends NativeWorker {
         constructor(url, options) {
           const record = { source: new URL(url, location.href).pathname, events: [] };
@@ -222,15 +252,16 @@ async function main() {
           super(url, options);
           this.eventsForQa = record.events;
           this.addEventListener('message', ({ data }) => {
-            record.events.push(data?.ready === true ? 'ready' : 'response');
+            record.events.push({ type: data?.type || 'unknown', requestId: data?.requestId ?? null,
+              action: data?.result?.action || null, error: data?.error?.message || null });
           });
-          this.addEventListener('messageerror', () => record.events.push('invalid response'), { once: true });
+          this.addEventListener('messageerror', () => record.events.push({ type: 'messageerror' }), { once: true });
           this.addEventListener('error', event => {
-            record.events.push(event.message?.slice(0, 160) || 'worker error without message');
+            record.events.push({ type: 'error', message: event.message?.slice(0, 160) || 'worker error without message' });
           }, { once: true });
         }
         terminate() {
-          this.eventsForQa.push('terminate');
+          this.eventsForQa.push({ type: 'terminate' });
           return super.terminate();
         }
       };
@@ -276,15 +307,51 @@ async function main() {
         const board = document.querySelector('#v134BotBoard');
         return board?.dataset.game142 === id && board.childElementCount > 0;
       }, game);
+      let caturSessionId = null;
       if (game === 'catur') {
-        if (!caturMs.length) console.log('Requesting the first native Catur reply');
-        const moveStarted = performance.now();
+        if (!caturMs.length) console.log('Requesting repeated native Catur replies in one board session');
         try {
-          await evaluate(async () => {
-            const first = XMS134.botActions('catur', XMS132.init('catur', ['Kamu', 'Bot']))[0];
-            await xmsGame132Action(first);
+          let playerMove = await evaluate(() => {
+            let state = XMS132.init('catur', ['Kamu', 'Bot']);
+            window.qaChessState = state;
+            const move = XMS134.botActions('catur', state)[0];
+            window.qaChessState = XMS132.move('catur', state, 0, 2, move);
+            return move;
           });
-          await until(() => document.querySelectorAll('#aiHistory155 li').length >= 2, undefined, 11_000);
+          for (let turn = 0; turn < 4; turn++) {
+            const expectedHistory = (turn + 1) * 2;
+            await evaluate(move => xmsGame132Action(move), playerMove);
+            await until(count => document.querySelectorAll('#aiHistory155 li').length >= count,
+              expectedHistory, 11_000);
+            const next = await evaluate(() => {
+              const record = [...window.qaAiWorkerEvents].reverse().find(item =>
+                item.events.some(event => event.type === 'result'));
+              const response = record?.events.filter(event => event.type === 'result').at(-1);
+              if (!response?.action) throw Error('Catur Worker result missing');
+              const state = window.qaChessState;
+              const legal = XMS132.chLegal(state.chess).some(move => move.f === response.action.f &&
+                move.t === response.action.t && (move.p || '') === (response.action.p || ''));
+              if (!legal) throw Error('Catur Worker returned an illegal move');
+              let updated = XMS132.move('catur', state, 1, 2, response.action);
+              const responseEvent = [...window.qaAiLifecycleEvents].reverse().find(event =>
+                event.phase === 'response' && event.requestId === response.requestId);
+              if (updated.winner !== undefined) {
+                window.qaChessState = updated;
+                return { done: true, responseMs: responseEvent?.responseMs ?? null };
+              }
+              const player = XMS134.botActions('catur', updated)[0];
+              updated = XMS132.move('catur', updated, 0, 2, player);
+              window.qaChessState = updated;
+              return { done: false, playerMove: player, responseMs: responseEvent?.responseMs ?? null };
+            });
+            assert(Number.isFinite(next.responseMs), 'Catur response timing missing');
+            caturMs.push(next.responseMs);
+            if (next.done) break;
+            playerMove = next.playerMove;
+          }
+          caturSessionId = await evaluate(() => [...window.qaAiLifecycleEvents].reverse()
+            .find(event => event.phase === 'create')?.sessionId || null);
+          assert(caturSessionId, 'Catur Worker session ID missing');
         } catch (error) {
           const diagnosis = await evaluate(() => ({
             history: document.querySelectorAll('#aiHistory155 li').length,
@@ -292,6 +359,7 @@ async function main() {
             message: document.querySelector('.v134msg')?.textContent.trim(),
             online: XMSOnline.allowed(),
             workers: window.qaAiWorkerEvents,
+            lifecycle: window.qaAiLifecycleEvents,
           }));
           fs.writeFileSync(output + '/catur-diagnosis.json', JSON.stringify(diagnosis, null, 2) + '\n');
           console.error('Android Catur diagnosis', JSON.stringify(diagnosis));
@@ -304,11 +372,15 @@ async function main() {
           }
           throw error;
         }
-        caturMs.push(Math.round(performance.now() - moveStarted));
       }
       if (opened < boards.length) console.log('PASS native AI board', game);
       await evaluate(() => XMS134.close());
       assert.equal(await evaluate(() => !!document.querySelector('#v134BotBoard')), false);
+      if (caturSessionId) {
+        assert(await evaluate(id => window.qaAiLifecycleEvents.some(event =>
+          event.sessionId === id && event.phase === 'terminated'), caturSessionId),
+          'Closing Catur must terminate the session Worker');
+      }
       assert.deepEqual(errors, []);
       opened++;
     }

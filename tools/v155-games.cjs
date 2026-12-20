@@ -99,13 +99,19 @@ fs.mkdirSync(out,{recursive:true});
     if(g==='ludo')s.die=6;
     const options=XMS134.botActions(g,s,true);
     const state=XMSBot135.visibleState(g,s,options);
+    const sessionId='test-'+g+'-'+Date.now();
     const worker=new Worker('xms-extreme155.js');
     try{
      const a=await new Promise((accept,reject)=>{
-      const timer=setTimeout(()=>reject(Error('Worker timeout')),3000);
-      worker.onmessage=e=>{clearTimeout(timer);accept(e.data.action);};
-      worker.onerror=()=>reject(Error('Worker error'));
-      worker.postMessage({g,state,budget:200});
+      const timer=setTimeout(()=>{worker.terminate();reject(Error('Worker protocol timeout'));},3000);
+      worker.onmessage=e=>{
+       const data=e.data;
+       if(data.type==='ready')worker.postMessage({type:'move',sessionId,requestId:1,g,state,budget:200,difficulty:'extreme'});
+       else if(data.type==='result'){clearTimeout(timer);accept(data.result.action);}
+       else if(data.type==='error'){clearTimeout(timer);reject(Error(data.error?.message||'Worker protocol error'));}
+      };
+      worker.onerror=e=>{clearTimeout(timer);reject(Error(e.message||'Worker error'));};
+      worker.postMessage({type:'init',sessionId});
      });
      return !!XMS132.move(g,s,1,2,a);
     }finally{worker.terminate();}

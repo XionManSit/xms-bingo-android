@@ -1,5 +1,11 @@
 # Uji V156
 
+## T06zi · Regresi lifecycle Worker pada Termux
+
+Lulus `node --check` pada tujuh berkas terkait, uji protokol Worker sumber/bundel dengan delapan respons Catur berturut-turut per varian, matriks 6 game × 4 level, regresi Extreme/Normal, perft Catur 20/400/8902, dan `git diff --check`. Rincian di `evidence/v156-worker-fix-termux.txt`.
+
+Uji Chromium/Playwright dan Android AVD tidak dijalankan karena Termux ini tidak menyediakan Chromium, node_modules, aset `www`, atau `adb`. Tidak ada klaim lulus Android; hasil pada WebView API 36 masih terbuka.
+
 ## T06zh · Uji signed untuk revisi handshake Worker
 
 Regresi Chromium lokal 60 detik pada handshake lulus dengan 355 pembukaan papan, 60 balasan Catur dan nol error. Build signed dan soak baru dipicu di branch kandidat.

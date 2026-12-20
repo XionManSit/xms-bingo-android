@@ -25,12 +25,12 @@ function suitRound(raw,a,d='normal',random=Math.random){if(!Number.isInteger(a)|
 const pure={suitRound,names,caps,dayAt,progress,roomMeta,sameDirectorySession,candidates,history,nextDaily,seedTournament,advanceTournament,matchWinner,tttWin,tttBest,botActions};if(typeof module!=='undefined'&&module.exports){module.exports=pure;return;}
 if(typeof document==='undefined'&&typeof importScripts==='function'){root.XMS134=pure;return;}
 const api=(m,p,b)=>root.xmsApi(m,p,b),txn=(p,f)=>root.xmsTransaksi(p,f,true),now=()=>root.xmsServerNow();
-let identityKey='',identityPromise=null,modal=null,body=null,msg=null,refreshTimer=null,screen=0,bot=null,botTimer=null,roomRef=null,inviteSeen=new Set(),inviteAccount='',busy=false;
+let identityKey='',identityPromise=null,modal=null,body=null,msg=null,refreshTimer=null,screen=0,bot=null,botTimer=null,roomRef=null,inviteSeen=new Set(),inviteAccount='',busy=false,aiWorkerSession=null,aiWorkerSequence=0,aiRequestSequence=0;
 const me=()=>root.getAuthUser(),uid=()=>root.xmsUid();const requireUser=()=>{let a=me();if(!a||!a.username||!uid())throw Error('Masuk ke akun terlebih dahulu.');return a.username;};
 async function identity(){let u=requireUser(),id=uid(),k=id+'|'+u;if(identityKey===k)return;if(identityPromise&&identityPromise.k===k)return identityPromise.p;let p=(async()=>{await api('PUT','/xms134/identity/'+encodeURIComponent(id)+'.json',u);if(uid()!==id||me()?.username!==u)throw Error('Sesi berubah.');identityKey=k;})();identityPromise={k,p};try{await p;}finally{if(identityPromise?.p===p)identityPromise=null;}}
 const base='/xms134/';const own=(n)=>base+n+'/'+encodeURIComponent(uid())+'.json';
 const q=(s)=>body.querySelector(s);const select=(id,opts)=>'<select id="'+id+'">'+opts.map(k=>'<option value="'+k+'">'+safe(names[k])+'</option>').join('')+'</select>';
-function close(){cancelSearch();root.XMSBot135?.stop();screen++;if(refreshTimer)clearInterval(refreshTimer);refreshTimer=null;if(botTimer)clearTimeout(botTimer);botTimer=null;bot=null;roomRef=null;modal?.remove();modal=body=msg=null;}
+function close(){stopAiWorkerSession('board-close');root.XMSBot135?.stop();screen++;if(refreshTimer)clearInterval(refreshTimer);refreshTimer=null;if(botTimer)clearTimeout(botTimer);botTimer=null;bot=null;roomRef=null;modal?.remove();modal=body=msg=null;}
 function open(title){close();let d=document.createElement('div');d.id='xms134Modal';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<section><header><b>'+safe(title)+'</b><div><button data-home aria-label="Kembali ke Arena">⌂</button> <button data-close aria-label="Tutup">✕</button></div></header><div class="v134body"></div><p class="v134msg" role="status"></p></section>';document.body.append(d);modal=d;root.XMS154?.section(d,title);root.XMS137?.arm();body=d.querySelector('.v134body');msg=d.querySelector('.v134msg');d.querySelector('[data-close]').onclick=close;d.querySelector('[data-home]').onclick=dashboard;d.addEventListener('click',e=>{if(e.target===d)close();});return screen;}
 function note(s){if(msg)msg.textContent=s||'';}
 function action(fn){return async(e)=>{if(busy)return;let at=screen;busy=true;try{note('Memproses…');await fn(e);if(at===screen&&msg?.textContent==='Memproses…')note('');}catch(err){if(msg)note(err.message||String(err));else alert(err.message||String(err));}finally{busy=false;}};}
@@ -123,7 +123,7 @@ function recordStep155(b,actor,action){
  ol.prepend(item);host.hidden=false;
  if(ol.childElementCount>80)ol.lastElementChild.remove();
 }
-function startBot(g,d='extreme',saved){cancelSearch();forgetBoard();if(!root.XMSOnline?.allowed()||!root.XMSCatalog156?.permitsMode(g,'ai',d))return;const log=q('#aiHistory155');if(log){log.hidden=true;log.open=false;log.querySelector('ol').replaceChildren();}
+function startBot(g,d='extreme',saved){stopAiWorkerSession('board-replaced');forgetBoard();if(!root.XMSOnline?.allowed()||!root.XMSCatalog156?.permitsMode(g,'ai',d))return;const log=q('#aiHistory155');if(log){log.hidden=true;log.open=false;log.querySelector('ol').replaceChildren();}
 if(saved?.history.length&&log){
  for(const t of saved.history){const li=document.createElement('li');li.textContent=t;log.querySelector('ol').append(li);}
  log.hidden=false;
@@ -145,42 +145,116 @@ q('#v134BotBoard').inert=false;root.XMS144?.reset(q('#v134BotBoard'));root.XMS14
  }catch(e){if(bot===b)note(e.message);}
 };paint();return;}bot={g,d,ur,id:Date.now()+Math.random(),s:saved?.s??(g==='ttt'?Array(9).fill(''):g==='suit'?{you:0,bot:0}:root.XMS132.init(g,ur))};paintBot();}
 function botActions(k,s,strategic=false){let i=s.turn;switch(k){case'ludo':return s.die?root.XMS132.ludoMoves(s).map(i=>({type:'piece',i})):[{type:'roll'}];case'gaple':{let a=s.hands[i].flatMap((v,i)=>root.XMS132.gapOptions(s,v).map(end=>({type:'tile',i,end})));return a.length?a:[{type:s.stock.length?'draw':'pass'}];}case'warna':{let t=s.pile[s.pile.length-1],a=s.hands[i].flatMap((v,i)=>v.c===-1?[{type:'card',i,color:strategic?0:Math.floor(Math.random()*4)}]:v.c===s.color||v.v===t.v?[{type:'card',i}]:[]);return a.length?a:[{type:'draw'}];}case'kapal':return Array.from({length:49},(_,i)=>i).filter(i=>!s.shots[s.turn].includes(i)).map(i=>({type:'shot',i}));case'kotak':return s.edges.flatMap((v,i)=>v===-1?[{type:'edge',i}]:[]);case'reversi':return root.XMS132.revMoves(s.b,s.turn).map(i=>({type:'rev',i}));case'catur':return root.XMS132.chLegal(s.chess).map(m=>({type:'chess',f:m.f,t:m.t,p:m.p}));default:return [];}}
-let cancelSearch=()=>{};
-function aiMove(g,b,opts){
- if(!['ttt','kotak','reversi','catur','c4','gomo','ludo','gaple','warna','kapal'].includes(g))return root.XMSBot135.chooseExisting(g,b.s,opts,b.d);
- const view=root.XMSBot135.visibleState(g,b.s,opts);
- const ceiling=navigator.hardwareConcurrency>=6&&!root.XMS137?.battery()?450:200;
- const budget=Math.min(ceiling,({easy:20,normal:70,hard:160,extreme:450})[b.d]||200);
- return new Promise((resolve,reject)=>{
-  const worker=new Worker('xms-extreme155.js?v=15601');
-  let ready=false,finished=false;
-  let timer=setTimeout(()=>finish(),6000);
-  function finish(result){
-   if(finished)return;
-   finished=true;
-   clearTimeout(timer);
-   worker.terminate();
-   cancelSearch=()=>{};
-   if(!result?.action)return reject(Error('AI berhenti. Mulai ulang pertandingan.'));
-   resolve(result.action);
-  }
-  cancelSearch=()=>finish();
-  worker.onerror=()=>finish();
-  worker.onmessageerror=()=>finish();
-  worker.onmessage=({data})=>{
-   if(finished)return;
-   if(!ready&&data?.ready===true){
-    ready=true;
-    clearTimeout(timer);
-    timer=setTimeout(()=>finish(),budget+1500);
-    try{worker.postMessage({g,state:view,budget,difficulty:b.d});}catch{finish();}
-    return;
+function workerDiagnostic(session,phase,requestId=null,extra={}){
+ const detail={instanceId:session?.id||null,sessionId:session?.id||null,requestId,game:session?.game||null,
+  phase,elapsedMs:session?Math.max(0,Math.round(performance.now()-session.startedAt)):0,...extra};
+ try{root.dispatchEvent(new root.CustomEvent('xms-ai-worker',{detail}));}catch(e){}
+ if(['error','worker-error','message-error','protocol-error','startup-error','startup-timeout','request-error','request-timeout','cancelled'].includes(phase))
+  console.warn('XMS AI Worker',JSON.stringify(detail));
+}
+function closeAiWorkerSession(session,error,reason='cancelled'){
+ if(!session||session.closed)return;
+ session.closed=true;clearTimeout(session.startupTimer);clearTimeout(session.requestTimer);
+ if(!session.readySettled){session.readySettled=true;session.rejectReady(error);}
+ const pending=session.pending;session.pending=null;
+ if(pending)pending.reject(error);
+ if(aiWorkerSession===session)aiWorkerSession=null;
+ try{session.worker?.terminate();}catch(e){}
+ workerDiagnostic(session,'terminated',pending?.requestId??null,{reason});
+}
+function failAiWorkerSession(session,phase,message,event){
+ if(!session||session.closed)return;
+ const extra={message:String(message||'AI Worker gagal.').slice(0,200)};
+ if(event){extra.workerMessage=String(event.message||'').slice(0,200);
+  if(event.filename)extra.filename=String(event.filename).slice(-160);
+  if(Number.isFinite(event.lineno))extra.line=event.lineno;}
+ workerDiagnostic(session,phase,session.pending?.requestId??null,extra);
+ closeAiWorkerSession(session,new Error(extra.message),phase);
+}
+function stopAiWorkerSession(reason='cancelled'){
+ const session=aiWorkerSession;
+ if(session)closeAiWorkerSession(session,new Error('AI Worker dibatalkan.'),reason);
+}
+function createAiWorkerSession(b){
+ let resolveReady,rejectReady;
+ const session={id:'ai-'+Date.now().toString(36)+'-'+(++aiWorkerSequence),game:b.g,board:b,
+  startedAt:performance.now(),worker:null,ready:false,readySettled:false,closed:false,pending:null,
+  startupTimer:null,requestTimer:null,
+  readyPromise:new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;}),
+  resolveReady,rejectReady};
+ aiWorkerSession=session;
+ workerDiagnostic(session,'create');
+ try{
+  session.worker=new Worker('xms-extreme155.js?v=15601');
+  session.worker.onmessage=({data})=>{
+   if(session.closed||aiWorkerSession!==session){workerDiagnostic(session,'stale-message',data?.requestId??null);return;}
+   if(!data||typeof data!=='object'||data.sessionId!==session.id){
+    workerDiagnostic(session,'stale-message',data?.requestId??null,{message:'Session ID tidak cocok.'});return;
    }
-   finish(data);
+   if(data.type==='ready'){
+    if(session.ready){workerDiagnostic(session,'duplicate-ready');return;}
+    session.ready=true;clearTimeout(session.startupTimer);session.readySettled=true;
+    workerDiagnostic(session,'ready');session.resolveReady();return;
+   }
+   const pending=session.pending;
+   if(!pending||data.requestId!==pending.requestId){
+    workerDiagnostic(session,'stale-message',data.requestId??null,{message:'Request ID tidak aktif.'});return;
+   }
+   if(data.type==='error'){
+    failAiWorkerSession(session,'worker-error',data.error?.message||'Worker menolak permintaan.');return;
+   }
+   if(data.type!=='result'||!data.result?.action){
+    failAiWorkerSession(session,'protocol-error','Respons Worker tidak valid.');return;
+   }
+   clearTimeout(session.requestTimer);session.pending=null;
+   workerDiagnostic(session,'response',pending.requestId,{responseMs:Math.max(0,Math.round(performance.now()-pending.startedAt)),computeMs:data.result.ms??null});
+   pending.resolve(data.result.action);
   };
-  worker.postMessage({prepare:true});
+  session.worker.onerror=event=>failAiWorkerSession(session,'worker-error',
+   event.message||'Worker gagal menjalankan skrip.',event);
+  session.worker.onmessageerror=event=>failAiWorkerSession(session,'message-error',
+   'Pesan Worker tidak dapat dibaca.',event);
+  session.startupTimer=setTimeout(()=>failAiWorkerSession(session,'startup-timeout',
+   'AI Worker tidak siap dalam 6000 ms.'),6000);
+  session.worker.postMessage({type:'init',sessionId:session.id});
+ }catch(error){failAiWorkerSession(session,'startup-error',error.message||error);}
+ return session;
+}
+async function readyAiWorkerSession(b){
+ let session=aiWorkerSession;
+ if(session&&(session.closed||session.board!==b)){
+  closeAiWorkerSession(session,new Error('Sesi AI diganti.'),'board-replaced');session=null;
+ }
+ if(!session)session=createAiWorkerSession(b);
+ if(!session.ready)await session.readyPromise;
+ if(session.closed||aiWorkerSession!==session||session.board!==b||bot!==b)
+  throw Error('Sesi AI sudah berubah.');
+ return session;
+}
+function requestAiWorkerMove(session,b,g,state,budget){
+ if(session.closed||!session.ready||aiWorkerSession!==session)return Promise.reject(Error('AI Worker belum siap.'));
+ if(session.pending)return Promise.reject(Error('AI Worker sudah memiliki permintaan aktif.'));
+ const requestId=++aiRequestSequence,startedAt=performance.now();
+ return new Promise((resolve,reject)=>{
+  session.pending={requestId,startedAt,resolve,reject};
+  session.requestTimer=setTimeout(()=>failAiWorkerSession(session,'request-timeout',
+   'AI Worker tidak membalas permintaan dalam '+(budget+1500)+' ms.'),budget+1500);
+  workerDiagnostic(session,'request',requestId,{budget});
+  try{session.worker.postMessage({type:'move',sessionId:session.id,requestId,g,state,budget,difficulty:b.d});}
+  catch(error){failAiWorkerSession(session,'request-error',error.message||error);}
  });
 }
+async function aiMove(g,b,opts){
+ if(!['ttt','kotak','reversi','catur','c4','gomo','ludo','gaple','warna','kapal'].includes(g))
+  return root.XMSBot135.chooseExisting(g,b.s,opts,b.d);
+ const state=b.s,view=root.XMSBot135.visibleState(g,state,opts);
+ const ceiling=navigator.hardwareConcurrency>=6&&!root.XMS137?.battery()?450:200;
+ const budget=Math.min(ceiling,({easy:20,normal:70,hard:160,extreme:450})[b.d]||200);
+ const session=await readyAiWorkerSession(b);
+ if(bot!==b||b.s!==state)throw Error('State papan berubah sebelum AI siap.');
+ return requestAiWorkerMove(session,b,g,view,budget);
+}
+
 function paintBot(){if(!bot||!body)return;let b=bot,g=b.g,el=q('#v134BotBoard'),info=q('#v134BotInfo');if(!el)return;clearTimeout(botTimer);if(g==='ttt'){let w=tttWin(b.s);info.textContent=w?(w==='seri'?'Seri':w==='X'?'Kamu menang!':'Bot menang.'):'Giliran kamu (X)';el.innerHTML='<div class="v134board" style="grid-template-columns:repeat(3,1fr)">'+b.s.map((v,i)=>'<button data-i="'+i+'" '+(v||w?'disabled':'')+'>'+safe(v||'·')+'</button>').join('')+'</div>';el.querySelectorAll('[data-i]').forEach(x=>x.onclick=async()=>{
  if(!root.XMSOnline?.allowed()||bot!==b||el.inert||tttWin(b.s)||b.s[+x.dataset.i])return;
  const pos=+x.dataset.i;

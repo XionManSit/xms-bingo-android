@@ -1,0 +1,19 @@
+T06zi Worker AI regression verification in Termux
+Base: 51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc
+Branch: hermes-v156-worker-fix (local, uncommitted)
+Runtime: Node v26.4.0; npm 12.2.2
+
+Passed:
+- node --check: xms-134.js, xms-extreme155.js, prepare-android.cjs, tools/v156-native-probe.cjs, tools/v156-catalog-ui.cjs, tools/v155-games.cjs, tools/v156-ai-worker-protocol.cjs.
+- tools/v156-ai-worker-protocol.cjs: source Worker and generated single-resource bundle each returned eight sequential legal Catur actions; init/ready, matching session and request IDs, duplicate/stale request rejection, structured errors and embedded dependencies passed.
+- tools/v156-ai-levels.cjs: six board games across four difficulty levels, legal actions and private-information boundaries passed.
+- tools/v155-extreme.cjs: Catur/Reversi/Kotak legality, tactical cases, C4/Gomoku immediate win/block and chess perft 20/400/8902 passed.
+- tools/v156-ai-duels.cjs: five games, two seeds and both seats; legal actions and paired Extreme/Normal runs passed.
+- git diff --check passed.
+
+Not run:
+- Android AVD/WebView probe: adb is unavailable in this Termux environment.
+- Chromium/Playwright browser tests and tools/v155-games.cjs: Chromium, node_modules and generated www assets are absent.
+- prepare:embedded/Android build: dependencies are absent; preparation would generate ignored www output. No Android result is claimed.
+
+No Firebase or credential access; no signing artifacts, commit or push. A read-only git fetch checked the candidate branch.

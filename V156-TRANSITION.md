@@ -66,3 +66,7 @@ Aset V155 dibangun dari snapshot beku M44 dan dibandingkan dengan sumber kandida
 ## T06x · Verifikasi Android sebelum rilis
 
 AVD API 35 memverifikasi APK debug 15601, katalog 13 judul, penolakan tamu, sesi sintetis, pemilih AI, serta perubahan dimensi landscape dan portrait. Run terakhir melewati inisialisasi Auth lalu berhenti di `adb dumpsys meminfo`; pemeriksaan runtime setelah aktivitas itu ikut timeout. Bukti 30 menit Chromium tetap berlaku untuk Chromium. Perangkat fisik belum tersedia melalui ADB. Masukan build runtime masih sama dengan sumber APK signed yang lulus upgrade V154. [Bukti Android](evidence/v156-native-orientation.txt) · [Bukti APK signed](evidence/v156-signed-upgrade-latest.txt)
+
+## T06zi · Tindak lanjut Worker lokal
+
+Setelah fetch `origin/v156-ultimate-smart-candidate`, HEAD tetap `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc`; tidak ada patch Codex baru pada branch kandidat yang memperbaiki timeout Worker kedua. Implementasi protokol/lifecycle dibuat hanya di branch lokal `hermes-v156-worker-fix` terpisah. Uji Node lulus; tidak ada bukti Android untuk perubahan ini. Rincian pengujian: [Termux](evidence/v156-worker-fix-termux.txt). Tidak ada commit, push, merge atau perubahan layanan produksi.
