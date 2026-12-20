@@ -52,16 +52,19 @@ Lulus di Termux dengan Node `v26.4.0`:
 - `node tools/v156-ai-duels.cjs`: lima permainan, dua seed, kedua seat; paired Extreme/Normal dan legalitas lulus.
 - `git diff --check` lulus.
 
-Belum dijalankan: Chromium/Playwright, `prepare:embedded`, build APK, Android AVD/API 36/WebView, perangkat fisik, signed build, atau upgrade. Termux ini tidak menyediakan Chromium, `adb`, `node_modules`, atau aset `www`. Tidak ada klaim bahwa timeout Android telah teratasi.
+## Uji Android API 36 yang dijalankan
+
+Workflow run [50604160231](https://github.com/XionManSit/xms-bingo-android/actions/runs/50604160231), commit sumber `de1c0b923f7d3e1eba84c65a894cdaae9d97c0f4`, lulus pada AVD API 36 / WebView 133.0.6943.137. Debug APK tanpa release credentials berhasil dibangun; Worker asset HTTP 200, bundled=true, imports=false; synthetic session dan isolasi emulator lulus.
+
+Probe 61 detik membuka 17 papan dan menguji 12 langkah Catur legal dalam tiga sesi (empat berturut-turut per sesi), dengan respons 219–602 ms tanpa timeout. Termination, orientasi, isolasi akhir, dan runtime gate lulus; 0 exception, 0 crash/ANR. rAF p95 933.4 ms/max 3050.1 ms bukan ukuran FPS compositor. Artifact upload dilewati; log run adalah sumber detail, tidak ada artifact run. Bukti ringkas lokal: `evidence/v156-worker-android-50604160231.txt`.
 
 ## Risiko dan status
 
-- Integrasi main-thread `xms-134.js`, timer nyata, event ordering, pembuatan aset Capacitor, serta perilaku Worker pada Android belum diuji browser/AVD setelah patch.
-- Jalur timeout/error/cancel dan stale response telah dikodekan, tetapi failure injection-nya belum diverifikasi pada browser/Android.
-- Batas 6 detik untuk startup dan `budget + 1500 ms` untuk request dipertahankan. Ukur pada API 36/WebView sebelum mengubahnya.
-- APK signed, upgrade V154/V155 dan soak dari sumber patch belum diuji.
-- Worker kini hidup selama sesi papan; pastikan tidak ada Worker yatim setelah close, pergantian board, logout, offline, `pagehide`, atau timeout.
-- Workflow `.github/workflows/v156-native-probe.yml` kini mengizinkan `hermes-v156-worker-fix`; branch fix melewati upload artifact agar tidak menambah pemakaian storage. Scope tetap debug-only, `contents: read`, tanpa secrets/Firebase. Workflow signed/upgrade tetap dibatasi ke kandidat.
+- Jalur produksi main-thread, handshake Worker, beberapa permintaan berurutan, teardown dan runtime gate diuji satu kali pada AVD API 36/WebView 133; failure injection (startup timeout, request timeout, malformed/late message) dan pengulangan lintas run belum diuji.
+- Batas 6 detik untuk startup dan `budget + 1500 ms` untuk request dipertahankan. Respons maksimum run ini 602 ms; ukur ulang pada perangkat fisik sebelum mengubahnya.
+- rAF p95/max yang tinggi tidak membuktikan FPS compositor; soak panjang, termal/baterai, serta uji perangkat fisik belum ada.
+- APK signed, upgrade V154/V155, Firebase data migration dan soak dari sumber patch belum diuji.
+- Workflow native probe berjalan tanpa artifact upload pada branch fix; pastikan log run disimpan/ditautkan. Workflow signed/upgrade tetap candidate-only.
 - Repo terverifikasi public; GitHub menyatakan runner standard `ubuntu-24.04` pada repo publik gratis. REST artifacts menunjukkan 477 artefak repo, 100 pertama non-expired berjumlah sekitar 570 MB. Kuota akun/Packages tidak dapat diverifikasi dari akses publik, jadi branch fix tidak menyimpan artifact; hasil tetap di log run. GitHub menyatakan log workflow tidak dihitung sebagai artifact storage.
 - Referensi billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions dan https://docs.github.com/en/actions/concepts/billing-and-usage
 
@@ -70,9 +73,9 @@ Belum dijalankan: Chromium/Playwright, `prepare:embedded`, build APK, Android AV
 1. Pertahankan checkout Codex yang ada. Buat checkout/worktree Android QA terpisah pada commit dasar `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc`, lalu periksa `git status` dan `git apply --check /data/data/com.termux/files/home/xms-hermes-worker-fix.patch` sebelum menerapkan patch. Jangan gunakan `reset`, `checkout --`, atau menimpa perubahan lokal. Patch sudah diuji terhadap base bersih yang sama.
 2. Pada worktree QA terpisah, gunakan Node 22+, Android SDK/API 36, WebView yang dicatat versinya, dan AVD Google APIs x86_64 dengan SWANGLE. Siapkan dependensi seperti workflow kandidat; `npm run prepare:embedded` menghasilkan `www/`, lalu buat/sinkronkan proyek Capacitor dan bangun APK debug. Semua output build tetap di worktree QA.
 3. Isolasi AVD sebelum instalasi dengan prosedur `tools/v155-device-settings.py`; gunakan hanya fixture sintetis, jangan Firebase produksi atau kredensial. Forward WebView debugging ke port `9226` sesuai `.github/workflows/v156-native-probe.yml`, kemudian jalankan `node tools/v156-native-probe.cjs` dari worktree QA.
-4. Simpan artefak probe: source SHA, API/WebView, isolation checks, `catur-diagnosis.json`, `worker-transport.json` bila gagal, timing per respons, dan hasil runtime/crash/ANR. Pastikan diagnosis dapat membedakan startup timeout, request timeout, Worker error, dan probe/CDP timeout.
+4. Untuk workflow branch fix, artifact upload sengaja dilewati agar tidak menambah storage. Simpan URL run dan salin log Actions yang memuat `native-evidence/probe.txt`, `catur-diagnosis.json` saat gagal, timing respons dan runtime gate; pada run manual terisolasi, simpan `native-evidence/` secara lokal. Pastikan diagnosis membedakan startup timeout, request timeout, Worker error, dan probe/CDP timeout.
 5. Kriteria minimum: empat respons legal berurutan pada satu papan Catur; sesi Worker baru lulus setelah close/reopen berulang; setiap request memiliki pasangan ID yang tepat; tidak ada timeout/error; close membuktikan termination; tidak ada respons basi yang mengubah papan; isolation tetap lulus. Chromium adalah perbandingan, bukan pengganti Android.
-6. Jika probe gagal, jangan menaikkan timeout secara membabi buta. Gunakan fase, ID dan timestamp untuk menentukan apakah stall terjadi saat startup, request, respons, atau harness. Jangan menandai gate Android lulus tanpa artefak run nyata.
+6. Jika probe gagal, jangan menaikkan timeout secara membabi buta. Gunakan fase, ID dan timestamp untuk menentukan apakah stall terjadi saat startup, request, respons, atau harness. Jangan menandai gate Android lulus tanpa log run yang menunjukkan bukti hasil nyata.
 7. Setelah debug API 36 lulus, jalankan regresi Chromium dan build/upgrade signed hanya sesuai izin serta proses branch kandidat. Jangan membaca atau menyalin secret signing; tidak ada kebutuhan mengubah Firebase.
 
 Dokumen ini adalah handover saja; file ini tidak disertakan dalam patch agar Codex dapat menerapkan patch secara terpisah dan mempertahankan handover ini sebagai catatan lokal.

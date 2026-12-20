@@ -1,12 +1,14 @@
 # Lanjutkan V156
 
-## T06zj · Probe Android branch fix
+## T06zk · Soak Android setelah Worker probe
 
-Branch `hermes-v156-worker-fix` mengarah ke fix Worker yang sudah dipush; commit workflow branch-isolated sedang disiapkan dari sumber yang sama. Branch kandidat remote terakhir diperiksa tetap `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc` dan tidak digabung.
+Probe terisolasi run [50604160231](https://github.com/XionManSit/xms-bingo-android/actions/runs/50604160231) lulus pada branch fix, source `de1c0b923f7d3e1eba84c65a894cdaae9d97c0f4`: API 36 / WebView 133.0.6943.137; 12 respons Catur legal dalam tiga sesi, empat per sesi; response 219–602 ms; no timeout; termination dan runtime gate lulus, 0 exception/crash/ANR. Log tersedia pada run; upload artifact sengaja dilewati.
 
-Workflow `.github/workflows/v156-native-probe.yml` menerima push branch fix, memakai debug APK/API 36/WebView/AVD terisolasi, serta tidak mengupload artifact di branch tersebut. Runner standard repo publik tidak menagih compute; kuota artifact account tidak dapat diperiksa dari API publik. Hasil diagnostik hanya tersedia di log run.
+Lanjutkan soak Android yang lebih panjang dan diagnosis frame jank; kemudian perangkat fisik, signed/upgrade dan migrasi data. `rAF` p95 933 ms/max 3050 ms bukan FPS compositor. Firebase/backend Rp0, slot, aksesibilitas, admin/sosial, distribusi dan persetujuan rilis masih terbuka. Jangan merge ke kandidat atau ubah produksi.
 
-Setelah commit workflow dipush, periksa Actions run yang sumbernya SHA branch fix. Lulus Android hanya jika empat respons Catur per sesi, sesi baru, IDs, timeout per fase, legalitas, teardown, isolation dan runtime gate semuanya punya bukti. Signed upgrade, soak dan gate V156 lain tetap terbuka.
+## T06zj · Workflow probe Android terisolasi
+
+Workflow branch fix memakai debug APK/API 36, `contents: read`, synthetic session dan tanpa artifact. Runner standard repo publik gratis; tidak ada Firebase/secret.
 
 ## T06zi · Branch review Worker Android
 

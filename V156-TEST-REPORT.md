@@ -1,8 +1,10 @@
 # Uji V156
 
-## T06zj · Workflow Android terisolasi
+## T06zj · Probe Android API 36/WebView
 
-Workflow `.github/workflows/v156-native-probe.yml` dibuka hanya untuk branch `hermes-v156-worker-fix` selain kandidat; job tetap debug-only, `contents: read`, dan tidak memakai secrets/Firebase. Upload artifact hanya tetap aktif di candidate, sehingga run fix memakai log saja untuk menghindari storage tambahan. Repo publik memakai runner standard gratis. Commit workflow belum dipush/run pada checkpoint ini; Android belum diuji.
+Run [50604160231](https://github.com/XionManSit/xms-bingo-android/actions/runs/50604160231), source `de1c0b923f7d3e1eba84c65a894cdaae9d97c0f4`: Android job success pada API 36 / WebView 133.0.6943.137, debug APK, synthetic session, emulator terisolasi. Worker asset 200, bundled=true, imports=false. 17 papan dibuka dalam 61 detik; 12 langkah Catur legal pada tiga sesi berurutan, 4 respons/sesi, 219–602 ms; tidak ada timeout. Termination, orientasi, isolasi akhir dan runtime gate lulus; 0 exception/crash/ANR.
+
+rAF p95 933.4 ms dan max 3050.1 ms bukan ukuran FPS compositor stabil. Run melewati probe, bukan soak panjang atau uji perangkat fisik. Tidak ada artifact diunggah; log run menjadi bukti. Dua warning deprecation action v4 tidak menggagalkan job. Rincian: `evidence/v156-worker-android-50604160231.txt`.
 
 ## T06zi · Regresi lifecycle Worker pada Termux
 

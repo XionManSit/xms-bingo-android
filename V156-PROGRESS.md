@@ -2,9 +2,11 @@
 
 ## T06zj · Workflow Android terisolasi untuk branch fix
 
-Workflow native probe menerima push pada `hermes-v156-worker-fix`, tetap debug-only dengan `contents: read`, API 36, AVD terisolasi dan sesi sintetis. Upload artifact dinonaktifkan khusus pada branch fix untuk mencegah pemakaian storage tambahan; log tetap mencetak metrik dan diagnosis. Workflow signed/upgrade tidak diubah.
+Workflow native probe berjalan sukses pada branch `hermes-v156-worker-fix`, run [50604160231](https://github.com/XionManSit/xms-bingo-android/actions/runs/50604160231), source `de1c0b923f7d3e1eba84c65a894cdaae9d97c0f4`. Build debug tanpa release credentials lulus pada Android API 36 / WebView 133.0.6943.137; aset Worker 200, bundled=true, imports=false. Synthetic session dan isolasi emulator lulus.
 
-Repositori terverifikasi publik dan memakai runner standard `ubuntu-24.04` yang gratis untuk repo publik. Audit API mencatat 477 artifact dan 570.024.254 byte pada 100 artifact non-expired pertama; kuota account-wide tidak terbuka dari API publik. Karena itu run ini tidak mengupload artifact. Run Android menunggu push workflow commit ini; belum ada hasil Android.
+Probe 61 detik membuka 17 papan dan menyelesaikan 12 respons Catur legal dalam tiga sesi (empat per sesi). Respons Worker 219–602 ms, tidak ada timeout. Close/termination, orientasi, isolasi akhir, runtime gate lulus; 0 exception, 0 crash/ANR. Artifact upload dilewati di branch fix. Bukti log dan metrik: [v156-worker-android-50604160231.txt](evidence/v156-worker-android-50604160231.txt).
+
+Run bukan bukti FPS compositor stabil: rAF p95 933.4 ms, max 3050.1 ms. Perangkat fisik, soak panjang, signed build dan upgrade tetap terbuka. Dua warning Actions terkait deprecation action versi v4; bukan kegagalan job.
 
 ## T06zi · Lifecycle Worker AI dan regresi protokol
 

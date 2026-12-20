@@ -14,11 +14,10 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
   - Dua palet tersedia. Warna semantik, pilihan tema dan indikator online lulus di enam layar Chromium. Keyboard membuka login dan memfokuskan username. Dialog dan lima tombol navigasi muat pada empat viewport Chromium. Seluruh state kontras, pengaturan ukuran font Android dan TalkBack masih terbuka. [Bukti tema](evidence/v156-themes.txt) · [Bukti layout](evidence/v156-responsive.txt)
 - [ ] Recovery AI/multiplayer/transaksi
   - Catur Normal pulih di Chromium. Hasil dan EXP Catur serta Sambung Kotak lulus pada layanan internal emulator. Uji pemulihan Android dan endpoint aktif masih terbuka.
-  - Implementasi Worker lokal pada `hermes-v156-worker-fix` lulus protokol Node dan uji delapan langkah berurutan pada sumber/bundel; belum diuji di Android. Jangan tutup gate sebelum probe API 36/WebView lulus.
-  - Workflow probe mengizinkan branch fix dengan runner debug terisolasi dan tanpa upload artifact di branch itu; run belum dijalankan. [Langkah berikut](V156-NEXT.md)
+  - Perbaikan Worker AI diuji di AVD API 36/WebView 133.0.6943.137: 12 langkah legal dalam 3 sesi Catur, 4 berturut-turut/sesi, 219–602 ms, tanpa timeout; 0 exception/crash/ANR. Uji ini belum mencakup pemulihan Android saat logout/offline/restart atau perangkat fisik. [Bukti](evidence/v156-worker-android-50604160231.txt)
 - [ ] Admin dan fitur sosial
 - [ ] FPS stabil, RAM, baterai, jaringan, soak
-  - Soak Chromium 30 menit lulus pada sumber APK signed terbaru. API 36 dengan SWANGLE membuka Ludo dan Catur tanpa catatan crash/ANR pada probe. Balasan Catur melewati batas waktu sebelum sampel frame terkumpul. FPS Android, soak Android dan HP fisik masih terbuka. [Bukti Android](evidence/v156-native-orientation.txt) [Bukti soak](evidence/v156-soak-30m.txt)
+  - Soak Chromium 30 menit lulus pada sumber APK signed sebelumnya. Probe AVD API 36 terbaru menyelesaikan Worker Catur, tetapi rAF p95 933.4 ms/max 3050.1 ms bukan FPS compositor. FPS/GPU Android, soak panjang, termal/baterai dan HP fisik masih terbuka. [Bukti Android terbaru](evidence/v156-worker-android-50604160231.txt) · [Bukti soak Chromium](evidence/v156-soak-30m.txt)
 - [ ] Spark Rp0 dan kuota seluruh layanan
   - Firebase mendokumentasikan batas 100 koneksi RTDB serentak di Spark dan Blaze untuk deployment Cloud Functions. Perhitungan akses transaksi dan gerbang backend dicatat di [kajian Rp0](V156-COST.md).
 - [ ] HP fisik, rotasi, touch, haptic, reconnect

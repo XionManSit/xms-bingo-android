@@ -1,5 +1,5 @@
-# V156 · T06zj · Workflow probe Android API 36 tanpa artifact
+# V156 · T06zk · Soak dan gate sisa setelah probe Worker lulus
 
-Commit dasar fix `85bf410` sudah dipush ke branch terpisah `hermes-v156-worker-fix`. Workflow native probe kini mengizinkan branch tersebut dan meniadakan upload artifact pada branch fix; setelah commit workflow didorong, pantau satu run Android API 36/WebView dari log Actions. Jalankan probe empat giliran Catur per sesi, buka/tutup berulang, verifikasi IDs, timeout per fase, legalitas, dan termination. Jangan menyatakan Android lulus tanpa run sukses dan log.
+Run Android API 36/WebView [50604160231](https://github.com/XionManSit/xms-bingo-android/actions/runs/50604160231) pada source `de1c0b923f7d3e1eba84c65a894cdaae9d97c0f4` sukses: 12 respons Catur legal, empat berturut-turut pada tiga sesi; tidak ada timeout atau crash/ANR. Lanjutkan soak native yang lebih panjang dan uji ulang close/reopen/log-out/offline; selidiki rAF p95 933 ms/max 3050 ms dengan metrik compositor terpisah.
 
-Runner `ubuntu-24.04` standar pada repo publik tidak membebankan compute. Akun storage tidak dapat diperiksa; workflow tidak mengupload artifact di branch fix untuk menghindari biaya storage. Workflow signed/upgrade tetap khusus branch kandidat. Setelah hasil, perbarui bukti dan checklist. Jangan merge, ubah Firebase atau rilis.
+Setelah itu verifikasi perangkat fisik, APK signed dan upgrade V154/V155 pada sumber yang sama. Backend tepercaya Rp0/kuota, integrasi lima slot, cakupan 13 judul, aksesibilitas, admin/sosial, distribusi dan persetujuan pemilik tetap terbuka. Jangan merge ke kandidat, deploy, atau mengubah Firebase tanpa izin.

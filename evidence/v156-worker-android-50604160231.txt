@@ -1,0 +1,28 @@
+T06zj · Android WebView Worker regression
+Workflow: https://github.com/XionManSit/xms-bingo-android/actions/runs/50604160231
+Branch: hermes-v156-worker-fix
+Source SHA: de1c0b923f7d3e1eba84c65a894cdaae9d97c0f4
+Result: Android job success, 5m03s; artifact upload intentionally skipped.
+
+Environment and setup:
+- Standard GitHub-hosted ubuntu-24.04 runner; debug APK build completed without release credentials.
+- Android API 36 AVD, WebView com.google.android.webview 133.0.6943.137, SWANGLE, 720x1600 at 320 dpi.
+- Two emulator isolation checks passed before installation; synthetic session passed the packaged online guard; emulator isolation passed again after probe.
+- Packaged Worker returned HTTP 200, content-type application/javascript, bundled=true, imports=false.
+- Catalog showed all 13 IDs and five disabled slots; guest gate passed.
+
+AI and lifecycle:
+- Probe ran 61 seconds and opened 17 AI boards.
+- 12 Catur responses completed across three Catur board sessions, four sequential replies per session. All were checked legal; board close/Worker termination assertions passed.
+- Catur responseMs: [602,284,231,276,347,257,229,255,219,236,256,228]. Maximum 602 ms.
+- Worker cycle, board teardown, orientation checks and final runtime gate passed.
+- WebView rAF intervals: count 242, p50 50 ms, p95 933.4 ms, max 3050.1 ms. This is not SurfaceFlinger/compositor FPS and is not evidence of stable FPS.
+- Android runtime exceptions: 0. Crash/ANR records: 0.
+- Landscape and portrait orientation bridge checks passed.
+
+Cost and scope:
+- Repository is public; this used a standard ubuntu-24.04 runner, whose compute is free for public repositories. No Firebase production access, signing secrets, signed APK, upgrade, deploy, or release was used.
+- The workflow skipped artifact upload on this branch to avoid additional artifact storage. The Actions API reports zero artifacts for this run; logs are the retained evidence.
+- Two GitHub deprecation warnings remain: checkout@v4/setup-node@v4 are forced to Node 24, and setup-java@v4 is deprecated. They did not fail the job.
+
+Still not verified: physical Android device, compositor FPS/thermal/battery, long soak, signed APK, V154/V155 upgrade, Firebase data migration, or release readiness.
