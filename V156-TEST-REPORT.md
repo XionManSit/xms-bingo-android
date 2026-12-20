@@ -1,5 +1,9 @@
 # Uji V156
 
+## T06zj · Workflow Android terisolasi
+
+Workflow `.github/workflows/v156-native-probe.yml` dibuka hanya untuk branch `hermes-v156-worker-fix` selain kandidat; job tetap debug-only, `contents: read`, dan tidak memakai secrets/Firebase. Upload artifact hanya tetap aktif di candidate, sehingga run fix memakai log saja untuk menghindari storage tambahan. Repo publik memakai runner standard gratis. Commit workflow belum dipush/run pada checkpoint ini; Android belum diuji.
+
 ## T06zi · Regresi lifecycle Worker pada Termux
 
 Lulus `node --check` pada tujuh berkas terkait, uji protokol Worker sumber/bundel dengan delapan respons Catur berturut-turut per varian, matriks 6 game × 4 level, regresi Extreme/Normal, perft Catur 20/400/8902, dan `git diff --check`. Rincian di `evidence/v156-worker-fix-termux.txt`.

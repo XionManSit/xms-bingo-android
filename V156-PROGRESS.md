@@ -1,12 +1,18 @@
 # Progres V156
 
+## T06zj · Workflow Android terisolasi untuk branch fix
+
+Workflow native probe menerima push pada `hermes-v156-worker-fix`, tetap debug-only dengan `contents: read`, API 36, AVD terisolasi dan sesi sintetis. Upload artifact dinonaktifkan khusus pada branch fix untuk mencegah pemakaian storage tambahan; log tetap mencetak metrik dan diagnosis. Workflow signed/upgrade tidak diubah.
+
+Repositori terverifikasi publik dan memakai runner standard `ubuntu-24.04` yang gratis untuk repo publik. Audit API mencatat 477 artifact dan 570.024.254 byte pada 100 artifact non-expired pertama; kuota account-wide tidak terbuka dari API publik. Karena itu run ini tidak mengupload artifact. Run Android menunggu push workflow commit ini; belum ada hasil Android.
+
 ## T06zi · Lifecycle Worker AI dan regresi protokol
 
 Branch lokal terpisah `hermes-v156-worker-fix` dibuat dari hasil fetch kandidat `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc`. Setelah fetch, remote kandidat tidak memiliki perubahan baru; kode di HEAD belum memperbaiki timeout Worker kedua.
 
 Worker kini memakai satu instance per sesi papan, handshake bertipe, ID sesi/permintaan, request serial, error terstruktur, diagnostik per fase, timeout startup dan respons terpisah, serta teardown saat papan diganti/ditutup atau sesi dibatalkan. Probe Android kini memakai protokol produksi dan mencoba empat respons Catur berturut-turut dalam satu sesi. Regresi Node untuk Worker sumber/bundel dan uji AI murni lulus di Termux.
 
-Android, Chromium, dan APK belum diuji pada branch ini: Termux tidak memiliki adb, Chromium, node_modules, atau aset www. Gerbang Android tetap terbuka. Bukti Termux: [v156-worker-fix-termux.txt](evidence/v156-worker-fix-termux.txt). Belum ada commit atau push.
+Android, Chromium, dan APK belum diuji pada branch ini: Termux tidak memiliki adb, Chromium, node_modules, atau aset www. Gerbang Android tetap terbuka. Bukti Termux: [v156-worker-fix-termux.txt](evidence/v156-worker-fix-termux.txt). Commit `85bf410` sudah dipush ke branch Hermes; source Android belum dijalankan.
 
 ## T06zh · Uji signed untuk revisi handshake Worker
 

@@ -1,13 +1,13 @@
 name: V156 isolated Android WebView probe
 on:
   push:
-    branches: [v156-ultimate-smart-candidate]
+    branches: [v156-ultimate-smart-candidate, hermes-v156-worker-fix]
     paths: ['.github/workflows/v156-native-probe.yml', 'tools/v156-native-probe.cjs', 'prepare-android.cjs', 'xms-134.js', 'xms-extreme155.js']
 permissions:
   contents: read
 jobs:
   android:
-    if: github.ref == 'refs/heads/v156-ultimate-smart-candidate' && github.repository == 'XionManSit/xms-bingo-android'
+    if: (github.ref == 'refs/heads/v156-ultimate-smart-candidate' || github.ref == 'refs/heads/hermes-v156-worker-fix') && github.repository == 'XionManSit/xms-bingo-android'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -147,7 +147,7 @@ jobs:
           if [[ "$isolation_status" != 0 ]]; then exit "$isolation_status"; fi
           exit "$probe_status"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.ref == 'refs/heads/v156-ultimate-smart-candidate'
         with:
           name: V156-isolated-Android-WebView-evidence
           path: native-evidence/

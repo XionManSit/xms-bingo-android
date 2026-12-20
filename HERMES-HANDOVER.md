@@ -61,7 +61,9 @@ Belum dijalankan: Chromium/Playwright, `prepare:embedded`, build APK, Android AV
 - Batas 6 detik untuk startup dan `budget + 1500 ms` untuk request dipertahankan. Ukur pada API 36/WebView sebelum mengubahnya.
 - APK signed, upgrade V154/V155 dan soak dari sumber patch belum diuji.
 - Worker kini hidup selama sesi papan; pastikan tidak ada Worker yatim setelah close, pergantian board, logout, offline, `pagehide`, atau timeout.
-- Workflow Android repository membatasi job ke branch kandidat. Jangan push, merge, atau memindahkan patch ke branch aktif Codex hanya untuk memicu workflow tanpa koordinasi.
+- Workflow `.github/workflows/v156-native-probe.yml` kini mengizinkan `hermes-v156-worker-fix`; branch fix melewati upload artifact agar tidak menambah pemakaian storage. Scope tetap debug-only, `contents: read`, tanpa secrets/Firebase. Workflow signed/upgrade tetap dibatasi ke kandidat.
+- Repo terverifikasi public; GitHub menyatakan runner standard `ubuntu-24.04` pada repo publik gratis. REST artifacts menunjukkan 477 artefak repo, 100 pertama non-expired berjumlah sekitar 570 MB. Kuota akun/Packages tidak dapat diverifikasi dari akses publik, jadi branch fix tidak menyimpan artifact; hasil tetap di log run. GitHub menyatakan log workflow tidak dihitung sebagai artifact storage.
+- Referensi billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions dan https://docs.github.com/en/actions/concepts/billing-and-usage
 
 ## Instruksi pengujian Android untuk Codex
 

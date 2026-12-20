@@ -69,4 +69,8 @@ AVD API 35 memverifikasi APK debug 15601, katalog 13 judul, penolakan tamu, sesi
 
 ## T06zi · Tindak lanjut Worker lokal
 
-Setelah fetch `origin/v156-ultimate-smart-candidate`, HEAD tetap `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc`; tidak ada patch Codex baru pada branch kandidat yang memperbaiki timeout Worker kedua. Implementasi protokol/lifecycle dibuat hanya di branch lokal `hermes-v156-worker-fix` terpisah. Uji Node lulus; tidak ada bukti Android untuk perubahan ini. Rincian pengujian: [Termux](evidence/v156-worker-fix-termux.txt). Tidak ada commit, push, merge atau perubahan layanan produksi.
+Setelah fetch `origin/v156-ultimate-smart-candidate`, HEAD tetap `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc`; tidak ada patch Codex baru pada branch kandidat yang memperbaiki timeout Worker kedua. Implementasi protokol/lifecycle dibuat di branch terpisah `hermes-v156-worker-fix`, diuji Node dan kemudian dipush sebagai commit `85bf410`. Tidak ada bukti Android untuk commit tersebut. Rincian: [Termux](evidence/v156-worker-fix-termux.txt).
+
+## T06zj · Workflow probe Android branch fix
+
+Workflow native probe diperluas untuk branch `hermes-v156-worker-fix` saja di samping kandidat. Branch fix menggunakan debug APK dan tidak mengupload artifact; runner standard Ubuntu pada repo publik tidak membebankan compute. Artifact API publik menunjukkan 477 entri dan 570.024.254 byte pada 100 non-expired pertama; kuota account-wide tidak dapat dikonfirmasi, sehingga upload dihindari. Workflow signed/upgrade tetap candidate-only. Probe branch fix belum dijalankan; hasil Android masih terbuka.

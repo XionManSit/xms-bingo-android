@@ -1,14 +1,16 @@
 # Lanjutkan V156
 
+## T06zj · Probe Android branch fix
+
+Branch `hermes-v156-worker-fix` mengarah ke fix Worker yang sudah dipush; commit workflow branch-isolated sedang disiapkan dari sumber yang sama. Branch kandidat remote terakhir diperiksa tetap `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc` dan tidak digabung.
+
+Workflow `.github/workflows/v156-native-probe.yml` menerima push branch fix, memakai debug APK/API 36/WebView/AVD terisolasi, serta tidak mengupload artifact di branch tersebut. Runner standard repo publik tidak menagih compute; kuota artifact account tidak dapat diperiksa dari API publik. Hasil diagnostik hanya tersedia di log run.
+
+Setelah commit workflow dipush, periksa Actions run yang sumbernya SHA branch fix. Lulus Android hanya jika empat respons Catur per sesi, sesi baru, IDs, timeout per fase, legalitas, teardown, isolation dan runtime gate semuanya punya bukti. Signed upgrade, soak dan gate V156 lain tetap terbuka.
+
 ## T06zi · Branch review Worker Android
 
-Checkout kerja terpisah: `hermes-v156-worker-fix`, basis `51a0e3b122c3fd4fdfc760db8c2a930f9eaa91fc`; branch kandidat setelah `git fetch` tetap pada SHA yang sama. Perubahan lokal belum di-commit atau di-push. Checkout `hermes-v156-review` tidak disentuh.
-
-Implementasi meliputi Worker per sesi papan, protokol init/ready/move/result/error dengan ID sesi dan request, satu permintaan aktif, diagnostik fase, timeout terpisah, teardown, dan guard respons basi. Probe Android menguji empat giliran Catur per sesi; test Node menjalankan Worker sumber dan bundel delapan giliran berurutan.
-
-Uji Node/sintaks dan regresi AI murni lulus. Android AVD, Chromium, dan build APK belum dijalankan karena `adb`, Chromium, node_modules, dan aset `www` tidak tersedia di Termux. Referensi: `evidence/v156-worker-fix-termux.txt`.
-
-Langkah berikutnya: review diff, lalu jalankan probe Android API 36/WebView dan soak pada APK yang dibangun dari branch ini di runner/emulator yang tersedia. Jangan menutup gate rilis sebelum bukti Android hasil nyata tersedia.
+Perbaikan awal dikembangkan di worktree terpisah dari `hermes-v156-review`. Uji Node/sintaks lulus; Android AVD, Chromium, dan APK belum dijalankan. Bukti lokal: `evidence/v156-worker-fix-termux.txt`.
 
 ## T06zh · Uji signed untuk revisi handshake Worker
 

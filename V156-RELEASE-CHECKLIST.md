@@ -15,6 +15,7 @@ Pemeriksaan V156 berlaku untuk branch kandidat ini. Google Sheets, Apps Script d
 - [ ] Recovery AI/multiplayer/transaksi
   - Catur Normal pulih di Chromium. Hasil dan EXP Catur serta Sambung Kotak lulus pada layanan internal emulator. Uji pemulihan Android dan endpoint aktif masih terbuka.
   - Implementasi Worker lokal pada `hermes-v156-worker-fix` lulus protokol Node dan uji delapan langkah berurutan pada sumber/bundel; belum diuji di Android. Jangan tutup gate sebelum probe API 36/WebView lulus.
+  - Workflow probe mengizinkan branch fix dengan runner debug terisolasi dan tanpa upload artifact di branch itu; run belum dijalankan. [Langkah berikut](V156-NEXT.md)
 - [ ] Admin dan fitur sosial
 - [ ] FPS stabil, RAM, baterai, jaringan, soak
   - Soak Chromium 30 menit lulus pada sumber APK signed terbaru. API 36 dengan SWANGLE membuka Ludo dan Catur tanpa catatan crash/ANR pada probe. Balasan Catur melewati batas waktu sebelum sampel frame terkumpul. FPS Android, soak Android dan HP fisik masih terbuka. [Bukti Android](evidence/v156-native-orientation.txt) [Bukti soak](evidence/v156-soak-30m.txt)
