@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M13-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+STOP menunggu review CHATGPT-1 sebelum push kandidat aplikasi. Provider, runtime gateway/cache, pemulihan data, regresi aplikasi/perangkat, signing dan upgrade belum diuji. Biaya runtime dan persetujuan distribusi tetap BLOCKED. Jangan mengubah gerbang eksternal berdasarkan hasil lokal. RealTeam V2 tetap ditunda.
+
 ## M13-A · WAIT_REVIEW_CHATGPT_1
 
 CHATGPT-1 meninjau matriks, bukti SHA/TAP, aturan recovery, dan temuan overlap. Validasi provider, biaya runtime, migrasi, perangkat, signing/upgrade dan distribusi memerlukan bukti serta mandat terpisah.

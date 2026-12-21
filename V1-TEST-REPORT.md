@@ -1,5 +1,15 @@
 # Pengujian V1-INIT-01
 
+## M13-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Kode teruji `a0120cc88a2b11f08f41e8e023b421f39d82cba1` setelah fast-forward; checkpoint ini tidak mengubah kode. Node `v24.22.3`. **111 PASS** (98 fondasi + 13 M13-A), 0 fail, 0 skip, 0 cancelled, 0 todo.
+
+```bash
+node --test --test-isolation=none --test-reporter=tap tools/v1/domain/{budget,gateway,ledger,profile,security}/*.test.cjs tools/v1/local-prep/*.test.cjs tools/v1/qa/*.test.cjs
+```
+
+Verifier foundation mengonfirmasi bukti SHA dan TAP dalam ZIP serta hasil gate yang sama dengan paket review. Provider, runtime gateway/cache, pemulihan data, signing/upgrade dan perangkat tetap NOT RUN. Biaya runtime dan rilis tetap BLOCKED.
+
 ## M13-A · WAIT_REVIEW_CHATGPT_1
 
 **111 PASS**, 0 gagal/skip pada Node v24.22.3. Runner per suite membuktikan 98 regresi fondasi dan verifier mencocokkan SHA, fingerprint matriks, digest serta hitungan TAP. 13 tes tambahan memeriksa validator/gerbang/recovery. Paket review membawa bukti SHA final; provider/CI/runtime/APK belum diuji. [Perintah verifikasi](docs/v1/contracts/M13-A.md#pencatatan-dan-validasi).

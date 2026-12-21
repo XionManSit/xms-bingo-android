@@ -1,5 +1,9 @@
 # Resume V1
 
+## M13-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Branch lokal `v1-ultimate-arena-candidate` di-fast-forward dari baseline remote `ecb429a875d8c2681a18ee58855688d08f0fb346` ke commit M13-A `a0120cc88a2b11f08f41e8e023b421f39d82cba1`. SHA-256 ZIP `29c07c7d6896c18ae4acce8c7454f2341c476d932dd2aee89ad2a41882cd834c` terverifikasi, dan patch ZIP identik dengan diff 12 file lingkup M13-A. Worktree bersih dan tidak terlihat konflik writer dari worktree, ref atau laporan koordinasi yang diperiksa. WIP perangkat lain tidak dapat diperiksa. Checkpoint hanya mengubah empat dokumen V1; remote kandidat tetap pada baseline.
+
 ## M13-A · WAIT_REVIEW_CHATGPT_1
 
 Branch kerja `v1-m13a-codex-1`, baseline kandidat `ecb429a875d8c2681a18ee58855688d08f0fb346`. Kode QA commit `6aae36c4221034e7d9f517cafdb37cfcac31b83c`; bukti review dihasilkan untuk commit checkpoint final. Batas kontrak dan cara verifikasi tercatat di [M13-A](docs/v1/contracts/M13-A.md). Source aplikasi tidak di-push.
