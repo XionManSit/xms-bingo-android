@@ -1,5 +1,9 @@
 # Resume V1
 
+## M08-A · IN_PROGRESS · CODEX-1
+
+Baseline kandidat `2d2f1631a1586b74c0960582230b4e1693f43807`, mandat koordinasi `0769204c98d8b81eb6121010ec5f8e4a5e6f699a`. Satu writer pada `v1-m08a-codex-1`. Target guard kuota/biaya, rate limit, cache TTL berisolasi, meter sintetis, 83 regresi dan tes M08-A. Batas operasional harus eksplisit. Tanpa provider nyata, perubahan aplikasi aktif, atau push aplikasi.
+
 ## M07-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Branch lokal `v1-ultimate-arena-candidate` di-fast-forward dari baseline GitHub `76964fa781e9e17a9d4d110b84e10ade6bba0f46` ke `09280879d05506f0ce1e96a8be823216eaeb91e5`. ZIP review terverifikasi SHA-256 `b96174a544b665db8e3c8120e4cfea64f168dc1fd19cfa82e739185378c747bc`; patch sama dengan diff commit yang disetujui. Diff integrasi mencakup sepuluh file dalam cakupan M07-A. Worktree bersih; tidak terlihat konflik writer dari worktree, ref dan laporan koordinasi yang tersedia. WIP pada perangkat lain tidak dapat diperiksa. Checkpoint ini hanya mengubah empat dokumen V1. Kandidat remote tetap pada baseline.
