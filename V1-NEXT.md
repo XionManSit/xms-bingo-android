@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M07-A · WAIT_REVIEW_CHATGPT_1
+
+CHATGPT-1 meninjau batas port tepercaya, binding identitas, privasi, audit, dan pemulihan saat dependensi gagal. Integrasi provider, mutasi ledger, serta runtime memerlukan mandat terpisah. [Kontrak dan bukti](docs/v1/contracts/M07-A.md).
+
 ## M11-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 STOP setelah integrasi lokal dan sinkronisasi laporan CODEX-1. CHATGPT-1 menerima hash checkpoint dan bukti hasil. Push source, integrasi runtime, merge ke main, CI/build dan rilis memerlukan mandat terpisah. RealTeam V2 tetap ditunda.

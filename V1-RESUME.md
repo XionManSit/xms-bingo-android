@@ -1,5 +1,9 @@
 # Resume V1
 
+## M07-A · WAIT_REVIEW_CHATGPT_1
+
+Branch kerja lokal `v1-m07a-codex-1`, dari baseline kandidat remote `76964fa781e9e17a9d4d110b84e10ade6bba0f46`. Gateway baca profil lokal, fixture sintetis, tes, dan hook internal M01-A/M11-A siap untuk review. Source belum di-push. [Kontrak dan bukti](docs/v1/contracts/M07-A.md).
+
 ## M07-A · IN_PROGRESS · CODEX-1
 
 Basis kandidat GitHub `76964fa781e9e17a9d4d110b84e10ade6bba0f46`. Mandat tercatat di koordinasi `5806abc`. Satu writer pada `v1-m07a-codex-1`. Target gateway sesi/peran/audit lokal dengan validasi dan penolakan saat port gagal, 71 regresi ditambah tes M07-A. Tanpa push aplikasi atau integrasi provider.

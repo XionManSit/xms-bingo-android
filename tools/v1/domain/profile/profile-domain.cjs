@@ -464,6 +464,17 @@ function createProfileDomain(options = {}) {
     getPublicProfile,
     listPublicProfiles,
     getPrivateProfile,
+    // The gateway supplies the trusted reader. It runs only after session
+    // verification and receives the same actor used for profile authorization.
+    readGatewayProfile(claim, mode, readProfile) {
+      const { actor, now } = verifySession(claim);
+      if (mode !== 'public' && mode !== 'private') fail('FORBIDDEN', 'profile operation forbidden');
+      if (mode === 'private' && actor.role !== 'player') fail('FORBIDDEN', 'private profile forbidden');
+      const { row, context } = readProfile(actor);
+      return mode === 'public'
+        ? publicForActor(actor, row, context)
+        : privateForActor(actor, row, undefined, now);
+    },
     applyProfilePatch,
   });
 }

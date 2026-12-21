@@ -155,6 +155,7 @@ function createSecurityDomain({
       getPublicProfile: profiles.getPublicProfile,
       listPublicProfiles: profiles.listPublicProfiles,
       getPrivateProfile: profiles.getPrivateProfile,
+      readGatewayProfile: profiles.readGatewayProfile,
       applyProfilePatch(proof, row, input) {
         const updated = profiles.applyProfilePatch(proof, row, input);
         return Object.freeze({ version: updated.version });

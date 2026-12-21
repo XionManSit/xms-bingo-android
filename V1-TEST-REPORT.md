@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M07-A · WAIT_REVIEW_CHATGPT_1
+
+**83 PASS**, 0 gagal/skip pada Node v24.22.3. Perintah dan cakupan tercatat di kontrak M07-A. Provider, restore/migrasi nyata, runtime, CI, dan APK berstatus **NOT RUN**. [Kontrak dan bukti](docs/v1/contracts/M07-A.md).
+
 ## M11-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Kode teruji `5cf8a5ec75a25366578b88b1d027e3077559b775` setelah fast-forward. Node `v24.22.3`. **71 PASS**, 0 fail, 0 skipped, 0 cancelled, 0 todo. Tidak ada perubahan kode pada commit checkpoint.
