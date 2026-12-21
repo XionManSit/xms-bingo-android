@@ -1,5 +1,13 @@
 # Resume V1
 
+## M11-A · BLOCKED · Handoff CODEX-1 untuk CHATGPT-1
+
+- Baseline lokal dan SHA remote kandidat cocok di `add3bb23cfe6ba128e72698c6358a54a50740ab9`. Branch kerja lokal `v1-m11a-codex-1`; checkout bersih sebelum mulai, satu worktree, tanpa stash dan tanpa branch remote M11-A yang terlihat. WIP pada perangkat lain tidak dapat diperiksa dari cloud. Pemilik memberi mandat pengambilalihan dan menetapkan agen lain standby.
+- Koordinasi `828c5dd22f890303cb8e70f1fb89c2b38ac2b32c`, laporan OPENCODE-1 §17, dan kontrak P0/M01-A/M05-A ditinjau. OPENCODE-1 mencatat kebijakan peran masih terbuka. P0-CONTRACT-01 mensyaratkan admin utama untuk grant. M05-A memakai `admin` + reauth untuk grant, self-grant, dan award EXP, dan `adminAuthorizer` untuk penerima return. M01-A mengecualikan akses staf secara default, dengan policy eksplisit dan audit untuk akses terbatas. Pemetaan peran dan ability lintas adapter belum disepakati.
+- Keputusan yang diperlukan: bagaimana membedakan admin utama dari admin biasa dan apa izin eksplisit per role untuk grant, self-grant, award EXP, menerima return, serta review profil staf (lingkup target dan field). Sampai keputusan ditetapkan, hentikan perubahan domain sesuai mandat.
+- Regresi baseline **58/58 PASS**, 0 gagal/skip. Perintah: `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/ledger/ledger-domain.test.cjs tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs`. Tes baru M11-A **NOT RUN** karena implementasi belum dimulai. Hanya checkpoint dokumentasi pada branch kerja.
+- Lanjutkan setelah keputusan CHATGPT-1 dan verifikasi ulang baseline serta konflik writer. Tanpa push kandidat, merge, subagen, dependency, CI, APK, runtime, billing, Firebase, atau rilis. RealTeam V2 ditunda. Tidak membeli kuota atau memakai API berbayar.
+
 ## M05-A-INTEGRATION-01 · Checkpoint lokal
 
 - Branch `v1-ultimate-arena-candidate` di worktree `xms-ultimate-arena-v1`: fast-forward `bea8e8d` → `65cd597` membawa `4c4961d` (M05-A) dan `65cd597` (HOTFIX-01), tanpa konflik. Remote `origin/v1-ultimate-arena-candidate` diverifikasi tetap `bea8e8d`; belum di-push.

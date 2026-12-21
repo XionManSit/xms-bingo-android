@@ -1,5 +1,9 @@
 # Progres V1
 
+## M11-A · BLOCKED
+
+Pemeriksaan awal menemukan keputusan otorisasi yang belum tersedia. Regresi baseline 58/58 PASS. Lihat [checkpoint](V1-RESUME.md).
+
 ## M05-A-INTEGRATION-01 · WAIT_REVIEW_CHATGPT_1 (lokal, belum di-push)
 
 M05-A + HOTFIX-01 (`4c4961d`, `65cd597`) diintegrasikan ke branch lokal `v1-ultimate-arena-candidate` via fast-forward dari `bea8e8d` tanpa konflik; remote GitHub diperiksa tetap `bea8e8d`. **58/58 PASS** ulang setelah integrasi (Node `v24.24.0`, tanpa jaringan/dependency). M05-A hanya lulus sebagai **modul domain lokal**; persistensi, konkurensi, pencegahan rollback state, dan autentikasi backend nyata belum tervalidasi. H0 tetap BLOCKED/UNKNOWN; belum push/merge ke main. [Laporan](docs/v1/contracts/M05-A.md).

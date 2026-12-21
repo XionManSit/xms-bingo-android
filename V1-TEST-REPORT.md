@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M11-A · Bukti pemeriksaan awal
+
+Regresi baseline 58 PASS, 0 FAIL, 0 skip. Tes M11-A NOT RUN. Lihat [perintah dan SHA](V1-RESUME.md).
+
 ## M05-A-INTEGRATION-01
 
 **PASS lokal 58/58** setelah fast-forward `bea8e8d..65cd597` ke `v1-ultimate-arena-candidate` (Node `v24.24.0`, tanpa jaringan/dependency): 23 regresi lokal-prep, 19 M01-A/hotfix, 12 M05-A, dan 4 blok tes negatif M05-A-HOTFIX-01. Perintah: `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/ledger/ledger-domain.test.cjs tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs`. M05-A hanya lulus sebagai **modul domain lokal**; persistensi, konkurensi, pencegahan rollback state, dan autentikasi backend nyata belum tervalidasi. H0 tetap BLOCKED/UNKNOWN; tanpa push/merge/runtime/build/CI. [Laporan](docs/v1/contracts/M05-A.md).
