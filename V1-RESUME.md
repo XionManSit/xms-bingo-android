@@ -1,5 +1,12 @@
 # Resume V1
 
+## M05-A-INTEGRATION-01 · Checkpoint lokal
+
+- Branch `v1-ultimate-arena-candidate` di worktree `xms-ultimate-arena-v1`: fast-forward `bea8e8d` → `65cd597` membawa `4c4961d` (M05-A) dan `65cd597` (HOTFIX-01), tanpa konflik. Remote `origin/v1-ultimate-arena-candidate` diverifikasi tetap `bea8e8d`; belum di-push.
+- **58/58 PASS** ulang setelah integrasi: `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/ledger/ledger-domain.test.cjs tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs` (Node `v24.24.0`, tanpa jaringan/dependency).
+- M05-A hanya lulus sebagai **modul domain lokal**; persistensi, konkurensi, pencegahan rollback state, dan autentikasi backend nyata belum tervalidasi.
+- Laporan/batas bukti: [M05-A](docs/v1/contracts/M05-A.md). Status WAIT_REVIEW_CHATGPT_1; STOP tanpa push/merge.
+
 ## M05-A-HOTFIX-01 · Checkpoint lokal
 
 - Lanjutan `4c4961d0cd011abf85fc1d9fe5137ffa6d7b63c2`; branch lokal `v1-m05a-ledger-domain`, worktree `xms-ultimate-arena-v1-m05a`; baseline kandidat `bea8e8d08a8b92322031d576dcf3f2ef018f1313`; belum di-push/merge.

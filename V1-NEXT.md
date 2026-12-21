@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M05-A-INTEGRATION-01 · STOP review CHATGPT-1
+
+Tinjau integrasi lokal fast-forward `bea8e8d..65cd597` ke `v1-ultimate-arena-candidate` dan bukti **58/58 PASS** ulang. M05-A hanya lulus sebagai **modul domain lokal**; persistensi, konkurensi, pencegahan rollback state, dan autentikasi backend nyata belum tervalidasi. Jangan sambungkan ke runtime atau lanjut persistensi sebelum review; tidak ada push/merge/build/deploy tanpa persetujuan CHATGPT-1/pemilik. RealTeam V2 tetap ditunda.
+
 ## M05-A-HOTFIX-01 · STOP review CHATGPT-1
 
 Tinjau [laporan M05-A + HOTFIX-01](docs/v1/contracts/M05-A.md), modul/tes dan bukti **58/58 PASS**. Putuskan kebijakan batas saldo/EXP final, kebijakan transfer/return dan integrasi runtime berikutnya. Tidak ada push/merge tanpa persetujuan; RealTeam V2 ditunda.

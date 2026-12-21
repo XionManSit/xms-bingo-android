@@ -1,5 +1,9 @@
 # Progres V1
 
+## M05-A-INTEGRATION-01 · WAIT_REVIEW_CHATGPT_1 (lokal, belum di-push)
+
+M05-A + HOTFIX-01 (`4c4961d`, `65cd597`) diintegrasikan ke branch lokal `v1-ultimate-arena-candidate` via fast-forward dari `bea8e8d` tanpa konflik; remote GitHub diperiksa tetap `bea8e8d`. **58/58 PASS** ulang setelah integrasi (Node `v24.24.0`, tanpa jaringan/dependency). M05-A hanya lulus sebagai **modul domain lokal**; persistensi, konkurensi, pencegahan rollback state, dan autentikasi backend nyata belum tervalidasi. H0 tetap BLOCKED/UNKNOWN; belum push/merge ke main. [Laporan](docs/v1/contracts/M05-A.md).
+
 ## M05-A-HOTFIX-01 · WAIT_REVIEW_CHATGPT_1 (lokal, belum di-push)
 
 Lanjutan `4c4961d0cd011abf85fc1d9fe5137ffa6d7b63c2` di branch `v1-m05a-ledger-domain`. Empat temuan review ditutup: `returnCoins` wajib verifikasi penerima admin via `adminAuthorizer` tepercaya (transfer antarpemain ditolak), integritas state/jurnal/receipt/store idempotensi/EXP dilindungi dan divalidasi urutannya, saldo `reserved` dilindungi (`coins - reserved`) dengan state reserved tidak valid ditolak, serta sesi fail-closed menolak `signatureValid` ambigu dan verifier async. **58/58 PASS** Node `v24.24.0` (54 tes lama dipertahankan + 4 blok tes negatif hotfix). [Laporan](docs/v1/contracts/M05-A.md). Belum push/merge; STOP menunggu review CHATGPT-1.
