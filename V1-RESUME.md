@@ -1,5 +1,9 @@
 # Resume V1
 
+## M02-A · IN_PROGRESS · CODEX-1
+
+Baseline kandidat `8dc691506b6f81d1a3a8b2ecff7e03f7ad9aa31f`, mandat koordinasi `b188b617dc770aef5600f2335381ce20ed0ecee8`. Satu writer pada `v1-m02a-codex-1`. Target room dan reconnect sintetis melalui port tepercaya M11-A/M07-A, event berurutan/idempoten, penolakan sesi dicabut, 111 regresi utuh dan tes M02-A. Kebijakan permainan, quit dan runtime di luar unit ini.
+
 ## M13-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Branch lokal `v1-ultimate-arena-candidate` di-fast-forward dari baseline remote `ecb429a875d8c2681a18ee58855688d08f0fb346` ke commit M13-A `a0120cc88a2b11f08f41e8e023b421f39d82cba1`. SHA-256 ZIP `29c07c7d6896c18ae4acce8c7454f2341c476d932dd2aee89ad2a41882cd834c` terverifikasi, dan patch ZIP identik dengan diff 12 file lingkup M13-A. Worktree bersih dan tidak terlihat konflik writer dari worktree, ref atau laporan koordinasi yang diperiksa. WIP perangkat lain tidak dapat diperiksa. Checkpoint hanya mengubah empat dokumen V1; remote kandidat tetap pada baseline.
