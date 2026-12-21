@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M02-B-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+STOP menunggu review CHATGPT-1 sebelum push kandidat. Matchmaking dan kapasitas produksi, aturan undangan, syarat memulai, quit/forfeit, serta hadiah/EXP menunggu keputusan pemilik. Multiplayer dan provider nyata, biaya runtime dan rilis tetap belum terpenuhi. RealTeam V2 ditunda.
+
 ## M02-B-HOTFIX-01 · PASS lokal · WAIT_REVIEW_CHATGPT_1
 
 CHATGPT-1 meninjau paket M02-B dan pengujian undangan lama. Kebijakan matchmaking, kapasitas per game, undangan, syarat memulai, quit/forfeit, hadiah dan EXP memerlukan keputusan pemilik. Integrasi/runtime dan push aplikasi menunggu mandat. [Kontrak dan bukti](docs/v1/contracts/M02-B.md).

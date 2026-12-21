@@ -1,5 +1,9 @@
 # Resume V1
 
+## M02-B-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Branch lokal `v1-ultimate-arena-candidate` di-fast-forward dari baseline remote `cf40bbe7597950e0716c0e5b155207dfb17ddfa6` ke `7488ed60822e23675b2304905daf863cb8de9bfc`. ZIP review SHA-256 `090621125109fc5e1d687bce562eef5ad8d3d93dd9e1783ea841d5e23b1580bd` terverifikasi dan patch identik dengan diff tujuh file M02-B. Tidak terlihat konflik writer pada worktree, ref atau laporan koordinasi yang diperiksa. WIP perangkat lain tidak dapat diperiksa. Checkpoint hanya menyentuh empat dokumen V1 dan kandidat GitHub tetap pada baseline.
+
 ## M02-B-HOTFIX-01 · PASS lokal · WAIT_REVIEW_CHATGPT_1
 
 HOTFIX-01 melanjutkan WIP `3ea42ee9d07c56bfda9355ae14d94b3d9e948410` pada `v1-m02b-codex-1`. Baseline `cf40bbe7597950e0716c0e5b155207dfb17ddfa6`, mandat `a2f40870427e59f2d7c33a68c6b747404ef6b087`. Hanya fixture undangan yang disesuaikan pada hotfix; implementasi lobby WIP tidak berubah. Source belum di-push. [Kontrak dan bukti](docs/v1/contracts/M02-B.md).

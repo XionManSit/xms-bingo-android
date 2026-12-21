@@ -1,5 +1,15 @@
 # Pengujian V1-INIT-01
 
+## M02-B-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Kode teruji `7488ed60822e23675b2304905daf863cb8de9bfc` setelah fast-forward. Node `v24.22.3`. **143 PASS** (125 regresi + 18 M02-B), 0 fail, 0 skip, 0 cancelled, 0 todo. Kasus kursi sintetis dan undangan lama lulus. Tidak ada perubahan kode pada checkpoint ini.
+
+```bash
+node --test --test-isolation=none --test-reporter=tap tools/v1/domain/{budget,gateway,ledger,profile,security}/*.test.cjs tools/v1/local-prep/*.test.cjs tools/v1/qa/*.test.cjs tools/v1/multiplayer/*.test.cjs
+```
+
+Multiplayer/provider nyata, runtime aktif, CI dan APK berstatus **NOT RUN**. Biaya runtime dan rilis tetap **BLOCKED**.
+
 ## M02-B-HOTFIX-01 · PASS lokal · WAIT_REVIEW_CHATGPT_1
 
 **143 PASS**, 0 gagal, skip, cancelled, dan todo pada Node v24.22.3. Kasus sebelumnya kini melewati penyiapan undangan serta menegaskan penolakan `INVITE_UNAVAILABLE` ketika kursi masih tersedia dan undangan belum kedaluwarsa. Perintah di kontrak M02-B. [Kontrak dan bukti](docs/v1/contracts/M02-B.md).

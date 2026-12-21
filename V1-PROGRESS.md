@@ -1,5 +1,9 @@
 # Progres V1
 
+## M02-B-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Persetujuan integrasi tercatat di koordinasi `57c2593ea425e208455b871ff9a1ca9b3ec32764`. Kandidat lokal maju tanpa konflik dari `cf40bbe7597950e0716c0e5b155207dfb17ddfa6` ke `7488ed60822e23675b2304905daf863cb8de9bfc`. Uji ulang **143/143 PASS** untuk fondasi dan lobby sintetis, termasuk kasus undangan lama. SPEC master V1 tetap utuh.
+
 ## M02-B-HOTFIX-01 · PASS lokal · WAIT_REVIEW_CHATGPT_1
 
 Fixture sintetis undangan diberi satu kursi kosong. Setelah pengundang keluar dan bergabung kembali, undangan lama tidak muncul atau dapat diterima. **143/143 PASS**. Tidak ada perubahan kapasitas produksi. [Kontrak dan bukti](docs/v1/contracts/M02-B.md).
