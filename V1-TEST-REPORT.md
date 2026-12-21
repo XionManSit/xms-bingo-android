@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M01-A-HOTFIX-01
+
+**PASS lokal 40/40** Node `v24.24.0`: 34 tes sebelumnya dipertahankan dan 6 regresi hotfix (block index wajib, audit sinkron, clock wajib, overflow versi, bentrok UID + committed opaque, issuer/audience exact-match kompatibel provider). Tanpa jaringan, dependency, Firebase, runtime, build atau CI; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M01-A.md).
+
 ## M01-A
 
 **PASS lokal 34/34** pada Node `v24.24.0`: 23 regresi lama utuh (7 PREP-01 + 16 QA-02) dan 11 tes keamanan modul domain profil nyata. Cakupan: DTO publik/privat, tipe rusak, sesi dummy/claim boundary, reauth 300/301, staf default-deny dan audit hook redaksi, blokir dua arah lookup/search, PATCH versi/allowlist/visibilitas, perlindungan field sensitif, karantina bentrok UID. Tanpa jaringan, dependensi, Firebase, runtime, build atau CI. Batas: model murni, bukan verifikasi JWT/Auth nyata; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M01-A.md).

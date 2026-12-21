@@ -1,5 +1,9 @@
 # Progres V1
 
+## M01-A-HOTFIX-01 · WAIT_REVIEW_CHATGPT_1_CHATGPT_2 (lokal, belum di-push)
+
+Enam temuan review CHATGPT-1 ditutup: block index wajib/fail-closed, audit hook sinkron, clock wajib, overflow versi PATCH, bentrok UID mapping/incoming dengan `committed` opaque, issuer/audience kompatibel Firebase tetap exact-match. **40/40 PASS** (34 lama + 6 regresi). [Laporan](docs/v1/contracts/M01-A.md).
+
 ## M01-A · WAIT_REVIEW_CHATGPT_1_CHATGPT_2 (lokal, belum di-push)
 
 Modul domain profil murni `tools/v1/domain/profile/profile-domain.cjs` lulus 11/11 tes keamanan; 23/23 regresi lama tetap PASS (total 34/34). DTO publik/privat, blokir dua arah, PATCH berversi + allowlist visibilitas, perlindungan field sensitif, staf default-deny + audit hook, karantina UID, dan interface klaim sesi. [Laporan](docs/v1/contracts/M01-A.md). Branch lokal `v1-m01a-profile-domain`, worktree terpisah, belum di-push/merge; runtime dan H0 tidak berubah.

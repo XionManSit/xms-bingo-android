@@ -12,6 +12,7 @@ const ALLOWED_PATCH_FIELDS = Object.freeze(['username', 'avatar', 'frame', 'titl
 const STRING_PATCH_FIELDS = new Set(['username', 'avatar', 'frame', 'title']);
 const STAFF_SAFE_FIELDS = new Set(['publicId', 'username', 'avatar', 'frame', 'title']);
 const ADMIN_REAUTH_MAX_AGE_SECONDS = 300;
+const VALID_BLOCK_INDEXES = new WeakSet();
 
 class ProfileError extends Error {
   constructor(code, message) {
@@ -45,6 +46,17 @@ function isEmail(value) {
   return typeof value === 'string' && value.length > 0 && value.length <= 254;
 }
 
+// Auth-provider boundary values stay exact-match. Allow either a plain
+// identifier or the canonical Firebase securetoken issuer URL; never normalize,
+// wildcard, or accept other schemes/hosts/trailing characters.
+const FIREBASE_ISSUER_PREFIX = 'https://securetoken.google.com/';
+function isBoundaryValue(value) {
+  if (isIdentifier(value)) return true;
+  if (typeof value !== 'string' || !value.startsWith(FIREBASE_ISSUER_PREFIX)) return false;
+  const project = value.slice(FIREBASE_ISSUER_PREFIX.length);
+  return isIdentifier(project);
+}
+
 function own(object, key) {
   return Object.prototype.hasOwnProperty.call(object, key);
 }
@@ -69,21 +81,30 @@ function createBlockIndex(relations) {
     }
     pairs.add(relation.blockerUid + '/' + relation.blockedUid);
   }
-  return Object.freeze({
+  const index = Object.freeze({
     has(left, right) {
       if (!isIdentifier(left) || !isIdentifier(right)) fail('MALFORMED_BLOCKS', 'malformed block relation lookup');
       return pairs.has(left + '/' + right) || pairs.has(right + '/' + left);
     },
   });
+  VALID_BLOCK_INDEXES.add(index);
+  return index;
 }
 
 function checkBlocked(blockIndex, actorUid, targetUid) {
-  if (blockIndex === undefined || blockIndex === null) return false;
-  if (typeof blockIndex.has !== 'function') fail('MALFORMED_BLOCKS', 'malformed block index');
-  return blockIndex.has(actorUid, targetUid) === true;
+  // Public profile access is fail-closed: a valid block index is mandatory.
+  if (blockIndex === undefined || blockIndex === null) {
+    fail('MALFORMED_BLOCKS', 'block index required');
+  }
+  if (!VALID_BLOCK_INDEXES.has(blockIndex)) fail('MALFORMED_BLOCKS', 'malformed block index');
+  const blocked = blockIndex.has(actorUid, targetUid);
+  if (typeof blocked !== 'boolean') fail('MALFORMED_BLOCKS', 'malformed block index');
+  return blocked;
 }
 
 function cloneCommitted(committed) {
+  // The contract has not defined committed entry structure yet. Treat the
+  // committed store as opaque and never guess or infer UID conflicts from it.
   if (!(committed instanceof Map)) fail('INVALID_MAPPING', 'committed store must be a Map');
   try {
     return structuredClone(committed);
@@ -157,10 +178,10 @@ function createProfileDomain(options = {}) {
     sessionVerifier,
     auditHook,
     staffAccessPolicy,
-    clock = () => 0,
+    clock,
   } = options;
 
-  if (!isIdentifier(expectedProject) || !isIdentifier(expectedIssuer) || !isIdentifier(expectedAudience)) {
+  if (!isIdentifier(expectedProject) || !isBoundaryValue(expectedIssuer) || !isBoundaryValue(expectedAudience)) {
     fail('INVALID_OPTIONS', 'expected session boundary is required');
   }
   if (sessionVerifier !== undefined && typeof sessionVerifier !== 'function') {
@@ -172,7 +193,7 @@ function createProfileDomain(options = {}) {
   if (staffAccessPolicy !== undefined && typeof staffAccessPolicy !== 'function') {
     fail('INVALID_OPTIONS', 'staff policy must be a function');
   }
-  if (typeof clock !== 'function') fail('INVALID_OPTIONS', 'clock must be a function');
+  if (typeof clock !== 'function') fail('INVALID_OPTIONS', 'trusted clock is required');
 
   function readNow() {
     let value;
@@ -183,6 +204,21 @@ function createProfileDomain(options = {}) {
     }
     if (!Number.isSafeInteger(value) || value < 0) fail('SESSION_UNAVAILABLE', 'clock invalid');
     return value;
+  }
+
+  function runSynchronousAudit(event) {
+    let result;
+    try {
+      result = auditHook(event);
+    } catch {
+      fail('AUDIT_FAILED', 'audit hook failed');
+    }
+    if (result !== undefined && result !== null &&
+        (typeof result === 'object' || typeof result === 'function') &&
+        typeof result.then === 'function') {
+      fail('AUDIT_FAILED', 'audit hook must be synchronous');
+    }
+    return result;
   }
 
   function normalizeActor(raw, now) {
@@ -231,7 +267,8 @@ function createProfileDomain(options = {}) {
 
   function publicForActor(actor, row, context = {}) {
     if (!isPlainObject(row) || !isIdentifier(row.firebaseUid)) fail('MALFORMED_PROFILE', 'malformed profile');
-    if (checkBlocked(context.blockIndex, actor.uid, row.firebaseUid)) {
+    const blockIndex = isPlainObject(context) ? context.blockIndex : undefined;
+    if (checkBlocked(blockIndex, actor.uid, row.firebaseUid)) {
       fail('PROFILE_UNAVAILABLE', 'profile unavailable');
     }
     for (const key of ['publicId', 'username', 'avatar', 'frame', 'title']) {
@@ -321,17 +358,13 @@ function createProfileDomain(options = {}) {
     }
     const safeFields = [...fields].sort();
     if (typeof auditHook !== 'function') fail('AUDIT_UNAVAILABLE', 'audit hook required');
-    try {
-      auditHook(Object.freeze({
-        actorUid: actor.uid,
-        targetPublicId: row.publicId,
-        purpose,
-        action: 'private-profile-review',
-        fields: Object.freeze(safeFields),
-      }));
-    } catch {
-      fail('AUDIT_FAILED', 'audit hook failed');
-    }
+    runSynchronousAudit(Object.freeze({
+      actorUid: actor.uid,
+      targetPublicId: row.publicId,
+      purpose,
+      action: 'private-profile-review',
+      fields: Object.freeze(safeFields),
+    }));
     const dto = {};
     for (const field of safeFields) {
       if (!isIdentifier(row[field])) fail('MALFORMED_PROFILE', 'malformed profile');
@@ -357,6 +390,7 @@ function createProfileDomain(options = {}) {
       fail('INVALID_PATCH', 'invalid patch');
     }
     if (input.version !== row.version) fail('VERSION_CONFLICT', 'version conflict');
+    if (row.version >= Number.MAX_SAFE_INTEGER) fail('VERSION_EXHAUSTED', 'version exhausted');
 
     const entries = Object.entries(input.changes);
     if (entries.length === 0) fail('INVALID_PATCH', 'invalid patch');
@@ -387,18 +421,14 @@ function createProfileDomain(options = {}) {
     next.version = row.version + 1;
 
     if (typeof auditHook === 'function') {
-      try {
-        auditHook(Object.freeze({
-          actorUid: actor.uid,
-          targetPublicId: isIdentifier(row.publicId) ? row.publicId : null,
-          action: 'profile-patch',
-          fields: Object.freeze(Object.keys(validated).sort()),
-          versionFrom: row.version,
-          versionTo: next.version,
-        }));
-      } catch {
-        fail('AUDIT_FAILED', 'audit hook failed');
-      }
+      runSynchronousAudit(Object.freeze({
+        actorUid: actor.uid,
+        targetPublicId: isIdentifier(row.publicId) ? row.publicId : null,
+        action: 'profile-patch',
+        fields: Object.freeze(Object.keys(validated).sort()),
+        versionFrom: row.version,
+        versionTo: next.version,
+      }));
     }
     return next;
   }

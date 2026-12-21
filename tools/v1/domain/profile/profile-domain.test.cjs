@@ -16,6 +16,7 @@ const {
 
 const now = 1000;
 const profileRow = { ...profile, version: 7 };
+const noBlocks = createBlockIndex([]);
 
 function claim(uid, role = 'player', extra = {}) {
   return {
@@ -56,7 +57,7 @@ function throwsCode(fn, code) {
 test('M01A public DTO uses allowlist and visibility without sensitive field escape', () => {
   const domain = makeDomain();
   const viewer = claim('qa_uid_b');
-  const dto = domain.getPublicProfile(viewer, profileRow);
+  const dto = domain.getPublicProfile(viewer, profileRow, { blockIndex: noBlocks });
   assert.deepEqual(dto, {
     publicId: 'qa_public_a',
     username: 'ContohA',
@@ -75,7 +76,7 @@ test('M01A public DTO uses allowlist and visibility without sensitive field esca
   assert.equal(profileRow.stats.wins, 2);
 
   const hidden = { ...profileRow, visibility: { rank: false, stats: false, records: true } };
-  assert.deepEqual(domain.getPublicProfile(viewer, hidden), {
+  assert.deepEqual(domain.getPublicProfile(viewer, hidden, { blockIndex: noBlocks }), {
     publicId: 'qa_public_a',
     username: 'ContohA',
     avatar: 'qa_avatar',
@@ -91,24 +92,24 @@ test('M01A public DTO rejects malformed scalar, nested and visibility shapes fai
   const viewer = claim('qa_uid_b');
   for (const key of ['firebaseUid', 'publicId', 'username', 'avatar', 'frame', 'title', 'level', 'rank']) {
     for (const bad of [null, [], {}, { email: 'qa_secret' }, true, undefined, Infinity, -1, 1.5]) {
-      throwsCode(() => domain.getPublicProfile(viewer, { ...profileRow, [key]: bad }), 'MALFORMED_PROFILE');
+      throwsCode(() => domain.getPublicProfile(viewer, { ...profileRow, [key]: bad }, { blockIndex: noBlocks }), 'MALFORMED_PROFILE');
     }
   }
   for (const level of [0, 101, '4']) {
-    throwsCode(() => domain.getPublicProfile(viewer, { ...profileRow, level }), 'MALFORMED_PROFILE');
+    throwsCode(() => domain.getPublicProfile(viewer, { ...profileRow, level }, { blockIndex: noBlocks }), 'MALFORMED_PROFILE');
   }
   for (const visibility of [null, [], {}, 'true', true, { rank: true, stats: true },
     { rank: 1, stats: true, records: false }, { rank: true, stats: true, records: false, extra: true }]) {
-    throwsCode(() => domain.getPublicProfile(viewer, { ...profileRow, visibility }), 'MALFORMED_PROFILE');
+    throwsCode(() => domain.getPublicProfile(viewer, { ...profileRow, visibility }, { blockIndex: noBlocks }), 'MALFORMED_PROFILE');
   }
   for (const stats of [null, [], {}, '2', { wins: '2' }, { wins: { deviceId: 'qa_secret' } }, { wins: -1 }]) {
-    throwsCode(() => domain.getPublicProfile(viewer, { ...profileRow, stats }), 'MALFORMED_PROFILE');
+    throwsCode(() => domain.getPublicProfile(viewer, { ...profileRow, stats }, { blockIndex: noBlocks }), 'MALFORMED_PROFILE');
   }
   const visible = { ...profileRow, visibility: { rank: true, stats: true, records: true } };
   for (const badRecords of [null, [], {}, '8', { bestScore: { token: 'qa_secret' } }, { bestScore: 1.5 }]) {
-    throwsCode(() => domain.getPublicProfile(viewer, { ...visible, records: badRecords }), 'MALFORMED_PROFILE');
+    throwsCode(() => domain.getPublicProfile(viewer, { ...visible, records: badRecords }, { blockIndex: noBlocks }), 'MALFORMED_PROFILE');
   }
-  assert.deepEqual(domain.getPublicProfile(viewer, visible).records, { bestScore: 8 });
+  assert.deepEqual(domain.getPublicProfile(viewer, visible, { blockIndex: noBlocks }).records, { bestScore: 8 });
 });
 
 test('M01A session claim interface fails closed on missing verifier, bad claim and wrong boundary', () => {
@@ -132,7 +133,7 @@ test('M01A session claim interface fails closed on missing verifier, bad claim a
     if (key === 'expiresAt') input.expiresAt = now + 200;
     throwsCode(() => domain.getPublicProfile(input, profileRow), 'INVALID_SESSION');
   }
-  assert.equal(domain.getPublicProfile(claim('qa_uid_b'), profileRow).publicId, profile.publicId);
+  assert.equal(domain.getPublicProfile(claim('qa_uid_b'), profileRow, { blockIndex: noBlocks }).publicId, profile.publicId);
   assert.deepEqual(domain.verifySession(claim('qa_uid_b', 'moderator', { scope: 'profile-review' })), {
     uid: 'qa_uid_b',
     role: 'moderator',
@@ -221,7 +222,7 @@ test('M01A block relationship is enforced both directions for lookup and search'
     throwsCode(() => domain.getPublicProfile(viewer, profileRow, { blockIndex }), 'PROFILE_UNAVAILABLE');
     assert.deepEqual(domain.listPublicProfiles(viewer, [profileRow], { blockIndex }), []);
   }
-  assert.equal(domain.listPublicProfiles(viewer, [profileRow]).length, 1);
+  assert.equal(domain.listPublicProfiles(viewer, [profileRow], { blockIndex: noBlocks }).length, 1);
   assert.throws(() => createBlockIndex([{ blockerUid: 'qa_uid_a', blockedUid: 'qa_uid_a' }]), /malformed block/);
   throwsCode(() => domain.getPublicProfile(viewer, profileRow, { blockIndex: {} }), 'MALFORMED_BLOCKS');
 });
@@ -281,7 +282,7 @@ test('M01A PATCH supports privacy visibility updates and audits without values',
   });
   assert.deepEqual(first.visibility, { rank: true, stats: false, records: false });
   assert.equal(first.version, 8);
-  assert.ok(!('stats' in domain.getPublicProfile(viewer, first)));
+  assert.ok(!('stats' in domain.getPublicProfile(viewer, first, { blockIndex: noBlocks })));
   assert.deepEqual(audit, [{
     actorUid: 'qa_uid_a',
     targetPublicId: 'qa_public_a',
@@ -297,7 +298,7 @@ test('M01A PATCH supports privacy visibility updates and audits without values',
   });
   assert.equal(second.visibility.records, true);
   assert.equal(second.version, 9);
-  assert.deepEqual(domain.getPublicProfile(viewer, second).records, { bestScore: 8 });
+  assert.deepEqual(domain.getPublicProfile(viewer, second, { blockIndex: noBlocks }).records, { bestScore: 8 });
   assert.ok(!JSON.stringify(audit).includes('qa_private_visibility'));
 
   for (const visibility of [null, [], {}, 'true', { rank: 1 }, { rank: false, stats: 'no' },
@@ -351,4 +352,184 @@ test('M01A ambiguous source, orphan, missing UID and malformed mapping quarantin
     assert.deepEqual(committed, before);
   }
   throwsCode(() => planUidMapping(sources, records, {}), 'INVALID_MAPPING');
+});
+
+
+// --- M01-A-HOTFIX-01 regressions ---
+
+test('M01A-HOTFIX block index is mandatory and fail-closed for public access', () => {
+  const domain = makeDomain();
+  const viewer = claim('qa_uid_b');
+  for (const context of [undefined, null, {}, { blockIndex: null }, { blockIndex: {} },
+    { blockIndex: { has: () => false } }, { blockIndex: { has: () => 'yes' } }]) {
+    if (context === undefined) {
+      throwsCode(() => domain.getPublicProfile(viewer, profileRow), 'MALFORMED_BLOCKS');
+      throwsCode(() => domain.listPublicProfiles(viewer, [profileRow]), 'MALFORMED_BLOCKS');
+    } else {
+      throwsCode(() => domain.getPublicProfile(viewer, profileRow, context), 'MALFORMED_BLOCKS');
+      throwsCode(() => domain.listPublicProfiles(viewer, [profileRow], context), 'MALFORMED_BLOCKS');
+    }
+  }
+  assert.throws(() => createBlockIndex('bad'), /malformed block relations/);
+  assert.deepEqual(domain.listPublicProfiles(viewer, [profileRow], { blockIndex: noBlocks }), [
+    domain.getPublicProfile(viewer, profileRow, { blockIndex: noBlocks }),
+  ]);
+});
+
+test('M01A-HOTFIX audit hook contract is synchronous and fails before returning data', async () => {
+  const policy = ({ actor, purpose }) => (
+    actor.role === 'moderator' && actor.scope === 'profile-review' && purpose === 'qa_case' ? ['username'] : null
+  );
+  const staff = claim('qa_staff', 'moderator', { scope: 'profile-review' });
+  const asyncStaff = makeDomain({ staffAccessPolicy: policy, auditHook: async () => {} });
+  throwsCode(() => asyncStaff.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'AUDIT_FAILED');
+  const thenableStaff = makeDomain({
+    staffAccessPolicy: policy,
+    auditHook: () => ({ then() { throw new Error('must not run'); } }),
+  });
+  throwsCode(() => thenableStaff.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'AUDIT_FAILED');
+
+  const owner = claim('qa_uid_a');
+  const asyncPatch = makeDomain({ auditHook: async () => {} });
+  const prior = structuredClone(profileRow);
+  throwsCode(() => asyncPatch.applyProfilePatch(owner, prior, {
+    version: 7,
+    changes: { username: 'qa_async_audit' },
+  }), 'AUDIT_FAILED');
+  assert.deepEqual(prior, structuredClone(profileRow));
+
+  const syncPatch = makeDomain({ auditHook: () => {} });
+  assert.equal(syncPatch.applyProfilePatch(owner, prior, {
+    version: 7,
+    changes: { username: 'qa_sync_audit' },
+  }).username, 'qa_sync_audit');
+});
+
+test('M01A-HOTFIX trusted clock is required with no zero default', async () => {
+  const readers = { active: false, revoked: false, disabled: false, role: 'player' };
+  throwsCode(() => createProfileDomain({
+    expectedProject: 'qa_project',
+    expectedIssuer: 'qa_issuer',
+    expectedAudience: 'qa_project',
+    sessionVerifier: input => ({ ...claim(input.uid, 'player', readers) }),
+  }), 'INVALID_OPTIONS');
+  for (const clock of [undefined, null, 0, {}, 'clock']) {
+    throwsCode(() => createProfileDomain({
+      expectedProject: 'qa_project',
+      expectedIssuer: 'qa_issuer',
+      expectedAudience: 'qa_project',
+      clock,
+      sessionVerifier: input => ({ ...claim(input.uid, 'player', readers) }),
+    }), 'INVALID_OPTIONS');
+  }
+  const domain = createProfileDomain({
+    expectedProject: 'qa_project',
+    expectedIssuer: 'qa_issuer',
+    expectedAudience: 'qa_project',
+    clock: () => { throw new Error('clock down'); },
+    sessionVerifier: input => ({ ...claim(input.uid) }),
+  });
+  throwsCode(() => domain.getPublicProfile(claim('qa_uid_b'), profileRow, { blockIndex: noBlocks }),
+    'SESSION_UNAVAILABLE');
+});
+
+test('M01A-HOTFIX PATCH version overflow is rejected without mutation', () => {
+  const owner = claim('qa_uid_a');
+  const domain = makeDomain();
+  const maxRow = { ...profileRow, version: Number.MAX_SAFE_INTEGER };
+  const before = structuredClone(maxRow);
+  throwsCode(() => domain.applyProfilePatch(owner, maxRow, {
+    version: Number.MAX_SAFE_INTEGER,
+    changes: { username: 'qa_overflow' },
+  }), 'VERSION_EXHAUSTED');
+  assert.deepEqual(maxRow, before);
+  for (const badVersion of [Number.MAX_SAFE_INTEGER + 1, undefined, '9007199254740991', Infinity]) {
+    throwsCode(() => domain.applyProfilePatch(owner, profileRow, {
+      version: badVersion,
+      changes: { username: 'qa_wrong_version' },
+    }), 'INVALID_PATCH');
+  }
+  const lastSafe = { ...profileRow, version: Number.MAX_SAFE_INTEGER - 1 };
+  const next = domain.applyProfilePatch(owner, lastSafe, {
+    version: Number.MAX_SAFE_INTEGER - 1,
+    changes: { username: 'qa_last_safe' },
+  });
+  assert.equal(next.version, Number.MAX_SAFE_INTEGER);
+});
+
+test('M01A-HOTFIX UID mapping rejects mapping/incoming conflicts and treats committed opaque', () => {
+  // Mapping vs mapping: one source claiming two UIDs is quarantined regardless of order.
+  const remap = [sources[0], { ...sources[0], uid: sources[1].uid }];
+  for (const ordered of [remap, [...remap].reverse()]) {
+    const out = planUidMapping(ordered, records, new Map());
+    assert.equal(out.status, 'quarantine');
+    assert.ok(out.refs.includes('qa_legacy_a'));
+    assert.ok(out.refs.includes('qa_uid_a') || out.refs.includes('qa_uid_b'));
+  }
+  // Incoming vs mapping: record UID conflicts with its mapped source UID.
+  const badIncoming = [{ ...records[0], uid: 'qa_uid_b' }];
+  const inOut = planUidMapping(sources, badIncoming, new Map());
+  assert.equal(inOut.status, 'quarantine');
+  assert.ok(inOut.refs.includes('unmapped-record'));
+
+  // Committed store structure is undefined by contract: never inspect/guess it.
+  const committed = new Map([['legacy-source-key', { uid: 'qa_uid_a', coins: 1 }], ['opaque', null]]);
+  const before = structuredClone(committed);
+  const ok = planUidMapping(sources, records, committed);
+  assert.equal(ok.status, 'ready-for-reconciliation');
+  assert.deepEqual(ok.committed, before);
+  assert.notEqual(ok.committed, committed);
+  assert.deepEqual(committed, before);
+  for (const invalid of [null, {}, [], new WeakMap(), new Map([['x', () => {}]])]) {
+    throwsCode(() => planUidMapping(sources, records, invalid), 'INVALID_MAPPING');
+  }
+});
+
+test('M01A-HOTFIX issuer and audience accept provider-compatible exact values', () => {
+  const firebaseIssuer = 'https://securetoken.google.com/qa_project';
+  const domain = createProfileDomain({
+    expectedProject: 'qa_project',
+    expectedIssuer: firebaseIssuer,
+    expectedAudience: 'qa_project',
+    clock: () => now,
+    sessionVerifier: input => ({ ...input }),
+  });
+  const firebaseClaim = { ...claim('qa_uid_b'), issuer: firebaseIssuer };
+  assert.equal(domain.getPublicProfile(firebaseClaim, profileRow, { blockIndex: noBlocks }).publicId,
+    profile.publicId);
+  for (const issuer of [
+    'https://securetoken.google.com/other_project',
+    'http://securetoken.google.com/qa_project',
+    firebaseIssuer + '/',
+    firebaseIssuer + '?x=1',
+    'https://securetoken.google.com/qa_project ',
+    'https://evil.example/qa_project',
+    'qa_issuer',
+  ]) {
+    throwsCode(() => domain.getPublicProfile({ ...firebaseClaim, issuer }, profileRow, { blockIndex: noBlocks }),
+      'INVALID_SESSION');
+  }
+  // Audience also exact-match; provider URL form supported when configured.
+  const urlAudience = createProfileDomain({
+    expectedProject: 'qa_project',
+    expectedIssuer: firebaseIssuer,
+    expectedAudience: 'https://securetoken.google.com/qa_project',
+    clock: () => now,
+    sessionVerifier: input => ({ ...input }),
+  });
+  assert.equal(urlAudience.getPublicProfile({
+    ...firebaseClaim,
+    audience: 'https://securetoken.google.com/qa_project',
+  }, profileRow, { blockIndex: noBlocks }).publicId, profile.publicId);
+  throwsCode(() => urlAudience.getPublicProfile({ ...firebaseClaim, audience: 'qa_project' }, profileRow,
+    { blockIndex: noBlocks }), 'INVALID_SESSION');
+  for (const badExpected of ['https://securetoken.google.com/', 'https://securetoken.google.com/a/b',
+    'http://securetoken.google.com/qa_project', 'https://securetoken.google.com/qa_project/', ' ']) {
+    throwsCode(() => createProfileDomain({
+      expectedProject: 'qa_project',
+      expectedIssuer: badExpected,
+      expectedAudience: 'qa_project',
+      clock: () => now,
+    }), 'INVALID_OPTIONS');
+  }
 });

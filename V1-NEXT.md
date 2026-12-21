@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M01-A-HOTFIX-01 · STOP review CHATGPT-1 dan CHATGPT-2
+
+Tinjau commit hotfix lokal di atas `235fcf6`, 6 regresi baru dan bukti 40/40 PASS. Tidak ada push/merge/runtime. Tutup temuan review sebelum integrasi.
+
 ## M01-A · STOP review CHATGPT-1 dan CHATGPT-2
 
 Tinjau [laporan M01-A](docs/v1/contracts/M01-A.md), diff whitelist modul/tes/checkpoint, dan bukti 34/34 PASS. Periksa kontrak DTO, batas staf default-deny, audit hook, PATCH visibilitas, interface sesi, karantina UID dan batas bukti. Branch lokal `v1-m01a-profile-domain` belum di-push/merge. Jangan sambungkan ke runtime atau membuka H2 sebelum review dan mandat pemilik.
