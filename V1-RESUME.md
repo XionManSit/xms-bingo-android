@@ -1,5 +1,9 @@
 # Resume V1
 
+## M07-A · IN_PROGRESS · CODEX-1
+
+Basis kandidat GitHub `76964fa781e9e17a9d4d110b84e10ade6bba0f46`. Mandat tercatat di koordinasi `5806abc`. Satu writer pada `v1-m07a-codex-1`. Target gateway sesi/peran/audit lokal dengan validasi dan penolakan saat port gagal, 71 regresi ditambah tes M07-A. Tanpa push aplikasi atau integrasi provider.
+
 ## M11-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Branch lokal `v1-ultimate-arena-candidate` dibuat dari baseline remote yang terverifikasi `add3bb23cfe6ba128e72698c6358a54a50740ab9`, lalu maju dengan `git merge --ff-only` ke `5cf8a5ec75a25366578b88b1d027e3077559b775`. ZIP review terverifikasi dengan SHA-256 `a3968318098d7d11ee52ce526392dd2525d0ae7cf3d3963937c45c434e36afc5`. Patch ZIP sama dengan diff kumulatif baseline dan target. Tidak terlihat konflik writer pada checkout, branch remote, atau laporan koordinasi yang diperiksa. WIP perangkat lain tidak dapat diinspeksi dari cloud. Checkpoint hanya mengubah empat dokumen V1. Source aplikasi belum di-push.
