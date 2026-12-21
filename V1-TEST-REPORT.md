@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## P0-LOCAL-QA-02
+
+**PASS sintetis: 23/23**, 7 regresi lama dan 16 tambahan, tanpa jaringan atau instalasi. DTO malformed, block dua arah, auth dummy, reauth, staff, versi PATCH, karantina UID, restore, watermark, crash, fence dan rollback. [Matriks expected/actual dan limit](docs/v1/contracts/P0-LOCAL-QA-02.md). Runtime/Auth nyata/Rules/RLS, backup terenkripsi, staging, build dan rilis NOT RUN; H0 BLOCKED/UNKNOWN.
+
 ## P0-LOCAL-PREP-01
 
 Harness Node sintetis tanpa rute jaringan **PASS 7/7**. Proyeksi DTO, input tak sah, UID, rekonsiliasi, replay, dan penolakan batch konflik diperiksa. Runtime aplikasi, layanan cloud, cutover/rollback staging, biaya operasional dan build APK **NOT RUN** atau **BLOCKED** sesuai [laporan](docs/v1/contracts/P0-LOCAL-PREP-01.md).

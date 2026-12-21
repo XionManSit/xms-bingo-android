@@ -1,5 +1,9 @@
 # Berikutnya
 
+## P0-LOCAL-QA-02 · STOP review CHATGPT-1
+
+Tinjau [laporan](docs/v1/contracts/P0-LOCAL-QA-02.md), diff whitelist, bukti 23 tes dan limit model. Putusan akhir collision UID dan scope staff terbuka. H0/Cloudflare ditunda; runtime, staging, lockfile, build, CI dan rilis tidak diizinkan. Jangan aktivasi agen lain.
+
 ## P0-LOCAL-PREP-01 · Review CHATGPT-1
 
 Tinjau [laporan lokal](docs/v1/contracts/P0-LOCAL-PREP-01.md), batas fixture dan bukti push. H0 operasional masih BLOCKED. Implementasi M01–M13, H2, staging, build dan rilis membutuhkan mandat lain.

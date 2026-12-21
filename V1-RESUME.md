@@ -1,5 +1,11 @@
 # Resume V1
 
+## P0-LOCAL-QA-02 · Checkpoint
+
+- Mandat koordinasi 77aca7a764773005c6db196964c2bbd03c0a0cc2; baseline kandidat 5ffa141e7106aff60497a02dd58fd26952e6d592.
+- 23/23 PASS, Node 24.24.0, socket diblokir seccomp; 7 tes lama tidak diubah. [Laporan](docs/v1/contracts/P0-LOCAL-QA-02.md).
+- Commit checkpoint adalah commit yang menambahkan laporan; verifikasi remote SHA sebelum lanjut. WAIT_REVIEW_CHATGPT_1, tidak ada mandat berikutnya.
+
 ## P0-LOCAL-PREP-01 · Handover CODEX-2
 
 - Parent kandidat `66dc8d86f44e544131ef3c8914819a87145515f3`. Mandat awal pada koordinasi `61610026c698ffa3f882fc731f2d4cc860e1de85`. Pemilik menugaskan CODEX-2 sebagai pengganti sementara CODEX-1.

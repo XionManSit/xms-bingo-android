@@ -1,5 +1,9 @@
 # Progres V1
 
+## P0-LOCAL-QA-02 · WAIT_REVIEW_CHATGPT_1
+
+Regresi lokal sintetis 23/23 PASS (7 lama + 16 baru); keamanan/privasi, konflik UID, restore, watermark, crash, fence dan rollback model. [Laporan dan batas bukti](docs/v1/contracts/P0-LOCAL-QA-02.md). H0 operasional BLOCKED/UNKNOWN; M01–M13 TODO/WAIT, H2–H8 belum dibuka.
+
 ## P0-LOCAL-PREP-01 · CODEX-2 selesai, tunggu review
 
 Tujuh tes sintetis lulus untuk DTO, input dan rekonsiliasi migrasi UID. Pekerjaan terdahulu dipertahankan. Inventaris mencatat lockfile Functions tersedia dan root lockfile masih belum ada. [Laporan](docs/v1/contracts/P0-LOCAL-PREP-01.md)
