@@ -6,3 +6,5 @@
 - [ ] Regresi 13 game, AI, UI, admin, ekonomi, hybrid dan perangkat fisik.
 - [ ] APK signed yang reproducible, upgrade dengan data terjaga, identitas APK, audit keamanan dan pemindaian malware.
 - [ ] Persetujuan pemilik untuk distribusi.
+
+[Gerbang M13-A](docs/v1/contracts/M13-A.md#gerbang-rilis) memisahkan hasil regresi lokal dari provider, biaya runtime, perangkat dan penerimaan rilis. Gerbang rilis tetap BLOCKED.

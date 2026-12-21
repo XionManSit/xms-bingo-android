@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M13-A · WAIT_REVIEW_CHATGPT_1
+
+**111 PASS**, 0 gagal/skip pada Node v24.22.3. Runner per suite membuktikan 98 regresi fondasi dan verifier mencocokkan SHA, fingerprint matriks, digest serta hitungan TAP. 13 tes tambahan memeriksa validator/gerbang/recovery. Paket review membawa bukti SHA final; provider/CI/runtime/APK belum diuji. [Perintah verifikasi](docs/v1/contracts/M13-A.md#pencatatan-dan-validasi).
+
 ## M08-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Kode teruji `92c8ac3169c6ab8d8b665b46505b9a0afd23f47e` setelah fast-forward lokal. Node `v24.22.3`. **98 PASS** (83 regresi dan 15 tes M08-A), 0 fail, 0 skipped, 0 cancelled, 0 todo. Checkpoint tidak mengubah kode.

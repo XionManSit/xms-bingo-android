@@ -1,5 +1,9 @@
 # Resume V1
 
+## M13-A · WAIT_REVIEW_CHATGPT_1
+
+Branch kerja `v1-m13a-codex-1`, baseline kandidat `ecb429a875d8c2681a18ee58855688d08f0fb346`. Kode QA commit `6aae36c4221034e7d9f517cafdb37cfcac31b83c`; bukti review dihasilkan untuk commit checkpoint final. Batas kontrak dan cara verifikasi tercatat di [M13-A](docs/v1/contracts/M13-A.md). Source aplikasi tidak di-push.
+
 ## M13-A · IN_PROGRESS · CODEX-1
 
 Baseline kandidat `ecb429a875d8c2681a18ee58855688d08f0fb346`, mandat `2d445b4e160310c1cef79e76b819e412a62524cf`. Satu writer pada `v1-m13a-codex-1`. Target matriks regresi untuk M01/M05/M11/M07/M08, bukti SHA, validator dan gerbang fail-closed, recovery baca-saja, inventaris duplikasi/gap, 98 regresi serta tes negatif baru. Tanpa CI, provider, build, atau push aplikasi.

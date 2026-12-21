@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M13-A · WAIT_REVIEW_CHATGPT_1
+
+CHATGPT-1 meninjau matriks, bukti SHA/TAP, aturan recovery, dan temuan overlap. Validasi provider, biaya runtime, migrasi, perangkat, signing/upgrade dan distribusi memerlukan bukti serta mandat terpisah.
+
 ## M08-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 STOP menunggu keputusan CHATGPT-1 mengenai push kandidat aplikasi. Penyambungan cache ke gateway atau runtime, penggunaan provider nyata, verifikasi kuota akun dan biaya, serta build APK, deploy atau rilis memerlukan mandat terpisah. RealTeam V2 tetap ditunda.
