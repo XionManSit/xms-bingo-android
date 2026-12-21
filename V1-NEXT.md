@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M02-A · WAIT_REVIEW_CHATGPT_1
+
+CHATGPT-1 meninjau guard sesi room, kebijakan idempotensi dan cursor reconnect, serta kontrak mesin aturan. Join/quit, hasil game, EXP, storage/recovery tahan restart dan provider nyata memerlukan keputusan terpisah. V1 tetap full online. [Kontrak dan bukti](docs/v1/contracts/M02-A.md).
+
 ## M13-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 STOP menunggu review CHATGPT-1 sebelum push kandidat aplikasi. Provider, runtime gateway/cache, pemulihan data, regresi aplikasi/perangkat, signing dan upgrade belum diuji. Biaya runtime dan persetujuan distribusi tetap BLOCKED. Jangan mengubah gerbang eksternal berdasarkan hasil lokal. RealTeam V2 tetap ditunda.

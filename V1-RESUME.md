@@ -1,5 +1,9 @@
 # Resume V1
 
+## M02-A · WAIT_REVIEW_CHATGPT_1
+
+Branch lokal `v1-m02a-codex-1`, baseline `8dc691506b6f81d1a3a8b2ecff7e03f7ad9aa31f`. Otoritas room sintetis memakai validasi sesi M11-A dan port M07-A. Patch, bukti uji dan checkpoint siap untuk review. Source belum di-push. [Kontrak dan bukti](docs/v1/contracts/M02-A.md).
+
 ## M02-A · IN_PROGRESS · CODEX-1
 
 Baseline kandidat `8dc691506b6f81d1a3a8b2ecff7e03f7ad9aa31f`, mandat koordinasi `b188b617dc770aef5600f2335381ce20ed0ecee8`. Satu writer pada `v1-m02a-codex-1`. Target room dan reconnect sintetis melalui port tepercaya M11-A/M07-A, event berurutan/idempoten, penolakan sesi dicabut, 111 regresi utuh dan tes M02-A. Kebijakan permainan, quit dan runtime di luar unit ini.

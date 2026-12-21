@@ -1,11 +1,10 @@
 'use strict';
 
-const { types: { isPromise, isProxy } } = require('node:util');
+const { types: { isProxy } } = require('node:util');
+const { createGatewayRequest, GatewayError, identifier, record, validProof } = require('./gateway-ports.cjs');
 const { createBlockIndex, ProfileError } = require('../profile/profile-domain.cjs');
 const { createSecurityDomain } = require('../security/security-domain.cjs');
 
-const ID = /^[A-Za-z0-9_-]{1,64}$/;
-const PROOF = /^[A-Za-z0-9._~-]{1,4096}$/;
 const PUBLIC_PATH = /^\/v1\/profiles\/([A-Za-z0-9_-]{1,64})$/;
 const ROLES = new Set(['player', 'moderator', 'admin', 'admin-primary']);
 const HEADERS = Object.freeze({ 'Cache-Control': 'no-store' });
@@ -13,36 +12,6 @@ const PORTS = [
   'isAvailable', 'clock', 'verifySessionProof', 'readRoleAssignment',
   'readProfileByUid', 'readProfileByPublicId', 'readBlocksFor', 'auditHook',
 ];
-
-class GatewayError extends Error {
-  constructor(code) {
-    super(code);
-    this.code = code;
-  }
-}
-
-function plain(value) {
-  if (!value || typeof value !== 'object' || isProxy(value)) return false;
-  const proto = Object.getPrototypeOf(value);
-  return proto === Object.prototype || proto === null;
-}
-
-function record(value, keys, exact = false) {
-  if (!plain(value) || 'then' in value) return null;
-  if (exact && Reflect.ownKeys(value).length !== keys.length) return null;
-  const copy = {};
-  for (const key of keys) {
-    const property = Object.getOwnPropertyDescriptor(value, key);
-    if (exact && !property) return null;
-    if (property && !Object.hasOwn(property, 'value')) return null;
-    copy[key] = property?.value;
-  }
-  return copy;
-}
-
-function identifier(value) {
-  return typeof value === 'string' && ID.test(value);
-}
 
 function response(status, key, value) {
   return Object.freeze({ status, headers: HEADERS, body: Object.freeze({ [key]: value }) });
@@ -109,30 +78,11 @@ function createGateway({ expectedProject, expectedIssuer, expectedAudience, port
     const isSelf = input.path === '/v1/me';
     const match = PUBLIC_PATH.exec(input.path);
     if (input.method !== 'GET' || (!isSelf && !match)) return failure(403, 'FORBIDDEN');
-    if (typeof input.proof !== 'string' || !PROOF.test(input.proof)) return failure(401, 'INVALID_SESSION');
+    if (!validProof(input.proof)) return failure(401, 'INVALID_SESSION');
     if (!complete) return failure(503, 'GATEWAY_UNAVAILABLE');
 
-    // A fresh health/identity/directory decision is required for each request.
-    // Keep failure state local to this call because M01/M11 mask port errors.
-    let portFailure;
-    function call(name, args, code = 'GATEWAY_UNAVAILABLE') {
-      try {
-        const result = Reflect.apply(configured[name], undefined, args);
-        if (isPromise(result)) {
-          Promise.prototype.then.call(result, undefined, () => {});
-          throw new GatewayError(code);
-        }
-        return result;
-      } catch {
-        portFailure = code;
-        throw new GatewayError(code);
-      }
-    }
-
-    function requireAvailable() {
-      if (call('isAvailable', []) !== true) throw new GatewayError('GATEWAY_UNAVAILABLE');
-    }
-
+    const gatewayRequest = createGatewayRequest(configured);
+    const { call, requireAvailable, audit } = gatewayRequest;
     try {
       requireAvailable();
       const security = createSecurityDomain({
@@ -142,15 +92,14 @@ function createGateway({ expectedProject, expectedIssuer, expectedAudience, port
         readRoleAssignment(uid, context) {
           const current = record(call('readRoleAssignment', [uid, context]), ['uid', 'project', 'role']);
           if (current?.uid !== uid || current.project !== expectedProject || !ROLES.has(current.role)) {
-            portFailure = 'GATEWAY_UNAVAILABLE';
-            throw new GatewayError(portFailure);
+            throw gatewayRequest.fail();
           }
           return current;
         },
-        auditHook: event => call('auditHook', [event], 'AUDIT_FAILED'),
+        auditHook: audit,
       });
       const mode = isSelf ? 'private' : 'public';
-      let audit;
+      let auditEvent;
       const dto = security.createProfiles().readGatewayProfile(input.proof, mode, actor => {
         const key = isSelf ? actor.uid : match[1];
         const row = call(isSelf ? 'readProfileByUid' : 'readProfileByPublicId', [key]);
@@ -162,7 +111,7 @@ function createGateway({ expectedProject, expectedIssuer, expectedAudience, port
         const context = isSelf ? undefined : {
           blockIndex: readBlockIndex(call('readBlocksFor', [actor.uid, snapshot.firebaseUid]), actor.uid, snapshot.firebaseUid),
         };
-        audit = Object.freeze({
+        auditEvent = Object.freeze({
           action: isSelf ? 'profile-private-read' : 'profile-public-read',
           actorUid: actor.uid,
           ...(isSelf ? {} : { targetPublicId: key }),
@@ -170,10 +119,10 @@ function createGateway({ expectedProject, expectedIssuer, expectedAudience, port
         return { row: snapshot, context };
       });
       requireAvailable();
-      if (call('auditHook', [audit], 'AUDIT_FAILED') !== true) throw new GatewayError('AUDIT_FAILED');
+      audit(auditEvent);
       return response(200, 'data', dto);
     } catch (error) {
-      return portFailure ? failure(503, portFailure) : classify(error);
+      return gatewayRequest.failure ? failure(503, gatewayRequest.failure) : classify(error);
     }
   }
 

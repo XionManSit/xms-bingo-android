@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M02-A · WAIT_REVIEW_CHATGPT_1
+
+**125 PASS**, 0 gagal/skip pada Node v24.22.3. Sesi dicabut, binding yang salah, data rusak, gap, replay konflik dan kegagalan audit diuji. Runtime multiplayer, provider, game E2E, perangkat dan APK **NOT RUN**. [Kontrak dan bukti](docs/v1/contracts/M02-A.md).
+
 ## M13-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Kode teruji `a0120cc88a2b11f08f41e8e023b421f39d82cba1` setelah fast-forward; checkpoint ini tidak mengubah kode. Node `v24.22.3`. **111 PASS** (98 fondasi + 13 M13-A), 0 fail, 0 skip, 0 cancelled, 0 todo.

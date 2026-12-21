@@ -63,14 +63,11 @@ function snapshot(raw, keys, code) {
   return result;
 }
 
-function createSecurityDomain({
-  expectedProject, expectedIssuer, expectedAudience, clock, verifySessionProof,
-  readRoleAssignment, readRecipientSession, verifyGlobalRtpVersion, auditHook,
+function createSessionAuthority({
+  expectedProject, expectedIssuer, expectedAudience, clock, verifySessionProof, readRoleAssignment,
 } = {}) {
   if (!identifier(expectedProject) || !boundaryValue(expectedIssuer) || !boundaryValue(expectedAudience) ||
-      [clock, verifySessionProof, readRoleAssignment, auditHook].some(port => typeof port !== 'function') ||
-      (readRecipientSession !== undefined && typeof readRecipientSession !== 'function') ||
-      (verifyGlobalRtpVersion !== undefined && typeof verifyGlobalRtpVersion !== 'function')) {
+      [clock, verifySessionProof, readRoleAssignment].some(port => typeof port !== 'function')) {
     deny('INVALID_OPTIONS');
   }
   const boundary = Object.freeze({ expectedProject, expectedIssuer, expectedAudience });
@@ -84,7 +81,7 @@ function createSecurityDomain({
   function verifiedSession(raw, ctx) {
     const session = snapshot(raw, [
       'uid', 'project', 'issuer', 'audience', 'signatureValid', 'active', 'revoked', 'disabled',
-      'expires', 'expiresAt', 'authTime',
+      'expires', 'expiresAt', 'authTime', 'sessionId',
     ], 'INVALID_SESSION');
     const expiresAt = session.expiresAt === undefined ? session.expires : session.expiresAt;
     if (!identifier(session.uid) || session.project !== expectedProject || session.issuer !== expectedIssuer ||
@@ -92,7 +89,8 @@ function createSecurityDomain({
         session.active !== true || session.revoked !== false || session.disabled !== false ||
         !seconds(expiresAt) || expiresAt <= ctx.now ||
         (session.expires !== undefined && session.expires !== expiresAt) ||
-        !seconds(session.authTime) || session.authTime > ctx.now) deny('INVALID_SESSION');
+        !seconds(session.authTime) || session.authTime > ctx.now ||
+        (session.sessionId !== undefined && !identifier(session.sessionId))) deny('INVALID_SESSION');
     const role = snapshot(synchronous(readRoleAssignment, [session.uid, ctx], 'ROLE_UNAVAILABLE'),
       ['uid', 'project', 'role'], 'ROLE_UNAVAILABLE');
     if (role.uid !== session.uid || role.project !== expectedProject || !ROLES.has(role.role)) {
@@ -106,6 +104,25 @@ function createSecurityDomain({
     const ctx = Object.freeze({ ...boundary, now });
     return verifiedSession(synchronous(verifySessionProof, [proof, ctx], 'INVALID_SESSION'), ctx);
   }
+
+  return Object.freeze({
+    boundary, readClock, verifiedSession, sessionVerifier,
+    authenticate: proof => sessionVerifier(proof, { now: readClock() }),
+  });
+}
+
+function createSecurityDomain({
+  expectedProject, expectedIssuer, expectedAudience, clock, verifySessionProof,
+  readRoleAssignment, readRecipientSession, verifyGlobalRtpVersion, auditHook,
+} = {}) {
+  if (typeof auditHook !== 'function' ||
+      (readRecipientSession !== undefined && typeof readRecipientSession !== 'function') ||
+      (verifyGlobalRtpVersion !== undefined && typeof verifyGlobalRtpVersion !== 'function')) {
+    deny('INVALID_OPTIONS');
+  }
+  const { boundary, readClock, verifiedSession, sessionVerifier } = createSessionAuthority({
+    expectedProject, expectedIssuer, expectedAudience, clock, verifySessionProof, readRoleAssignment,
+  });
 
   function permits(actor, action, now) {
     if (action === 'coin-return') return actor.role === 'player';
@@ -180,4 +197,4 @@ function createSecurityDomain({
   return Object.freeze({ createLedger, createProfiles, authorizeGlobalRtpChange });
 }
 
-module.exports = { createSecurityDomain, SecurityError };
+module.exports = { createSecurityDomain, createSessionAuthority, SecurityError };

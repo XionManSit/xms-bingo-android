@@ -1,5 +1,9 @@
 # Progres V1
 
+## M02-A · WAIT_REVIEW_CHATGPT_1
+
+M02-A lokal **PASS 125/125** (111 regresi + 14 tes positif/negatif). Snapshot room sintetis, sequence, deduplikasi dan reconnect tanpa pengaitan runtime. [Kontrak dan bukti](docs/v1/contracts/M02-A.md).
+
 ## M13-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Mandat integrasi tercatat di koordinasi `2517b9dea4ecdf0b9fe35f13cb5898daa61af078`. Kandidat lokal maju tanpa konflik dari `ecb429a875d8c2681a18ee58855688d08f0fb346` ke `a0120cc88a2b11f08f41e8e023b421f39d82cba1`. Uji ulang **111/111 PASS**. Gerbang rilis tetap BLOCKED.
