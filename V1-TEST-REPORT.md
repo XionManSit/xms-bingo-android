@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M01-A-INTEGRATION-01
+
+**PASS lokal 42/42** setelah fast-forward integrasi `7c5a8ed` ke `v1-ultimate-arena-candidate` (Node `v24.24.0`): 23 regresi lama + 11 tes keamanan M01-A + 8 regresi hotfix. Perintah: `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs`. Tanpa jaringan, dependency, Firebase, runtime, build atau CI. Catatan runtime: `auditHook` wajib dikonfigurasi dan sinkron mengembalikan `true` sebelum penggunaan runtime; H0 tetap BLOCKED/UNKNOWN.
+
 ## M01-A-HOTFIX-02
 
 **PASS lokal 42/42** Node `v24.24.0`: 40 tes sebelumnya dipertahankan dan 2 regresi baru (audit hook fail-closed termasuk false/thenable rusak/error; committed store non-kosong ditahan karantina). Tanpa jaringan, dependency, Firebase, runtime, build atau CI; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M01-A.md).

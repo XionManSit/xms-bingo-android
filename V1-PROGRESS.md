@@ -1,5 +1,9 @@
 # Progres V1
 
+## M01-A-INTEGRATION-01 · WAIT_REVIEW_CHATGPT_1 (lokal, belum di-push)
+
+M01-A + HOTFIX-01 + HOTFIX-02 (`235fcf6`, `84f6eb9`, `7c5a8ed`) diintegrasikan ke `v1-ultimate-arena-candidate` via fast-forward dari baseline `fca3149`; remote GitHub masih `fca3149`, tanpa konflik. **42/42 PASS** ulang setelah integrasi. Sebelum penggunaan runtime, `auditHook` wajib dikonfigurasi dan harus sinkron mengembalikan `true`; tanpa itu operasi ber-audit gagal tertutup. [Laporan](docs/v1/contracts/M01-A.md). Belum di-push/merge ke main; H0 tetap BLOCKED/UNKNOWN.
+
 ## M01-A-HOTFIX-02 · WAIT_REVIEW_CHATGPT_1_CHATGPT_2 (lokal, belum di-push)
 
 Audit hook kini hanya menerima `true` sinkron dan gagal tertutup untuk false/thenable rusak/error; `committed` non-kosong ditahan `quarantine` (`committed-unverified`) tanpa menebak struktur. **42/42 PASS** (40 lama + 2 regresi). [Laporan](docs/v1/contracts/M01-A.md).

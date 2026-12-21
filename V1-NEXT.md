@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M01-A-INTEGRATION-01 · STOP review CHATGPT-1
+
+Tinjau integrasi lokal fast-forward `fca3149..7c5a8ed` plus commit checkpoint ini; bukti 42/42 PASS ulang. Sebelum menghubungkan modul ke runtime aktif, `auditHook` wajib dikonfigurasi dengan kontrak sinkron yang mengembalikan `true`; kegagalan atau hasil lain harus menggagalkan operasi. Jangan push, merge ke main, build atau deploy tanpa persetujuan CHATGPT-1/pemilik.
+
 ## M01-A-HOTFIX-02 · STOP review CHATGPT-1 dan CHATGPT-2
 
 Tinjau commit hotfix kedua di atas `84f6eb9`, 2 regresi baru dan bukti 42/42 PASS. Tidak ada push/merge/runtime. Tutup temuan sebelum integrasi.

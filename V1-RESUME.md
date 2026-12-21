@@ -1,5 +1,12 @@
 # Resume V1
 
+## M01-A-INTEGRATION-01 · Checkpoint lokal
+
+- Integrasi lokal ke `v1-ultimate-arena-candidate`: fast-forward `fca3149` → `7c5a8ed` (M01-A + HOTFIX-01 + HOTFIX-02), tanpa konflik. Remote `origin/v1-ultimate-arena-candidate` diperiksa tetap `fca3149`; branch lokal ahead 3 sebelum commit checkpoint ini, belum di-push.
+- **42/42 PASS** ulang setelah integrasi: `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs` (Node `v24.24.0`, tanpa jaringan/dependency).
+- **Syarat runtime:** `auditHook` wajib dikonfigurasi sebelum modul dipakai di runtime; harus sinkron dan hanya `true` yang diterima, hasil lain/throw/Promise gagal tertutup `AUDIT_FAILED`.
+- Detail: [M01-A](docs/v1/contracts/M01-A.md). Status WAIT_REVIEW_CHATGPT_1; STOP tanpa push.
+
 ## M01-A-HOTFIX-02 · Checkpoint lokal
 
 - Lanjutan `84f6eb93125b91d88fe33431a18622255cb2fd28` di `v1-m01a-profile-domain`; belum di-push/merge.
