@@ -14,7 +14,8 @@ V1-INIT-01 adalah satu-satunya mandat aktif untuk commit ini. CODEX-1 adalah pen
 | M08 P0 | Kuota/cache/biaya | HERMES-2 | TODO / WAIT |
 | M09 P1 | UI/nav/accessibility | GEMINI-2 | TODO / WAIT |
 | M10 P1 | Grafis/audio/performa | GEMINI-2 | TODO / WAIT |
-| M11 P0 | Security/auth/audit | CODEX-2 jika diizinkan, atau CODEX-1 serial | TODO / WAIT |
-| M12 P1 | APK/build/update/branding | CODEX-1 untuk berkas integrasi | TODO / WAIT |
+| M11 P0 | Security/auth/audit | HERMES-1 | TODO / WAIT |
+| M12 P1 | APK/build/update/branding | CODEX-2 hanya setelah izin terpisah. Jika belum diizinkan, CODEX-1 secara serial setelah mendapat mandat. | TODO / WAIT |
+| M13 P0–P2 | QA, build dan governance | CHATGPT-1 koordinasi, CHATGPT-2 review independen, CODEX-1 integrasi dan penulisan setelah mandat | TODO / WAIT |
 
 CHATGPT-1 mengoordinasi tugas dan review inisialisasi. CHATGPT-2 meninjau bukti QA secara independen. CODEX-2 tetap STANDBY. File kontrak yang dipakai lintas unit ditangani secara serial oleh integrator setelah review.
