@@ -1,5 +1,15 @@
 # Pengujian V1-INIT-01
 
+## M02-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Kode teruji `d17900ed9cbd0dbb377867b464d0912faafd2c55` setelah fast-forward lokal. Node `v24.22.3`. **125 PASS** (111 regresi + 14 M02-A), 0 fail, 0 skip, 0 cancelled, 0 todo. Checkpoint ini tidak mengubah kode.
+
+```bash
+node --test --test-isolation=none --test-reporter=tap tools/v1/domain/{budget,gateway,ledger,profile,security}/*.test.cjs tools/v1/local-prep/*.test.cjs tools/v1/qa/*.test.cjs tools/v1/multiplayer/room-domain.test.cjs
+```
+
+Multiplayer/provider nyata, game E2E, dan runtime **NOT RUN**. Biaya runtime dan kesiapan rilis tetap **BLOCKED**. Simulasi tidak menciptakan mode offline aplikasi.
+
 ## M02-A · WAIT_REVIEW_CHATGPT_1
 
 **125 PASS**, 0 gagal/skip pada Node v24.22.3. Sesi dicabut, binding yang salah, data rusak, gap, replay konflik dan kegagalan audit diuji. Runtime multiplayer, provider, game E2E, perangkat dan APK **NOT RUN**. [Kontrak dan bukti](docs/v1/contracts/M02-A.md).
