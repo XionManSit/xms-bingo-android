@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M02-B-HOTFIX-01 · PASS lokal · WAIT_REVIEW_CHATGPT_1
+
+CHATGPT-1 meninjau paket M02-B dan pengujian undangan lama. Kebijakan matchmaking, kapasitas per game, undangan, syarat memulai, quit/forfeit, hadiah dan EXP memerlukan keputusan pemilik. Integrasi/runtime dan push aplikasi menunggu mandat. [Kontrak dan bukti](docs/v1/contracts/M02-B.md).
+
 ## M02-B · STOP · Tes gagal
 
 Menunggu arahan setelah tes gagal. Pemeriksaan berikutnya, bila diizinkan, adalah menyiapkan fixture berkapasitas cukup untuk mengirim undangan sebelum pengundang keluar, sehingga tes mencapai skenario keluar dan masuk kembali. Jangan integrasikan/push source atau menyatakan PASS.

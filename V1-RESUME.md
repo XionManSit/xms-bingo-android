@@ -1,5 +1,9 @@
 # Resume V1
 
+## M02-B-HOTFIX-01 · PASS lokal · WAIT_REVIEW_CHATGPT_1
+
+HOTFIX-01 melanjutkan WIP `3ea42ee9d07c56bfda9355ae14d94b3d9e948410` pada `v1-m02b-codex-1`. Baseline `cf40bbe7597950e0716c0e5b155207dfb17ddfa6`, mandat `a2f40870427e59f2d7c33a68c6b747404ef6b087`. Hanya fixture undangan yang disesuaikan pada hotfix; implementasi lobby WIP tidak berubah. Source belum di-push. [Kontrak dan bukti](docs/v1/contracts/M02-B.md).
+
 ## M02-B · STOP · Tes gagal
 
 Baseline kandidat `cf40bbe7597950e0716c0e5b155207dfb17ddfa6`. Branch kerja `v1-m02b-codex-1` menyimpan perubahan lobby dan tes sebagai WIP lokal. Setelah tes tambahan gagal, hentikan perubahan kode sesuai mandat. Paket review belum dibuat.

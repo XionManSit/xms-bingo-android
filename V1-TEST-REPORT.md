@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M02-B-HOTFIX-01 · PASS lokal · WAIT_REVIEW_CHATGPT_1
+
+**143 PASS**, 0 gagal, skip, cancelled, dan todo pada Node v24.22.3. Kasus sebelumnya kini melewati penyiapan undangan serta menegaskan penolakan `INVITE_UNAVAILABLE` ketika kursi masih tersedia dan undangan belum kedaluwarsa. Perintah di kontrak M02-B. [Kontrak dan bukti](docs/v1/contracts/M02-B.md).
+
 ## M02-B · STOP · Tes gagal
 
 Run terakhir Node v24.22.3, 143 tes, 142 PASS, 1 FAIL, 0 skip. Kasus `M02-B does not revive a departed inviter’s pending invitation after rejoining` berhenti dengan `ROOM_FULL` saat menyiapkan undangan, karena fixture berkapasitas dua telah berisi dua anggota. Perilaku setelah keluar/bergabung kembali belum dievaluasi. Log `/workspace/M02-B-test.tap`.

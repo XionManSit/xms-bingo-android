@@ -1,5 +1,9 @@
 # Progres V1
 
+## M02-B-HOTFIX-01 · PASS lokal · WAIT_REVIEW_CHATGPT_1
+
+Fixture sintetis undangan diberi satu kursi kosong. Setelah pengundang keluar dan bergabung kembali, undangan lama tidak muncul atau dapat diterima. **143/143 PASS**. Tidak ada perubahan kapasitas produksi. [Kontrak dan bukti](docs/v1/contracts/M02-B.md).
+
 ## M02-B · STOP · Tes gagal
 
 M02-B **BLOCKED untuk review**. Run awal 142/142 PASS. Run terakhir setelah penambahan kasus undangan **142 PASS / 1 FAIL / 0 skip** dari 143 tes. Tidak ada keputusan runtime, matchmaking produksi, quit/forfeit, hadiah atau EXP.
