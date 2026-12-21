@@ -1,5 +1,9 @@
 # Resume V1
 
+## M13-A · IN_PROGRESS · CODEX-1
+
+Baseline kandidat `ecb429a875d8c2681a18ee58855688d08f0fb346`, mandat `2d445b4e160310c1cef79e76b819e412a62524cf`. Satu writer pada `v1-m13a-codex-1`. Target matriks regresi untuk M01/M05/M11/M07/M08, bukti SHA, validator dan gerbang fail-closed, recovery baca-saja, inventaris duplikasi/gap, 98 regresi serta tes negatif baru. Tanpa CI, provider, build, atau push aplikasi.
+
 ## M08-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Branch lokal `v1-ultimate-arena-candidate` di-fast-forward dari baseline GitHub `2d2f1631a1586b74c0960582230b4e1693f43807` ke `92c8ac3169c6ab8d8b665b46505b9a0afd23f47e`. ZIP review terverifikasi SHA-256 `5225fd554e254b3651f933d7479933c1ed36909de3458d95d13962774a885765` dan patch identik dengan diff sembilan file M08-A. Tidak terlihat konflik writer pada worktree, ref atau laporan koordinasi yang diperiksa. WIP di perangkat lain tidak dapat diperiksa. Worktree bersih. Checkpoint hanya mengubah empat dokumen V1 dan kandidat GitHub tetap pada baseline.
