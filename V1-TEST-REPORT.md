@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M05-A-HOTFIX-01
+
+**PASS lokal 58/58** Node `v24.24.0` tanpa jaringan/dependency: seluruh 54 tes sebelumnya dipertahankan dan 4 blok tes negatif hotfix ditambahkan (otorisasi penerima admin dan penolakan transfer antarpemain, integritas state/jurnal/receipt/store idempotensi/EXP serta penolakan bypass/tamper, reserved tidak dapat dibelanjakan/dikembalikan melebihi saldo tersedia dan state reserved invalid ditolak, sesi fail-closed untuk `signatureValid` ambigu/Promise/thenable). Tanpa push/merge/runtime/build/CI; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M05-A.md).
+
 ## M05-A
 
 **PASS lokal 54/54** Node `v24.24.0`: 42 tes sebelumnya utuh dan 12 tes keamanan ledger/koin/EXP (akun nol, batas eksplisit, grant/admin self grant/reauth, return atomik, nonnegatif/overflow/versi, idempotensi, jurnal append-only, audit sinkron fail-closed, isolasi EXP, tanpa pembelian/pencairan). Tanpa jaringan/dependency/Firebase/runtime/build/CI; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M05-A.md).

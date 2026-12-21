@@ -1,5 +1,9 @@
 # Progres V1
 
+## M05-A-HOTFIX-01 · WAIT_REVIEW_CHATGPT_1 (lokal, belum di-push)
+
+Lanjutan `4c4961d0cd011abf85fc1d9fe5137ffa6d7b63c2` di branch `v1-m05a-ledger-domain`. Empat temuan review ditutup: `returnCoins` wajib verifikasi penerima admin via `adminAuthorizer` tepercaya (transfer antarpemain ditolak), integritas state/jurnal/receipt/store idempotensi/EXP dilindungi dan divalidasi urutannya, saldo `reserved` dilindungi (`coins - reserved`) dengan state reserved tidak valid ditolak, serta sesi fail-closed menolak `signatureValid` ambigu dan verifier async. **58/58 PASS** Node `v24.24.0` (54 tes lama dipertahankan + 4 blok tes negatif hotfix). [Laporan](docs/v1/contracts/M05-A.md). Belum push/merge; STOP menunggu review CHATGPT-1.
+
 ## M05-A · WAIT_REVIEW_CHATGPT_1 (lokal, belum di-push)
 
 Modul domain ledger/koin/EXP murni `tools/v1/domain/ledger/ledger-domain.cjs` lulus **12/12 tes keamanan baru**; 42 regresi sebelumnya tetap PASS (total **54/54**). Mencakup akun nol, grant admin fresh reauth, Admin Self Coin Grant teraudit, return koin ke admin atomik, saldo nonnegatif/overflow/batas eksplisit, idempotensi dan konflik payload, versi, jurnal append-only, audit sinkron fail-closed, isolasi EXP dan penolakan field uang. [Laporan](docs/v1/contracts/M05-A.md). Branch lokal `v1-m05a-ledger-domain`; belum push/merge.

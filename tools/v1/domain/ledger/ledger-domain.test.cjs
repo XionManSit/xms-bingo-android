@@ -32,7 +32,13 @@ function claim(uid, role = 'player', extra = {}) {
   };
 }
 
-function makeDomain({ currentTime = now, verify, auditHook, config = { maxCoins: 1000, maxExp: 500 } } = {}) {
+function makeDomain({
+  currentTime = now,
+  verify,
+  auditHook,
+  adminAuthorizer,
+  config = { maxCoins: 1000, maxExp: 500 },
+} = {}) {
   return createLedgerDomain({
     expectedProject: 'qa_project',
     expectedIssuer: 'qa_issuer',
@@ -42,6 +48,7 @@ function makeDomain({ currentTime = now, verify, auditHook, config = { maxCoins:
       if (!input || input.signatureValid !== true) throw new Error('bad signature');
       return { ...input };
     }),
+    adminAuthorizer: adminAuthorizer || (uid => uid === 'qa_admin' || uid === 'qa_admin2'),
     auditHook: auditHook || (event => { auditLog.push(event); return true; }),
     config,
   });
@@ -416,4 +423,222 @@ test('M05A module stays pure: no require/I/O and atomic state model only', () =>
     expectedProject: 'qa_project', expectedIssuer: 'qa_issuer', expectedAudience: 'qa_project',
     clock: () => now, auditHook: () => true,
   }), 'INVALID_CONFIG');
+});
+
+
+test('M05A-HOTFIX-01 returnCoins requires trusted admin authorization and rejects player recipients', () => {
+  const domain = makeDomain();
+  const admin = claim('qa_admin', 'admin');
+  const player = claim('qa_player');
+  const funded = domain.grantCoins(admin, makeState(), 'qa_player', grantInput('fundret', 0, 30));
+  const state = funded.state;
+  const before = structuredClone(state);
+  const input = {
+    idempotencyKey: 'retauth', version: 1, adminVersion: 0, amount: 10, category: 'qa_return',
+  };
+  const audits = auditLog.length;
+
+  throwsCode(() => domain.returnCoins(player, state, 'qa_player2', input), 'FORBIDDEN');
+  for (const adminAuthorizer of [
+    () => { throw new Error('directory down'); },
+    () => Promise.resolve(true),
+    () => ({ then() {} }),
+    () => 'true',
+    () => 1,
+    () => null,
+    () => undefined,
+    () => ({}),
+  ]) {
+    const broken = makeDomain({ adminAuthorizer });
+    throwsCode(() => broken.returnCoins(player, state, 'qa_admin', input), 'ADMIN_AUTH_FAILED');
+  }
+
+  const noAuthorizer = createLedgerDomain({
+    expectedProject: 'qa_project',
+    expectedIssuer: 'qa_issuer',
+    expectedAudience: 'qa_project',
+    clock: () => now,
+    sessionVerifier: value => ({ ...value }),
+    auditHook: () => true,
+    config: { maxCoins: 1000, maxExp: 500 },
+  });
+  throwsCode(() => noAuthorizer.returnCoins(player, state, 'qa_admin', input), 'ADMIN_AUTH_UNAVAILABLE');
+  throwsCode(() => makeDomain({ adminAuthorizer: 'admin' }), 'INVALID_OPTIONS');
+  assert.deepEqual(state, before);
+  assert.equal(auditLog.length, audits);
+
+  const checked = [];
+  const rejecting = makeDomain({
+    adminAuthorizer: (uid, context) => {
+      checked.push([uid, Object.isFrozen(context), context.expectedProject]);
+      return uid === 'qa_admin';
+    },
+  });
+  const out = rejecting.returnCoins(player, state, 'qa_admin', input);
+  assert.equal(out.state.wallets.get('qa_player').coins, 20);
+  assert.equal(out.state.wallets.get('qa_admin').coins, 10);
+  assert.deepEqual(checked, [['qa_admin', true, 'qa_project']]);
+});
+
+test('M05A-HOTFIX-01 state, ledger, receipts, idempotency and exp stores resist external mutation', () => {
+  const domain = makeDomain();
+  const admin = claim('qa_admin', 'admin');
+  const grant = domain.grantCoins(admin, makeState(), 'qa_player', grantInput('mut1', 0, 20));
+  const exp = domain.awardExp(admin, grant.state, 'qa_player', {
+    idempotencyKey: 'mute1', version: 1, amount: 5, resultId: 'mutres', category: 'qa_match',
+  });
+  const state = exp.state;
+  const key = 'qa_admin/coin-grant/mut1';
+  const op = state.operations.get(key);
+
+  for (const frozen of [state, state.ledger, state.ledger[0], state.wallets.get('qa_player'),
+    state.operations, op, op.receipt, state.expResults, exp.receipt]) {
+    assert.equal(Object.isFrozen(frozen), true);
+  }
+  assert.throws(() => state.wallets.set('qa_player2', createWallet('qa_player2')),
+    error => error instanceof LedgerError && error.code === 'STATE_IMMUTABLE');
+  assert.throws(() => state.operations.delete(key),
+    error => error instanceof LedgerError && error.code === 'STATE_IMMUTABLE');
+  assert.throws(() => state.expResults.add('qa_player/fake'),
+    error => error instanceof LedgerError && error.code === 'STATE_IMMUTABLE');
+  assert.throws(() => { state.ledger.push({}); }, TypeError);
+  assert.throws(() => { state.ledger[0].delta = 999; }, TypeError);
+  assert.throws(() => { state.wallets.get('qa_player').coins = 999; }, TypeError);
+  assert.throws(() => { state.wallets.get('qa_player').reserved = 1; }, TypeError);
+  assert.throws(() => { state.operations.get(key).fingerprint = 'tampered'; }, TypeError);
+  assert.throws(() => { state.operations.get(key).receipt.amount = 999; }, TypeError);
+  assert.throws(() => { state.ledger = []; }, TypeError);
+  assert.throws(() => { exp.receipt.amount = 999; }, TypeError);
+
+  const advanced = domain.grantCoins(admin, state, 'qa_player', grantInput('mut2', 2, 1));
+  assert.equal(advanced.state.wallets.get('qa_player').coins, 21);
+  assert.deepEqual(state.expResults.size, 1);
+
+  const cloned = structuredClone(advanced.state);
+  throwsCode(() => domain.grantCoins(admin, cloned, 'qa_player', grantInput('clone', 3, 1)),
+    'MALFORMED_STATE');
+
+  const walletBypass = domain.grantCoins(admin, makeState(), 'qa_player', grantInput('byp1', 0, 10)).state;
+  Map.prototype.set.call(walletBypass.wallets, 'qa_player',
+    { uid: 'qa_player', coins: 999, exp: 0, version: 1, reserved: 0 });
+  throwsCode(() => domain.grantCoins(admin, walletBypass, 'qa_player', grantInput('byp2', 1, 1)),
+    'TAMPERED_STATE');
+
+  const opBypass = domain.grantCoins(admin, makeState(), 'qa_player', grantInput('byp3', 0, 10)).state;
+  const bypassKey = 'qa_admin/coin-grant/byp3';
+  Map.prototype.set.call(opBypass.operations, bypassKey,
+    { fingerprint: opBypass.operations.get(bypassKey).fingerprint,
+      receipt: { ...opBypass.operations.get(bypassKey).receipt, amount: 999 } });
+  throwsCode(() => domain.grantCoins(admin, opBypass, 'qa_player', grantInput('byp4', 1, 1)),
+    'TAMPERED_STATE');
+
+  const expBypass = domain.awardExp(admin, makeState(), 'qa_player', {
+    idempotencyKey: 'byp5', version: 0, amount: 5, resultId: 'bypres', category: 'qa_match',
+  }).state;
+  Set.prototype.add.call(expBypass.expResults, 'qa_player/fake');
+  throwsCode(() => domain.awardExp(admin, expBypass, 'qa_player', {
+    idempotencyKey: 'byp6', version: 1, amount: 5, resultId: 'bypres2', category: 'qa_match',
+  }), 'TAMPERED_STATE');
+
+  const ledgerBypass = domain.grantCoins(admin, makeState(), 'qa_player', grantInput('byp7', 0, 10)).state;
+  assert.throws(() => Array.prototype.push.call(ledgerBypass.ledger, { seq: 2 }),
+    TypeError);
+});
+
+test('M05A-HOTFIX-01 reserved balance cannot be spent or returned and invalid reserved is rejected', () => {
+  for (const wallet of [
+    { uid: 'qa_player', coins: 10, exp: 0, version: 0, reserved: 11 },
+    { uid: 'qa_player', coins: 0, exp: 0, version: 0, reserved: 1 },
+    { uid: 'qa_player', coins: 10, exp: 0, version: 0, reserved: -1 },
+    { uid: 'qa_player', coins: 10, exp: 0, version: 0, reserved: 1.5 },
+    { uid: 'qa_player', coins: 10, exp: 0, version: 0, reserved: '1' },
+    { uid: 'qa_player', coins: 10, exp: 0, version: 0, reserved: NaN },
+    { uid: 'qa_player', coins: 10, exp: 0, version: 0, reserved: Infinity },
+    { uid: 'qa_player', coins: 10, exp: 0, version: 0, reserved: 0, role: 'admin' },
+  ]) {
+    throwsCode(() => createLedgerState([wallet]), 'MALFORMED_WALLET');
+  }
+
+  const domain = makeDomain();
+  const admin = claim('qa_admin', 'admin');
+  const player = claim('qa_player');
+  const seeded = createLedgerState([
+    { uid: 'qa_player', coins: 50, exp: 0, version: 0, reserved: 40 },
+    createWallet('qa_admin'),
+  ]);
+  const before = structuredClone(seeded);
+  throwsCode(() => domain.returnCoins(player, seeded, 'qa_admin', {
+    idempotencyKey: 'res1', version: 0, adminVersion: 0, amount: 11, category: 'qa_return',
+  }), 'INSUFFICIENT_BALANCE');
+  assert.deepEqual(seeded, before);
+
+  const spent = domain.returnCoins(player, seeded, 'qa_admin', {
+    idempotencyKey: 'res2', version: 0, adminVersion: 0, amount: 10, category: 'qa_return',
+  });
+  assert.equal(spent.state.wallets.get('qa_player').coins, 40);
+  assert.equal(spent.state.wallets.get('qa_player').reserved, 40);
+  assert.equal(spent.state.wallets.get('qa_player').version, 1);
+  assert.equal(spent.state.ledger[0].balanceAfter, 40);
+  assert.equal(spent.state.wallets.get('qa_admin').coins, 10);
+  throwsCode(() => domain.returnCoins(player, spent.state, 'qa_admin', {
+    idempotencyKey: 'res3', version: 1, adminVersion: 1, amount: 1, category: 'qa_return',
+  }), 'INSUFFICIENT_BALANCE');
+
+  const granted = domain.grantCoins(admin, spent.state, 'qa_player', grantInput('res4', 1, 5));
+  assert.equal(granted.state.wallets.get('qa_player').coins, 45);
+  assert.equal(granted.state.wallets.get('qa_player').reserved, 40);
+  throwsCode(() => domain.returnCoins(player, granted.state, 'qa_admin', {
+    idempotencyKey: 'res5', version: 2, adminVersion: 1, amount: 6, category: 'qa_return',
+  }), 'INSUFFICIENT_BALANCE');
+  const final = domain.returnCoins(player, granted.state, 'qa_admin', {
+    idempotencyKey: 'res6', version: 2, adminVersion: 1, amount: 5, category: 'qa_return',
+  });
+  assert.equal(final.state.wallets.get('qa_player').coins, 40);
+  assert.equal(final.state.wallets.get('qa_player').reserved, 40);
+  assert.equal(final.state.wallets.get('qa_admin').coins, 15);
+});
+
+test('M05A-HOTFIX-01 session verification fails closed for ambiguous signatureValid and async verifier', () => {
+  const admin = claim('qa_admin', 'admin');
+  const { signatureValid, ...missingSignature } = admin;
+  assert.equal(signatureValid, true);
+  const valid = { ...admin, signatureValid: true };
+  const goodState = makeState();
+  const good = makeDomain({ verify: () => valid })
+    .grantCoins(admin, goodState, 'qa_player', grantInput('sigok', 0, 1));
+  assert.equal(good.state.wallets.get('qa_player').coins, 1);
+
+  for (const candidate of [
+    missingSignature,
+    { ...admin, signatureValid: undefined },
+    { ...admin, signatureValid: null },
+    { ...admin, signatureValid: false },
+    { ...admin, signatureValid: 0 },
+    { ...admin, signatureValid: 1 },
+    { ...admin, signatureValid: 'true' },
+    { ...admin, signatureValid: {} },
+    { ...admin, signatureValid: [] },
+    Object.assign(Object.create(null), valid),
+  ]) {
+    const domain = makeDomain({ verify: () => candidate });
+    const state = makeState();
+    const before = structuredClone(state);
+    throwsCode(() => domain.grantCoins(admin, state, 'qa_player', grantInput('sigbad', 0, 1)),
+      'INVALID_SESSION');
+    assert.deepEqual(state, before);
+  }
+
+  for (const verify of [
+    () => Promise.resolve(valid),
+    () => ({ then() {} }),
+    () => ({ get then() { throw new Error('then getter'); } }),
+  ]) {
+    const domain = makeDomain({ verify });
+    const state = makeState();
+    throwsCode(() => domain.grantCoins(admin, state, 'qa_player', grantInput('sigasync', 0, 1)),
+      'SESSION_UNAVAILABLE');
+    assert.equal(state.wallets.get('qa_player').coins, 0);
+  }
+  throwsCode(() => makeDomain({ verify: 'not-a-function' }).grantCoins(
+    admin, makeState(), 'qa_player', grantInput('sigmissing', 0, 1)), 'INVALID_OPTIONS');
 });

@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M05-A-HOTFIX-01 · STOP review CHATGPT-1
+
+Tinjau [laporan M05-A + HOTFIX-01](docs/v1/contracts/M05-A.md), modul/tes dan bukti **58/58 PASS**. Putuskan kebijakan batas saldo/EXP final, kebijakan transfer/return dan integrasi runtime berikutnya. Tidak ada push/merge tanpa persetujuan; RealTeam V2 ditunda.
+
 ## M05-A · STOP review CHATGPT-1
 
 Tinjau [laporan M05-A](docs/v1/contracts/M05-A.md), modul/tes dan bukti 54/54 PASS. Putuskan batas saldo/EXP final, kebijakan transfer/return dan integrasi berikutnya sebelum runtime. Tidak ada push/merge tanpa persetujuan.
