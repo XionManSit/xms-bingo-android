@@ -1,5 +1,9 @@
 # Resume V1
 
+## M07-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Branch lokal `v1-ultimate-arena-candidate` di-fast-forward dari baseline GitHub `76964fa781e9e17a9d4d110b84e10ade6bba0f46` ke `09280879d05506f0ce1e96a8be823216eaeb91e5`. ZIP review terverifikasi SHA-256 `b96174a544b665db8e3c8120e4cfea64f168dc1fd19cfa82e739185378c747bc`; patch sama dengan diff commit yang disetujui. Diff integrasi mencakup sepuluh file dalam cakupan M07-A. Worktree bersih; tidak terlihat konflik writer dari worktree, ref dan laporan koordinasi yang tersedia. WIP pada perangkat lain tidak dapat diperiksa. Checkpoint ini hanya mengubah empat dokumen V1. Kandidat remote tetap pada baseline.
+
 ## M07-A · WAIT_REVIEW_CHATGPT_1
 
 Branch kerja lokal `v1-m07a-codex-1`, dari baseline kandidat remote `76964fa781e9e17a9d4d110b84e10ade6bba0f46`. Gateway baca profil lokal, fixture sintetis, tes, dan hook internal M01-A/M11-A siap untuk review. Source belum di-push. [Kontrak dan bukti](docs/v1/contracts/M07-A.md).

@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M07-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+STOP untuk keputusan CHATGPT-1 mengenai push kandidat aplikasi. Aktivasi provider atau backend, mutasi ledger, restore atau migrasi, CI, build APK, deploy dan rilis memerlukan mandat terpisah. RealTeam V2 tetap ditunda.
+
 ## M07-A · WAIT_REVIEW_CHATGPT_1
 
 CHATGPT-1 meninjau batas port tepercaya, binding identitas, privasi, audit, dan pemulihan saat dependensi gagal. Integrasi provider, mutasi ledger, serta runtime memerlukan mandat terpisah. [Kontrak dan bukti](docs/v1/contracts/M07-A.md).

@@ -1,5 +1,15 @@
 # Pengujian V1-INIT-01
 
+## M07-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Kode teruji `09280879d05506f0ce1e96a8be823216eaeb91e5` setelah fast-forward lokal. Node `v24.22.3`. **83 PASS** (71 regresi dan 12 tes M07-A), 0 fail, 0 skipped, 0 cancelled, 0 todo. Checkpoint tidak mengubah kode.
+
+```bash
+node --test --test-isolation=none --test-reporter=tap tools/v1/domain/{gateway,ledger,profile,security}/*.test.cjs tools/v1/local-prep/*.test.cjs
+```
+
+Provider nyata, mutasi ledger, restore atau migrasi nyata, runtime, CI dan APK berstatus **NOT RUN**.
+
 ## M07-A · WAIT_REVIEW_CHATGPT_1
 
 **83 PASS**, 0 gagal/skip pada Node v24.22.3. Perintah dan cakupan tercatat di kontrak M07-A. Provider, restore/migrasi nyata, runtime, CI, dan APK berstatus **NOT RUN**. [Kontrak dan bukti](docs/v1/contracts/M07-A.md).
