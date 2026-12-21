@@ -1,5 +1,9 @@
 # Resume V1
 
+## M02-B · STOP · Tes gagal
+
+Baseline kandidat `cf40bbe7597950e0716c0e5b155207dfb17ddfa6`. Branch kerja `v1-m02b-codex-1` menyimpan perubahan lobby dan tes sebagai WIP lokal. Setelah tes tambahan gagal, hentikan perubahan kode sesuai mandat. Paket review belum dibuat.
+
 ## M02-B · IN_PROGRESS · CODEX-1
 
 Mandat `3d3c76fd227b900924c0f8c3537ba9c895727e33`, baseline kandidat `cf40bbe7597950e0716c0e5b155207dfb17ddfa6`. Satu writer pada branch `v1-m02b-codex-1`. Target lobby sintetis, pencocokan dengan port kebijakan, ACL undangan, kapasitas eksplisit, ready/lifecycle, pemulihan sesi dan 125 regresi. Keputusan matchmaking, slot game, quit/forfeit, hadiah dan EXP tidak diasumsikan.

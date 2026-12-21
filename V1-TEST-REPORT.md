@@ -1,5 +1,13 @@
 # Pengujian V1-INIT-01
 
+## M02-B · STOP · Tes gagal
+
+Run terakhir Node v24.22.3, 143 tes, 142 PASS, 1 FAIL, 0 skip. Kasus `M02-B does not revive a departed inviter’s pending invitation after rejoining` berhenti dengan `ROOM_FULL` saat menyiapkan undangan, karena fixture berkapasitas dua telah berisi dua anggota. Perilaku setelah keluar/bergabung kembali belum dievaluasi. Log `/workspace/M02-B-test.tap`.
+
+```bash
+node --test --test-isolation=none --test-reporter=tap tools/v1/domain/{budget,gateway,ledger,profile,security}/*.test.cjs tools/v1/local-prep/*.test.cjs tools/v1/qa/*.test.cjs tools/v1/multiplayer/*.test.cjs
+```
+
 ## M02-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Kode teruji `d17900ed9cbd0dbb377867b464d0912faafd2c55` setelah fast-forward lokal. Node `v24.22.3`. **125 PASS** (111 regresi + 14 M02-A), 0 fail, 0 skip, 0 cancelled, 0 todo. Checkpoint ini tidak mengubah kode.

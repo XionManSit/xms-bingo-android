@@ -1,5 +1,9 @@
 # Progres V1
 
+## M02-B · STOP · Tes gagal
+
+M02-B **BLOCKED untuk review**. Run awal 142/142 PASS. Run terakhir setelah penambahan kasus undangan **142 PASS / 1 FAIL / 0 skip** dari 143 tes. Tidak ada keputusan runtime, matchmaking produksi, quit/forfeit, hadiah atau EXP.
+
 ## M02-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Mandat integrasi tercatat di koordinasi `b419e75692dfc7a1d1cedb323396b8c276dc9877`. Kandidat lokal di-fast-forward tanpa konflik dari `8dc691506b6f81d1a3a8b2ecff7e03f7ad9aa31f` ke `d17900ed9cbd0dbb377867b464d0912faafd2c55`. Uji ulang **125/125 PASS** untuk fondasi domain dan room sintetis lokal. V1 tetap full online.

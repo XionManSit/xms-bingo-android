@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M02-B · STOP · Tes gagal
+
+Menunggu arahan setelah tes gagal. Pemeriksaan berikutnya, bila diizinkan, adalah menyiapkan fixture berkapasitas cukup untuk mengirim undangan sebelum pengundang keluar, sehingga tes mencapai skenario keluar dan masuk kembali. Jangan integrasikan/push source atau menyatakan PASS.
+
 ## M02-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 STOP menunggu keputusan CHATGPT-1 sebelum push kandidat. Multiplayer nyata, provider, dan biaya runtime belum tervalidasi. Storage tahan restart, aturan join/quit, hasil pertandingan, dan runtime memerlukan kontrak serta mandat terpisah. Rilis tetap BLOCKED dan RealTeam V2 ditunda.
