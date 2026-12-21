@@ -1,5 +1,9 @@
 # Resume V1
 
+## M02-B · IN_PROGRESS · CODEX-1
+
+Mandat `3d3c76fd227b900924c0f8c3537ba9c895727e33`, baseline kandidat `cf40bbe7597950e0716c0e5b155207dfb17ddfa6`. Satu writer pada branch `v1-m02b-codex-1`. Target lobby sintetis, pencocokan dengan port kebijakan, ACL undangan, kapasitas eksplisit, ready/lifecycle, pemulihan sesi dan 125 regresi. Keputusan matchmaking, slot game, quit/forfeit, hadiah dan EXP tidak diasumsikan.
+
 ## M02-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Branch lokal `v1-ultimate-arena-candidate` maju dari baseline GitHub `8dc691506b6f81d1a3a8b2ecff7e03f7ad9aa31f` ke commit M02-A `d17900ed9cbd0dbb377867b464d0912faafd2c55`. SHA-256 ZIP `6fb56593817805753d4eadfd1f1f076f29306c219ede50f69d7b2e0aff860e13` terverifikasi dan patch ZIP identik dengan diff 10 file yang disetujui. Worktree bersih. Tidak terlihat konflik writer pada checkout, ref atau laporan koordinasi yang tersedia. WIP perangkat lain tidak dapat diperiksa. Checkpoint hanya menyentuh empat dokumen V1; kandidat GitHub tetap pada baseline.
