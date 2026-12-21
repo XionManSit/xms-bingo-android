@@ -1,5 +1,9 @@
 # Resume V1
 
+## M11-A · IN_PROGRESS · CODEX-1
+
+Kontrak peran disetujui pemilik dan CHATGPT-1. Basis kandidat `add3bb23cfe6ba128e72698c6358a54a50740ab9`; checkpoint sebelumnya `dfb8aeb` pada `v1-m11a-codex-1`. Satu writer. Target: modul keamanan murni, adapter privat M01-A dan otorisasi ekonomi M05-A, 58 regresi dan tes negatif baru. Tahan push aplikasi dan merge untuk review CHATGPT-1.
+
 ## M11-A · BLOCKED · Handoff CODEX-1 untuk CHATGPT-1
 
 - Baseline lokal dan SHA remote kandidat cocok di `add3bb23cfe6ba128e72698c6358a54a50740ab9`. Branch kerja lokal `v1-m11a-codex-1`; checkout bersih sebelum mulai, satu worktree, tanpa stash dan tanpa branch remote M11-A yang terlihat. WIP pada perangkat lain tidak dapat diperiksa dari cloud. Pemilik memberi mandat pengambilalihan dan menetapkan agen lain standby.
