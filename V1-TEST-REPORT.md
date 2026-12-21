@@ -1,5 +1,17 @@
 # Pengujian V1-INIT-01
 
+## P0-CONTRACT-01
+
+| Pemeriksaan | Status | Bukti |
+|---|---|---|
+| SHA, ancestry dan master | PASS statis | HEAD b5efe12, leluhur Hermes dan SHA-256 master cocok. Worktree bersih sebelum edit. |
+| Workflow dan metadata | PASS statis | Enam belas YAML diperiksa. Tidak ada pemicu push untuk V1. Metadata publish=false. |
+| Pemetaan path | PASS statis | Inventaris fondasi, empat temuan audit dan gap lockfile ditinjau. |
+| Akses, paket, kuota dan kebijakan | UNKNOWN / BLOCKED | Bukti dashboard akun dan kapasitas aktual belum tersedia. |
+| Runtime, QA, migrasi, rollback, build dan HP | NOT RUN | Kriteria penerimaan terdokumentasi. |
+
+## Riwayat inisialisasi
+
 | Pemeriksaan | Status | Cakupan |
 |---|---|---|
 | Integritas ZIP | PASS | 20 entri, semua 19 item pada manifest cocok. |

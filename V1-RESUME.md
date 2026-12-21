@@ -1,5 +1,11 @@
 # Resume V1
 
+## P0-CONTRACT-01 · Checkpoint review
+
+- Basis `b5efe125d98399ee10cad172110a99f1b099ee88`. Revisi koordinasi `d1a9aac886adb600e4b426b862d7108b6afb872e`.
+- SHA checkpoint tersedia melalui `git log -1 --format=%H -- docs/v1/contracts/P0-CONTRACT-01.md`.
+- Tiga dokumen kontrak dan empat checkpoint V1. Status WAIT_REVIEW_CHATGPT_1. CODEX-2 dan agen lain tetap standby.
+
 - Cabang `v1-ultimate-arena-candidate`.
 - Baseline `78124d020854498b6a82b1564aa40fae8f58fe56`.
 - Tugas terakhir V1-INIT-01. SHA checkpoint adalah commit pertama yang menambahkan file ini pada cabang kandidat. Periksa melalui `git log --format=%H --diff-filter=A -- V1-RESUME.md`.
