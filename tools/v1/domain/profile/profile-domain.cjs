@@ -333,16 +333,20 @@ function createProfileDomain(options = {}) {
   }
 
   function privateForActor(actor, row, context, now) {
-    if (!isPlainObject(row) || !isIdentifier(row.firebaseUid) || !isEmail(row.email) ||
-        !isNonNegativeInteger(row.balance)) {
-      fail('MALFORMED_PROFILE', 'malformed profile');
+    if (!isPlainObject(row) || !isIdentifier(row.firebaseUid)) fail('MALFORMED_PROFILE', 'malformed profile');
+    if (actor.uid === row.firebaseUid) {
+      if (actor.role !== 'player') fail('FORBIDDEN', 'private profile forbidden');
+      if (!isEmail(row.email) || !isNonNegativeInteger(row.balance)) {
+        fail('MALFORMED_PROFILE', 'malformed profile');
+      }
+      return { email: row.email, balance: row.balance };
     }
-    if (actor.uid === row.firebaseUid) return { email: row.email, balance: row.balance };
 
     // Staff access is denied by default. A narrow policy must be injected
     // explicitly and cannot return private fields; every approved read is audited.
     if (typeof staffAccessPolicy !== 'function') fail('FORBIDDEN', 'private profile forbidden');
     if (actor.role !== 'moderator' && actor.role !== 'admin') fail('FORBIDDEN', 'private profile forbidden');
+    if (now - actor.authTime > ADMIN_REAUTH_MAX_AGE_SECONDS) fail('REAUTH_REQUIRED', 'staff reauth required');
     const purpose = context && context.purpose;
     if (!isIdentifier(purpose)) fail('FORBIDDEN', 'private profile forbidden');
     if (!isIdentifier(row.publicId)) fail('MALFORMED_PROFILE', 'malformed profile');
@@ -364,6 +368,7 @@ function createProfileDomain(options = {}) {
         new Set(fields).size !== fields.length) {
       fail('FORBIDDEN', 'private profile forbidden');
     }
+    const publicDto = publicForActor(actor, row, context);
     const safeFields = [...fields].sort();
     if (typeof auditHook !== 'function') fail('AUDIT_UNAVAILABLE', 'audit hook required');
     runSynchronousAudit(Object.freeze({
@@ -375,8 +380,7 @@ function createProfileDomain(options = {}) {
     }));
     const dto = {};
     for (const field of safeFields) {
-      if (!isIdentifier(row[field])) fail('MALFORMED_PROFILE', 'malformed profile');
-      dto[field] = row[field];
+      dto[field] = publicDto[field];
     }
     return dto;
   }
@@ -390,7 +394,7 @@ function createProfileDomain(options = {}) {
     if (!isPlainObject(row) || !isIdentifier(row.firebaseUid) || !isNonNegativeInteger(row.version)) {
       fail('MALFORMED_PROFILE', 'malformed profile');
     }
-    if (actor.uid !== row.firebaseUid) fail('FORBIDDEN', 'profile owner required');
+    if (actor.role !== 'player' || actor.uid !== row.firebaseUid) fail('FORBIDDEN', 'player owner required');
     if (!isPlainObject(input)) fail('INVALID_PATCH', 'invalid patch');
     const inputKeys = Object.keys(input);
     if (inputKeys.length !== 2 || !own(input, 'version') || !own(input, 'changes') ||

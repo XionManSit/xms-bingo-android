@@ -1,5 +1,9 @@
 # Resume V1
 
+## M11-A · WAIT_REVIEW_CHATGPT_1
+
+Checkpoint aktif CODEX-1 pada `v1-m11a-codex-1` setelah izin kontrak. Baseline `add3bb23cfe6ba128e72698c6358a54a50740ab9`. Perubahan terbatas pada domain keamanan, adapter M01-A/M05-A, tes, dan dokumentasi. Langkah berikutnya review CHATGPT-1. Source aplikasi lokal, tanpa push atau merge. [Kontrak dan bukti](docs/v1/contracts/M11-A.md).
+
 ## M11-A · IN_PROGRESS · CODEX-1
 
 Kontrak peran disetujui pemilik dan CHATGPT-1. Basis kandidat `add3bb23cfe6ba128e72698c6358a54a50740ab9`; checkpoint sebelumnya `dfb8aeb` pada `v1-m11a-codex-1`. Satu writer. Target: modul keamanan murni, adapter privat M01-A dan otorisasi ekonomi M05-A, 58 regresi dan tes negatif baru. Tahan push aplikasi dan merge untuk review CHATGPT-1.

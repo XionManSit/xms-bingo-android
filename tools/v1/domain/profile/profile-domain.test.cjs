@@ -182,7 +182,7 @@ test('M01A staff review requires explicit narrow policy and audit hook before an
   const domain = makeDomain({ staffAccessPolicy: policy, auditHook: event => { audit.push(event); return true; } });
   const staff = claim('qa_staff', 'moderator', { scope: 'profile-review' });
 
-  assert.deepEqual(domain.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), { username: profile.username });
+  assert.deepEqual(domain.getPrivateProfile(staff, profileRow, { purpose: 'qa_case', blockIndex: noBlocks }), { username: profile.username });
   assert.deepEqual(audit, [{
     actorUid: 'qa_staff',
     targetPublicId: 'qa_public_a',
@@ -199,16 +199,16 @@ test('M01A staff review requires explicit narrow policy and audit hook before an
   assert.equal(audit.length, 1);
 
   const widePolicy = makeDomain({ staffAccessPolicy: () => ['email'], auditHook: () => true });
-  throwsCode(() => widePolicy.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'FORBIDDEN');
+  throwsCode(() => widePolicy.getPrivateProfile(staff, profileRow, { purpose: 'qa_case', blockIndex: noBlocks }), 'FORBIDDEN');
 
   const noAudit = makeDomain({ staffAccessPolicy: policy });
-  throwsCode(() => noAudit.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'AUDIT_UNAVAILABLE');
+  throwsCode(() => noAudit.getPrivateProfile(staff, profileRow, { purpose: 'qa_case', blockIndex: noBlocks }), 'AUDIT_UNAVAILABLE');
 
   const brokenAudit = makeDomain({
     staffAccessPolicy: policy,
     auditHook: () => { throw new Error('audit offline'); },
   });
-  throwsCode(() => brokenAudit.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'AUDIT_FAILED');
+  throwsCode(() => brokenAudit.getPrivateProfile(staff, profileRow, { purpose: 'qa_case', blockIndex: noBlocks }), 'AUDIT_FAILED');
 });
 
 test('M01A block relationship is enforced both directions for lookup and search', () => {
@@ -383,12 +383,12 @@ test('M01A-HOTFIX audit hook contract is synchronous and fails before returning 
   );
   const staff = claim('qa_staff', 'moderator', { scope: 'profile-review' });
   const asyncStaff = makeDomain({ staffAccessPolicy: policy, auditHook: async () => {} });
-  throwsCode(() => asyncStaff.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'AUDIT_FAILED');
+  throwsCode(() => asyncStaff.getPrivateProfile(staff, profileRow, { purpose: 'qa_case', blockIndex: noBlocks }), 'AUDIT_FAILED');
   const thenableStaff = makeDomain({
     staffAccessPolicy: policy,
     auditHook: () => ({ then() { throw new Error('must not run'); } }),
   });
-  throwsCode(() => thenableStaff.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'AUDIT_FAILED');
+  throwsCode(() => thenableStaff.getPrivateProfile(staff, profileRow, { purpose: 'qa_case', blockIndex: noBlocks }), 'AUDIT_FAILED');
 
   const owner = claim('qa_uid_a');
   const asyncPatch = makeDomain({ auditHook: async () => {} });
@@ -565,7 +565,7 @@ test('M01A-HOTFIX02 audit hook fails closed on false, broken thenable and failur
     }), 'AUDIT_FAILED');
     assert.deepEqual(prior, structuredClone(profileRow));
     const staffDomain = makeDomain({ staffAccessPolicy: policy, auditHook: () => value });
-    throwsCode(() => staffDomain.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'AUDIT_FAILED');
+    throwsCode(() => staffDomain.getPrivateProfile(staff, profileRow, { purpose: 'qa_case', blockIndex: noBlocks }), 'AUDIT_FAILED');
   }
   const throwingAudit = makeDomain({ auditHook: () => { throw new Error('audit down'); } });
   throwsCode(() => throwingAudit.applyProfilePatch(owner, prior, {

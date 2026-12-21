@@ -27,7 +27,7 @@ function claim(uid, role = 'player', extra = {}) {
     active: true,
     revoked: false,
     disabled: false,
-    role,
+    role: role === 'admin' && (uid === 'qa_admin' || uid === 'qa_admin2') ? 'admin-primary' : role,
     ...extra,
   };
 }
@@ -49,6 +49,10 @@ function makeDomain({
       return { ...input };
     }),
     adminAuthorizer: adminAuthorizer || (uid => uid === 'qa_admin' || uid === 'qa_admin2'),
+    // Historical transaction tests use a synthetic, explicit principal mapping.
+    operationAuthorizer: ({ uid, role }, { action }) => action === 'coin-return'
+      ? role === 'player'
+      : role === 'admin-primary',
     auditHook: auditHook || (event => { auditLog.push(event); return true; }),
     config,
   });
@@ -459,6 +463,7 @@ test('M05A-HOTFIX-01 returnCoins requires trusted admin authorization and reject
     expectedAudience: 'qa_project',
     clock: () => now,
     sessionVerifier: value => ({ ...value }),
+    operationAuthorizer: (actor, { action }) => actor.role === 'player' && action === 'coin-return',
     auditHook: () => true,
     config: { maxCoins: 1000, maxExp: 500 },
   });

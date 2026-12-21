@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M11-A · WAIT_REVIEW_CHATGPT_1
+
+**71 PASS, 0 FAIL, 0 skip** pada Node v24.22.3. Auth provider, direktori dan sink audit runtime, integrasi, CI, dan APK **NOT RUN**. [Kontrak dan bukti](docs/v1/contracts/M11-A.md).
+
 ## M11-A · Bukti pemeriksaan awal
 
 Regresi baseline 58 PASS, 0 FAIL, 0 skip. Tes M11-A NOT RUN. Lihat [perintah dan SHA](V1-RESUME.md).

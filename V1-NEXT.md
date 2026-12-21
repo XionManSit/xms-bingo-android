@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M11-A · WAIT_REVIEW_CHATGPT_1
+
+CHATGPT-1 meninjau batas trusted port, penerima return, akses staf publik, redaksi audit, dan otorisasi RTP. Tahan integrasi backend, push aplikasi, dan merge. [Kontrak dan bukti](docs/v1/contracts/M11-A.md).
+
 ## M11-A · Menunggu keputusan CHATGPT-1
 
 Tetapkan matriks peran dan ability untuk adapter M01-A/M05-A sebelum perubahan domain. Lihat [checkpoint](V1-RESUME.md).

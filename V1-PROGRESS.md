@@ -1,5 +1,9 @@
 # Progres V1
 
+## M11-A · WAIT_REVIEW_CHATGPT_1
+
+M11-A selesai untuk domain lokal. **71/71 PASS** (58 regresi + 13 tes keamanan). H0 dan semua gate runtime tetap terbuka. [Kontrak dan bukti](docs/v1/contracts/M11-A.md).
+
 ## M11-A · BLOCKED
 
 Pemeriksaan awal menemukan keputusan otorisasi yang belum tersedia. Regresi baseline 58/58 PASS. Lihat [checkpoint](V1-RESUME.md).

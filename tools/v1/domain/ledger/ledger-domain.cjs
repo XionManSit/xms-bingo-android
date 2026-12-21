@@ -2,10 +2,10 @@
 
 // M05-A pure ledger/coin/EXP domain. No I/O, network, storage or runtime wiring.
 // Limits are never defaulted: maxCoins/maxExp, session verifier,
-// admin authorizer and audit hook must be explicit; missing ports fail closed.
+// operation and recipient authorizers and audit hook must be explicit.
 
 const IDENTIFIER = /^[A-Za-z0-9_-]{1,64}$/;
-const ROLES = Object.freeze(['player', 'admin']);
+const ROLES = Object.freeze(['player', 'moderator', 'admin', 'admin-primary']);
 const ROLE_SET = new Set(ROLES);
 const FIREBASE_ISSUER_PREFIX = 'https://securetoken.google.com/';
 const ADMIN_REAUTH_MAX_AGE_SECONDS = 300;
@@ -389,6 +389,7 @@ function createLedgerDomain(options = {}) {
     expectedAudience,
     sessionVerifier,
     adminAuthorizer,
+    operationAuthorizer,
     auditHook,
     clock,
     config,
@@ -402,6 +403,9 @@ function createLedgerDomain(options = {}) {
   }
   if (adminAuthorizer !== undefined && typeof adminAuthorizer !== 'function') {
     fail('INVALID_OPTIONS', 'admin authorizer must be a function');
+  }
+  if (operationAuthorizer !== undefined && typeof operationAuthorizer !== 'function') {
+    fail('INVALID_OPTIONS', 'operation authorizer must be a function');
   }
   if (typeof auditHook !== 'function') fail('INVALID_OPTIONS', 'audit hook is required');
   if (typeof clock !== 'function') fail('INVALID_OPTIONS', 'trusted clock is required');
@@ -475,20 +479,34 @@ function createLedgerDomain(options = {}) {
     }
   }
 
-  function requireAdmin(claim) {
+  function requireOperation(actor, action, now) {
+    if (typeof operationAuthorizer !== 'function') fail('FORBIDDEN', 'explicit operation authorization required');
+    const principal = Object.freeze({ uid: actor.uid, role: actor.role, authTime: actor.authTime });
+    let allowed;
+    try {
+      allowed = operationAuthorizer(principal, Object.freeze({ action, now }));
+      if (isThenable(allowed)) fail('FORBIDDEN', 'operation authorization failed');
+    } catch {
+      fail('FORBIDDEN', 'operation authorization failed');
+    }
+    if (allowed !== true) fail('FORBIDDEN', 'operation forbidden');
+  }
+
+  function requireAdmin(claim, action) {
     const { actor, now } = verifySession(claim);
-    if (actor.role !== 'admin') fail('FORBIDDEN', 'admin required');
+    if (actor.role !== 'admin-primary') fail('FORBIDDEN', 'primary admin required');
     if (now - actor.authTime > ADMIN_REAUTH_MAX_AGE_SECONDS) fail('REAUTH_REQUIRED', 'admin/reauth required');
+    requireOperation(actor, action, now);
     return { actor, now };
   }
 
-  function requireAuthorizedAdmin(uid) {
+  function requireAuthorizedAdmin(uid, now) {
     if (typeof adminAuthorizer !== 'function') {
       fail('ADMIN_AUTH_UNAVAILABLE', 'trusted admin authorizer unavailable');
     }
     let verdict;
     try {
-      verdict = adminAuthorizer(uid, Object.freeze({ expectedProject }));
+      verdict = adminAuthorizer(uid, Object.freeze({ expectedProject, now }));
       if (isThenable(verdict)) fail('ADMIN_AUTH_FAILED', 'admin authorizer must be synchronous');
     } catch (error) {
       if (error instanceof LedgerError) throw error;
@@ -538,7 +556,9 @@ function createLedgerDomain(options = {}) {
   }
 
   function runGrant(claim, state, targetUid, input, selfGrant) {
-    const { actor, now } = requireAdmin(claim);
+    const action = selfGrant ? 'admin-self-grant' : 'coin-grant';
+    const { actor, now } = requireAdmin(claim, action);
+    if (selfGrant) targetUid = actor.uid;
     requireState(state, limits);
     if (!isIdentifier(targetUid)) fail('INVALID_ACCOUNT', 'invalid target uid');
     if (!exactKeys(input, ['idempotencyKey', 'version', 'amount', 'category']) ||
@@ -546,9 +566,7 @@ function createLedgerDomain(options = {}) {
         !isPositiveAmount(input.amount) || !isIdentifier(input.category)) {
       fail('INVALID_INPUT', 'invalid grant input');
     }
-    if (selfGrant && actor.uid !== targetUid) fail('INVALID_INPUT', 'self grant target mismatch');
     if (!selfGrant && actor.uid === targetUid) fail('FORBIDDEN', 'self grant requires adminSelfGrant');
-    const action = selfGrant ? 'admin-self-grant' : 'coin-grant';
     const fp = fingerprint([action, actor.uid, targetUid, input.version, input.amount, input.category]);
     const op = checkIdempotency(state, actor.uid, action, input, fp);
     if (op.replay) return { state, receipt: Object.freeze({ ...op.replay }) };
@@ -599,12 +617,14 @@ function createLedgerDomain(options = {}) {
   }
 
   function adminSelfGrant(claim, state, input) {
-    const actor = requireAdmin(claim).actor;
-    return runGrant(claim, state, actor.uid, input, true);
+    return runGrant(claim, state, undefined, input, true);
   }
 
   function returnCoins(claim, state, adminUid, input) {
     const { actor, now } = verifySession(claim);
+    if (actor.role !== 'player') fail('FORBIDDEN', 'player required');
+    const action = 'coin-return';
+    requireOperation(actor, action, now);
     requireState(state, limits);
     if (!isIdentifier(adminUid) || adminUid === actor.uid) fail('INVALID_INPUT', 'invalid admin target');
     if (!exactKeys(input, ['idempotencyKey', 'version', 'adminVersion', 'amount', 'category']) ||
@@ -614,8 +634,7 @@ function createLedgerDomain(options = {}) {
       fail('INVALID_INPUT', 'invalid return input');
     }
     const admin = walletFor(state, adminUid);
-    requireAuthorizedAdmin(adminUid);
-    const action = 'coin-return';
+    requireAuthorizedAdmin(adminUid, now);
     const fp = fingerprint([action, actor.uid, adminUid, input.version, input.adminVersion, input.amount, input.category]);
     const op = checkIdempotency(state, actor.uid, action, input, fp);
     if (op.replay) return { state, receipt: Object.freeze({ ...op.replay }) };
@@ -684,7 +703,7 @@ function createLedgerDomain(options = {}) {
   }
 
   function awardExp(claim, state, targetUid, input) {
-    const { actor, now } = requireAdmin(claim);
+    const { actor, now } = requireAdmin(claim, 'exp-award');
     requireState(state, limits);
     if (!isIdentifier(targetUid)) fail('INVALID_ACCOUNT', 'invalid target uid');
     if (!exactKeys(input, ['idempotencyKey', 'version', 'amount', 'resultId', 'category']) ||
