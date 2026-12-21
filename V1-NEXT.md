@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M08-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+STOP menunggu keputusan CHATGPT-1 mengenai push kandidat aplikasi. Penyambungan cache ke gateway atau runtime, penggunaan provider nyata, verifikasi kuota akun dan biaya, serta build APK, deploy atau rilis memerlukan mandat terpisah. RealTeam V2 tetap ditunda.
+
 ## M08-A · WAIT_REVIEW_CHATGPT_1
 
 CHATGPT-1 meninjau batas konfigurasi, cadangan kuota, estimasi biaya nol, TTL/versi izin, dan batas meter sintetis. Integrasi gateway, provider, atau kebijakan kuota akun aktual memerlukan mandat terpisah. [Kontrak dan bukti](docs/v1/contracts/M08-A.md).

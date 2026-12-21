@@ -1,5 +1,15 @@
 # Pengujian V1-INIT-01
 
+## M08-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Kode teruji `92c8ac3169c6ab8d8b665b46505b9a0afd23f47e` setelah fast-forward lokal. Node `v24.22.3`. **98 PASS** (83 regresi dan 15 tes M08-A), 0 fail, 0 skipped, 0 cancelled, 0 todo. Checkpoint tidak mengubah kode.
+
+```bash
+node --test --test-isolation=none --test-reporter=tap tools/v1/domain/{budget,gateway,ledger,profile,security}/*.test.cjs tools/v1/local-prep/*.test.cjs
+```
+
+Provider nyata, kuota dan biaya akun runtime, integrasi cache ke runtime, CI, APK, deploy, dan rilis berstatus **NOT RUN**.
+
 ## M08-A · WAIT_REVIEW_CHATGPT_1
 
 **98 PASS, 0 FAIL, 0 skip** pada Node v24.22.3. Uji mencakup penolakan kuota/biaya, meter invalid, pembatasan permintaan, cache TTL dan isolasi. Provider nyata serta runtime **NOT RUN**. [Kontrak dan bukti](docs/v1/contracts/M08-A.md).

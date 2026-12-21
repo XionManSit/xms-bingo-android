@@ -1,5 +1,9 @@
 # Progres V1
 
+## M08-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Persetujuan integrasi lokal tercatat di koordinasi `769c27bce5e327037d1bba654da6835472a5b8fc`. Kandidat lokal maju tanpa konflik dari `2d2f1631a1586b74c0960582230b4e1693f43807` ke commit M08-A `92c8ac3169c6ab8d8b665b46505b9a0afd23f47e`. Uji ulang **98/98 PASS** untuk guard kuota/biaya, rate limit dan cache sintetis lokal.
+
 ## M08-A · WAIT_REVIEW_CHATGPT_1
 
 M08-A lokal **PASS 98/98** (83 regresi tetap dan 15 tes baru). Kuota dan biaya akun runtime tetap belum terverifikasi. [Kontrak dan bukti](docs/v1/contracts/M08-A.md).

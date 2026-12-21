@@ -1,5 +1,9 @@
 # Resume V1
 
+## M08-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Branch lokal `v1-ultimate-arena-candidate` di-fast-forward dari baseline GitHub `2d2f1631a1586b74c0960582230b4e1693f43807` ke `92c8ac3169c6ab8d8b665b46505b9a0afd23f47e`. ZIP review terverifikasi SHA-256 `5225fd554e254b3651f933d7479933c1ed36909de3458d95d13962774a885765` dan patch identik dengan diff sembilan file M08-A. Tidak terlihat konflik writer pada worktree, ref atau laporan koordinasi yang diperiksa. WIP di perangkat lain tidak dapat diperiksa. Worktree bersih. Checkpoint hanya mengubah empat dokumen V1 dan kandidat GitHub tetap pada baseline.
+
 ## M08-A · WAIT_REVIEW_CHATGPT_1
 
 Branch lokal `v1-m08a-codex-1`, baseline kandidat `2d2f1631a1586b74c0960582230b4e1693f43807`. Guard kuota/biaya, meter sintetis, rate limit, cache TTL dan tes siap ditinjau. Source belum di-push. [Kontrak dan bukti](docs/v1/contracts/M08-A.md).
