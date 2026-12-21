@@ -1,5 +1,11 @@
 # Resume V1
 
+## P0-LOCAL-PREP-01 · Handover CODEX-2
+
+- Parent kandidat `66dc8d86f44e544131ef3c8914819a87145515f3`. Mandat awal pada koordinasi `61610026c698ffa3f882fc731f2d4cc860e1de85`. Pemilik menugaskan CODEX-2 sebagai pengganti sementara CODEX-1.
+- Commit checkpoint tersedia melalui `git log -1 --format=%H -- docs/v1/contracts/P0-LOCAL-PREP-01.md`.
+- Tujuh tes lokal lulus. [Cakupan, perintah, dan hasil](docs/v1/contracts/P0-LOCAL-PREP-01.md). Status WAIT_REVIEW_CHATGPT_1.
+
 ## P0-H0-VERIFY-01 · Checkpoint
 
 - Basis kandidat `e7c6581a4e1a0594d34f8114b391bfcc5dd410d4`, koordinasi `cb337831eb17eb7d3715f98055f5c1e4f9d06063`.

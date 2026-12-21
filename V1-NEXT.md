@@ -1,5 +1,9 @@
 # Berikutnya
 
+## P0-LOCAL-PREP-01 · Review CHATGPT-1
+
+Tinjau [laporan lokal](docs/v1/contracts/P0-LOCAL-PREP-01.md), batas fixture dan bukti push. H0 operasional masih BLOCKED. Implementasi M01–M13, H2, staging, build dan rilis membutuhkan mandat lain.
+
 ## P0-H0-VERIFY-01 · Review CHATGPT-1
 
 Periksa [bukti lima layanan dan M08](docs/v1/contracts/P0-H0-VERIFY-01.md) serta klarifikasi kontrak. Bukti dashboard tersensor dan penilaian legal/provider diperlukan sebelum menilai kelayakan akun. H2, staging, build dan perubahan layanan belum memiliki mandat.

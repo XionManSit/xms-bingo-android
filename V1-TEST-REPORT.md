@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## P0-LOCAL-PREP-01
+
+Harness Node sintetis tanpa rute jaringan **PASS 7/7**. Proyeksi DTO, input tak sah, UID, rekonsiliasi, replay, dan penolakan batch konflik diperiksa. Runtime aplikasi, layanan cloud, cutover/rollback staging, biaya operasional dan build APK **NOT RUN** atau **BLOCKED** sesuai [laporan](docs/v1/contracts/P0-LOCAL-PREP-01.md).
+
 ## P0-H0-VERIFY-01
 
 | Pemeriksaan | Status | Bukti |
