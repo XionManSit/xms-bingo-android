@@ -1,5 +1,12 @@
 # Resume V1
 
+## M01-A · Checkpoint lokal
+
+- Baseline kandidat `fca3149dbb8968f7f92694d61d36126e13bb855a`. Branch kerja lokal `v1-m01a-profile-domain`, worktree `xms-ultimate-arena-v1-m01a`; belum di-push/merge.
+- Implementasi modul murni `tools/v1/domain/profile/profile-domain.cjs`, 11 tes keamanan baru dan 23 regresi lama: **34/34 PASS** Node `v24.24.0`.
+- Perintah: `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs`.
+- Laporan lengkap dan batas bukti: [M01-A](docs/v1/contracts/M01-A.md). Status WAIT_REVIEW_CHATGPT_1_CHATGPT_2; STOP tanpa push/merge.
+
 ## P0-LOCAL-QA-02 · Checkpoint
 
 - Mandat koordinasi 77aca7a764773005c6db196964c2bbd03c0a0cc2; baseline kandidat 5ffa141e7106aff60497a02dd58fd26952e6d592.

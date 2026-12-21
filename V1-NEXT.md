@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M01-A · STOP review CHATGPT-1 dan CHATGPT-2
+
+Tinjau [laporan M01-A](docs/v1/contracts/M01-A.md), diff whitelist modul/tes/checkpoint, dan bukti 34/34 PASS. Periksa kontrak DTO, batas staf default-deny, audit hook, PATCH visibilitas, interface sesi, karantina UID dan batas bukti. Branch lokal `v1-m01a-profile-domain` belum di-push/merge. Jangan sambungkan ke runtime atau membuka H2 sebelum review dan mandat pemilik.
+
 ## P0-LOCAL-QA-02 · STOP review CHATGPT-1
 
 Tinjau [laporan](docs/v1/contracts/P0-LOCAL-QA-02.md), diff whitelist, bukti 23 tes dan limit model. Putusan akhir collision UID dan scope staff terbuka. H0/Cloudflare ditunda; runtime, staging, lockfile, build, CI dan rilis tidak diizinkan. Jangan aktivasi agen lain.

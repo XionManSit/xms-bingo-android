@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M01-A
+
+**PASS lokal 34/34** pada Node `v24.24.0`: 23 regresi lama utuh (7 PREP-01 + 16 QA-02) dan 11 tes keamanan modul domain profil nyata. Cakupan: DTO publik/privat, tipe rusak, sesi dummy/claim boundary, reauth 300/301, staf default-deny dan audit hook redaksi, blokir dua arah lookup/search, PATCH versi/allowlist/visibilitas, perlindungan field sensitif, karantina bentrok UID. Tanpa jaringan, dependensi, Firebase, runtime, build atau CI. Batas: model murni, bukan verifikasi JWT/Auth nyata; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M01-A.md).
+
 ## P0-LOCAL-QA-02
 
 **PASS sintetis: 23/23**, 7 regresi lama dan 16 tambahan, tanpa jaringan atau instalasi. DTO malformed, block dua arah, auth dummy, reauth, staff, versi PATCH, karantina UID, restore, watermark, crash, fence dan rollback. [Matriks expected/actual dan limit](docs/v1/contracts/P0-LOCAL-QA-02.md). Runtime/Auth nyata/Rules/RLS, backup terenkripsi, staging, build dan rilis NOT RUN; H0 BLOCKED/UNKNOWN.

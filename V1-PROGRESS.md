@@ -1,5 +1,9 @@
 # Progres V1
 
+## M01-A · WAIT_REVIEW_CHATGPT_1_CHATGPT_2 (lokal, belum di-push)
+
+Modul domain profil murni `tools/v1/domain/profile/profile-domain.cjs` lulus 11/11 tes keamanan; 23/23 regresi lama tetap PASS (total 34/34). DTO publik/privat, blokir dua arah, PATCH berversi + allowlist visibilitas, perlindungan field sensitif, staf default-deny + audit hook, karantina UID, dan interface klaim sesi. [Laporan](docs/v1/contracts/M01-A.md). Branch lokal `v1-m01a-profile-domain`, worktree terpisah, belum di-push/merge; runtime dan H0 tidak berubah.
+
 ## P0-LOCAL-QA-02 · WAIT_REVIEW_CHATGPT_1
 
 Regresi lokal sintetis 23/23 PASS (7 lama + 16 baru); keamanan/privasi, konflik UID, restore, watermark, crash, fence dan rollback model. [Laporan dan batas bukti](docs/v1/contracts/P0-LOCAL-QA-02.md). H0 operasional BLOCKED/UNKNOWN; M01–M13 TODO/WAIT, H2–H8 belum dibuka.
