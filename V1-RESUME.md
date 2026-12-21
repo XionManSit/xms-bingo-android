@@ -1,5 +1,9 @@
 # Resume V1
 
+## M08-A · WAIT_REVIEW_CHATGPT_1
+
+Branch lokal `v1-m08a-codex-1`, baseline kandidat `2d2f1631a1586b74c0960582230b4e1693f43807`. Guard kuota/biaya, meter sintetis, rate limit, cache TTL dan tes siap ditinjau. Source belum di-push. [Kontrak dan bukti](docs/v1/contracts/M08-A.md).
+
 ## M08-A · IN_PROGRESS · CODEX-1
 
 Baseline kandidat `2d2f1631a1586b74c0960582230b4e1693f43807`, mandat koordinasi `0769204c98d8b81eb6121010ec5f8e4a5e6f699a`. Satu writer pada `v1-m08a-codex-1`. Target guard kuota/biaya, rate limit, cache TTL berisolasi, meter sintetis, 83 regresi dan tes M08-A. Batas operasional harus eksplisit. Tanpa provider nyata, perubahan aplikasi aktif, atau push aplikasi.

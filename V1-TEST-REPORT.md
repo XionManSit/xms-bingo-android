@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M08-A · WAIT_REVIEW_CHATGPT_1
+
+**98 PASS, 0 FAIL, 0 skip** pada Node v24.22.3. Uji mencakup penolakan kuota/biaya, meter invalid, pembatasan permintaan, cache TTL dan isolasi. Provider nyata serta runtime **NOT RUN**. [Kontrak dan bukti](docs/v1/contracts/M08-A.md).
+
 ## M07-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Kode teruji `09280879d05506f0ce1e96a8be823216eaeb91e5` setelah fast-forward lokal. Node `v24.22.3`. **83 PASS** (71 regresi dan 12 tes M07-A), 0 fail, 0 skipped, 0 cancelled, 0 todo. Checkpoint tidak mengubah kode.

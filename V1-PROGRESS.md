@@ -1,5 +1,9 @@
 # Progres V1
 
+## M08-A · WAIT_REVIEW_CHATGPT_1
+
+M08-A lokal **PASS 98/98** (83 regresi tetap dan 15 tes baru). Kuota dan biaya akun runtime tetap belum terverifikasi. [Kontrak dan bukti](docs/v1/contracts/M08-A.md).
+
 ## M07-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
 
 Mandat pemilik dan review CHATGPT-1 tercatat di koordinasi `7cf8d57edad0cce92e111c65ae593f994ce4cb52`. Kandidat lokal maju tanpa konflik dari `76964fa781e9e17a9d4d110b84e10ade6bba0f46` ke commit M07-A `09280879d05506f0ce1e96a8be823216eaeb91e5`. Uji ulang **83/83 PASS** untuk gateway sintetis lokal.
