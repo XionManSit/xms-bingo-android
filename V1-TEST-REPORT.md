@@ -1,5 +1,15 @@
 # Pengujian V1-INIT-01
 
+## P0-H0-VERIFY-01
+
+| Pemeriksaan | Status | Bukti |
+|---|---|---|
+| HEAD, ancestry, SPEC, workflow | PASS statis | Basis e7c6581, worktree bersih sebelum edit. Enam belas workflow diperiksa tanpa trigger push V1. |
+| Sumber publik lima layanan | PASS baca-saja | URL dan tanggal akses dalam [laporan H0](docs/v1/contracts/P0-H0-VERIFY-01.md). |
+| Repo aplikasi | PASS metadata | GitHub publik dan HEAD kandidat terverifikasi. |
+| Plan akun, billing, penggunaan, akses dan kebijakan untuk use case | UNKNOWN / BLOCKED | Bukti dashboard dan penilaian legal/provider belum tersedia. |
+| Load, runtime, staging, build, deployment | NOT RUN | Tidak ada tes proyek live. |
+
 ## P0-CONTRACT-01
 
 | Pemeriksaan | Status | Bukti |

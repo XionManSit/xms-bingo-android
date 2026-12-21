@@ -1,5 +1,9 @@
 # Berikutnya
 
+## P0-H0-VERIFY-01 · Review CHATGPT-1
+
+Periksa [bukti lima layanan dan M08](docs/v1/contracts/P0-H0-VERIFY-01.md) serta klarifikasi kontrak. Bukti dashboard tersensor dan penilaian legal/provider diperlukan sebelum menilai kelayakan akun. H2, staging, build dan perubahan layanan belum memiliki mandat.
+
 ## P0-CONTRACT-01 · Review
 
 CHATGPT-1 meninjau [kontrak](docs/v1/contracts/P0-CONTRACT-01.md), [model ancaman](docs/v1/contracts/P0-THREAT-MODEL.md) dan [migrasi/QA](docs/v1/contracts/P0-MIGRATION-QA.md). H0 layanan masih UNKNOWN. Staging, pembuatan resource, implementasi dan uji runtime menunggu mandat berikutnya.

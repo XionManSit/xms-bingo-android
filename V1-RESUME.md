@@ -1,5 +1,11 @@
 # Resume V1
 
+## P0-H0-VERIFY-01 · Checkpoint
+
+- Basis kandidat `e7c6581a4e1a0594d34f8114b391bfcc5dd410d4`, koordinasi `cb337831eb17eb7d3715f98055f5c1e4f9d06063`.
+- Cek SHA checkpoint melalui `git log -1 --format=%H -- docs/v1/contracts/P0-H0-VERIFY-01.md`.
+- Status WAIT_REVIEW_CHATGPT_1. Agen lain standby. Bukti publik dan metadata GitHub tersimpan. H0 layanan belum tertutup.
+
 ## P0-CONTRACT-01 · Checkpoint review
 
 - Basis `b5efe125d98399ee10cad172110a99f1b099ee88`. Revisi koordinasi `d1a9aac886adb600e4b426b862d7108b6afb872e`.

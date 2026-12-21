@@ -20,6 +20,6 @@ APK, WebView dan masukan klien tidak tepercaya. Gateway memverifikasi token Fire
 | Reauth admin tidak konsisten | functions/session156.js memiliki pemeriksaan freshness. Jalur legacy index.html, functions/index.js dan database.rules.json memakai pemeriksaan berbeda. | Satu policy server untuk tindakan sensitif. Uji freshness, pencabutan peran dan semua entry point lama. |
 | Laporan chat global tanpa konteks pesan | xms-social155.js dan xms-135.js memakai dialog keselamatan. Rules laporan lama mengharuskan konteks room. | Laporan global membawa ID pesan yang terlihat. Gateway mengikat pelapor dan mengecek izin. |
 | Moderasi dan jeda chat sebagian di klien | xms-139-core.js dan Rules chat memiliki cakupan berbeda. | Server menegakkan moderasi dan rate limit lintas aksi. State batas laju berada di luar record pesan. |
-| Inbox saran belum mengikat pengirim secara kuat | Rules inbox lama di database.rules.json. | Identitas dari token, skema ketat, idempotensi, throttle dan izin staf yang terbatas. |
+| Inbox saran belum mengikat pengirim secara kuat | Rules inbox lama di database.rules.json. | Identitas dan waktu dari server, skema tertutup, idempotensi, throttle dan izin per record. Jalur saran melalui gateway ke inbox Appwrite. Bacaan pemilik terbatas pada saran sendiri. Staf hanya sesuai cakupan. Retensi saran diaudit terpisah dari feed dan ledger. |
 
 Temuan berasal dari [audit baseline](../../../V1-BASELINE-AUDIT.md) dan laporan koordinasi. Pemeriksaan runtime dan konfigurasi akun belum dilakukan.

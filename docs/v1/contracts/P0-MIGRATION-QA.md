@@ -28,10 +28,10 @@ Rencana M01/M05/M07/M11 dan kriteria M13. Seluruh pengujian runtime dan perpinda
 |---|---|---|---|
 | QA-01 M01/M11 | UID lama, profil sendiri, akses publik sah | Auth salah, kedaluwarsa, dicabut, role salah, reauth basi dan akses akun lain | Respons izin/penolakan dan nol perubahan ilegal. |
 | QA-02 M05 | Saldo awal nol, grant, return dan ledger sah | Saldo kurang, race, replay, kunci sama dengan payload berbeda, batch parsial | Jumlah kuitansi dan saldo cocok, tanpa duplikasi atau nilai negatif. |
-| QA-03 M05/M07 | Transfer sah, pengembalian biaya saat ditolak, pending lintas 00.00 WIB | Race accept/expiry/refund, batas 72 jam, kedua pemain offline dan cron putus | Satu status terminal, refund tepat satu kali, reserve dan kuitansi utuh. |
-| QA-04 M07/M11 | Laporan global dengan konteks, izin moderasi, notifikasi resmi | Akses lintas room, pengirim palsu, spam, notifikasi gagal dan retry | Izin konsisten, rekonsiliasi dan replay deduplikasi terbukti. |
+| QA-03 M05/M07 | 100M minimum, plafon 10B dan 10 kirim/hari, biaya 5%, reauth, refund dan reset 00.00 WIB | Race accept/expiry/refund, batas 72 jam, kedua pemain offline, cron putus dan lock 15 menit setelah tiga kegagalan | Satu status terminal, refund tepat satu kali, reserve dan kuitansi utuh. |
+| QA-04 M07/M11 | Laporan global, inbox saran privat, izin moderasi, notifikasi resmi | Akses lintas room, pengirim palsu, spam, notifikasi gagal dan retry | Izin, mode privat/publik, retensi dan deduplikasi terbukti. Ledger dan event pending tetap tersimpan. |
 | QA-05 H6 | Dry run, impor ulang dan restore snapshot sintetis | UID ambigu, hash salah, orphan, crash dan mutasi penulis lama | Selisih UID/saldo/EXP/rekor nol atau terselesaikan, rollback dan waktu pemulihan tercatat. |
-| QA-06 M08/H7 | Beban bertahap per provider dan batas Rp0 | Batas RTDB, Worker throttle, pause provider, expiry backlog | Kuota dashboard, latensi, CPU, operasi, egress, biaya dan recovery terukur. |
+| QA-06 M08/H7 | Beban bertahap per provider dan batas Rp0 | Ambang koneksi RTDB 50/70/80/95, kuota umum 50/70/80/90/100%, Worker throttle, pause dan backlog expiry | Kuota dashboard, latensi, CPU, operasi, egress, biaya dan recovery terukur. |
 | QA-07 M13 | 13 game, 27 kombinasi AI, dua tema, navigasi dan perangkat | Reconnect, double action, kehilangan sesi, orientasi | Bukti per judul dan level, Chromium/AVD/HP fisik dibedakan. |
 | QA-08 M12/M13 | Build signed, identitas dan upgrade mempertahankan data | Paket/signature/hash salah, downgrade, izin berlebih dan temuan malware | Provenance, SHA APK, cert fingerprint, audit manifest, scan dan hasil HP fisik terikat SHA. |
 
