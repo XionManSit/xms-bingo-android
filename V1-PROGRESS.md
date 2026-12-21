@@ -1,5 +1,9 @@
 # Progres V1
 
+## M01-A-HOTFIX-02 · WAIT_REVIEW_CHATGPT_1_CHATGPT_2 (lokal, belum di-push)
+
+Audit hook kini hanya menerima `true` sinkron dan gagal tertutup untuk false/thenable rusak/error; `committed` non-kosong ditahan `quarantine` (`committed-unverified`) tanpa menebak struktur. **42/42 PASS** (40 lama + 2 regresi). [Laporan](docs/v1/contracts/M01-A.md).
+
 ## M01-A-HOTFIX-01 · WAIT_REVIEW_CHATGPT_1_CHATGPT_2 (lokal, belum di-push)
 
 Enam temuan review CHATGPT-1 ditutup: block index wajib/fail-closed, audit hook sinkron, clock wajib, overflow versi PATCH, bentrok UID mapping/incoming dengan `committed` opaque, issuer/audience kompatibel Firebase tetap exact-match. **40/40 PASS** (34 lama + 6 regresi). [Laporan](docs/v1/contracts/M01-A.md).

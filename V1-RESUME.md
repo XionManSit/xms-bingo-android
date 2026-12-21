@@ -1,5 +1,11 @@
 # Resume V1
 
+## M01-A-HOTFIX-02 · Checkpoint lokal
+
+- Lanjutan `84f6eb93125b91d88fe33431a18622255cb2fd28` di `v1-m01a-profile-domain`; belum di-push/merge.
+- **42/42 PASS** Node `v24.24.0` (40 tes sebelumnya + 2 regresi): `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs`.
+- Detail: [M01-A](docs/v1/contracts/M01-A.md). Status WAIT_REVIEW_CHATGPT_1_CHATGPT_2; STOP tanpa push/merge.
+
 ## M01-A-HOTFIX-01 · Checkpoint lokal
 
 - Lanjutan `235fcf61036b51d22ccb8677bef8df8af7057c8a` di branch lokal `v1-m01a-profile-domain`; belum di-push/merge.

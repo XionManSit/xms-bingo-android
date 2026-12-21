@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M01-A-HOTFIX-02 · STOP review CHATGPT-1 dan CHATGPT-2
+
+Tinjau commit hotfix kedua di atas `84f6eb9`, 2 regresi baru dan bukti 42/42 PASS. Tidak ada push/merge/runtime. Tutup temuan sebelum integrasi.
+
 ## M01-A-HOTFIX-01 · STOP review CHATGPT-1 dan CHATGPT-2
 
 Tinjau commit hotfix lokal di atas `235fcf6`, 6 regresi baru dan bukti 40/40 PASS. Tidak ada push/merge/runtime. Tutup temuan review sebelum integrasi.

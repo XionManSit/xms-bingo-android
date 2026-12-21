@@ -155,6 +155,10 @@ function planUidMapping(mappings, incoming, committed = new Map()) {
     }
   }
 
+  // Committed store structure/reconciliation is not defined by contract.
+  // Never guess it or allow migration while any committed state is unverified.
+  if (committed.size > 0) quarantine.add('committed-unverified');
+
   if (quarantine.size > 0) {
     return {
       status: 'quarantine',
@@ -210,14 +214,18 @@ function createProfileDomain(options = {}) {
     let result;
     try {
       result = auditHook(event);
-    } catch {
+      if (result !== null && (typeof result === 'object' || typeof result === 'function')) {
+        // Reading an accessor may throw; any thenable is rejected synchronously.
+        if (typeof result.then === 'function') {
+          fail('AUDIT_FAILED', 'audit hook must be synchronous');
+        }
+      }
+    } catch (error) {
+      if (error instanceof ProfileError) throw error;
       fail('AUDIT_FAILED', 'audit hook failed');
     }
-    if (result !== undefined && result !== null &&
-        (typeof result === 'object' || typeof result === 'function') &&
-        typeof result.then === 'function') {
-      fail('AUDIT_FAILED', 'audit hook must be synchronous');
-    }
+    // Fail closed: only an explicit synchronous true acknowledges the audit.
+    if (result !== true) fail('AUDIT_FAILED', 'audit hook must confirm success');
     return result;
   }
 

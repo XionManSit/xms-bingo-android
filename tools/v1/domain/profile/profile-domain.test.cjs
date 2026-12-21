@@ -179,7 +179,7 @@ test('M01A staff review requires explicit narrow policy and audit hook before an
   const policy = ({ actor, purpose }) => (
     actor.role === 'moderator' && actor.scope === 'profile-review' && purpose === 'qa_case' ? ['username'] : null
   );
-  const domain = makeDomain({ staffAccessPolicy: policy, auditHook: event => audit.push(event) });
+  const domain = makeDomain({ staffAccessPolicy: policy, auditHook: event => { audit.push(event); return true; } });
   const staff = claim('qa_staff', 'moderator', { scope: 'profile-review' });
 
   assert.deepEqual(domain.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), { username: profile.username });
@@ -198,7 +198,7 @@ test('M01A staff review requires explicit narrow policy and audit hook before an
   throwsCode(() => domain.getPrivateProfile(staff, profileRow, { purpose: 'wrong' }), 'FORBIDDEN');
   assert.equal(audit.length, 1);
 
-  const widePolicy = makeDomain({ staffAccessPolicy: () => ['email'], auditHook: () => {} });
+  const widePolicy = makeDomain({ staffAccessPolicy: () => ['email'], auditHook: () => true });
   throwsCode(() => widePolicy.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'FORBIDDEN');
 
   const noAudit = makeDomain({ staffAccessPolicy: policy });
@@ -273,7 +273,7 @@ test('M01A PATCH validates owner, exact shape, version and protected-field allow
 
 test('M01A PATCH supports privacy visibility updates and audits without values', () => {
   const audit = [];
-  const domain = makeDomain({ auditHook: event => audit.push(event) });
+  const domain = makeDomain({ auditHook: event => { audit.push(event); return true; } });
   const owner = claim('qa_uid_a');
   const viewer = claim('qa_uid_b');
   const first = domain.applyProfilePatch(owner, profileRow, {
@@ -329,7 +329,8 @@ test('M01A UID collision quarantine holds entire batch regardless of mapping ord
     assert.deepEqual(committed, before);
   }
   assert.equal(quarantineUidConflicts, planUidMapping);
-  assert.equal(planUidMapping(sources, records, committed).status, 'ready-for-reconciliation');
+  assert.equal(planUidMapping(sources, records, new Map()).status, 'ready-for-reconciliation');
+  assert.equal(planUidMapping(sources, records, committed).status, 'quarantine');
   assert.deepEqual(committed, before);
 });
 
@@ -398,7 +399,7 @@ test('M01A-HOTFIX audit hook contract is synchronous and fails before returning 
   }), 'AUDIT_FAILED');
   assert.deepEqual(prior, structuredClone(profileRow));
 
-  const syncPatch = makeDomain({ auditHook: () => {} });
+  const syncPatch = makeDomain({ auditHook: () => true });
   assert.equal(syncPatch.applyProfilePatch(owner, prior, {
     version: 7,
     changes: { username: 'qa_sync_audit' },
@@ -475,11 +476,13 @@ test('M01A-HOTFIX UID mapping rejects mapping/incoming conflicts and treats comm
   // Committed store structure is undefined by contract: never inspect/guess it.
   const committed = new Map([['legacy-source-key', { uid: 'qa_uid_a', coins: 1 }], ['opaque', null]]);
   const before = structuredClone(committed);
-  const ok = planUidMapping(sources, records, committed);
-  assert.equal(ok.status, 'ready-for-reconciliation');
-  assert.deepEqual(ok.committed, before);
-  assert.notEqual(ok.committed, committed);
+  const held = planUidMapping(sources, records, committed);
+  assert.equal(held.status, 'quarantine');
+  assert.ok(held.refs.includes('committed-unverified'));
+  assert.deepEqual(held.committed, before);
+  assert.notEqual(held.committed, committed);
   assert.deepEqual(committed, before);
+  assert.equal(planUidMapping(sources, records, new Map()).status, 'ready-for-reconciliation');
   for (const invalid of [null, {}, [], new WeakMap(), new Map([['x', () => {}]])]) {
     throwsCode(() => planUidMapping(sources, records, invalid), 'INVALID_MAPPING');
   }
@@ -532,4 +535,87 @@ test('M01A-HOTFIX issuer and audience accept provider-compatible exact values', 
       clock: () => now,
     }), 'INVALID_OPTIONS');
   }
+});
+
+
+// --- M01-A-HOTFIX-02 regressions ---
+
+test('M01A-HOTFIX02 audit hook fails closed on false, broken thenable and failure', async () => {
+  const owner = claim('qa_uid_a');
+  const prior = structuredClone(profileRow);
+  const policy = ({ actor, purpose }) => (
+    actor.role === 'moderator' && actor.scope === 'profile-review' && purpose === 'qa_case' ? ['username'] : null
+  );
+  const staff = claim('qa_staff', 'moderator', { scope: 'profile-review' });
+
+  const brokenThenable = {};
+  Object.defineProperty(brokenThenable, 'then', {
+    get() { throw new Error('broken then accessor'); },
+  });
+  const failingValues = [
+    false, undefined, null, 0, '', 'ok', 1, {}, [],
+    Promise.resolve(), { then() { throw new Error('then throws'); } },
+    { then() {} }, brokenThenable,
+  ];
+  for (const value of failingValues) {
+    const patchDomain = makeDomain({ auditHook: () => value });
+    throwsCode(() => patchDomain.applyProfilePatch(owner, prior, {
+      version: 7,
+      changes: { username: 'qa_denied' },
+    }), 'AUDIT_FAILED');
+    assert.deepEqual(prior, structuredClone(profileRow));
+    const staffDomain = makeDomain({ staffAccessPolicy: policy, auditHook: () => value });
+    throwsCode(() => staffDomain.getPrivateProfile(staff, profileRow, { purpose: 'qa_case' }), 'AUDIT_FAILED');
+  }
+  const throwingAudit = makeDomain({ auditHook: () => { throw new Error('audit down'); } });
+  throwsCode(() => throwingAudit.applyProfilePatch(owner, prior, {
+    version: 7,
+    changes: { username: 'qa_denied' },
+  }), 'AUDIT_FAILED');
+  assert.deepEqual(prior, structuredClone(profileRow));
+
+  const confirmed = makeDomain({ auditHook: () => true });
+  assert.equal(confirmed.applyProfilePatch(owner, prior, {
+    version: 7,
+    changes: { username: 'qa_confirmed' },
+  }).username, 'qa_confirmed');
+});
+
+test('M01A-HOTFIX02 non-empty committed store holds migration until verifiable', () => {
+  const shapes = [
+    new Map([['existing', { uid: 'qa_uid_a', coins: 1 }]]),
+    new Map([['qa_legacy_a', 'qa_uid_a']]),
+    new Map([['qa_uid_a', 'qa_legacy_a']]),
+    new Map([['opaque', null]]),
+  ];
+  for (const committed of shapes) {
+    const before = structuredClone(committed);
+    for (const args of [
+      [sources, records, committed],
+      [[...sources].reverse(), [...records].reverse(), committed],
+    ]) {
+      const out = planUidMapping(...args);
+      assert.equal(out.status, 'quarantine');
+      assert.ok(out.refs.includes('committed-unverified'));
+      assert.deepEqual(out.committed, before);
+      assert.deepEqual(committed, before);
+      assert.notEqual(out.committed, committed);
+    }
+  }
+  // Empty committed store has no unverified state and no conflicts -> safe ready.
+  const empty = new Map();
+  const ready = planUidMapping(sources, records, empty);
+  assert.equal(ready.status, 'ready-for-reconciliation');
+  assert.deepEqual(ready.committed, empty);
+  assert.notEqual(ready.committed, empty);
+  // Even with an independently conflicting mapping, quarantine remains fail-closed.
+  const conflicting = new Map([['existing', { uid: 'qa_uid_a', coins: 1 }]]);
+  const both = planUidMapping(
+    [...sources, { sourceId: 'qa_legacy_c', uid: 'qa_uid_a' }],
+    records,
+    conflicting,
+  );
+  assert.equal(both.status, 'quarantine');
+  assert.ok(both.refs.includes('qa_uid_a'));
+  assert.ok(both.refs.includes('committed-unverified'));
 });

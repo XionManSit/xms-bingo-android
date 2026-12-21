@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M01-A-HOTFIX-02
+
+**PASS lokal 42/42** Node `v24.24.0`: 40 tes sebelumnya dipertahankan dan 2 regresi baru (audit hook fail-closed termasuk false/thenable rusak/error; committed store non-kosong ditahan karantina). Tanpa jaringan, dependency, Firebase, runtime, build atau CI; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M01-A.md).
+
 ## M01-A-HOTFIX-01
 
 **PASS lokal 40/40** Node `v24.24.0`: 34 tes sebelumnya dipertahankan dan 6 regresi hotfix (block index wajib, audit sinkron, clock wajib, overflow versi, bentrok UID + committed opaque, issuer/audience exact-match kompatibel provider). Tanpa jaringan, dependency, Firebase, runtime, build atau CI; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M01-A.md).
