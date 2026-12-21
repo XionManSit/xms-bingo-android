@@ -1,3 +1,13 @@
+# XMS Ultimate Arena V1
+
+Pada `v1-ultimate-arena-candidate`, gunakan [V1-SPEC.md](V1-SPEC.md) sebagai master utuh. Baca addendum terbaru, Final Scope Lock, dan bagian domain sesuai ID dalam [V1-TASKS.md](V1-TASKS.md). Baca [RESUME](V1-RESUME.md), [PROGRESS](V1-PROGRESS.md) dan [NEXT](V1-NEXT.md) sebelum mengubah berkas. [Matriks](docs/v1/MATRIKS-KONSOLIDASI.md) memetakan persyaratan. [Protokol](docs/v1/CHECKPOINT-PROTOCOL.md) dan [Guardian](docs/v1/DEVELOPMENT-GUARDIAN.md) mengatur checkpoint, bukti, keamanan dan biaya.
+
+Mandat terakhir hanya V1-INIT-01 oleh CODEX-1. Setelah verifikasi commit inisialisasi, tunggu review CHATGPT-1 dan mandat pemilik. CODEX-2 tetap siaga. CHATGPT-1 mengelola pembagian tugas. Satu penulis per unit dan path, satu integrator, tanpa force push atau menimpa perubahan lokal.
+
+Pertahankan package, signing, data dan riwayat pengguna. Tidak ada implementasi, build atau dispatch CI dalam mandat ini. Jangan ubah main aplikasi, Firebase produksi, data pemain, signing, tag rilis atau billing. Gunakan data sintetis untuk pengujian yang diizinkan kelak. Target Rp0. [Audit](V1-BASELINE-AUDIT.md), [bukti](V1-EVIDENCE.md) dan [checklist](V1-RELEASE-CHECKLIST.md) membedakan hasil statis, historis dan uji baru.
+
+## Instruksi untuk cabang historis
+
 # XMS Bingo V156
 
 Untuk branch v156-ultimate-smart-candidate gunakan V156-SPEC.md dan AGENTS.md ini. Baca V156-TRANSITION.md, RESUME, PROGRESS, NEXT, TEST-REPORT dan RELEASE-CHECKLIST. Cek branch dan SHA remote sebelum commit. Ikuti urutan tahap, lanjut dari bukti terbaru dan perbarui checkpoint. Gunakan akun dan data sintetis dalam pengujian. Login dan koneksi wajib. Saldo dan EXP perlu validasi tepercaya. Pertahankan riwayat dan data V154/V155. Tanpa produksi, main, perubahan rahasia signing, biaya atau rilis publik tanpa izin pemilik.

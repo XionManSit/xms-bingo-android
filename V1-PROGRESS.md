@@ -1,0 +1,3 @@
+# Progres V1
+
+V1-INIT-01 menyimpan master, audit dan pembagian tugas. Byte master dan checksum isi paket cocok. Commit checkpoint memuat dokumentasi saja dan mempunyai orang tua langsung SHA fondasi Hermes. Lihat V1-TEST-REPORT.md untuk cakupan verifikasi. Handoff untuk review CHATGPT-1. Implementasi M01–M13 berstatus TODO / WAIT.

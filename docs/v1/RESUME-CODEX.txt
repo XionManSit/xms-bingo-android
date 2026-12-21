@@ -1,0 +1,35 @@
+DIRECT UPGRADE: Bagian awal MASTER-PROMPT-V1.md (21 Des 2026) mengganti syarat selesai/rilis V156; audit fondasi, SHA dan izin aktivasi tetap wajib.
+
+CATATAN REVISI: MASTER-PROMPT-V1.md bagian ADDENDUM WAJIB adalah acuan terbaru jika terdapat konflik.
+
+RESUME XMS ULTIMATE ARENA V1.0.0
+Repo: XionManSit/xms-bingo-android
+Branch: v1-ultimate-arena-candidate
+Baca AGENTS.md, RESUME, NEXT, status tugas PROGRESS dan bagian V1-SPEC.md relevan; buka checkpoint lain sesuai kebutuhan. Periksa diff SPEC jika berubah. Fetch dan cocokkan HEAD, commit, git status dan CI. Ikuti protokol Smart Checkpoint & Auto Resume di SPEC. Terapkan Smart Limit Crash Protection: periksa diff lokal/staged/untracked, SHA remote, checkpoint awal dan run CI yang sama; pulihkan unit terakhir tanpa reset/clean/force push. Simpan checkpoint sebelum edit dan sebelum tes panjang. Lanjutkan tugas belum selesai, jangan ulang pekerjaan PASS kecuali perlu regresi. Commit/push bertahap dan verifikasi remote. Catat bukti tes dan kendala. Pertahankan Rp0, jangan ubah main, Firebase produksi, signing key atau data pemain; jangan deploy/rilis tanpa persetujuan.
+
+Ikuti aturan Development Guardian melalui indeks AGENTS.md; buka bagian relevan di V1-SPEC.md. Validasi dependensi, bukti PASS, biaya, keamanan, konflik dan regresi sebelum lanjut.
+
+Lanjutkan jalur Super Fast Track berdasarkan dependensi dan checkpoint; jangan mengulang PASS tanpa alasan regresi. Pertahankan integrator tunggal dan semua gerbang Guardian.
+
+Baca juga V1-HYBRID-STATUS.md dan V1-HYBRID-TEST.md jika sudah dibuat. Lanjutkan tahap H terakhir, cek kuota dan akses; jangan membuat ulang proyek atau mengulang migrasi.
+
+
+Pembaruan: ikuti keputusan aktif terbaru dalam SPEC melalui indeks AGENTS.md; periksa perubahan SPEC sebelum melanjutkan. Distribusi signed APK saja, tanpa publikasi Play Store; identitas GitHub tidak muncul pada UI. 335 usulan historis telah dikelompokkan; traceability subfungsi wajib diverifikasi.
+
+
+Pembaruan Final Security Edition: Smart APK Security & Malware Scan wajib sebelum distribusi Private Beta, rilis resmi dan setiap update. Ikuti APK-SECURITY-MALWARE-SCAN.md dan bagian terbaru MASTER-PROMPT-V1.md. Catat bukti V1-APK-SECURITY-REPORT.md; jika belum lulus, blokir distribusi. Target Rp0, tanpa bypass proteksi.
+
+
+Pembaruan final: delapan penguatan keamanan wajib pada APK-SECURITY-MALWARE-SCAN.md dan MASTER-PROMPT-V1.md berlaku untuk seluruh jalur pengembangan, checkpoint dan gate distribusi. Gabungkan dengan modul yang ada; jangan rilis jika belum lulus.
+
+
+PEMBARUAN WAJIB TRANSFER V1 — Transfer pending kedaluwarsa tepat 72 jam (3 hari) sejak dibuat berdasarkan waktu server. Jika ditolak, refund langsung; jika tidak ada respons hingga tenggat, refund otomatis seluruh nominal dan biaya kepada pengirim, termasuk saat kedua pemain offline. Reset kuota harian pukul 00:00 WIB (Asia/Jakarta) tidak membatalkan pending atau mengubah tenggat. Tolak penerimaan setelah tenggat; gunakan transaksi atomik/idempotent dan pemroses expiry terjadwal yang kompatibel dengan paket gratis, dengan recovery saat gangguan. Notifikasi SISTEM XMS kepada kedua pihak dan countdown berdasarkan waktu server. Uji lintas tengah malam, batas 72 jam, offline, retry dan race accept/refund.
+
+
+Acuan aktif: MASTER-PROMPT-V1.md, kemampuan terpadu pada setiap domain. Tidak ada registri usulan terpisah.
+
+Gunakan Smart Token Efficiency & Context Optimization pada Development Guardian. Fokus satu ID tugas, diff dan file terkait; tes selektif saat iterasi, regresi penuh sebelum rilis. Laporan ringkas dan checkpoint tiap unit. Tidak perlu kirim ulang ZIP setelah SPEC tersimpan dan terverifikasi di GitHub.
+
+Resume efisien: cocokkan ID tugas, jurnal, SHA remote, fingerprint input dan run CI yang ada; gunakan peta repo/dependensi dan konteks terarah. Jangan ulang PASS yang masih valid; jalankan semua gate final. Jika bukti tidak cocok, uji ulang bagian terdampak.
+
+Resume Lean: gunakan indeks SPEC dan satu ID tugas; cocokkan SHA stabil, status tugas, jurnal, fingerprint dan CI. Lindungi WIP, jangan timpa checkpoint baru. Patch minimal, bukti ringkas, berhenti setelah kriteria penerimaan dan push terverifikasi. Gate final tetap wajib.
