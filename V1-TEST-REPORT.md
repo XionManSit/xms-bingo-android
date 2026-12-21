@@ -1,5 +1,15 @@
 # Pengujian V1-INIT-01
 
+## M11-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Kode teruji `5cf8a5ec75a25366578b88b1d027e3077559b775` setelah fast-forward. Node `v24.22.3`. **71 PASS**, 0 fail, 0 skipped, 0 cancelled, 0 todo. Tidak ada perubahan kode pada commit checkpoint.
+
+```bash
+node --test --test-isolation=none --test-reporter=tap tools/v1/domain/{ledger,profile,security}/*.test.cjs tools/v1/local-prep/*.test.cjs
+```
+
+Provider autentikasi, direktori produksi, sink audit, runtime, CI, dan APK berstatus **NOT RUN**.
+
 ## M11-A · WAIT_REVIEW_CHATGPT_1
 
 **71 PASS, 0 FAIL, 0 skip** pada Node v24.22.3. Auth provider, direktori dan sink audit runtime, integrasi, CI, dan APK **NOT RUN**. [Kontrak dan bukti](docs/v1/contracts/M11-A.md).

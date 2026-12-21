@@ -1,5 +1,9 @@
 # Progres V1
 
+## M11-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Dengan persetujuan pemilik dan CHATGPT-1, kandidat lokal di-fast-forward tanpa konflik dari `add3bb23cfe6ba128e72698c6358a54a50740ab9` ke `5cf8a5ec75a25366578b88b1d027e3077559b775`. Uji ulang **71/71 PASS** (58 regresi dan 13 tes keamanan). PASS berlaku untuk integrasi domain lokal. Kandidat remote tetap pada baseline.
+
 ## M11-A · WAIT_REVIEW_CHATGPT_1
 
 M11-A selesai untuk domain lokal. **71/71 PASS** (58 regresi + 13 tes keamanan). H0 dan semua gate runtime tetap terbuka. [Kontrak dan bukti](docs/v1/contracts/M11-A.md).

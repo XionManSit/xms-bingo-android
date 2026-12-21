@@ -1,5 +1,9 @@
 # Resume V1
 
+## M11-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+Branch lokal `v1-ultimate-arena-candidate` dibuat dari baseline remote yang terverifikasi `add3bb23cfe6ba128e72698c6358a54a50740ab9`, lalu maju dengan `git merge --ff-only` ke `5cf8a5ec75a25366578b88b1d027e3077559b775`. ZIP review terverifikasi dengan SHA-256 `a3968318098d7d11ee52ce526392dd2525d0ae7cf3d3963937c45c434e36afc5`. Patch ZIP sama dengan diff kumulatif baseline dan target. Tidak terlihat konflik writer pada checkout, branch remote, atau laporan koordinasi yang diperiksa. WIP perangkat lain tidak dapat diinspeksi dari cloud. Checkpoint hanya mengubah empat dokumen V1. Source aplikasi belum di-push.
+
 ## M11-A · WAIT_REVIEW_CHATGPT_1
 
 Checkpoint aktif CODEX-1 pada `v1-m11a-codex-1` setelah izin kontrak. Baseline `add3bb23cfe6ba128e72698c6358a54a50740ab9`. Perubahan terbatas pada domain keamanan, adapter M01-A/M05-A, tes, dan dokumentasi. Langkah berikutnya review CHATGPT-1. Source aplikasi lokal, tanpa push atau merge. [Kontrak dan bukti](docs/v1/contracts/M11-A.md).

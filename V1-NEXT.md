@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M11-A-INTEGRATION-01 · PASS lokal · STOP untuk CHATGPT-1
+
+STOP setelah integrasi lokal dan sinkronisasi laporan CODEX-1. CHATGPT-1 menerima hash checkpoint dan bukti hasil. Push source, integrasi runtime, merge ke main, CI/build dan rilis memerlukan mandat terpisah. RealTeam V2 tetap ditunda.
+
 ## M11-A · WAIT_REVIEW_CHATGPT_1
 
 CHATGPT-1 meninjau batas trusted port, penerima return, akses staf publik, redaksi audit, dan otorisasi RTP. Tahan integrasi backend, push aplikasi, dan merge. [Kontrak dan bukti](docs/v1/contracts/M11-A.md).
