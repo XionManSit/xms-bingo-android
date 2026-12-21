@@ -1,5 +1,9 @@
 # Progres V1
 
+## M05-A · WAIT_REVIEW_CHATGPT_1 (lokal, belum di-push)
+
+Modul domain ledger/koin/EXP murni `tools/v1/domain/ledger/ledger-domain.cjs` lulus **12/12 tes keamanan baru**; 42 regresi sebelumnya tetap PASS (total **54/54**). Mencakup akun nol, grant admin fresh reauth, Admin Self Coin Grant teraudit, return koin ke admin atomik, saldo nonnegatif/overflow/batas eksplisit, idempotensi dan konflik payload, versi, jurnal append-only, audit sinkron fail-closed, isolasi EXP dan penolakan field uang. [Laporan](docs/v1/contracts/M05-A.md). Branch lokal `v1-m05a-ledger-domain`; belum push/merge.
+
 ## M01-A-INTEGRATION-01 · WAIT_REVIEW_CHATGPT_1 (lokal, belum di-push)
 
 M01-A + HOTFIX-01 + HOTFIX-02 (`235fcf6`, `84f6eb9`, `7c5a8ed`) diintegrasikan ke `v1-ultimate-arena-candidate` via fast-forward dari baseline `fca3149`; remote GitHub masih `fca3149`, tanpa konflik. **42/42 PASS** ulang setelah integrasi. Sebelum penggunaan runtime, `auditHook` wajib dikonfigurasi dan harus sinkron mengembalikan `true`; tanpa itu operasi ber-audit gagal tertutup. [Laporan](docs/v1/contracts/M01-A.md). Belum di-push/merge ke main; H0 tetap BLOCKED/UNKNOWN.

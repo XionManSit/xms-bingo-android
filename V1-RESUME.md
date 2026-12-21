@@ -1,5 +1,12 @@
 # Resume V1
 
+## M05-A · Checkpoint lokal
+
+- Baseline kandidat `bea8e8d08a8b92322031d576dcf3f2ef018f1313`; branch kerja lokal `v1-m05a-ledger-domain`, worktree `xms-ultimate-arena-v1-m05a`; belum di-push/merge.
+- Implementasi `tools/v1/domain/ledger/ledger-domain.cjs`, 12 tes keamanan baru dan 42 tes lama: **54/54 PASS** Node `v24.24.0`.
+- Perintah: `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/ledger/ledger-domain.test.cjs tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs`.
+- Laporan/batas bukti: [M05-A](docs/v1/contracts/M05-A.md). Status WAIT_REVIEW_CHATGPT_1; STOP tanpa push/merge.
+
 ## M01-A-INTEGRATION-01 · Checkpoint lokal
 
 - Integrasi lokal ke `v1-ultimate-arena-candidate`: fast-forward `fca3149` → `7c5a8ed` (M01-A + HOTFIX-01 + HOTFIX-02), tanpa konflik. Remote `origin/v1-ultimate-arena-candidate` diperiksa tetap `fca3149`; branch lokal ahead 3 sebelum commit checkpoint ini, belum di-push.

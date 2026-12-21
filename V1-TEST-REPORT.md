@@ -1,5 +1,9 @@
 # Pengujian V1-INIT-01
 
+## M05-A
+
+**PASS lokal 54/54** Node `v24.24.0`: 42 tes sebelumnya utuh dan 12 tes keamanan ledger/koin/EXP (akun nol, batas eksplisit, grant/admin self grant/reauth, return atomik, nonnegatif/overflow/versi, idempotensi, jurnal append-only, audit sinkron fail-closed, isolasi EXP, tanpa pembelian/pencairan). Tanpa jaringan/dependency/Firebase/runtime/build/CI; H0 tetap BLOCKED/UNKNOWN. [Laporan](docs/v1/contracts/M05-A.md).
+
 ## M01-A-INTEGRATION-01
 
 **PASS lokal 42/42** setelah fast-forward integrasi `7c5a8ed` ke `v1-ultimate-arena-candidate` (Node `v24.24.0`): 23 regresi lama + 11 tes keamanan M01-A + 8 regresi hotfix. Perintah: `node --test --test-isolation=none --test-reporter=tap tools/v1/domain/profile/profile-domain.test.cjs tools/v1/local-prep/*.test.cjs`. Tanpa jaringan, dependency, Firebase, runtime, build atau CI. Catatan runtime: `auditHook` wajib dikonfigurasi dan sinkron mengembalikan `true` sebelum penggunaan runtime; H0 tetap BLOCKED/UNKNOWN.

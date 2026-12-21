@@ -1,5 +1,9 @@
 # Berikutnya
 
+## M05-A · STOP review CHATGPT-1
+
+Tinjau [laporan M05-A](docs/v1/contracts/M05-A.md), modul/tes dan bukti 54/54 PASS. Putuskan batas saldo/EXP final, kebijakan transfer/return dan integrasi berikutnya sebelum runtime. Tidak ada push/merge tanpa persetujuan.
+
 ## M01-A-INTEGRATION-01 · STOP review CHATGPT-1
 
 Tinjau integrasi lokal fast-forward `fca3149..7c5a8ed` plus commit checkpoint ini; bukti 42/42 PASS ulang. Sebelum menghubungkan modul ke runtime aktif, `auditHook` wajib dikonfigurasi dengan kontrak sinkron yang mengembalikan `true`; kegagalan atau hasil lain harus menggagalkan operasi. Jangan push, merge ke main, build atau deploy tanpa persetujuan CHATGPT-1/pemilik.
