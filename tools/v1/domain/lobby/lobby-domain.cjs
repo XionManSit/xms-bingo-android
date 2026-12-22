@@ -2,7 +2,11 @@
 
 const { createGatewayRequest, GatewayError, identifier, record, validProof } = require('../gateway/gateway-ports.cjs');
 const { createSessionAuthority, SecurityError } = require('../security/security-domain.cjs');
+const { prepareHumanGapleMatch } = require('../room/room-domain.cjs');
 
+const GAPLE = 'gaple';
+const GAPLE_PORTS = ['planMatch', 'readSession', 'auditHook'];
+const GAPLE_CAPACITIES = [2, 3, 4];
 const PORTS = [
   'isAvailable', 'clock', 'verifySessionProof', 'readRoleAssignment', 'readLobbySession', 'auditHook',
   'authorizeLobby', 'planRoom', 'selectRoom', 'planInvitation',
@@ -16,6 +20,8 @@ const TYPES = new Map([
   ['invite', { fields: ['roomId', 'version', 'recipientUid'], write: true }],
   ['accept', { fields: ['inviteId', 'version'], write: true }],
   ['ready', { fields: ['roomId', 'version', 'ready'], write: true }],
+  ['capacity', { fields: ['roomId', 'version', 'capacity'], write: true }],
+  ['start', { fields: ['roomId', 'version'], write: true }],
   ['lock', { fields: ['roomId', 'version'], write: true }],
   ['leave', { fields: ['roomId', 'version'], write: true }],
   ['close', { fields: ['roomId', 'version'], write: true }],
@@ -35,6 +41,7 @@ function reject(code) {
 
 function validPayload(field, value) {
   if (field === 'version') return natural(value);
+  if (field === 'capacity') return GAPLE_CAPACITIES.includes(value);
   if (field === 'ready') return typeof value === 'boolean';
   if (field === 'visibility') return value === 'public' || value === 'private';
   return identifier(value);
@@ -46,11 +53,16 @@ function summary(room) {
 }
 
 function roster(room) {
-  return Object.freeze([...room.members].map(([uid, ready]) => Object.freeze({ uid, ready })));
+  return Object.freeze([...room.members].map(([uid, ready], seat) => Object.freeze({
+    uid, ready, ...(room.gameId === GAPLE ? { seat } : {}),
+  })));
 }
 
 function memberView(room) {
-  return Object.freeze({ ...summary(room), members: roster(room) });
+  const gaple = room.gameId === GAPLE ? {
+    hostUid: room.hostUid, ...(room.match ? { matchId: room.match.matchId } : {}),
+  } : {};
+  return Object.freeze({ ...summary(room), members: roster(room), ...gaple });
 }
 
 function currentLobbySession(raw, actor) {
@@ -61,13 +73,17 @@ function currentLobbySession(raw, actor) {
 
 // One process holds the lobby index, rooms, invitations and receipts. The
 // enclosing authority supplies explicit policy decisions and an M08-A guard.
-function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, limits, ports, budget } = {}) {
+function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, limits, ports, budget, gaple } = {}) {
   const cap = record(limits, LIMITS, true);
   const configured = record(ports, PORTS);
   const guard = record(budget, ['admit']);
+  const gaplePorts = gaple === undefined ? null : record(gaple, GAPLE_PORTS, true);
   if (!cap || LIMITS.some(key => !natural(cap[key]) || cap[key] === 0) ||
       !configured || PORTS.some(name => typeof configured[name] !== 'function') ||
-      !guard || typeof guard.admit !== 'function') throw new TypeError('INVALID_LOBBY_CONFIG');
+      !guard || typeof guard.admit !== 'function' ||
+      (gaple !== undefined && (!gaplePorts || GAPLE_PORTS.some(key => typeof gaplePorts[key] !== 'function')))) {
+    throw new TypeError('INVALID_LOBBY_CONFIG');
+  }
 
   const rooms = new Map();
   const memberships = new Map();
@@ -88,7 +104,7 @@ function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, 
     Object.freeze(payload);
 
     busy = true;
-    const gateway = createGatewayRequest({ ...configured, budget: guard.admit });
+    const gateway = createGatewayRequest({ ...configured, budget: guard.admit, planMatch: gaplePorts?.planMatch });
     try {
       let time;
       const authority = createSessionAuthority({
@@ -129,6 +145,7 @@ function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, 
         gateway.requireAvailable();
         gateway.audit({ action: 'lobby-' + action, actorUid: actor.uid, ...(room ? {
           roomId: room.roomId, version: room.version,
+          ...(action === 'start' ? { matchId: room.match.matchId } : {}),
         } : {}) });
       }
 
@@ -226,6 +243,7 @@ function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, 
       switch (request.type) {
         case 'create': {
           requireFree();
+          if (payload.gameId === GAPLE && !gaplePorts) stop('MATCH_UNAVAILABLE');
           if (rooms.size >= cap.maxRooms) stop('ROOM_CAPACITY');
           authorize('create');
           const plan = record(gateway.call('planRoom', [Object.freeze({
@@ -233,10 +251,12 @@ function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, 
           })], 'POLICY_UNAVAILABLE'), ['roomId', 'capacity'], true);
           if (!plan || !identifier(plan.roomId) || !natural(plan.capacity) ||
               plan.capacity === 0 || plan.capacity > cap.maxCapacity) stop('POLICY_UNAVAILABLE');
+          if (payload.gameId === GAPLE && !GAPLE_CAPACITIES.includes(plan.capacity)) stop('POLICY_UNAVAILABLE');
           if (rooms.has(plan.roomId)) stop('ROOM_EXISTS');
           draft = {
             roomId: plan.roomId, gameId: payload.gameId, visibility: payload.visibility,
             phase: 'waiting', version: 1, capacity: plan.capacity, members: new Map([[actor.uid, false]]),
+            ...(payload.gameId === GAPLE ? { hostUid: actor.uid } : {}),
           };
           added = true;
           break;
@@ -270,6 +290,15 @@ function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, 
         default: {
           const room = openRoom(payload.roomId, 'member');
           draft = next(room, payload.version);
+          const isGaple = room.gameId === GAPLE;
+          const startsMatch = request.type === 'start';
+          const setsCapacity = request.type === 'capacity';
+          if (startsMatch || setsCapacity) {
+            if (!isGaple) stop('ACTION_FORBIDDEN');
+            if (actor.uid !== room.hostUid) stop('HOST_REQUIRED');
+          }
+          if (isGaple && request.type === 'lock') stop('START_REQUIRED');
+          if (isGaple && request.type === 'close' && actor.uid !== room.hostUid) stop('HOST_REQUIRED');
           authorize(request.type, room);
           if (request.type === 'invite') {
             if (invitations.size >= cap.maxInvitations) stop('INVITE_CAPACITY');
@@ -287,10 +316,27 @@ function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, 
             deadline = plan.expiresAt;
           } else if (request.type === 'ready') {
             draft.members.set(actor.uid, payload.ready);
+          } else if (setsCapacity) {
+            if (payload.capacity > cap.maxCapacity || payload.capacity < room.members.size) stop('CAPACITY_CONFLICT');
+            draft.capacity = payload.capacity;
+          } else if (startsMatch) {
+            if (room.members.size !== room.capacity) stop('ROOM_NOT_FULL');
+            if ([...room.members.values()].some(ready => ready !== true)) stop('PLAYERS_NOT_READY');
+            const plan = gateway.call('planMatch', [Object.freeze({
+              room: memberView(room), requestId: payload.requestId,
+            })], 'MATCH_UNAVAILABLE');
+            draft.match = prepareHumanGapleMatch({
+              project: actor.project, roomId: room.roomId, capacity: room.capacity,
+              players: [...room.members.keys()], plan,
+            }, gaplePorts);
+            if ([...rooms.values()].some(existing => existing.match?.matchId === draft.match.matchId)) {
+              stop('MATCH_EXISTS');
+            }
+            draft.phase = 'locked';
           } else if (request.type === 'lock') {
             draft.phase = 'locked';
           } else if (request.type === 'leave') {
-            if (draft.members.size === 1) stop('ROOM_CLOSE_REQUIRED');
+            if (draft.members.size === 1 || (isGaple && actor.uid === room.hostUid)) stop('ROOM_CLOSE_REQUIRED');
             draft.members.delete(actor.uid);
             removed = [actor.uid];
           } else if (request.type === 'close') {
@@ -308,6 +354,7 @@ function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, 
       const receipt = Object.freeze({
         type: request.type, requestId: payload.requestId, roomId: draft.roomId, version: draft.version,
         ...(request.type === 'invite' ? { inviteId: invitation.inviteId } : {}),
+        ...(request.type === 'start' ? { matchId: draft.match.matchId } : {}),
       });
       rooms.set(draft.roomId, draft);
       if (added) memberships.set(actor.uid, draft.roomId);
@@ -341,7 +388,13 @@ function createLobbyDomain({ expectedProject, expectedIssuer, expectedAudience, 
     return Object.freeze({ roomId, gameId: room.gameId, version, members: roster(room) });
   }
 
-  return Object.freeze({ handle, readLockedRoster });
+  function readGapleMatch(roomId, matchId) {
+    if (busy || !identifier(roomId) || !identifier(matchId)) return null;
+    const published = rooms.get(roomId)?.match;
+    return published?.matchId === matchId ? published.match : null;
+  }
+
+  return Object.freeze({ handle, readLockedRoster, ...(gaplePorts ? { readGapleMatch } : {}) });
 }
 
 module.exports = { createLobbyDomain };

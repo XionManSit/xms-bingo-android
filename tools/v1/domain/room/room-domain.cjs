@@ -3,6 +3,7 @@
 const { types: { isProxy } } = require('node:util');
 const { createGatewayRequest, GatewayError, identifier, record, validProof } = require('../gateway/gateway-ports.cjs');
 const { createSessionAuthority, SecurityError } = require('../security/security-domain.cjs');
+const { createHumanGapleDomain } = require('../gaple/gaple-domain.cjs');
 
 const PORTS = [
   'isAvailable', 'clock', 'verifySessionProof', 'readRoleAssignment',
@@ -34,6 +35,22 @@ function readState(value, members, maxCells) {
   if (!state || !members.has(state.turnUid)) return null;
   const position = readArray(state.position, maxCells, cell => cell === null || identifier(cell));
   return position && Object.freeze({ turnUid: state.turnUid, position });
+}
+
+// Compose the unpublished domain. The lobby publishes it with the roster.
+function prepareHumanGapleMatch({ project, roomId, capacity, players, plan }, ports) {
+  const input = record(plan, ['matchId', 'deck'], true);
+  const seats = readArray(players, 4, identifier);
+  const deck = input && readArray(input.deck, 28, natural);
+  if (!input || !identifier(input.matchId) || !seats || !deck) throw new GatewayError('MATCH_UNAVAILABLE');
+  try {
+    const match = createHumanGapleDomain({
+      project, roomId, matchId: input.matchId, players: seats, capacity, deck,
+    }, ports);
+    return Object.freeze({ matchId: input.matchId, match });
+  } catch {
+    throw new GatewayError('MATCH_UNAVAILABLE');
+  }
 }
 
 function sessionBound(binding, actor, room) {
@@ -171,4 +188,4 @@ function createRoomDomain({ expectedProject, expectedIssuer, expectedAudience, l
   return Object.freeze({ registerRoom, handle });
 }
 
-module.exports = { createRoomDomain };
+module.exports = { createRoomDomain, prepareHumanGapleMatch };
