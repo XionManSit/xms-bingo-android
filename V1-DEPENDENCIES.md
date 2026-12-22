@@ -6,7 +6,7 @@ Kontrak lintas domain dan batas penulisan disepakati sebelum implementasi. File 
 |---|---|---|
 | M01 | M07/M11; UID tetap, reauth, isolasi, migrasi | TODO / WAIT |
 | M02 | M01/M07/M11; reconnect, stale generation, aksi ganda, quit/receipt | TODO / WAIT |
-| M03 | M02/M05/M11; 8 klasik, 6 AI/24 kombinasi, Gaple AI 4 pemain saja; aturan dua manusia bila relevan, EXP 4 pemain | TODO / WAIT |
+| M03 | M02/M05/M11; 8 klasik, 6 AI/24 kombinasi, Gaple AI 4 pemain saja; room multiplayer 2/3/4 manusia (konfigurasi host, validasi terpisah), EXP 4 pemain | TODO / WAIT |
 | M04 | M05/M07/M11; review G2/H1; backend fair, legalitas/provider, validasi, terkunci sampai gate | TODO / WAIT |
 | M05 | M07/M11; trusted atomic ledger, idempotensi, audit, migrasi; no direct client writes | TODO / WAIT |
 | M06 | M01/M05/M07/M11; reauth, audit, empat temuan security, no outcome control | TODO / WAIT |
