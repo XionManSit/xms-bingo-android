@@ -2,7 +2,7 @@
 Repo XionManSit/xms-bingo-android. Fondasi baca-only v156-ultimate-smart-candidate; setelah owner setujui SHA dan CODEX-1 inisialisasi, kandidat v1-ultimate-arena-candidate. Jangan gunakan prompt implementasi sebelum gerbang aktivasi. Tidak perlu login atau mengirim secret melalui chat.
 ## Tahap A: audit non-Codex (sekarang)
 Semua agen: hentikan penambahan fitur V156, simpan WIP pada branch masing-masing, jangan timpa branch lain. Baca bukti baseline, catat SHA, PASS/FAIL/NOT RUN, blocker, rekomendasi REUSE/FIX-IN-V1/REPLACE/RETIRE/BLOCKED. Tidak membuat branch V1, tidak mengubah produksi.
-- GEMINI-1: audit engine 8 game klasik, enam AI, 27 kombinasi, hasil legal, recovery, Android. Pisahkan bukti Chromium/Android/HP fisik.
+- GEMINI-1: audit engine 8 game klasik, enam AI, 24 kombinasi, hasil legal, recovery, Android. Pisahkan bukti Chromium/Android/HP fisik.
 - GEMINI-2: audit UI dua tema, navigasi, aset lokal, audio, accessibility, ukuran, performa dan perangkat.
 - HERMES-1: audit auth, role, ledger, coin/EXP, transaksi, backup/restore, anti-cheat, privacy, data/signing; tulis blocker dan threat model.
 - HERMES-2: audit kontrak hybrid, Firebase/Supabase/Appwrite/Worker, staging, kuota, Rp0, migrasi dan kelayakan endpoint; jangan aktifkan billing/deploy.

@@ -23,7 +23,7 @@ Berlaku bersama SPEC dan CHECKPOINT-PROTOCOL. Sistem pengembangan saja, bukan fi
 15. Smart Data Protection Gate: backup terenkripsi, uji restore di staging, migrasi non-destruktif, verifikasi saldo/EXP/UID; jangan sentuh produksi.
 16. Smart Build Recovery: baca log build, perbaiki penyebab, uji ulang; pertahankan package ID, signing key dan versionCode upgrade; jangan memalsukan APK.
 17. Smart Release Approval: private beta dan rilis sesuai izin eksplisit; tidak merge main, deploy produksi atau publish resmi otomatis.
-18. Smart Final Audit (Smart Requirement Coverage + Smart Final Verification): Trace every active requirement to task ID, acceptance criteria and current evidence; block release on missing evidence.  cocokkan seluruh SPEC, 13 game, 27 kombinasi AI, 2 tema, 4 kualitas, 50 bet, 5 laporan RTP, APK dan pengujian HP fisik; laporkan gap.
+18. Smart Final Audit (Smart Requirement Coverage + Smart Final Verification): Trace every active requirement to task ID, acceptance criteria and current evidence; block release on missing evidence.  cocokkan seluruh SPEC, 13 game, 24 kombinasi AI, 2 tema, 4 kualitas, 50 bet, 5 laporan RTP, APK dan pengujian HP fisik; laporkan gap.
 19. Smart License Audit: inventaris lisensi kode, font, gambar, audio, SDK; gunakan aset berizin, simpan atribusi; blokir distribusi jika hak belum jelas.
 20. Smart Secret Protection: gunakan secrets resmi CI, least privilege, pemindaian kebocoran; jangan catat token/password/signing key; jika bocor, hentikan dan laporkan kebutuhan rotasi.
 
