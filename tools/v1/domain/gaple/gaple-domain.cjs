@@ -11,8 +11,8 @@ const ends=(chain,t)=>{
   const [a,b]=pips(t),l=chain[0][0],r=chain.at(-1)[1];
   return [...(a===l||b===l?['L']:[]),...(a===r||b===r?['R']:[])];
 };
-function project(state,actor,action){
-  const hands=state.hands.map(h=>[...h]),chain=state.chain.map(t=>[...t]);
+function project(state,actor,action,n){
+  const hands=state.hands.map(h=>[...h]),chain=state.chain.map(t=>[...t]),stock=[...state.stock];
   let passes=state.passes,turn=actor,winner,core;
   if(action.type==='tile'){
     const i=hands[actor].indexOf(action.tile);
@@ -23,28 +23,32 @@ function project(state,actor,action){
     else {if(x!==chain.at(-1)[1])[x,y]=[y,x];chain.push([x,y]);}
     passes=0;
     if(!hands[actor].length)winner=actor;
-    else turn=(actor+1)%4;
+    else turn=(actor+1)%n;
     core={type:'tile',i,end:action.end};
+  }else if(action.type==='draw'){
+    if(!stock.length||hands[actor].some(t=>ends(chain,t).length))fail('ILLEGAL_DRAW');
+    hands[actor].push(stock.pop());core={type:'draw'};
   }else{
-    if(hands[actor].some(t=>ends(chain,t).length))fail('ILLEGAL_PASS');
+    if(stock.length||hands[actor].some(t=>ends(chain,t).length))fail('ILLEGAL_PASS');
     passes++;
-    if(passes===4){
+    if(passes===n){
       const points=hands.map(h=>h.reduce((sum,t)=>sum+pips(t)[0]+pips(t)[1],0));
       const min=Math.min(...points);
       winner=points.filter(p=>p===min).length===1?points.indexOf(min):-1;
-    }else turn=(actor+1)%4;
+    }else turn=(actor+1)%n;
     core={type:'pass'};
   }
-  return {hands,chain,passes,turn,winner,core};
+  return {hands,chain,stock,passes,turn,winner,core};
 }
-function createGapleDomain(input,ports){
-  const c=record(input,['project','roomId','matchId','players','deck'],true);
-  if(!c||![c.project,c.roomId,c.matchId].every(identifier)||!Array.isArray(c.players)||c.players.length!==4
-    ||!Array.from(c.players).every(identifier)||new Set(c.players).size!==4||!Array.isArray(c.deck)
+function createDomain(input,ports,human){
+  const c=record(input,['project','roomId','matchId','players','deck',...(human?['capacity']:[])],true);
+  const n=c?.players?.length;
+  if(!c||![c.project,c.roomId,c.matchId].every(identifier)||!Array.isArray(c.players)||(human?![2,3,4].includes(n)||c.capacity!==n:n!==4)
+    ||!Array.from(c.players).every(identifier)||new Set(c.players).size!==n||!Array.isArray(c.deck)
     ||c.deck.length!==28||!Array.from(c.deck).every(tile)||new Set(c.deck).size!==28
     ||typeof ports?.readSession!=='function'||typeof ports?.auditHook!=='function')fail('INVALID_FIXTURE');
   const seats=[...c.players],scope={roomId:c.roomId,matchId:c.matchId};
-  let state={v:1,step:0,log:'',turn:0,hands:seats.map((_,i)=>c.deck.slice(i*7,i*7+7)),stock:[],chain:[],passes:0};
+  let state={v:1,step:0,log:'',turn:0,hands:seats.map((_,i)=>c.deck.slice(i*7,i*7+7)),stock:c.deck.slice(n*7),chain:[],passes:0};
   let result=null,busy=false;
   const journal=new Map();
   function exclusive(fn){
@@ -59,7 +63,7 @@ function createGapleDomain(input,ports){
     return s;
   }
   function actionOf(raw){
-    const p=record(raw,['type'],true);if(p?.type==='pass')return p;
+    const p=record(raw,['type'],true);if(p?.type==='pass'||human&&p?.type==='draw')return p;
     const t=record(raw,['type','tile','end'],true);
     if(t?.type==='tile'&&tile(t.tile)&&['L','R'].includes(t.end))return t;
     fail('INVALID_ACTION');
@@ -76,11 +80,11 @@ function createGapleDomain(input,ports){
       if(r.seq!==state.step+1)fail('SEQUENCE_GAP');
       if(journal.size>=112)fail('JOURNAL_FULL');
       if(actor!==state.turn)fail('TURN_DENIED');
-      const p=project(state,actor,action);
+      const p=project(state,actor,action,n);
       let next;
-      try{next=engine.move('gaple',state,actor,4,p.core);}catch{fail('ILLEGAL_MOVE');}
+      try{next=engine.move('gaple',state,actor,n,p.core);}catch{fail('ILLEGAL_MOVE');}
       if(next.step!==state.step+1||next.turn!==p.turn||next.winner!==p.winner||next.passes!==p.passes
-        ||!equal(next.hands,p.hands)||!equal(next.chain,p.chain)||!equal(next.stock,[]))fail('STATE_INTEGRITY');
+        ||!equal(next.hands,p.hands)||!equal(next.chain,p.chain)||!equal(next.stock,p.stock))fail('STATE_INTEGRITY');
       const current=authenticate(g,r);
       if(current.uid!==s.uid||current.sessionId!==s.sessionId)fail('SESSION_DENIED');
       const outcome=p.winner===undefined?null:Object.freeze({...scope,kind:p.winner===-1?'draw':'win',winnerUid:p.winner===-1?null:seats[p.winner]});
@@ -97,12 +101,20 @@ function createGapleDomain(input,ports){
       const s=authenticate(g,r),actor=seats.indexOf(s.uid);
       if(r.afterSeq>state.step)fail('SEQUENCE_GAP');
       const ownHand=[...state.hands[actor]];
+      const legalTiles=result||state.turn!==actor?[]:ownHand.flatMap(t=>ends(state.chain,t).map(end=>({type:'tile',tile:t,end})));
+      const yourTurn=!result&&state.turn===actor;
       return {...scope,seq:state.step,players:[...seats],yourUid:s.uid,turnUid:result?null:seats[state.turn],
         ownHand,handCounts:state.hands.map(h=>h.length),chain:state.chain.map(t=>[...t]),passes:state.passes,
-        legalTiles:result||state.turn!==actor?[]:ownHand.flatMap(t=>ends(state.chain,t).map(end=>({type:'tile',tile:t,end}))),
+        legalTiles,...(human?{capacity:n,mode:'human',stockCount:state.stock.length,
+          canDraw:yourTurn&&!legalTiles.length&&state.stock.length>0,
+          canPass:yourTurn&&!legalTiles.length&&state.stock.length===0}:{}),
         result,receipts:[...journal.values()].filter(x=>x.uid===s.uid&&x.receipt.seq>r.afterSeq).map(x=>x.receipt)};
     });
   }
   return Object.freeze({move,reconnect});
 }
-module.exports={createGapleDomain};
+// Keep the original four-seat AI fixture contract and reject human room fields.
+function createGapleDomain(input,ports){return createDomain(input,ports,false);}
+// Called only by trusted room adapter once capacity and roster are locked.
+function createHumanGapleDomain(input,ports){return createDomain(input,ports,true);}
+module.exports={createGapleDomain,createHumanGapleDomain};
